@@ -144,6 +144,26 @@ export const TOOLS: Tool[] = [
       return edge(c, `/v1/profiles/${encodeURIComponent(str(a, "subject"))}/features?${q}`);
     },
   },
+  {
+    name: "draft_audience",
+    description:
+      "Draft an audience from a natural-language description. Creates a DRAFT only (audited as actor=agent); a human must approve it in the dashboard.",
+    inputSchema: obj(
+      { orgId: { type: "string", format: "uuid" }, description: { type: "string" } },
+      ["orgId", "description"],
+    ),
+    run: (a, c) =>
+      mgmt(c, "/assistant/drafts", {
+        method: "POST",
+        body: JSON.stringify({ orgId: str(a, "orgId"), description: str(a, "description") }),
+      }),
+  },
+  {
+    name: "list_audience_drafts",
+    description: "List audience drafts and their approval status.",
+    inputSchema: obj({ orgId: { type: "string", format: "uuid" } }, ["orgId"]),
+    run: (a, c) => mgmt(c, `/assistant/drafts?${new URLSearchParams({ orgId: str(a, "orgId") })}`),
+  },
 ];
 
 type Req = { jsonrpc?: string; id?: number | string | null; method?: string; params?: unknown };

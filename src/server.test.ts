@@ -14,13 +14,15 @@ const rpc = async (m: string, params: unknown, f?: typeof fetch) =>
   );
 
 describe("mcp", () => {
-  it("lists the four tools", async () => {
+  it("lists the tools", async () => {
     const r = await rpc("tools/list", {});
     expect(r.result.tools.map((t: { name: string }) => t.name)).toEqual([
       "register_property",
       "send_test_event",
       "list_schemas",
       "get_features",
+      "draft_audience",
+      "list_audience_drafts",
     ]);
   });
   it("ignores notifications and rejects bad json / methods", async () => {
@@ -54,6 +56,17 @@ describe("mcp", () => {
       /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
     );
     expect(uuidv7(0).startsWith("00000000-0000-7")).toBe(true);
+  });
+  it("drafts audiences through the draft endpoint only (no approve tool)", async () => {
+    const f = vi.fn<typeof fetch>(async () => new Response("{}"));
+    await rpc(
+      "tools/call",
+      { name: "draft_audience", arguments: { orgId: "o", description: "d" } },
+      f,
+    );
+    expect(f.mock.calls[0]?.[0]).toBe("http://a/api/v1/assistant/drafts");
+    const names = (await rpc("tools/list", {})).result.tools.map((t: { name: string }) => t.name);
+    expect(names.some((n: string) => /approve/.test(n))).toBe(false);
   });
   it("builds a postman collection", () => {
     const c = postmanFromOpenApi({

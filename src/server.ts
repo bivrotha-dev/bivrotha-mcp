@@ -76,8 +76,15 @@ export const TOOLS: Tool[] = [
     inputSchema: obj(
       {
         orgId: { type: "string", format: "uuid" },
-        nicheNode: { type: "string" },
-        sharingMode: { enum: ["private", "network", "collab"] },
+        nicheNode: {
+          type: "string",
+          description: "Taxonomy node id from GET /api/v1/network/taxonomy, e.g. commerce.fashion",
+        },
+        sharingMode: {
+          enum: ["private", "network", "collab"],
+          description:
+            "private: nothing leaves the org. network: consenting visitors' scored interests cross; get cold-start interests, lookalikes, benchmarks. collab: network plus clean rooms you approve. See /docs/network",
+        },
       },
       ["orgId"],
     ),

@@ -186,8 +186,7 @@ export function explainVerdict(
     return {
       status: "accepted" as const,
       event: acc,
-      next:
-        "Stored. Profiles and analytics update asynchronously; read the profile back with lookup_profile.",
+      next: "Stored. Profiles and analytics update asynchronously; read the profile back with lookup_profile.",
     };
   const rej = r.rejected.find((e) => !eventId || e.eventId === eventId);
   if (rej)
@@ -200,8 +199,7 @@ export function explainVerdict(
     };
   return {
     status: "not_found" as const,
-    hint:
-      "Not stored and not quarantined in the window. Either it is still in flight (retry in a few seconds), it was dropped before storage for lack of consent, or the edge never got it (check the HTTP status of the send).",
+    hint: "Not stored and not quarantined in the window. Either it is still in flight (retry in a few seconds), it was dropped before storage for lack of consent, or the edge never got it (check the HTTP status of the send).",
   };
 }
 
@@ -284,10 +282,11 @@ async function doctor(a: Args, c: Config): Promise<unknown> {
           `${p.environment ?? "?"}, sharing ${p.sharingMode ?? "?"}, ${domainNote(p.domains)}`,
         );
       else add("property", "ok", `${props.length} properties`);
-      const keys = (await mgmt(
-        c,
-        `/keys?${orgQuery(org, { propertyId: p?.id })}`,
-      )) as { id: string; revokedAt: string | null; expiresAt: string | null }[];
+      const keys = (await mgmt(c, `/keys?${orgQuery(org, { propertyId: p?.id })}`)) as {
+        id: string;
+        revokedAt: string | null;
+        expiresAt: string | null;
+      }[];
       const now = Date.now();
       const live = keys.filter(
         (k) => !k.revokedAt && (!k.expiresAt || new Date(k.expiresAt).getTime() > now),
@@ -528,10 +527,7 @@ export const TOOLS: Tool[] = [
     edge: true,
     description:
       "Send one test event through the edge (UUIDv7 id, PURPOSE_ANALYTICS) to validate a schema and key. Then call explain_event with the returned eventId.",
-    inputSchema: obj(
-      { event: S.str, props: { type: "object" }, accountId: S.str },
-      ["event"],
-    ),
+    inputSchema: obj({ event: S.str, props: { type: "object" }, accountId: S.str }, ["event"]),
     run: async (a, c) => {
       const env = testEnvelope(str(a, "event"), a.props, `mcp-test-${crypto.randomUUID()}`);
       if (a.accountId) (env.subject as Record<string, unknown>).accountId = a.accountId;
@@ -582,9 +578,7 @@ export const TOOLS: Tool[] = [
         `/agents/events?${orgQuery(org, { eventId, event, minutes: "1440", limit: "20" })}`,
       )) as Parameters<typeof explainVerdict>[0];
       const verdict = explainVerdict(r, eventId);
-      const name =
-        event ??
-        (verdict.status !== "not_found" ? verdict.event.eventName : undefined);
+      const name = event ?? (verdict.status !== "not_found" ? verdict.event.eventName : undefined);
       let schema: unknown = null;
       if (name)
         schema = await mgmt(c, `/schemas?${orgQuery(org, { event: name })}`).catch((e: unknown) =>
@@ -722,7 +716,10 @@ export const TOOLS: Tool[] = [
         orgId: S.org,
         kind: { enum: ["series", "funnel", "usage", "breakdown", "query"] },
         by: S.str,
-        query: { type: "object", description: "POST /analytics/query body (event, groupBy, filters, measure, limit)" },
+        query: {
+          type: "object",
+          description: "POST /analytics/query body (event, groupBy, filters, measure, limit)",
+        },
         event: S.str,
         steps: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 5 },
         from: { type: "string", format: "date-time" },
@@ -769,7 +766,8 @@ export const TOOLS: Tool[] = [
           `/analytics/breakdown?${orgQuery(org, { event: opt(a, "event"), by: str(a, "by"), propertyId: opt(a, "propertyId"), ...range })}`,
         );
       if (kind === "query") {
-        const q = a.query && typeof a.query === "object" ? (a.query as Record<string, unknown>) : {};
+        const q =
+          a.query && typeof a.query === "object" ? (a.query as Record<string, unknown>) : {};
         return mgmt(c, `/analytics/query?${orgQuery(org)}`, {
           method: "POST",
           body: JSON.stringify({ ...range, ...q }),
@@ -785,8 +783,7 @@ export const TOOLS: Tool[] = [
     access: "read",
     description: "List feature flags and experiments of a property.",
     inputSchema: obj({ orgId: S.org, propertyId: S.property }, ["propertyId"]),
-    run: (a, c) =>
-      mgmt(c, `/flags?${orgQuery(orgOf(a, c), { propertyId: str(a, "propertyId") })}`),
+    run: (a, c) => mgmt(c, `/flags?${orgQuery(orgOf(a, c), { propertyId: str(a, "propertyId") })}`),
   },
   {
     name: "save_flag",
@@ -898,8 +895,7 @@ export const TOOLS: Tool[] = [
     description:
       "List server keys (bvk_) of an org or property: prefix, scopes, expiry, revocation. Secrets are never shown.",
     inputSchema: obj({ orgId: S.org, propertyId: S.property }),
-    run: (a, c) =>
-      mgmt(c, `/keys?${orgQuery(orgOf(a, c), { propertyId: opt(a, "propertyId") })}`),
+    run: (a, c) => mgmt(c, `/keys?${orgQuery(orgOf(a, c), { propertyId: opt(a, "propertyId") })}`),
   },
   {
     name: "create_key",
@@ -1047,8 +1043,7 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
                 confirmationRequired: true,
                 tool: tool.name,
                 change: tool.preview?.(args) ?? `Run ${tool.name}.`,
-                next:
-                  "Describe this change to the user. Only if they agree, call the tool again with the same arguments and confirm: true.",
+                next: "Describe this change to the user. Only if they agree, call the tool again with the same arguments and confirm: true.",
               },
               null,
               2,

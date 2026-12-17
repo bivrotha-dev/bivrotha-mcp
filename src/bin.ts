@@ -21,7 +21,9 @@ if (flag === "--postman") {
     propertyId: env.BIVROTHA_PROPERTY_ID,
     orgId: env.BIVROTHA_ORG,
     readOnly: /^(1|true|yes)$/i.test(env.BIVROTHA_MCP_READ_ONLY ?? ""),
-    tools: env.BIVROTHA_MCP_TOOLS?.split(",").map((t) => t.trim()).filter(Boolean),
+    tools: env.BIVROTHA_MCP_TOOLS?.split(",")
+      .map((t) => t.trim())
+      .filter(Boolean),
   };
   let buf = "";
   process.stdin.setEncoding("utf8");

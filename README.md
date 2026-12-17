@@ -31,14 +31,14 @@ Narrow a connection in the URL: `?read_only=1`, `?tools=whoami,lookup_profile`, 
 }
 ```
 
-| Variable | Meaning |
-|---|---|
-| `BIVROTHA_TOKEN` | Management bearer token. Prefer an agent token: `POST /api/v1/agents/tokens` (read-only and sandbox options) |
-| `BIVROTHA_ORG` | Default `orgId` for every tool |
-| `BIVROTHA_API_KEY`, `BIVROTHA_PROPERTY_ID` | Edge server key and property: enable `send_test_event`, `get_features` and the doctor round trip |
-| `BIVROTHA_MCP_READ_ONLY=1` | Only read tools are listed and callable |
-| `BIVROTHA_MCP_TOOLS=a,b` | Tool allowlist |
-| `BIVROTHA_API_URL`, `BIVROTHA_EDGE_URL` | Override `https://app.bivrotha.com` and `https://edge.bivrotha.com` |
+| Variable                                   | Meaning                                                                                                      |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `BIVROTHA_TOKEN`                           | Management bearer token. Prefer an agent token: `POST /api/v1/agents/tokens` (read-only and sandbox options) |
+| `BIVROTHA_ORG`                             | Default `orgId` for every tool                                                                               |
+| `BIVROTHA_API_KEY`, `BIVROTHA_PROPERTY_ID` | Edge server key and property: enable `send_test_event`, `get_features` and the doctor round trip             |
+| `BIVROTHA_MCP_READ_ONLY=1`                 | Only read tools are listed and callable                                                                      |
+| `BIVROTHA_MCP_TOOLS=a,b`                   | Tool allowlist                                                                                               |
+| `BIVROTHA_API_URL`, `BIVROTHA_EDGE_URL`    | Override `https://app.bivrotha.com` and `https://edge.bivrotha.com`                                          |
 
 `npx @bivrotha/mcp --version` prints the version; `--postman openapi.json` turns the OpenAPI document into a Postman collection.
 
@@ -60,25 +60,25 @@ Changes to sharing, consent, destinations and keys return `confirmationRequired`
 
 Full guide: https://bivrotha.com/md/ai-agents.md · Agent docs index: https://bivrotha.com/llms.txt
 
-| Variable | Needed for | Default |
-|---|---|---|
-| `BIVROTHA_TOKEN` | management tools | |
-| `BIVROTHA_API_KEY`, `BIVROTHA_PROPERTY_ID` | `send_test_event`, `get_features` | |
-| `BIVROTHA_API_URL` | | `https://app.bivrotha.com` |
-| `BIVROTHA_EDGE_URL` | | `https://edge.bivrotha.com` |
+| Variable                                   | Needed for                        | Default                     |
+| ------------------------------------------ | --------------------------------- | --------------------------- |
+| `BIVROTHA_TOKEN`                           | management tools                  |                             |
+| `BIVROTHA_API_KEY`, `BIVROTHA_PROPERTY_ID` | `send_test_event`, `get_features` |                             |
+| `BIVROTHA_API_URL`                         |                                   | `https://app.bivrotha.com`  |
+| `BIVROTHA_EDGE_URL`                        |                                   | `https://edge.bivrotha.com` |
 
 Give the agent its own short-lived token (`POST /api/v1/tokens` with `expiresInDays`), never your personal one.
 
 ## Tools
 
-| Tool | Input | Does |
-|---|---|---|
-| `register_property` | `orgId`, `nicheNode?`, `sharingMode?` | Creates a property |
-| `send_test_event` | `event`, `props?`, `accountId?` | Sends one `PURPOSE_ANALYTICS` event with a fresh test subject |
-| `list_schemas` | `orgId`, `event?` | Lists schemas or fetches one |
-| `get_features` | `subject`, `purpose`, `names?` | Reads profile features; use the short purpose (`personalization`) |
-| `draft_audience` | `orgId`, `description` | Drafts an audience from plain English; a human approves it in the dashboard (audited as an agent action) |
-| `list_audience_drafts` | `orgId` | Drafts and their approval status |
+| Tool                   | Input                                 | Does                                                                                                     |
+| ---------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `register_property`    | `orgId`, `nicheNode?`, `sharingMode?` | Creates a property                                                                                       |
+| `send_test_event`      | `event`, `props?`, `accountId?`       | Sends one `PURPOSE_ANALYTICS` event with a fresh test subject                                            |
+| `list_schemas`         | `orgId`, `event?`                     | Lists schemas or fetches one                                                                             |
+| `get_features`         | `subject`, `purpose`, `names?`        | Reads profile features; use the short purpose (`personalization`)                                        |
+| `draft_audience`       | `orgId`, `description`                | Drafts an audience from plain English; a human approves it in the dashboard (audited as an agent action) |
+| `list_audience_drafts` | `orgId`                               | Drafts and their approval status                                                                         |
 
 A test event that returns 202 is only processed if your organization's member policy and a consent receipt allow it ([purposes](https://bivrotha.com/docs/concepts/purposes)).
 

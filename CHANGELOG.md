@@ -5,4 +5,5 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 ## [0.2.0] - 2026-12-17
 
 ### Added
+
 - Tools to look people up, recommend and query analytics (`breakdown` and `query` kinds).

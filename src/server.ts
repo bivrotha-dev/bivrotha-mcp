@@ -151,7 +151,7 @@ export const TOOLS: Tool[] = [
   {
     name: "draft_audience",
     description:
-      "Draft an audience from a natural-language description. Creates a DRAFT only (audited as actor=agent); a human must approve it in the dashboard.",
+      "Draft an audience from a natural-language description. Creates a DRAFT only (audited as actor=agent); a human, or a different token whose user holds the approver role, must approve it.",
     inputSchema: obj(
       { orgId: { type: "string", format: "uuid" }, description: { type: "string" } },
       ["orgId", "description"],

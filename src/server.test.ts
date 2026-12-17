@@ -173,10 +173,10 @@ describe("confirmation", () => {
     await rpc("tools/call", { name: "save_flag", arguments: args }, f);
     await rpc("tools/call", { name: "save_flag", arguments: { ...args, confirm: true } }, f);
     const h = (i: number) =>
-      (f.mock.calls[i]?.[1] as RequestInit).headers as Record<string, string>;
+      (f.mock.calls[i]?.[1] as RequestInit)?.headers as Record<string, string>;
     expect(h(0)["x-confirm-environment"]).toBeUndefined();
     expect(h(1)["x-confirm-environment"]).toBe("prod");
-    expect(JSON.parse((f.mock.calls[0]?.[1] as RequestInit).body as string)).not.toHaveProperty(
+    expect(JSON.parse((f.mock.calls[0]?.[1] as RequestInit)?.body as string)).not.toHaveProperty(
       "confirm",
     );
   });
@@ -215,7 +215,7 @@ describe("calls", () => {
       f,
     );
     expect(f.mock.calls[0]?.[0]).toBe("http://a/api/v1/audiences/recommend?orgId=o&org=o");
-    expect(JSON.parse((f.mock.calls[0]?.[1] as RequestInit).body as string)).toEqual({
+    expect(JSON.parse((f.mock.calls[0]?.[1] as RequestInit)?.body as string)).toEqual({
       subjectId: "s",
       purpose: "recommendations",
       candidateIds: ["a"],

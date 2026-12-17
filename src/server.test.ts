@@ -9,6 +9,7 @@ const rpc = async (m: string, params: unknown, f?: typeof fetch) =>
       edgeUrl: "http://e",
       token: "t",
       apiKey: "k",
+      propertyId: "p",
       ...(f ? { fetch: f } : {}),
     })) ?? "null",
   );
@@ -49,7 +50,7 @@ describe("mcp", () => {
     const f = vi.fn<typeof fetch>(async () => new Response('{"accepted":1}'));
     await rpc("tools/call", { name: "send_test_event", arguments: { event: "e" } }, f);
     const init = f.mock.calls[0]?.[1] as RequestInit;
-    expect((init.headers as Record<string, string>)["x-bivrotha-key"]).toBe("k");
+    expect((init.headers as Record<string, string>)["x-bivrotha-secret"]).toBe("k");
     const b = JSON.parse(init.body as string);
     expect(b.eventName).toBe("e");
     expect(b.eventId).toMatch(

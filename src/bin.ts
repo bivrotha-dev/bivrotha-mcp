@@ -12,10 +12,11 @@ if (flag === "--postman") {
   );
 } else {
   const cfg = {
-    apiUrl: (env.BIVROTHA_API_URL ?? "http://localhost:3000").replace(/\/+$/, ""),
-    edgeUrl: (env.BIVROTHA_EDGE_URL ?? "http://localhost:8080").replace(/\/+$/, ""),
+    apiUrl: (env.BIVROTHA_API_URL ?? "https://app.bivrotha.com").replace(/\/+$/, ""),
+    edgeUrl: (env.BIVROTHA_EDGE_URL ?? "https://edge.bivrotha.com").replace(/\/+$/, ""),
     token: env.BIVROTHA_TOKEN,
     apiKey: env.BIVROTHA_API_KEY,
+    propertyId: env.BIVROTHA_PROPERTY_ID,
   };
   let buf = "";
   process.stdin.setEncoding("utf8");

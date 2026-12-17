@@ -8,6 +8,8 @@ export interface Config {
   token?: string | undefined;
   /** Property/server API key for the edge. */
   apiKey?: string | undefined;
+  /** Property id the bvk_ secret belongs to (server calls send X-Bivrotha-Property + X-Bivrotha-Secret). */
+  propertyId?: string | undefined;
   fetch?: typeof fetch;
 }
 
@@ -55,11 +57,13 @@ const mgmt = (c: Config, path: string, init: RequestInit = {}) => {
   });
 };
 const edge = (c: Config, path: string, init: RequestInit = {}) => {
-  if (!c.apiKey) throw new Error("BIVROTHA_API_KEY is not set");
+  if (!c.apiKey || !c.propertyId)
+    throw new Error("BIVROTHA_API_KEY (bvk_ secret) and BIVROTHA_PROPERTY_ID must be set");
   return call(c, `${c.edgeUrl}${path}`, {
     ...init,
     headers: {
-      "x-bivrotha-key": c.apiKey,
+      "x-bivrotha-property": c.propertyId,
+      "x-bivrotha-secret": c.apiKey,
       ...(init.body ? { "content-type": "application/json" } : {}),
     },
   });

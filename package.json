@@ -1,6 +1,8 @@
 {
   "name": "@bivrotha/mcp",
   "version": "0.1.0",
+  "repository": { "type": "git", "url": "git+https://github.com/bivrotha-dev/bivrotha-mcp.git" },
+  "license": "Apache-2.0",
   "type": "module",
   "bin": { "bivrotha-mcp": "./dist/bin.js" },
   "files": ["dist"],

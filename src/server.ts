@@ -716,11 +716,13 @@ export const TOOLS: Tool[] = [
     name: "query_analytics",
     access: "read",
     description:
-      "Analytics: kind=series (event count over time; event, grain h|d), funnel (2-5 steps, windowSeconds) or usage (accepted events per day; days). from/to are RFC 3339 times.",
+      "Analytics: kind=series (event count over time; event, grain h|d), funnel (2-5 steps, windowSeconds), usage (events per day by outcome; days), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>...) or query (a full JSON query in `query`: groupBy, filters, measure; see docs/analytics.md). from/to are RFC 3339 times.",
     inputSchema: obj(
       {
         orgId: S.org,
-        kind: { enum: ["series", "funnel", "usage"] },
+        kind: { enum: ["series", "funnel", "usage", "breakdown", "query"] },
+        by: S.str,
+        query: { type: "object", description: "POST /analytics/query body (event, groupBy, filters, measure, limit)" },
         event: S.str,
         steps: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 5 },
         from: { type: "string", format: "date-time" },
@@ -743,7 +745,7 @@ export const TOOLS: Tool[] = [
             propertyId: opt(a, "propertyId"),
           })}`,
         );
-      const range = { from: str(a, "from"), to: str(a, "to") };
+      const range = { from: opt(a, "from"), to: opt(a, "to") };
       if (kind === "series")
         return mgmt(
           c,
@@ -761,7 +763,19 @@ export const TOOLS: Tool[] = [
           })}`,
         );
       }
-      throw new Error("kind must be series, funnel or usage");
+      if (kind === "breakdown")
+        return mgmt(
+          c,
+          `/analytics/breakdown?${orgQuery(org, { event: opt(a, "event"), by: str(a, "by"), propertyId: opt(a, "propertyId"), ...range })}`,
+        );
+      if (kind === "query") {
+        const q = a.query && typeof a.query === "object" ? (a.query as Record<string, unknown>) : {};
+        return mgmt(c, `/analytics/query?${orgQuery(org)}`, {
+          method: "POST",
+          body: JSON.stringify({ ...range, ...q }),
+        });
+      }
+      throw new Error("kind must be series, funnel, usage, breakdown or query");
     },
   },
 

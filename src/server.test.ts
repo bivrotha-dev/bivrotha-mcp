@@ -244,6 +244,27 @@ describe("calls", () => {
     );
     expect(r.result.isError).toBe(true);
   });
+  it("routes query_analytics breakdown and query", async () => {
+    const f = ok();
+    await rpc(
+      "tools/call",
+      { name: "query_analytics", arguments: { orgId: "o", kind: "breakdown", event: "buy", by: "country" } },
+      f,
+    );
+    expect(String(f.mock.calls[0]?.[0])).toMatch(/\/analytics\/breakdown\?.*by=country/);
+    await rpc(
+      "tools/call",
+      {
+        name: "query_analytics",
+        arguments: { orgId: "o", kind: "query", from: "2026-12-01", to: "2026-12-02", query: { groupBy: ["utm_source"] } },
+      },
+      f,
+    );
+    const init = f.mock.calls[1]?.[1] as RequestInit;
+    expect(String(f.mock.calls[1]?.[0])).toContain("/analytics/query?");
+    expect(init.method).toBe("POST");
+    expect(JSON.parse(init.body as string)).toEqual({ from: "2026-12-01", to: "2026-12-02", groupBy: ["utm_source"] });
+  });
   it("sends a valid edge envelope with the key header and returns the event id", async () => {
     const f = vi.fn<typeof fetch>(async () => new Response('{"accepted":1}'));
     const r = await rpc("tools/call", { name: "send_test_event", arguments: { event: "e" } }, f);

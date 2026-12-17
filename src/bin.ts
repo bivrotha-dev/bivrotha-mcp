@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
 import { postmanFromOpenApi } from "./postman.ts";
-import { handleLine } from "./server.ts";
+import { handleLine, VERSION } from "./server.ts";
 
 const env = process.env;
 const [flag, file] = process.argv.slice(2);
@@ -10,6 +10,8 @@ if (flag === "--postman") {
   process.stdout.write(
     `${JSON.stringify(postmanFromOpenApi(JSON.parse(readFileSync(file ?? "", "utf8"))), null, 2)}\n`,
   );
+} else if (flag === "--version") {
+  process.stdout.write(`${VERSION}\n`);
 } else {
   const cfg = {
     apiUrl: (env.BIVROTHA_API_URL ?? "https://app.bivrotha.com").replace(/\/+$/, ""),
@@ -17,6 +19,9 @@ if (flag === "--postman") {
     token: env.BIVROTHA_TOKEN,
     apiKey: env.BIVROTHA_API_KEY,
     propertyId: env.BIVROTHA_PROPERTY_ID,
+    orgId: env.BIVROTHA_ORG,
+    readOnly: /^(1|true|yes)$/i.test(env.BIVROTHA_MCP_READ_ONLY ?? ""),
+    tools: env.BIVROTHA_MCP_TOOLS?.split(",").map((t) => t.trim()).filter(Boolean),
   };
   let buf = "";
   process.stdin.setEncoding("utf8");

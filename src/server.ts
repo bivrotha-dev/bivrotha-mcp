@@ -1,30 +1,75 @@
-/** Hand-written MCP (JSON-RPC 2.0 over stdio, newline-delimited). No SDK dependency. */
+/**
+ * Bivrotha MCP server: JSON-RPC 2.0 tools over the management API and the edge. No SDK dependency.
+ * One file on purpose: the stdio binary (bin.ts) and the hosted endpoint (app /mcp) both import it.
+ */
+export const VERSION = "0.2.0";
+export const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
+
 export interface Config {
-  /** Management API origin (the app), e.g. https://app.example.com */
+  /** Management API origin (the app), e.g. https://app.bivrotha.com */
   apiUrl: string;
   /** Edge origin for events and features. */
   edgeUrl: string;
-  /** Bearer token for the management API. */
+  /** Bearer token for the management API (bvpat_… or an OAuth access token). */
   token?: string | undefined;
   /** Property/server API key for the edge. */
   apiKey?: string | undefined;
   /** Property id the bvk_ secret belongs to (server calls send X-Bivrotha-Property + X-Bivrotha-Secret). */
   propertyId?: string | undefined;
+  /** Default org for tools that take one (BIVROTHA_ORG); an explicit `orgId` argument wins. */
+  orgId?: string | undefined;
+  /** Only read tools are listed and callable (BIVROTHA_MCP_READ_ONLY=1, or a read-only token). */
+  readOnly?: boolean | undefined;
+  /** Allowlist of tool names (BIVROTHA_MCP_TOOLS=a,b,c); unset = all. */
+  tools?: string[] | undefined;
+  /** Server name reported on initialize. */
+  name?: string | undefined;
   fetch?: typeof fetch;
+  /** Injected for tests (doctor polls). */
+  sleep?: (ms: number) => Promise<void>;
 }
 
-interface Tool {
+/** read: no side effects. write: changes data. sensitive: changes sharing, consent, destinations or keys; needs confirm. */
+export type Access = "read" | "write" | "sensitive";
+type Args = Record<string, unknown>;
+
+export interface Tool {
   name: string;
   description: string;
+  access: Access;
+  /** Needs the edge credentials (bvk_ secret + property id); hidden when they are not configured. */
+  edge?: boolean;
+  /** For write tools that are only sometimes sensitive (e.g. sharing mode other than private). */
+  sensitiveWhen?: (a: Args) => boolean;
+  /** Human summary of what a sensitive call would do, shown when confirmation is needed. */
+  preview?: (a: Args) => string;
   inputSchema: Record<string, unknown>;
-  run(a: Record<string, unknown>, c: Config): Promise<unknown>;
+  run(a: Args, c: Config): Promise<unknown>;
 }
 
-const str = (a: Record<string, unknown>, k: string): string => {
+// ---------- helpers ----------
+
+const str = (a: Args, k: string): string => {
   const v = a[k];
   if (typeof v !== "string" || !v) throw new Error(`${k} is required`);
   return v;
 };
+const opt = (a: Args, k: string): string | undefined =>
+  typeof a[k] === "string" && a[k] ? (a[k] as string) : undefined;
+/** Org from the argument or the configured default. */
+const orgOf = (a: Args, c: Config): string => {
+  const v = opt(a, "orgId") ?? c.orgId;
+  if (!v) throw new Error("orgId is required (or set BIVROTHA_ORG)");
+  return v;
+};
+/** The API has two org parameter spellings (spec C5); send both. */
+const orgQuery = (org: string, extra: Record<string, string | undefined> = {}) => {
+  const q = new URLSearchParams({ orgId: org, org });
+  for (const [k, v] of Object.entries(extra)) if (v !== undefined && v !== "") q.set(k, v);
+  return q;
+};
+const enc = encodeURIComponent;
+
 /** UUIDv7 (RFC 9562), required by the edge envelope validation. */
 export function uuidv7(now = Date.now()): string {
   const b = crypto.getRandomValues(new Uint8Array(16));
@@ -34,25 +79,56 @@ export function uuidv7(now = Date.now()): string {
   const h = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
-const obj = (props: Record<string, unknown>, required: string[]) => ({
+
+const obj = (props: Record<string, unknown>, required: string[] = []) => ({
   type: "object",
   properties: props,
   required,
 });
+const S = {
+  org: { type: "string", format: "uuid", description: "Org id; defaults to BIVROTHA_ORG" },
+  property: { type: "string", format: "uuid" },
+  uuid: { type: "string", format: "uuid" },
+  str: { type: "string" },
+  confirm: {
+    type: "boolean",
+    description: "Set true only after the user has explicitly agreed to this change",
+  },
+};
+
+export class HttpError extends Error {
+  constructor(
+    readonly status: number,
+    readonly body: string,
+  ) {
+    super(`HTTP ${status}: ${body.slice(0, 500)}`);
+  }
+}
 
 async function call(c: Config, url: string, init: RequestInit): Promise<unknown> {
   const res = await (c.fetch ?? fetch)(url, init);
   const text = await res.text();
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 500)}`);
-  return text ? JSON.parse(text) : null;
+  if (!res.ok) throw new HttpError(res.status, text);
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return text;
+  }
 }
-const mgmt = (c: Config, path: string, init: RequestInit = {}) => {
+const mgmt = (
+  c: Config,
+  path: string,
+  init: RequestInit = {},
+  extra: Record<string, string> = {},
+) => {
   if (!c.token) throw new Error("BIVROTHA_TOKEN is not set");
   return call(c, `${c.apiUrl}/api/v1${path}`, {
     ...init,
     headers: {
       authorization: `Bearer ${c.token}`,
       ...(init.body ? { "content-type": "application/json" } : {}),
+      ...extra,
     },
   });
 };
@@ -68,161 +144,928 @@ const edge = (c: Config, path: string, init: RequestInit = {}) => {
     },
   });
 };
+const json = (body: unknown): RequestInit => ({ body: JSON.stringify(body) });
+const post = (body: unknown): RequestInit => ({ method: "POST", ...json(body) });
+const put = (body: unknown): RequestInit => ({ method: "PUT", ...json(body) });
+
+// ---------- explain / doctor (pure parts exported for tests) ----------
+
+/** What a quarantine reason (engine pg_ports::reason) means and how to fix it. */
+export const REASON_HINTS: Record<string, string> = {
+  invalid_envelope:
+    "The envelope failed validation: eventId must be a UUIDv7, purposes non-empty, occurredAt an RFC 3339 time.",
+  unknown_schema:
+    "No schema is registered for this event name and the property is strict; add one with put_schema.",
+  schema_violation:
+    "The attributes do not match the registered schema; detail names the fields. Compare with list_schemas.",
+  unknown_fields:
+    "The event has attributes the schema does not declare; add them to the schema or stop sending them.",
+  sensitive:
+    "The event carried sensitive data (detail names the fields); remove it or send it only from the server where allowed.",
+  bad_timestamp: "occurredAt is missing, malformed or too far in the past or future.",
+  bad_identifier: "A subject identifier is malformed; detail says which.",
+  identity_frozen:
+    "The subject's identity is frozen (for example during a rights request); events are held.",
+  transform_failed: "A transformation on this event failed; check transformations for the event.",
+};
+
+export function explainVerdict(
+  r: {
+    accepted: {
+      eventId: string;
+      eventName: string;
+      purposes: string[];
+      ingestedAt: string | null;
+    }[];
+    rejected: { eventId: string; eventName: string; reason: string; detail: string[] }[];
+  },
+  eventId?: string,
+) {
+  const acc = r.accepted.find((e) => !eventId || e.eventId === eventId);
+  if (acc)
+    return {
+      status: "accepted" as const,
+      event: acc,
+      next:
+        "Stored. Profiles and analytics update asynchronously; read the profile back with lookup_profile.",
+    };
+  const rej = r.rejected.find((e) => !eventId || e.eventId === eventId);
+  if (rej)
+    return {
+      status: "rejected" as const,
+      event: rej,
+      hint:
+        REASON_HINTS[rej.reason] ??
+        `Rejected with reason ${rej.reason}; see detail for the field and rule.`,
+    };
+  return {
+    status: "not_found" as const,
+    hint:
+      "Not stored and not quarantined in the window. Either it is still in flight (retry in a few seconds), it was dropped before storage for lack of consent, or the edge never got it (check the HTTP status of the send).",
+  };
+}
+
+export type Check = { name: string; status: "ok" | "warn" | "fail" | "skip"; detail: string };
+
+/** One line per check plus an overall verdict. */
+export const summarize = (checks: Check[]) => ({
+  ok: !checks.some((c) => c.status === "fail"),
+  checks,
+});
+
+const DAY = 86_400_000;
+const domainNote = (d: string[] | undefined) =>
+  d?.length ? `verified domains: ${d.join(", ")}` : "no verified domain (browser keys refused)";
+
+async function doctor(a: Args, c: Config): Promise<unknown> {
+  const checks: Check[] = [];
+  const add = (name: string, status: Check["status"], detail: string) =>
+    checks.push({ name, status, detail });
+  const sleep = c.sleep ?? ((ms: number) => new Promise((r) => setTimeout(r, ms)));
+
+  // 1. token, and clock skew from the server's Date header
+  let me: { orgs?: string[]; readOnly?: boolean; sandboxOrgId?: string | null } | undefined;
+  if (!c.token) add("token", "fail", "BIVROTHA_TOKEN is not set");
+  else {
+    try {
+      const res = await (c.fetch ?? fetch)(`${c.apiUrl}/api/v1/agents/me`, {
+        headers: { authorization: `Bearer ${c.token}` },
+      });
+      if (!res.ok) add("token", "fail", `HTTP ${res.status}: the token is invalid or expired`);
+      else {
+        me = (await res.json()) as typeof me;
+        add(
+          "token",
+          "ok",
+          `valid${me?.readOnly ? ", read-only" : ""}${me?.sandboxOrgId ? ", sandbox" : ""}`,
+        );
+        const date = res.headers.get("date");
+        if (date) {
+          const skew = Math.abs(Date.now() - new Date(date).getTime());
+          add(
+            "clock",
+            skew > 120_000 ? "warn" : "ok",
+            `skew ${Math.round(skew / 1000)}s against the server`,
+          );
+        }
+      }
+    } catch (e) {
+      add("token", "fail", `cannot reach ${c.apiUrl}: ${(e as Error).message}`);
+    }
+  }
+
+  // 2. org
+  const org = opt(a, "orgId") ?? c.orgId ?? (me?.orgs?.length === 1 ? me.orgs[0] : undefined);
+  if (!org)
+    add("org", me ? "fail" : "skip", "no orgId given, BIVROTHA_ORG unset, and several orgs");
+  else if (me?.orgs && !me.orgs.includes(org))
+    add("org", "fail", `token has no access to org ${org}`);
+  else if (me) add("org", "ok", org);
+
+  // 3. property and keys
+  const propertyId = opt(a, "propertyId") ?? c.propertyId;
+  if (org && me) {
+    try {
+      const props = (await mgmt(c, `/properties?${orgQuery(org)}`)) as {
+        id: string;
+        environment?: string;
+        domains?: string[];
+        sharingMode?: string;
+      }[];
+      const p = propertyId ? props.find((x) => x.id === propertyId) : undefined;
+      if (!props.length)
+        add("property", "fail", "the org has no property; create one with register_property");
+      else if (propertyId && !p)
+        add("property", "fail", `property ${propertyId} is not in org ${org}`);
+      else if (p)
+        add(
+          "property",
+          p.domains?.length ? "ok" : "warn",
+          `${p.environment ?? "?"}, sharing ${p.sharingMode ?? "?"}, ${domainNote(p.domains)}`,
+        );
+      else add("property", "ok", `${props.length} properties`);
+      const keys = (await mgmt(
+        c,
+        `/keys?${orgQuery(org, { propertyId: p?.id })}`,
+      )) as { id: string; revokedAt: string | null; expiresAt: string | null }[];
+      const now = Date.now();
+      const live = keys.filter(
+        (k) => !k.revokedAt && (!k.expiresAt || new Date(k.expiresAt).getTime() > now),
+      );
+      const soon = live.filter(
+        (k) => k.expiresAt && new Date(k.expiresAt).getTime() - now < 14 * DAY,
+      );
+      if (!live.length) add("keys", "fail", "no active server key; create one with create_key");
+      else if (soon.length)
+        add("keys", "warn", `${soon.length} of ${live.length} active keys expire within 14 days`);
+      else add("keys", "ok", `${live.length} active`);
+    } catch (e) {
+      add("property", "fail", (e as Error).message);
+    }
+  }
+
+  // 4. edge round trip: send, see it stored, read the profile back
+  if (!c.apiKey || !c.propertyId)
+    add("edge", "skip", "BIVROTHA_API_KEY / BIVROTHA_PROPERTY_ID not set");
+  else if (a.roundTrip === false || c.readOnly)
+    add("edge", "skip", c.readOnly ? "read-only mode sends nothing" : "roundTrip: false");
+  else {
+    const subject = `doctor-${uuidv7()}`;
+    const eventId = uuidv7();
+    try {
+      await edge(c, "/v1/events", post(testEnvelope("bivrotha_doctor", {}, subject, eventId)));
+      add("edge.send", "ok", `202 for event ${eventId}`);
+      if (org && me) {
+        let verdict: ReturnType<typeof explainVerdict> | undefined;
+        for (let i = 0; i < 5; i++) {
+          const r = (await mgmt(
+            c,
+            `/agents/events?${orgQuery(org, { eventId, minutes: "10" })}`,
+          )) as Parameters<typeof explainVerdict>[0];
+          verdict = explainVerdict(r, eventId);
+          if (verdict.status !== "not_found") break;
+          await sleep(1000 * (i + 1));
+        }
+        add(
+          "edge.stored",
+          verdict?.status === "accepted" ? "ok" : "fail",
+          verdict?.status === "accepted"
+            ? "event stored"
+            : `${verdict?.status}: ${verdict && "hint" in verdict ? verdict.hint : ""}`,
+        );
+      }
+      try {
+        await edge(c, `/v1/profiles/${enc(subject)}/features?purpose=PURPOSE_ANALYTICS`);
+        add("edge.profile", "ok", "profile read back");
+      } catch (e) {
+        add("edge.profile", "fail", (e as Error).message);
+      }
+    } catch (e) {
+      add("edge.send", "fail", (e as Error).message);
+    }
+  }
+  return summarize(checks);
+}
+
+const testEnvelope = (event: string, props: unknown, subject: string, eventId = uuidv7()) => ({
+  // Envelope per proto/bivrotha/event/v1 (protojson); the edge fills tenant/property from the key.
+  eventId,
+  eventName: event,
+  occurredAt: new Date().toISOString(),
+  subject: { propertyIdScoped: subject },
+  purposes: ["PURPOSE_ANALYTICS"],
+  attributes: props ?? {},
+});
+
+// ---------- tools ----------
 
 export const TOOLS: Tool[] = [
+  // --- orientation
+  {
+    name: "whoami",
+    access: "read",
+    description:
+      "Who this token is: user, agent label, read-only and sandbox flags, and the orgs and roles it can use. Call this first.",
+    inputSchema: obj({}),
+    run: (_a, c) => mgmt(c, "/agents/me"),
+  },
+  {
+    name: "doctor",
+    access: "read",
+    description:
+      "Checks the whole setup and says what is wrong: token, org, property and domains, server keys, clock skew, and (with an edge key) a test event round trip and a profile read-back. Sends one test event to the edge unless roundTrip is false.",
+    inputSchema: obj({ orgId: S.org, propertyId: S.property, roundTrip: { type: "boolean" } }),
+    run: doctor,
+  },
+  {
+    name: "list_orgs",
+    access: "read",
+    description: "List the orgs this token can see.",
+    inputSchema: obj({}),
+    run: (_a, c) => mgmt(c, "/orgs"),
+  },
+  {
+    name: "list_properties",
+    access: "read",
+    description:
+      "List the properties (sites/apps) of an org, with environment, sharing mode and verified domains.",
+    inputSchema: obj({ orgId: S.org }),
+    run: (a, c) => mgmt(c, `/properties?${orgQuery(orgOf(a, c))}`),
+  },
   {
     name: "register_property",
-    description: "Register a new property (site/app) in an organization.",
-    inputSchema: obj(
-      {
-        orgId: { type: "string", format: "uuid" },
-        nicheNode: { type: "string" },
-        sharingMode: { enum: ["private", "network", "collab"] },
-      },
-      ["orgId"],
-    ),
+    access: "write",
+    sensitiveWhen: (a) => a.sharingMode !== undefined && a.sharingMode !== "private",
+    preview: (a) =>
+      `Create a property with sharing mode "${String(a.sharingMode)}": its data becomes available beyond this org.`,
+    description:
+      "Register a new property (site/app) in an org. Sharing modes other than private need confirm: true.",
+    inputSchema: obj({
+      orgId: S.org,
+      nicheNode: S.str,
+      sharingMode: { enum: ["private", "network", "collab"] },
+      environment: { enum: ["dev", "staging", "prod"] },
+      confirm: S.confirm,
+    }),
     run: (a, c) =>
-      mgmt(c, "/properties", {
-        method: "POST",
-        body: JSON.stringify({
-          orgId: str(a, "orgId"),
+      mgmt(
+        c,
+        "/properties",
+        post({
+          orgId: orgOf(a, c),
           ...(a.nicheNode ? { nicheNode: a.nicheNode } : {}),
           ...(a.sharingMode ? { sharingMode: a.sharingMode } : {}),
+          ...(a.environment ? { environment: a.environment } : {}),
         }),
-      }),
+      ),
   },
   {
-    name: "send_test_event",
-    description: "Send one test event through the edge to validate a schema and key.",
+    name: "update_property",
+    access: "write",
+    sensitiveWhen: (a) => a.sharingMode !== undefined,
+    preview: (a) => `Change the property's sharing mode to "${String(a.sharingMode)}".`,
+    description:
+      "Change a property's niche, environment or sharing mode. Changing sharing mode needs confirm: true.",
     inputSchema: obj(
       {
-        event: { type: "string" },
-        props: { type: "object" },
-        accountId: { type: "string" },
+        orgId: S.org,
+        propertyId: S.property,
+        nicheNode: { type: ["string", "null"] },
+        sharingMode: { enum: ["private", "network", "collab"] },
+        environment: { enum: ["dev", "staging", "prod"] },
+        confirm: S.confirm,
       },
-      ["event"],
+      ["propertyId"],
     ),
-    run: (a, c) =>
-      edge(c, "/v1/events", {
-        method: "POST",
-        // Envelope per proto/bivrotha/event/v1 (protojson); the edge fills tenant/property from the key.
-        body: JSON.stringify({
-          eventId: uuidv7(),
-          eventName: str(a, "event"),
-          occurredAt: new Date().toISOString(),
-          subject: {
-            propertyIdScoped: `mcp-test-${crypto.randomUUID()}`,
-            ...(a.accountId ? { accountId: a.accountId } : {}),
-          },
-          purposes: ["PURPOSE_ANALYTICS"],
-          attributes: a.props ?? {},
-        }),
-      }),
-  },
-  {
-    name: "list_schemas",
-    description: "List event schemas in the registry, or fetch one by event name.",
-    inputSchema: obj({ orgId: { type: "string", format: "uuid" }, event: { type: "string" } }, [
-      "orgId",
-    ]),
     run: (a, c) => {
-      const q = new URLSearchParams({ orgId: str(a, "orgId") });
-      if (typeof a.event === "string") q.set("event", a.event);
-      return mgmt(c, `/schemas?${q}`);
+      const { orgId: _o, propertyId: _p, confirm: _c, ...body } = a;
+      return mgmt(c, `/properties/${enc(str(a, "propertyId"))}?${orgQuery(orgOf(a, c))}`, {
+        method: "PUT",
+        ...json(body),
+      });
     },
+  },
+
+  // --- profiles and recommendations
+  {
+    name: "lookup_profile",
+    access: "read",
+    description:
+      "Everything known about one subject (account id or anonymous id) in an org: traits, interests, segments, scores. Use consent_status for consent.",
+    inputSchema: obj({ orgId: S.org, subject: S.str, purpose: S.str }, ["subject"]),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/profiles?${orgQuery(orgOf(a, c), { subject: str(a, "subject"), purpose: opt(a, "purpose") })}`,
+      ),
   },
   {
     name: "get_features",
-    description: "Read profile features for a subject under a purpose.",
+    access: "read",
+    edge: true,
+    description:
+      "Read profile features for a subject under a purpose, from the edge (what your app would see).",
     inputSchema: obj(
-      {
-        subject: { type: "string" },
-        names: { type: "array", items: { type: "string" } },
-        purpose: { type: "string" },
-      },
+      { subject: S.str, names: { type: "array", items: { type: "string" } }, purpose: S.str },
       ["subject", "purpose"],
     ),
     run: (a, c) => {
       const q = new URLSearchParams({ purpose: str(a, "purpose") });
       if (Array.isArray(a.names) && a.names.length) q.set("keys", a.names.join(","));
-      return edge(c, `/v1/profiles/${encodeURIComponent(str(a, "subject"))}/features?${q}`);
+      return edge(c, `/v1/profiles/${enc(str(a, "subject"))}/features?${q}`);
+    },
+  },
+  {
+    name: "recommend",
+    access: "read",
+    description:
+      "Rank candidate items for a subject (co-visitation and interests), excluding seen items. Returns item ids with scores.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        subject: S.str,
+        purpose: { type: "string", description: "e.g. recommendations or personalization" },
+        candidateIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
+        seenIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
+        limit: { type: "integer", minimum: 1, maximum: 100 },
+      },
+      ["subject", "purpose", "candidateIds"],
+    ),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/audiences/recommend?${orgQuery(orgOf(a, c))}`,
+        post({
+          subjectId: str(a, "subject"),
+          purpose: str(a, "purpose"),
+          candidateIds: a.candidateIds,
+          ...(a.seenIds ? { seenIds: a.seenIds } : {}),
+          ...(a.limit ? { limit: a.limit } : {}),
+        }),
+      ),
+  },
+  {
+    name: "consent_status",
+    access: "read",
+    description:
+      "Stored consent for a subject: granted purposes from the newest unrevoked receipt, GPC, jurisdiction mode and history. No receipt means unknown, treated as denied.",
+    inputSchema: obj({ orgId: S.org, subject: S.str }, ["subject"]),
+    run: (a, c) =>
+      mgmt(c, `/agents/consent?${orgQuery(orgOf(a, c), { subject: str(a, "subject") })}`),
+  },
+
+  // --- events
+  {
+    name: "send_test_event",
+    access: "write",
+    edge: true,
+    description:
+      "Send one test event through the edge (UUIDv7 id, PURPOSE_ANALYTICS) to validate a schema and key. Then call explain_event with the returned eventId.",
+    inputSchema: obj(
+      { event: S.str, props: { type: "object" }, accountId: S.str },
+      ["event"],
+    ),
+    run: async (a, c) => {
+      const env = testEnvelope(str(a, "event"), a.props, `mcp-test-${crypto.randomUUID()}`);
+      if (a.accountId) (env.subject as Record<string, unknown>).accountId = a.accountId;
+      const r = await edge(c, "/v1/events", post(env));
+      return { eventId: env.eventId, response: r };
+    },
+  },
+  {
+    name: "recent_events",
+    access: "read",
+    description:
+      "Recent accepted events (with purposes and attribute names, never values) and rejected ones (with reason) for an org, newest first. Filter by property, event name, subject or event id.",
+    inputSchema: obj({
+      orgId: S.org,
+      propertyId: S.property,
+      event: S.str,
+      subject: S.str,
+      eventId: S.str,
+      minutes: { type: "integer", minimum: 1, maximum: 1440 },
+      limit: { type: "integer", minimum: 1, maximum: 200 },
+    }),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/agents/events?${orgQuery(orgOf(a, c), {
+          propertyId: opt(a, "propertyId"),
+          event: opt(a, "event"),
+          subject: opt(a, "subject"),
+          eventId: opt(a, "eventId"),
+          minutes: a.minutes === undefined ? undefined : String(a.minutes),
+          limit: a.limit === undefined ? undefined : String(a.limit),
+        })}`,
+      ),
+  },
+  {
+    name: "explain_event",
+    access: "read",
+    description:
+      "Why an event did or did not land: accepted, rejected (with the reason and the fix) or not found, plus its schema. Give eventId (best) or event name.",
+    inputSchema: obj({ orgId: S.org, eventId: S.str, event: S.str }),
+    run: async (a, c) => {
+      const org = orgOf(a, c);
+      const eventId = opt(a, "eventId");
+      const event = opt(a, "event");
+      if (!eventId && !event) throw new Error("eventId or event is required");
+      const r = (await mgmt(
+        c,
+        `/agents/events?${orgQuery(org, { eventId, event, minutes: "1440", limit: "20" })}`,
+      )) as Parameters<typeof explainVerdict>[0];
+      const verdict = explainVerdict(r, eventId);
+      const name =
+        event ??
+        (verdict.status !== "not_found" ? verdict.event.eventName : undefined);
+      let schema: unknown = null;
+      if (name)
+        schema = await mgmt(c, `/schemas?${orgQuery(org, { event: name })}`).catch((e: unknown) =>
+          e instanceof HttpError && e.status === 404 ? "no schema registered" : null,
+        );
+      return { ...verdict, schema };
+    },
+  },
+
+  // --- schemas
+  {
+    name: "list_schemas",
+    access: "read",
+    description: "List event schemas in the registry, or fetch one by event name.",
+    inputSchema: obj({ orgId: S.org, event: S.str }),
+    run: (a, c) => mgmt(c, `/schemas?${orgQuery(orgOf(a, c), { event: opt(a, "event") })}`),
+  },
+  {
+    name: "put_schema",
+    access: "write",
+    sensitiveWhen: (a) => a.defaultSharing === "network",
+    preview: () =>
+      "Register the schema with default sharing network: matching events are shared on the network.",
+    description:
+      "Create or replace the JSON Schema for an event name. defaultSharing network needs confirm: true.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        eventName: S.str,
+        jsonSchema: { type: "object" },
+        defaultSharing: { enum: ["private", "network"] },
+        confirm: S.confirm,
+      },
+      ["eventName", "jsonSchema"],
+    ),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/schemas?${orgQuery(orgOf(a, c))}`,
+        put({
+          eventName: str(a, "eventName"),
+          jsonSchema: a.jsonSchema,
+          ...(a.defaultSharing ? { defaultSharing: a.defaultSharing } : {}),
+        }),
+      ),
+  },
+
+  // --- audiences
+  {
+    name: "list_audiences",
+    access: "read",
+    description:
+      "List audiences (segments) of an org with their definitions, purpose and k-anonymity floor.",
+    inputSchema: obj({ orgId: S.org }),
+    run: (a, c) => mgmt(c, `/audiences?${orgQuery(orgOf(a, c))}`),
+  },
+  {
+    name: "preview_audience",
+    access: "read",
+    description:
+      "Approximate size of an unsaved audience definition (k-gated: small counts are suppressed). Use before create_audience.",
+    inputSchema: obj({ orgId: S.org, definition: { type: "object" } }, ["definition"]),
+    run: (a, c) =>
+      mgmt(c, "/agents/preview", post({ orgId: orgOf(a, c), definition: a.definition })),
+  },
+  {
+    name: "create_audience",
+    access: "write",
+    description:
+      "Create an audience from a definition. Prefer draft_audience when a human should review it.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        name: S.str,
+        definition: { type: "object" },
+        purpose: S.str,
+        kMin: { type: "integer", minimum: 1 },
+      },
+      ["name", "definition"],
+    ),
+    run: (a, c) => {
+      const { orgId: _o, ...body } = a;
+      return mgmt(c, `/audiences?${orgQuery(orgOf(a, c))}`, post(body));
+    },
+  },
+  {
+    name: "update_audience",
+    access: "write",
+    description: "Replace an audience's name, definition, purpose and k floor.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        id: { type: "string", format: "uuid" },
+        name: S.str,
+        definition: { type: "object" },
+        purpose: S.str,
+        kMin: { type: "integer", minimum: 1 },
+      },
+      ["id", "name", "definition"],
+    ),
+    run: (a, c) => {
+      const { orgId: _o, id: _i, ...body } = a;
+      return mgmt(c, `/audiences/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c))}`, put(body));
     },
   },
   {
     name: "draft_audience",
+    access: "write",
     description:
       "Draft an audience from a natural-language description. Creates a DRAFT only (audited as actor=agent); a human must approve it in the dashboard.",
-    inputSchema: obj(
-      { orgId: { type: "string", format: "uuid" }, description: { type: "string" } },
-      ["orgId", "description"],
-    ),
+    inputSchema: obj({ orgId: S.org, description: S.str }, ["description"]),
     run: (a, c) =>
-      mgmt(c, "/assistant/drafts", {
-        method: "POST",
-        body: JSON.stringify({ orgId: str(a, "orgId"), description: str(a, "description") }),
-      }),
+      mgmt(
+        c,
+        "/assistant/drafts",
+        post({ orgId: orgOf(a, c), description: str(a, "description") }),
+      ),
   },
   {
     name: "list_audience_drafts",
+    access: "read",
     description: "List audience drafts and their approval status.",
-    inputSchema: obj({ orgId: { type: "string", format: "uuid" } }, ["orgId"]),
-    run: (a, c) => mgmt(c, `/assistant/drafts?${new URLSearchParams({ orgId: str(a, "orgId") })}`),
+    inputSchema: obj({ orgId: S.org }),
+    run: (a, c) => mgmt(c, `/assistant/drafts?${orgQuery(orgOf(a, c))}`),
+  },
+
+  // --- analytics
+  {
+    name: "query_analytics",
+    access: "read",
+    description:
+      "Analytics: kind=series (event count over time; event, grain h|d), funnel (2-5 steps, windowSeconds) or usage (accepted events per day; days). from/to are RFC 3339 times.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        kind: { enum: ["series", "funnel", "usage"] },
+        event: S.str,
+        steps: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 5 },
+        from: { type: "string", format: "date-time" },
+        to: { type: "string", format: "date-time" },
+        grain: { enum: ["h", "d"] },
+        windowSeconds: { type: "integer", minimum: 1 },
+        days: { type: "integer", minimum: 1, maximum: 366 },
+        propertyId: S.property,
+      },
+      ["kind"],
+    ),
+    run: (a, c) => {
+      const org = orgOf(a, c);
+      const kind = str(a, "kind");
+      if (kind === "usage")
+        return mgmt(
+          c,
+          `/usage?${orgQuery(org, {
+            days: a.days === undefined ? undefined : String(a.days),
+            propertyId: opt(a, "propertyId"),
+          })}`,
+        );
+      const range = { from: str(a, "from"), to: str(a, "to") };
+      if (kind === "series")
+        return mgmt(
+          c,
+          `/analytics/series?${orgQuery(org, { event: str(a, "event"), grain: opt(a, "grain"), ...range })}`,
+        );
+      if (kind === "funnel") {
+        if (!Array.isArray(a.steps) || a.steps.length < 2)
+          throw new Error("steps needs 2 to 5 event names");
+        return mgmt(
+          c,
+          `/analytics/funnel?${orgQuery(org, {
+            steps: a.steps.join(","),
+            windowSeconds: a.windowSeconds === undefined ? undefined : String(a.windowSeconds),
+            ...range,
+          })}`,
+        );
+      }
+      throw new Error("kind must be series, funnel or usage");
+    },
+  },
+
+  // --- flags
+  {
+    name: "list_flags",
+    access: "read",
+    description: "List feature flags and experiments of a property.",
+    inputSchema: obj({ orgId: S.org, propertyId: S.property }, ["propertyId"]),
+    run: (a, c) =>
+      mgmt(c, `/flags?${orgQuery(orgOf(a, c), { propertyId: str(a, "propertyId") })}`),
+  },
+  {
+    name: "save_flag",
+    access: "write",
+    description:
+      "Create or update a flag or experiment on a property. Changes to a prod property are refused unless confirm: true (sent as x-confirm-environment: prod).",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        propertyId: S.property,
+        key: { type: "string", pattern: "^[a-z][a-z0-9_.-]{0,63}$" },
+        enabled: { type: "boolean" },
+        default_variant: S.str,
+        variants: {
+          type: "array",
+          items: obj({ key: S.str, weight: { type: "integer", minimum: 0 } }, ["key", "weight"]),
+        },
+        audience: { type: ["string", "null"] },
+        rollout_pct: { type: "number", minimum: 0, maximum: 100 },
+        confirm: S.confirm,
+      },
+      ["propertyId", "key", "enabled", "default_variant", "variants", "rollout_pct"],
+    ),
+    run: (a, c) => {
+      const { orgId: _o, propertyId: _p, confirm, ...body } = a;
+      return mgmt(
+        c,
+        `/flags?${orgQuery(orgOf(a, c), { propertyId: str(a, "propertyId") })}`,
+        put({ audience: null, ...body }),
+        confirm === true ? { "x-confirm-environment": "prod" } : {},
+      );
+    },
+  },
+
+  // --- destinations (always sensitive: data leaves the platform)
+  {
+    name: "list_destinations",
+    access: "read",
+    description: "List configured destinations and the destination catalog.",
+    inputSchema: obj({ orgId: S.org }),
+    run: (a, c) => mgmt(c, `/destinations?${orgQuery(orgOf(a, c))}`),
+  },
+  {
+    name: "create_destination",
+    access: "sensitive",
+    preview: (a) =>
+      `Create destination "${String(a.name)}" (${String(a.catalogId)}): data will be sent to it.`,
+    description:
+      "Create a destination from the catalog. Data leaves Bivrotha, so this needs confirm: true.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        catalogId: S.str,
+        name: S.str,
+        config: { type: "object", additionalProperties: { type: "string" } },
+        confirm: S.confirm,
+      },
+      ["catalogId", "name", "config"],
+    ),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/destinations?${orgQuery(orgOf(a, c))}`,
+        post({ catalogId: a.catalogId, name: a.name, config: a.config }),
+      ),
+  },
+  {
+    name: "update_destination",
+    access: "sensitive",
+    preview: (a) =>
+      a.enabled !== undefined
+        ? `${a.enabled ? "Enable" : "Disable"} destination ${String(a.id)}.`
+        : `Change the configuration of destination ${String(a.id)}.`,
+    description:
+      "Change a destination's name/config, or enable/disable it (pass only enabled). Needs confirm: true.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        id: S.str,
+        name: S.str,
+        catalogId: S.str,
+        config: { type: "object", additionalProperties: { type: "string" } },
+        enabled: { type: "boolean" },
+        confirm: S.confirm,
+      },
+      ["id"],
+    ),
+    run: (a, c) => {
+      const path = `/destinations/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c))}`;
+      if (typeof a.enabled === "boolean")
+        return mgmt(c, path, { method: "PATCH", ...json({ enabled: a.enabled }) });
+      if (!a.config) throw new Error("config is required (or pass enabled)");
+      return mgmt(
+        c,
+        path,
+        put({
+          config: a.config,
+          ...(a.name ? { name: a.name } : {}),
+          ...(a.catalogId ? { catalogId: a.catalogId } : {}),
+        }),
+      );
+    },
+  },
+
+  // --- keys
+  {
+    name: "list_keys",
+    access: "read",
+    description:
+      "List server keys (bvk_) of an org or property: prefix, scopes, expiry, revocation. Secrets are never shown.",
+    inputSchema: obj({ orgId: S.org, propertyId: S.property }),
+    run: (a, c) =>
+      mgmt(c, `/keys?${orgQuery(orgOf(a, c), { propertyId: opt(a, "propertyId") })}`),
+  },
+  {
+    name: "create_key",
+    access: "write",
+    description:
+      "Issue a server key (bvk_) for a property. The secret is returned once: store it in a secret manager, never in code or chat logs.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        propertyId: S.property,
+        expiresInDays: { type: "integer", minimum: 1, maximum: 730 },
+      },
+      ["propertyId"],
+    ),
+    run: (a, c) =>
+      mgmt(
+        c,
+        "/keys",
+        post({
+          orgId: orgOf(a, c),
+          propertyId: str(a, "propertyId"),
+          scopes: [],
+          ...(a.expiresInDays ? { expiresInDays: a.expiresInDays } : {}),
+        }),
+      ),
+  },
+  {
+    name: "rotate_key",
+    access: "sensitive",
+    preview: (a) => `Rotate key ${String(a.id)}: running services must switch to the new secret.`,
+    description: "Rotate a server key; returns the new secret once. Needs confirm: true.",
+    inputSchema: obj({ orgId: S.org, id: S.uuid, confirm: S.confirm }, ["id"]),
+    run: (a, c) =>
+      mgmt(c, `/keys/${enc(str(a, "id"))}/rotate?${orgQuery(orgOf(a, c))}`, { method: "POST" }),
+  },
+  {
+    name: "revoke_key",
+    access: "sensitive",
+    preview: (a) => `Revoke key ${String(a.id)}: anything using it stops sending data at once.`,
+    description: "Revoke a server key immediately. Needs confirm: true.",
+    inputSchema: obj({ orgId: S.org, id: S.uuid, confirm: S.confirm }, ["id"]),
+    run: (a, c) =>
+      mgmt(c, `/keys/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c))}`, { method: "DELETE" }),
   },
 ];
 
+// ---------- modes ----------
+
+const isSensitive = (t: Tool, a: Args) =>
+  t.access === "sensitive" || (t.sensitiveWhen?.(a) ?? false);
+
+/** Tools this configuration exposes: read-only mode, allowlist, and edge credentials. */
+export function visibleTools(c: Config): Tool[] {
+  return TOOLS.filter(
+    (t) =>
+      (!c.readOnly || t.access === "read") &&
+      (!c.tools?.length || c.tools.includes(t.name)) &&
+      (!t.edge || (c.apiKey && c.propertyId)),
+  );
+}
+
+const annotations = (t: Tool) => ({
+  readOnlyHint: t.access === "read",
+  destructiveHint: t.access === "sensitive",
+  openWorldHint: false,
+});
+
+// ---------- JSON-RPC ----------
+
 type Req = { jsonrpc?: string; id?: number | string | null; method?: string; params?: unknown };
+type Res = { jsonrpc: "2.0"; id: Req["id"] } & (
+  | { result: unknown }
+  | { error: { code: number; message: string } }
+);
 const reply = (
   id: Req["id"],
   r: { result: unknown } | { error: { code: number; message: string } },
-) => JSON.stringify({ jsonrpc: "2.0", id: id ?? null, ...r });
+): Res => ({
+  jsonrpc: "2.0",
+  id: id ?? null,
+  ...r,
+});
+const text = (s: string, isError = false) => ({
+  ...(isError ? { isError: true } : {}),
+  content: [{ type: "text", text: s }],
+});
 
-/** Returns the serialized response, or undefined for notifications. */
-export async function handleLine(line: string, c: Config): Promise<string | undefined> {
-  let req: Req;
-  try {
-    req = JSON.parse(line) as Req;
-  } catch {
-    return reply(null, { error: { code: -32700, message: "Parse error" } });
-  }
+const INSTRUCTIONS =
+  "Bivrotha is a consent-first customer data platform. Start with whoami (and doctor when something does not work). Most tools take orgId; it defaults to BIVROTHA_ORG. Tools marked destructive change sharing, consent, destinations or keys: describe the change to the user and only call again with confirm: true after they agree. Never print bvk_ secrets or tokens back to the user unless they asked for them. Docs: https://bivrotha.com/llms.txt";
+
+/** Handles one parsed JSON-RPC message; undefined for notifications. */
+export async function handleMessage(req: Req, c: Config): Promise<Res | undefined> {
+  if (!req || typeof req !== "object" || Array.isArray(req))
+    return reply(null, { error: { code: -32600, message: "Invalid Request" } });
   if (req.id === undefined) return undefined; // notification
-  const p = (req.params ?? {}) as { name?: string; arguments?: Record<string, unknown> };
+  const p = (req.params ?? {}) as {
+    name?: string;
+    arguments?: Args;
+    protocolVersion?: string;
+  };
   switch (req.method) {
-    case "initialize":
+    case "initialize": {
+      const want = p.protocolVersion ?? "";
       return reply(req.id, {
         result: {
-          protocolVersion: "2025-06-18",
-          capabilities: { tools: {} },
-          serverInfo: { name: "bivrotha", version: "0.1.0" },
+          protocolVersion: PROTOCOL_VERSIONS.includes(want) ? want : PROTOCOL_VERSIONS[0],
+          capabilities: { tools: { listChanged: false } },
+          serverInfo: { name: c.name ?? "bivrotha", version: VERSION },
+          instructions: INSTRUCTIONS,
         },
       });
+    }
     case "ping":
       return reply(req.id, { result: {} });
     case "tools/list":
       return reply(req.id, {
         result: {
-          tools: TOOLS.map(({ name, description, inputSchema }) => ({
-            name,
-            description,
-            inputSchema,
+          tools: visibleTools(c).map((t) => ({
+            name: t.name,
+            description: t.description,
+            inputSchema: t.inputSchema,
+            annotations: annotations(t),
           })),
         },
       });
     case "tools/call": {
-      const tool = TOOLS.find((t) => t.name === p.name);
-      if (!tool)
-        return reply(req.id, { error: { code: -32602, message: `Unknown tool ${p.name}` } });
+      const tool = visibleTools(c).find((t) => t.name === p.name);
+      if (!tool) {
+        const hidden = TOOLS.some((t) => t.name === p.name);
+        return reply(req.id, {
+          error: {
+            code: -32602,
+            message: hidden
+              ? `Tool ${p.name} is not available in this mode (read-only, allowlist or missing edge key)`
+              : `Unknown tool ${p.name}`,
+          },
+        });
+      }
+      const args = p.arguments ?? {};
+      if (isSensitive(tool, args) && args.confirm !== true)
+        return reply(req.id, {
+          result: text(
+            JSON.stringify(
+              {
+                confirmationRequired: true,
+                tool: tool.name,
+                change: tool.preview?.(args) ?? `Run ${tool.name}.`,
+                next:
+                  "Describe this change to the user. Only if they agree, call the tool again with the same arguments and confirm: true.",
+              },
+              null,
+              2,
+            ),
+          ),
+        });
       try {
-        const out = await tool.run(p.arguments ?? {}, c);
-        return reply(req.id, {
-          result: { content: [{ type: "text", text: JSON.stringify(out, null, 2) }] },
-        });
+        const out = await tool.run(args, c);
+        return reply(req.id, { result: text(JSON.stringify(out, null, 2)) });
       } catch (e) {
-        return reply(req.id, {
-          result: { isError: true, content: [{ type: "text", text: (e as Error).message }] },
-        });
+        return reply(req.id, { result: text((e as Error).message, true) });
       }
     }
     default:
       return reply(req.id, { error: { code: -32601, message: `Method not found: ${req.method}` } });
   }
+}
+
+/** Single message or batch (array); undefined when nothing needs a reply. */
+export async function handleJson(body: unknown, c: Config): Promise<Res | Res[] | undefined> {
+  if (Array.isArray(body)) {
+    if (!body.length) return reply(null, { error: { code: -32600, message: "Invalid Request" } });
+    const out = (await Promise.all(body.map((m) => handleMessage(m as Req, c)))).filter(
+      (r): r is Res => r !== undefined,
+    );
+    return out.length ? out : undefined;
+  }
+  return handleMessage(body as Req, c);
+}
+
+/** stdio transport: one JSON message per line. Returns the serialized response, or undefined. */
+export async function handleLine(line: string, c: Config): Promise<string | undefined> {
+  let body: unknown;
+  try {
+    body = JSON.parse(line);
+  } catch {
+    return JSON.stringify(reply(null, { error: { code: -32700, message: "Parse error" } }));
+  }
+  const r = await handleJson(body, c);
+  return r === undefined ? undefined : JSON.stringify(r);
 }

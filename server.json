@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "com.bivrotha/mcp",
+  "title": "Bivrotha",
+  "description": "Consent-first CDP for agents: profiles, recommendations, analytics, event debugging, audiences, flags, schemas, destinations and keys.",
+  "version": "0.2.0",
+  "websiteUrl": "https://bivrotha.com/md/ai-agents.md",
+  "repository": { "url": "https://github.com/bivrotha-dev/bivrotha-mcp", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://mcp.bivrotha.com/mcp" }],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@bivrotha/mcp",
+      "version": "0.2.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "BIVROTHA_TOKEN", "description": "Management API bearer token (bvpat_...)", "isRequired": true, "isSecret": true },
+        { "name": "BIVROTHA_ORG", "description": "Default org id", "isRequired": false },
+        { "name": "BIVROTHA_API_KEY", "description": "Edge server key (bvk_...) for test events and features", "isRequired": false, "isSecret": true },
+        { "name": "BIVROTHA_PROPERTY_ID", "description": "Property the bvk_ key belongs to", "isRequired": false },
+        { "name": "BIVROTHA_MCP_READ_ONLY", "description": "1 = read tools only", "isRequired": false },
+        { "name": "BIVROTHA_MCP_TOOLS", "description": "Comma-separated tool allowlist", "isRequired": false }
+      ]
+    }
+  ]
+}

@@ -1060,7 +1060,7 @@ export const TOOLS: Tool[] = [
     name: "query_analytics",
     access: "read",
     description:
-      "Analytics: kind=series (event count over time; event, grain h|d), funnel (2-5 steps, windowSeconds), usage (events per day by outcome; days), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>...) or query (a full JSON query in `query`: groupBy, filters, measure; see docs/analytics.md). from/to are RFC 3339 times.",
+      "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-5 steps, windowSeconds), usage (events per day by outcome; days), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>...) or query (a full JSON query in `query`: groupBy, filters, measure; see docs/analytics.md). from/to are RFC 3339 times.",
     inputSchema: obj(
       {
         orgId: S.org,
@@ -1074,7 +1074,7 @@ export const TOOLS: Tool[] = [
         steps: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 5 },
         from: { type: "string", format: "date-time" },
         to: { type: "string", format: "date-time" },
-        grain: { enum: ["h", "d"] },
+        grain: { enum: ["hour", "day", "h", "d", "hourly", "daily"], default: "day" },
         windowSeconds: { type: "integer", minimum: 1 },
         days: { type: "integer", minimum: 1, maximum: 366 },
         propertyId: S.property,

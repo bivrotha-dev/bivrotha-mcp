@@ -396,6 +396,15 @@ export const TOOLS: Tool[] = [
     run: (a, c) => mgmt(c, `/billing?${orgQuery(orgOf(a, c))}`),
   },
   {
+    name: "get_billing_identity",
+    access: "read",
+    description:
+      "The org this one pays through (shared billing identity), the payer and its billing group " +
+      "(GET /billing/identity).",
+    inputSchema: obj({ orgId: S.org }),
+    run: (a, c) => mgmt(c, `/billing/identity?${orgQuery(orgOf(a, c))}`),
+  },
+  {
     name: "list_invoices",
     access: "read",
     description: "The org's invoices, newest first (GET /billing/invoices).",

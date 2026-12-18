@@ -420,6 +420,59 @@ export const TOOLS: Tool[] = [
     run: (a, c) => mgmt(c, `/billing/identity?${orgQuery(orgOf(a, c))}`),
   },
   {
+    name: "find_by_labels",
+    access: "read",
+    description:
+      "Resources of any kind whose labels match a selector like team=growth,tier!=gold,owner,!legacy " +
+      "(GET /labels). kind limits the kinds (comma list, e.g. flags,journeys).",
+    inputSchema: obj({ orgId: S.org, selector: S.str, kind: S.str }, ["selector"]),
+    run: (a, c) => {
+      const q = new URLSearchParams({ selector: str(a, "selector") });
+      if (a.kind) q.set("kind", str(a, "kind"));
+      return mgmt(c, `/labels?${q}&${orgQuery(orgOf(a, c))}`);
+    },
+  },
+  {
+    name: "get_labels",
+    access: "read",
+    description:
+      "Name, description and labels of one resource (GET /labels/{kind}/{id}; flags: id is <propertyId>/<key>).",
+    inputSchema: obj({ orgId: S.org, kind: S.str, id: S.str }, ["kind", "id"]),
+    run: (a, c) =>
+      mgmt(c, `/labels/${enc(str(a, "kind"))}/${str(a, "id").split("/").map(enc).join("/")}?${orgQuery(orgOf(a, c))}`),
+  },
+  {
+    name: "set_labels",
+    access: "write",
+    description:
+      "Set the name (flags, connectors, properties, api-keys, alert-channels), description and/or " +
+      "replace the labels of one resource (PATCH /labels/{kind}/{id}; send labels {} to clear).",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        kind: S.str,
+        id: S.str,
+        name: S.str,
+        description: S.str,
+        labels: { type: "object", additionalProperties: { type: "string" } },
+      },
+      ["kind", "id"],
+    ),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/labels/${enc(str(a, "kind"))}/${str(a, "id").split("/").map(enc).join("/")}?${orgQuery(orgOf(a, c))}`,
+        {
+          method: "PATCH",
+          ...json({
+            ...(a.name !== undefined ? { name: a.name } : {}),
+            ...(a.description !== undefined ? { description: a.description } : {}),
+            ...(a.labels !== undefined ? { labels: a.labels } : {}),
+          }),
+        },
+      ),
+  },
+  {
     name: "list_invoices",
     access: "read",
     description: "The org's invoices, newest first (GET /billing/invoices).",

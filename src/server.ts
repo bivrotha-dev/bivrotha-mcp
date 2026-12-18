@@ -439,7 +439,10 @@ export const TOOLS: Tool[] = [
       "Name, description and labels of one resource (GET /labels/{kind}/{id}; flags: id is <propertyId>/<key>).",
     inputSchema: obj({ orgId: S.org, kind: S.str, id: S.str }, ["kind", "id"]),
     run: (a, c) =>
-      mgmt(c, `/labels/${enc(str(a, "kind"))}/${str(a, "id").split("/").map(enc).join("/")}?${orgQuery(orgOf(a, c))}`),
+      mgmt(
+        c,
+        `/labels/${enc(str(a, "kind"))}/${str(a, "id").split("/").map(enc).join("/")}?${orgQuery(orgOf(a, c))}`,
+      ),
   },
   {
     name: "set_labels",
@@ -606,7 +609,8 @@ export const TOOLS: Tool[] = [
   {
     name: "put_group",
     access: "write",
-    sensitiveWhen: (a) => ["members", "addMembers", "removeMembers"].some((k) => Array.isArray(a[k])),
+    sensitiveWhen: (a) =>
+      ["members", "addMembers", "removeMembers"].some((k) => Array.isArray(a[k])),
     preview: (a) => {
       const n = (k: string) => (Array.isArray(a[k]) ? (a[k] as unknown[]).length : 0);
       return Array.isArray(a.members)
@@ -626,8 +630,16 @@ export const TOOLS: Tool[] = [
           items: obj({ subject: S.str, role: S.str }, ["subject"]),
           maxItems: 10000,
         },
-        addMembers: { type: "array", items: obj({ subject: S.str, role: S.str }, ["subject"]), maxItems: 5000 },
-        removeMembers: { type: "array", items: obj({ subject: S.str, role: S.str }, ["subject"]), maxItems: 5000 },
+        addMembers: {
+          type: "array",
+          items: obj({ subject: S.str, role: S.str }, ["subject"]),
+          maxItems: 5000,
+        },
+        removeMembers: {
+          type: "array",
+          items: obj({ subject: S.str, role: S.str }, ["subject"]),
+          maxItems: 5000,
+        },
         confirm: S.confirm,
       },
       ["group"],
@@ -664,7 +676,8 @@ export const TOOLS: Tool[] = [
     name: "delete_group",
     access: "sensitive",
     preview: (a) => `Delete group "${String(a.group)}" and its memberships (member profiles stay).`,
-    description: "Delete a group profile and its member list; member profiles are kept. Needs confirm: true.",
+    description:
+      "Delete a group profile and its member list; member profiles are kept. Needs confirm: true.",
     inputSchema: obj({ orgId: S.org, group: S.str, confirm: S.confirm }, ["group"]),
     run: (a, c) =>
       mgmt(c, `/profiles/groups?${orgQuery(orgOf(a, c), { group: str(a, "group") })}`, {
@@ -732,10 +745,7 @@ export const TOOLS: Tool[] = [
       "Consent settings of the org (or one property): region policies and the consent platform (cmp) whose webhook shape POST /v1/consent/webhook decodes for this org.",
     inputSchema: obj({ orgId: S.org, propertyId: S.property }),
     run: (a, c) =>
-      mgmt(
-        c,
-        `/consent/settings?${orgQuery(orgOf(a, c), { propertyId: opt(a, "propertyId") })}`,
-      ),
+      mgmt(c, `/consent/settings?${orgQuery(orgOf(a, c), { propertyId: opt(a, "propertyId") })}`),
   },
   {
     name: "set_consent_settings",
@@ -1356,7 +1366,8 @@ export const TOOLS: Tool[] = [
   {
     name: "list_catalog_items",
     access: "read",
-    description: "Page a recommendation catalog's items (catalog defaults to `default`), or one item by id.",
+    description:
+      "Page a recommendation catalog's items (catalog defaults to `default`), or one item by id.",
     inputSchema: obj({ catalog: S.str, id: S.str, cursor: S.str, limit: { type: "integer" } }),
     run: (a, c) => {
       const q = new URLSearchParams({ catalog: String(a.catalog ?? "default") });
@@ -1368,9 +1379,15 @@ export const TOOLS: Tool[] = [
     name: "upsert_catalog_items",
     access: "write",
     description: "Upsert 1-1000 items into a recommendation catalog. Items not sent are kept.",
-    inputSchema: obj({ catalog: S.str, items: { type: "array", items: { type: "object" } } }, ["items"]),
+    inputSchema: obj({ catalog: S.str, items: { type: "array", items: { type: "object" } } }, [
+      "items",
+    ]),
     run: (a, c) =>
-      mgmt(c, "/catalogs/items", put({ catalog: a.catalog ?? "default", mode: "upsert", items: a.items })),
+      mgmt(
+        c,
+        "/catalogs/items",
+        put({ catalog: a.catalog ?? "default", mode: "upsert", items: a.items }),
+      ),
   },
   {
     name: "replace_catalog_items",
@@ -1387,7 +1404,9 @@ export const TOOLS: Tool[] = [
     run: async (a, c) => {
       const catalog = String(a.catalog ?? "default");
       const items = (a.items as unknown[]) ?? [];
-      const { replaceId } = (await mgmt(c, "/catalogs/items/replace", post({ catalog }))) as { replaceId: string };
+      const { replaceId } = (await mgmt(c, "/catalogs/items/replace", post({ catalog }))) as {
+        replaceId: string;
+      };
       try {
         let upserted = 0;
         for (let i = 0; i < items.length; i += 1000) {
@@ -1398,7 +1417,11 @@ export const TOOLS: Tool[] = [
           )) as { upserted?: number };
           upserted += r?.upserted ?? 0;
         }
-        const done = (await mgmt(c, "/catalogs/items/replace/commit", post({ catalog, replaceId }))) as {
+        const done = (await mgmt(
+          c,
+          "/catalogs/items/replace/commit",
+          post({ catalog, replaceId }),
+        )) as {
           deleted?: number;
         };
         return { catalog, replaceId, upserted, deleted: done?.deleted ?? 0 };

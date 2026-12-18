@@ -14,8 +14,20 @@ if (flag === "--postman") {
 } else if (flag === "--version") {
   process.stdout.write(`${VERSION}\n`);
 } else {
-  // Env first, then the `bivrotha login` profile from the CLI config dir.
-  const cli = loadCliCreds(env, process.platform);
+  // Env first (NET_* are the deprecated pre-rename names), then the `bivrotha login` profile.
+  const v = (k: string) => env[`BIVROTHA_${k}`] ?? env[`NET_${k}`];
+  const cli = loadCliCreds(
+    {
+      ...env,
+      BIVROTHA_API_URL: v("API_URL"),
+      BIVROTHA_EDGE_URL: v("EDGE_URL"),
+      BIVROTHA_TOKEN: v("TOKEN") ?? env.NET_API_TOKEN,
+      BIVROTHA_API_KEY: v("API_KEY"),
+      BIVROTHA_PROPERTY_ID: v("PROPERTY_ID"),
+      BIVROTHA_ORG: v("ORG"),
+    },
+    process.platform,
+  );
   const cfg = {
     apiUrl: (cli.apiUrl ?? "https://app.bivrotha.com").replace(/\/+$/, ""),
     edgeUrl: (cli.edgeUrl ?? "https://edge.bivrotha.com").replace(/\/+$/, ""),

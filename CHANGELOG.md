@@ -6,4 +6,6 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- `get_preferences` (with `history: true`, who or what set each value) and `set_preferences`.
+- Reads the `NET_*` names as fallbacks for the `BIVROTHA_*` variables, like the CLI.
 - Tools to look people up, recommend and query analytics (`breakdown` and `query` kinds).

@@ -48,7 +48,8 @@ Start with `whoami`; run `doctor` when something does not work.
 
 - **Orientation**: `whoami`, `doctor`, `list_orgs`, `billing_summary`, `get_billing_identity`, `list_invoices`, `list_properties`, `register_property`, `update_property`
 - **People**: `lookup_profile` (`include`, `keys`, `explain`), `get_group`, `put_group`, `get_features` (edge),
-  `profile_changes` (edge), `alias_identity` (edge, confirm), `recommend`, `consent_status`
+  `profile_changes` (edge), `alias_identity` (edge, confirm), `recommend`, `consent_status`,
+  `get_preferences` (with `history: true`: who or what set each value), `set_preferences`
 - **Events**: `send_test_event` (edge), `event_fate` (edge), `recent_events`, `explain_event`
 - **Schemas**: `list_schemas`, `put_schema`
 - **Audiences**: `list_audiences`, `preview_audience`, `create_audience`, `update_audience`, `draft_audience`, `list_audience_drafts`

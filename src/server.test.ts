@@ -116,6 +116,8 @@ describe("tools and modes", () => {
       "explain_event",
       "preview_audience",
       "consent_status",
+      "get_preferences",
+      "set_preferences",
       "list_audiences",
       "create_audience",
       "update_audience",
@@ -432,5 +434,37 @@ describe("postman", () => {
       },
     }) as { item: { name: string }[] };
     expect(c.item[0]?.name).toBe("DELETE /keys/{id}");
+  });
+});
+
+describe("preferences tools (PREF-5)", () => {
+  it("get_preferences with history asks for who or what set each value", async () => {
+    const f = ok({ history: [] });
+    await rpc(
+      "tools/call",
+      { name: "get_preferences", arguments: { orgId: "o", subject: "u1", history: true } },
+      f,
+    );
+    const url = String(f.mock.calls[0]?.[0]);
+    expect(url).toContain("/api/v1/profiles/preferences?");
+    expect(url).toContain("subject=u1");
+    expect(url).toContain("history=1");
+  });
+  it("set_preferences PUTs the values with a source", async () => {
+    const f = ok({});
+    await rpc(
+      "tools/call",
+      {
+        name: "set_preferences",
+        arguments: { orgId: "o", subject: "u1", values: { newsletter: true }, source: "stated" },
+      },
+      f,
+    );
+    const init = f.mock.calls[0]?.[1] as RequestInit;
+    expect(init.method).toBe("PUT");
+    expect(JSON.parse(String(init.body))).toEqual({
+      values: { newsletter: true },
+      source: "stated",
+    });
   });
 });

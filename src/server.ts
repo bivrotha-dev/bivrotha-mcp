@@ -529,17 +529,39 @@ export const TOOLS: Tool[] = [
     access: "read",
     description:
       "Account or group profile (a company, team or household): its traits and members, with member profiles rolled up.",
-    inputSchema: obj({ orgId: S.org, group: S.str }, ["group"]),
-    run: (a, c) => mgmt(c, `/profiles/groups?${orgQuery(orgOf(a, c), { group: str(a, "group") })}`),
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        group: S.str,
+        purpose: { type: "string", description: "Roll up only data allowed for this purpose" },
+        after: { type: "string", description: "Member paging cursor from the last page" },
+        limit: { type: "integer", minimum: 1, maximum: 1000 },
+      },
+      ["group"],
+    ),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/profiles/groups?${orgQuery(orgOf(a, c), {
+          group: str(a, "group"),
+          purpose: opt(a, "purpose"),
+          after: opt(a, "after"),
+          limit: a.limit === undefined ? undefined : String(a.limit),
+        })}`,
+      ),
   },
   {
     name: "put_group",
     access: "write",
-    sensitiveWhen: (a) => Array.isArray(a.members),
-    preview: (a) =>
-      `Replace the members of group "${String(a.group)}" with ${(a.members as unknown[]).length} subject(s).`,
+    sensitiveWhen: (a) => ["members", "addMembers", "removeMembers"].some((k) => Array.isArray(a[k])),
+    preview: (a) => {
+      const n = (k: string) => (Array.isArray(a[k]) ? (a[k] as unknown[]).length : 0);
+      return Array.isArray(a.members)
+        ? `Replace the members of group "${String(a.group)}" with ${n("members")} subject(s).`
+        : `Add ${n("addMembers")} and remove ${n("removeMembers")} member(s) of group "${String(a.group)}".`;
+    },
     description:
-      "Create or update a group profile: traits merge into the stored ones; members, when given, replace the member list (needs confirm: true).",
+      "Create or update a group profile: traits merge into the stored ones; members replaces the member list, addMembers/removeMembers change it (up to 5000 each). Member changes need confirm: true.",
     inputSchema: obj(
       {
         orgId: S.org,
@@ -551,6 +573,8 @@ export const TOOLS: Tool[] = [
           items: obj({ subject: S.str, role: S.str }, ["subject"]),
           maxItems: 10000,
         },
+        addMembers: { type: "array", items: obj({ subject: S.str, role: S.str }, ["subject"]), maxItems: 5000 },
+        removeMembers: { type: "array", items: obj({ subject: S.str, role: S.str }, ["subject"]), maxItems: 5000 },
         confirm: S.confirm,
       },
       ["group"],
@@ -780,6 +804,49 @@ export const TOOLS: Tool[] = [
         "/v1/alias",
         post({ anonymousId: str(a, "anonymousId"), accountId: str(a, "accountId") }),
       ),
+  },
+  {
+    name: "get_event_policy",
+    access: "read",
+    description:
+      "A property's event policy (EV-3, EV-5, EV-13): schemaMode, piiMode and per-event rules (sampleRate, dailyBudget).",
+    inputSchema: obj({ orgId: S.org, propertyId: S.property }, ["propertyId"]),
+    run: (a, c) =>
+      mgmt(c, `/events/policy?${orgQuery(orgOf(a, c), { propertyId: str(a, "propertyId") })}`),
+  },
+  {
+    name: "set_event_policy",
+    access: "sensitive",
+    preview: (a) =>
+      `Replace the event policy of property ${String(a.propertyId)}: schemaMode=${String(a.schemaMode ?? "warn")}, ` +
+      `piiMode=${String(a.piiMode ?? "flag")}, ${Object.keys((a.rules as object) ?? {}).length} rule(s). The edge applies it within ~30 seconds.`,
+    description:
+      "Replace a property's event policy: schemaMode, piiMode and rules (event glob -> {sampleRate 0..1, dailyBudget}). Events over budget or sampled out are dropped, so this needs confirm: true.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        propertyId: S.property,
+        schemaMode: { type: "string", enum: ["off", "warn", "quarantine", "reject"] },
+        piiMode: { type: "string", enum: ["off", "flag", "redact", "block"] },
+        rules: {
+          type: "object",
+          additionalProperties: obj({
+            sampleRate: { type: "number", minimum: 0, maximum: 1 },
+            dailyBudget: { type: "integer", minimum: 1 },
+          }),
+        },
+        confirm: S.confirm,
+      },
+      ["propertyId"],
+    ),
+    run: (a, c) => {
+      const { orgId: _o, propertyId: _p, confirm: _c, ...body } = a;
+      return mgmt(
+        c,
+        `/events/policy?${orgQuery(orgOf(a, c), { propertyId: str(a, "propertyId") })}`,
+        put(body),
+      );
+    },
   },
   {
     name: "explain_event",

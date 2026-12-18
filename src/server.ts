@@ -950,9 +950,25 @@ export const TOOLS: Tool[] = [
     access: "sensitive",
     preview: (a) => `Rotate key ${String(a.id)}: running services must switch to the new secret.`,
     description: "Rotate a server key; returns the new secret once. Needs confirm: true.",
-    inputSchema: obj({ orgId: S.org, id: S.uuid, confirm: S.confirm }, ["id"]),
-    run: (a, c) =>
-      mgmt(c, `/keys/${enc(str(a, "id"))}/rotate?${orgQuery(orgOf(a, c))}`, { method: "POST" }),
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        id: S.uuid,
+        overlapHours: {
+          type: "number",
+          minimum: 0,
+          maximum: 168,
+          description: "Hours the old key stays valid (default 24; 0 revokes it now).",
+        },
+        confirm: S.confirm,
+      },
+      ["id"],
+    ),
+    run: (a, c) => {
+      const q = orgQuery(orgOf(a, c));
+      const o = typeof a.overlapHours === "number" ? `&overlapHours=${a.overlapHours}` : "";
+      return mgmt(c, `/keys/${enc(str(a, "id"))}/rotate?${q}${o}`, { method: "POST" });
+    },
   },
   {
     name: "revoke_key",

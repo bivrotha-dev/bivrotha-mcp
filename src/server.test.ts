@@ -189,6 +189,14 @@ describe("calls", () => {
     expect(f.mock.calls[0]?.[0]).toBe("http://a/api/v1/properties");
     expect(r.result.content[0].text).toContain('"p"');
   });
+  it("rotate_key passes the overlap window", async () => {
+    const f = ok({});
+    const id = "8e1c1d0e-8f43-4d5e-9a57-0d7f0d7d4b8a";
+    const args = { orgId: "o", id, overlapHours: 0, confirm: true };
+    await rpc("tools/call", { name: "rotate_key", arguments: args }, f);
+    expect(String(f.mock.calls[0]?.[0])).toContain(`/keys/${id}/rotate?`);
+    expect(String(f.mock.calls[0]?.[0])).toMatch(/&overlapHours=0$/);
+  });
   it("uses the default org and reports a missing one", async () => {
     const f = ok([]);
     await rpc("tools/call", { name: "list_audiences", arguments: {} }, f, { orgId: "dflt" });

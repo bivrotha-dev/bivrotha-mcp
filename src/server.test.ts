@@ -319,7 +319,7 @@ describe("explain and doctor", () => {
     expect(explainVerdict({ accepted: [acc], rejected: [rej] }, "1").status).toBe("accepted");
     const r = explainVerdict({ accepted: [acc], rejected: [rej] }, "2");
     expect(r.status).toBe("rejected");
-    expect("hint" in r && r.hint).toContain("UUIDv7");
+    expect("hint" in r && r.hint).toContain("any version");
     expect(explainVerdict({ accepted: [], rejected: [] }, "3").status).toBe("not_found");
   });
   it("summarize fails only on fail", () => {

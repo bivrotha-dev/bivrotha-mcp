@@ -74,7 +74,7 @@ Give the agent its own short-lived token (`POST /api/v1/tokens` with `expiresInD
 | Tool                   | Input                                 | Does                                                                                                     |
 | ---------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | `register_property`    | `orgId`, `nicheNode?`, `sharingMode?` | Creates a property                                                                                       |
-| `send_test_event`      | `event`, `props?`, `accountId?`       | Sends one `PURPOSE_ANALYTICS` event with a fresh test subject                                            |
+| `send_test_event`      | `event`, `props?`, `accountId?`       | Sends one analytics-purpose event   with a fresh test subject                                            |
 | `list_schemas`         | `orgId`, `event?`                     | Lists schemas or fetches one                                                                             |
 | `get_features`         | `subject`, `purpose`, `names?`        | Reads profile features; use the short purpose (`personalization`)                                        |
 | `draft_audience`       | `orgId`, `description`                | Drafts an audience from plain English; a human approves it in the dashboard (audited as an agent action) |

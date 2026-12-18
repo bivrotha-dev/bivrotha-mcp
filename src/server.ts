@@ -70,7 +70,7 @@ const orgQuery = (org: string, extra: Record<string, string | undefined> = {}) =
 };
 const enc = encodeURIComponent;
 
-/** UUIDv7 (RFC 9562), required by the edge envelope validation. */
+/** UUIDv7 (RFC 9562): time-ordered ids; the edge accepts any UUID version. */
 export function uuidv7(now = Date.now()): string {
   const b = crypto.getRandomValues(new Uint8Array(16));
   for (let i = 0; i < 6; i++) b[i] = Math.floor(now / 2 ** (8 * (5 - i))) & 0xff;
@@ -153,7 +153,7 @@ const put = (body: unknown): RequestInit => ({ method: "PUT", ...json(body) });
 /** What a quarantine reason (engine pg_ports::reason) means and how to fix it. */
 export const REASON_HINTS: Record<string, string> = {
   invalid_envelope:
-    "The envelope failed validation: eventId must be a UUIDv7, purposes non-empty, occurredAt an RFC 3339 time.",
+    "The envelope failed validation: eventId must be a UUID (any version), purposes non-empty, occurredAt an RFC 3339 time.",
   unknown_schema:
     "No schema is registered for this event name and the property is strict; add one with put_schema.",
   schema_violation:
@@ -334,7 +334,7 @@ async function doctor(a: Args, c: Config): Promise<unknown> {
         );
       }
       try {
-        await edge(c, `/v1/profiles/${enc(subject)}/features?purpose=PURPOSE_ANALYTICS`);
+        await edge(c, `/v1/profiles/${enc(subject)}/features?purpose=analytics`);
         add("edge.profile", "ok", "profile read back");
       } catch (e) {
         add("edge.profile", "fail", (e as Error).message);
@@ -541,7 +541,7 @@ export const TOOLS: Tool[] = [
     access: "write",
     edge: true,
     description:
-      "Send one test event through the edge (UUIDv7 id, PURPOSE_ANALYTICS) to validate a schema and key. Then call explain_event with the returned eventId.",
+      "Send one test event through the edge (fresh UUID id, analytics purpose) to validate a schema and key. Then call explain_event with the returned eventId.",
     inputSchema: obj({ event: S.str, props: { type: "object" }, accountId: S.str }, ["event"]),
     run: async (a, c) => {
       const env = testEnvelope(str(a, "event"), a.props, `mcp-test-${crypto.randomUUID()}`);

@@ -117,6 +117,8 @@ describe("tools and modes", () => {
       "explain_event",
       "preview_audience",
       "consent_status",
+      "get_consent_settings",
+      "set_consent_settings",
       "get_preferences",
       "set_preferences",
       "list_audiences",

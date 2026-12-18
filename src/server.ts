@@ -695,6 +695,41 @@ export const TOOLS: Tool[] = [
     run: (a, c) =>
       mgmt(c, `/agents/consent?${orgQuery(orgOf(a, c), { subject: str(a, "subject") })}`),
   },
+  {
+    name: "get_consent_settings",
+    access: "read",
+    description:
+      "Consent settings of the org (or one property): region policies and the consent platform (cmp) whose webhook shape POST /v1/consent/webhook decodes for this org.",
+    inputSchema: obj({ orgId: S.org, propertyId: S.property }),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/consent/settings?${orgQuery(orgOf(a, c), { propertyId: opt(a, "propertyId") })}`,
+      ),
+  },
+  {
+    name: "set_consent_settings",
+    access: "write",
+    description:
+      "Replace consent settings: cmp picks the org's consent platform adapter (catalog id from GET /api/v1/integrations; null = deployment default), regions replaces region policies. Needs property.manage and may require approval.",
+    inputSchema: obj({
+      orgId: S.org,
+      propertyId: S.property,
+      cmp: { type: ["string", "null"], description: "CMP adapter id from the integration catalog" },
+      regions: { type: "array", items: { type: "object" } },
+    }),
+    run: (a, c) =>
+      mgmt(
+        c,
+        "/consent/settings",
+        put({
+          orgId: orgOf(a, c),
+          ...(opt(a, "propertyId") ? { propertyId: opt(a, "propertyId") } : {}),
+          ...("cmp" in a ? { cmp: a.cmp } : {}),
+          ...(a.regions ? { regions: a.regions } : {}),
+        }),
+      ),
+  },
   // --- preferences (PREF-1, PREF-5)
   {
     name: "get_preferences",

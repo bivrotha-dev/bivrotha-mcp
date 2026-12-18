@@ -365,6 +365,24 @@ async function doctor(a: Args, c: Config): Promise<unknown> {
   return summarize(checks);
 }
 
+/** Tool arguments -> the edge-shaped lookalike request (docs/design/lookalike.md section 5). */
+export function lookalikeQuery(a: Args): Record<string, unknown> {
+  const anon = opt(a, "anonymousId");
+  const acct = opt(a, "accountId");
+  if (anon && acct) throw new Error("give anonymousId or accountId, not both");
+  if (a.scope !== undefined && !["site", "network", "auto"].includes(String(a.scope)))
+    throw new Error("scope must be site, network or auto");
+  const b: Record<string, unknown> = {};
+  if (anon) b.subject = { anonymousId: anon };
+  if (acct) b.subject = { accountId: acct };
+  if (a.context && typeof a.context === "object") b.context = a.context;
+  if (Array.isArray(a.consentPurposes)) b.consent = { purposes: a.consentPurposes };
+  if (a.scope !== undefined) b.scope = a.scope;
+  if (Array.isArray(a.outcomes) && a.outcomes.length) b.outcomes = a.outcomes;
+  if (a.explain === true) b.explain = true;
+  return b;
+}
+
 const testEnvelope = (event: string, props: unknown, subject: string, eventId = uuidv7()) => ({
   // Envelope per proto/bivrotha/event/v1 (protojson); the edge fills tenant/property from the key.
   eventId,
@@ -426,7 +444,13 @@ export const TOOLS: Tool[] = [
       "Standard aspects (what a profile can say about a person, e.g. demographics.age_band) with this " +
       "org's overrides (GET /aspects). search matches key/label/description; domain is a comma list; " +
       "page with cursor. GET /aspects/domains lists the domains.",
-    inputSchema: obj({ orgId: S.org, search: S.str, domain: S.str, cursor: S.str, limit: { type: "integer" } }),
+    inputSchema: obj({
+      orgId: S.org,
+      search: S.str,
+      domain: S.str,
+      cursor: S.str,
+      limit: { type: "integer" },
+    }),
     run: (a, c) =>
       mgmt(
         c,
@@ -805,6 +829,87 @@ export const TOOLS: Tool[] = [
           ...(a.limit ? { limit: a.limit } : {}),
         }),
       ),
+  },
+  // --- lookalikes (docs/lookalikes.md): aggregates over >= 50 similar past visitors, never ids
+  {
+    name: "lookalike_query",
+    access: "read",
+    description:
+      "What visitors like this one went on to do: conversion (with lift over the base rate), AOV, LTV band, top categories/brands/sizes, next items, discount responsiveness, return and churn risk, channel and best send hour. Works for a first-time visitor from context alone (referrer, utm, userAgent, landingUrl, localHour, in-session events). Returns status insufficient_support, no_consent or index_building with no numbers when it cannot answer.",
+    inputSchema: obj({
+      orgId: S.org,
+      context: {
+        type: "object",
+        description:
+          'First request and session, e.g. {"utm":{"source":"tiktok","medium":"paid"},"landingUrl":"https://shop/dresses","localHour":21,"events":[{"type":"viewed","itemId":"sku1"}]}',
+      },
+      anonymousId: S.str,
+      accountId: S.str,
+      consentPurposes: {
+        ...strs,
+        description:
+          'The site\'s consent state, e.g. ["personalization_site"]; without it only non-personal context is used',
+      },
+      scope: { type: "string", enum: ["site", "network", "auto"] },
+      outcomes: { ...strs, description: 'Limit the answer, e.g. ["conversion","categories"]' },
+      explain: { type: "boolean", description: "Top contributing dimensions" },
+    }),
+    run: (a, c) => mgmt(c, `/lookalike/query?${orgQuery(orgOf(a, c))}`, post(lookalikeQuery(a))),
+  },
+  {
+    name: "lookalike_seeds",
+    access: "write",
+    description:
+      "Seeds for similar-to-seed scores and lookalike audiences: list them, add one from a segment, audience, uploaded list or predicate (needs at least 50 members), or remove one. `best_customers` (top LTV decile) is built in.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        action: { type: "string", enum: ["list", "add", "remove"] },
+        name: S.str,
+        source: { type: "string", enum: ["segment", "audience", "list", "predicate"] },
+        ref: { type: "string", description: "Segment/audience/list id, or the predicate" },
+        seedId: S.str,
+      },
+      ["action"],
+    ),
+    run: (a, c) => {
+      const q = orgQuery(orgOf(a, c));
+      const action = str(a, "action");
+      if (action === "list") return mgmt(c, `/lookalike/seeds?${q}`);
+      if (action === "add")
+        return mgmt(
+          c,
+          `/lookalike/seeds?${q}`,
+          post({ name: str(a, "name"), source: str(a, "source"), ref: str(a, "ref") }),
+        );
+      if (action === "remove")
+        return mgmt(c, `/lookalike/seeds/${enc(str(a, "seedId"))}?${q}`, { method: "DELETE" });
+      throw new Error("action must be list, add or remove");
+    },
+  },
+  {
+    name: "lookalike_backtest",
+    access: "write",
+    description:
+      "Measure how well lookalikes predict: `run` starts a backtest (held-out recent visitors, context-only and full; AUC, log-loss, calibration, top-decile lift vs base rate and a context-only baseline, category and next-item hit rates) and returns its id; `show` reads one.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        action: { type: "string", enum: ["run", "show"] },
+        backtestId: S.str,
+        params: { type: "object", description: 'Optional, e.g. {"horizonDays":30}' },
+      },
+      ["action"],
+    ),
+    run: (a, c) => {
+      const q = orgQuery(orgOf(a, c));
+      const action = str(a, "action");
+      if (action === "run")
+        return mgmt(c, `/lookalike/backtests?${q}`, post((a.params as object | undefined) ?? {}));
+      if (action === "show")
+        return mgmt(c, `/lookalike/backtests/${enc(str(a, "backtestId"))}?${q}`);
+      throw new Error("action must be run or show");
+    },
   },
   {
     name: "consent_status",

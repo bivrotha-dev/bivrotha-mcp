@@ -51,6 +51,8 @@ Start with `whoami`; run `doctor` when something does not work.
   `profile_changes` (edge), `alias_identity` (edge, confirm), `recommend`, `consent_status`,
   `get_consent_settings`, `set_consent_settings` (`cmp`: the org's consent platform),
   `get_preferences` (with `history: true`: who or what set each value), `set_preferences`
+- **Lookalikes**: `lookalike_query` (what visitors like this one went on to do, from context alone for a first visit),
+  `lookalike_seeds` (list, add, remove), `lookalike_backtest` (run, show)
 - **Events**: `send_test_event` (edge), `event_fate` (edge), `recent_events`, `explain_event`
 - **Schemas**: `list_schemas`, `put_schema`, `list_schema_settings`, `put_schema_settings`
 - **Stored events**: `delete_events` (a real deletion needs `confirm: true`; `dryRun` counts), `refund_event`, `list_refunds`, `revenue_report`

@@ -58,6 +58,24 @@ describe("mcp protocol", () => {
   });
 });
 
+describe("edge reads", () => {
+  it("event_fate, profile_changes and lookup_profile build the right urls", async () => {
+    const f = ok();
+    const call = (name: string, args: Record<string, unknown>) =>
+      rpc("tools/call", { name, arguments: args }, f);
+    await call("event_fate", { eventId: "e/1" });
+    await call("event_fate", { status: "quarantined", subject: "u" });
+    await call("profile_changes", { after: "c1", names: "legacy" });
+    await call("lookup_profile", { orgId: "o", subject: "s", keys: ["interest.*"], explain: true });
+    const urls = f.mock.calls.map((c) => String(c[0]));
+    expect(urls[0]).toBe("http://e/v1/events/e%2F1");
+    expect(urls[1]).toBe("http://e/v1/events?status=quarantined&subject=u");
+    expect(urls[2]).toBe("http://e/v1/profiles/changes?after=c1&names=legacy");
+    expect(urls[3]).toContain("keys=interest.*");
+    expect(urls[3]).toContain("explain=1");
+  });
+});
+
 describe("tools and modes", () => {
   it("lists the job tools with annotations", async () => {
     const r = await rpc("tools/list", {});
@@ -88,6 +106,9 @@ describe("tools and modes", () => {
       "send_test_event",
       "get_features",
       "draft_audience",
+      "event_fate",
+      "profile_changes",
+      "alias_identity",
     ])
       expect(names(r)).toContain(n);
     const rk = r.result.tools.find((t: { name: string }) => t.name === "revoke_key");

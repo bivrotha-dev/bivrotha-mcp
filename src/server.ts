@@ -126,7 +126,7 @@ const mgmt = (
   init: RequestInit = {},
   extra: Record<string, string> = {},
 ) => {
-  if (!c.token) throw new Error("BIVROTHA_TOKEN is not set");
+  if (!c.token) throw new Error("BIVROTHA_TOKEN is not set (or run: bivrotha login)");
   return call(c, `${c.apiUrl}/api/v1${path}`, {
     ...init,
     headers: {
@@ -227,7 +227,7 @@ async function doctor(a: Args, c: Config): Promise<unknown> {
 
   // 1. token, and clock skew from the server's Date header
   let me: { orgs?: string[]; readOnly?: boolean; sandboxOrgId?: string | null } | undefined;
-  if (!c.token) add("token", "fail", "BIVROTHA_TOKEN is not set");
+  if (!c.token) add("token", "fail", "BIVROTHA_TOKEN is not set (or run: bivrotha login)");
   else {
     try {
       const res = await (c.fetch ?? fetch)(`${c.apiUrl}/api/v1/agents/me`, {
@@ -499,6 +499,47 @@ export const TOOLS: Tool[] = [
           explain: a.explain === true ? "1" : undefined,
         })}`,
       ),
+  },
+  {
+    name: "get_group",
+    access: "read",
+    description:
+      "Account or group profile (a company, team or household): its traits and members, with member profiles rolled up.",
+    inputSchema: obj({ orgId: S.org, group: S.str }, ["group"]),
+    run: (a, c) =>
+      mgmt(c, `/profiles/groups?${orgQuery(orgOf(a, c), { group: str(a, "group") })}`),
+  },
+  {
+    name: "put_group",
+    access: "write",
+    sensitiveWhen: (a) => Array.isArray(a.members),
+    preview: (a) =>
+      `Replace the members of group "${String(a.group)}" with ${(a.members as unknown[]).length} subject(s).`,
+    description:
+      "Create or update a group profile: traits merge into the stored ones; members, when given, replace the member list (needs confirm: true).",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        group: S.str,
+        kind: { type: "string", description: "e.g. account, team, household" },
+        traits: { type: "object" },
+        members: {
+          type: "array",
+          items: obj({ subject: S.str, role: S.str }, ["subject"]),
+          maxItems: 10000,
+        },
+        confirm: S.confirm,
+      },
+      ["group"],
+    ),
+    run: (a, c) => {
+      const { orgId: _o, group: _g, confirm: _c, ...body } = a;
+      return mgmt(
+        c,
+        `/profiles/groups?${orgQuery(orgOf(a, c), { group: str(a, "group") })}`,
+        put(body),
+      );
+    },
   },
   {
     name: "get_features",

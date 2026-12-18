@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
+import { loadCliCreds } from "./cliauth.ts";
 import { postmanFromOpenApi } from "./postman.ts";
 import { handleLine, VERSION } from "./server.ts";
 
@@ -13,13 +14,15 @@ if (flag === "--postman") {
 } else if (flag === "--version") {
   process.stdout.write(`${VERSION}\n`);
 } else {
+  // Env first, then the `bivrotha login` profile from the CLI config dir.
+  const cli = loadCliCreds(env, process.platform);
   const cfg = {
-    apiUrl: (env.BIVROTHA_API_URL ?? "https://app.bivrotha.com").replace(/\/+$/, ""),
-    edgeUrl: (env.BIVROTHA_EDGE_URL ?? "https://edge.bivrotha.com").replace(/\/+$/, ""),
-    token: env.BIVROTHA_TOKEN,
-    apiKey: env.BIVROTHA_API_KEY,
-    propertyId: env.BIVROTHA_PROPERTY_ID,
-    orgId: env.BIVROTHA_ORG,
+    apiUrl: (cli.apiUrl ?? "https://app.bivrotha.com").replace(/\/+$/, ""),
+    edgeUrl: (cli.edgeUrl ?? "https://edge.bivrotha.com").replace(/\/+$/, ""),
+    token: cli.token,
+    apiKey: cli.apiKey,
+    propertyId: cli.propertyId,
+    orgId: cli.orgId,
     readOnly: /^(1|true|yes)$/i.test(env.BIVROTHA_MCP_READ_ONLY ?? ""),
     tools: env.BIVROTHA_MCP_TOOLS?.split(",")
       .map((t) => t.trim())

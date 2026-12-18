@@ -69,6 +69,10 @@ const orgQuery = (org: string, extra: Record<string, string | undefined> = {}) =
   return q;
 };
 const enc = encodeURIComponent;
+const strs = { type: "array", items: { type: "string" } };
+/** A string-array argument as a comma list, or undefined when absent or empty. */
+const list = (a: Args, k: string): string | undefined =>
+  Array.isArray(a[k]) && (a[k] as unknown[]).length ? (a[k] as string[]).join(",") : undefined;
 
 /** UUIDv7 (RFC 9562), required by the edge envelope validation. */
 export function uuidv7(now = Date.now()): string {
@@ -473,11 +477,27 @@ export const TOOLS: Tool[] = [
     access: "read",
     description:
       "Everything known about one subject (account id or anonymous id) in an org: traits, interests, segments, scores. Use consent_status for consent.",
-    inputSchema: obj({ orgId: S.org, subject: S.str, purpose: S.str }, ["subject"]),
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        subject: S.str,
+        purpose: S.str,
+        include: { ...strs, description: "Sections only, e.g. features, preferences, audiences" },
+        keys: { ...strs, description: "Feature keys or globs, e.g. interest.*" },
+        explain: { type: "boolean", description: "Add why each value is there (PRO-4)" },
+      },
+      ["subject"],
+    ),
     run: (a, c) =>
       mgmt(
         c,
-        `/profiles?${orgQuery(orgOf(a, c), { subject: str(a, "subject"), purpose: opt(a, "purpose") })}`,
+        `/profiles?${orgQuery(orgOf(a, c), {
+          subject: str(a, "subject"),
+          purpose: opt(a, "purpose"),
+          include: list(a, "include"),
+          keys: list(a, "keys"),
+          explain: a.explain === true ? "1" : undefined,
+        })}`,
       ),
   },
   {
@@ -575,6 +595,69 @@ export const TOOLS: Tool[] = [
           minutes: a.minutes === undefined ? undefined : String(a.minutes),
           limit: a.limit === undefined ? undefined : String(a.limit),
         })}`,
+      ),
+  },
+  {
+    name: "event_fate",
+    access: "read",
+    edge: true,
+    description:
+      "Did it arrive, from the edge: one event's fate (accepted, quarantined with a reason, dropped for consent) by eventId, or the newest events of the property filtered by status and subject.",
+    inputSchema: obj({
+      eventId: S.str,
+      status: {
+        type: "string",
+        enum: ["queued", "processed", "stored", "quarantined", "failed", "test", "anonymous"],
+      },
+      subject: S.str,
+      limit: { type: "integer", minimum: 1, maximum: 200 },
+    }),
+    run: (a, c) => {
+      const id = opt(a, "eventId");
+      if (id) return edge(c, `/v1/events/${enc(id)}`);
+      const q = new URLSearchParams();
+      for (const k of ["status", "subject"]) if (opt(a, k)) q.set(k, opt(a, k)!);
+      if (a.limit !== undefined) q.set("limit", String(a.limit));
+      return edge(c, `/v1/events${q.size ? `?${q}` : ""}`);
+    },
+  },
+  {
+    name: "profile_changes",
+    access: "read",
+    edge: true,
+    description:
+      "Profile change feed from the edge (PRO-10): audiences entered or left, interests crossed, scores moved, after a cursor. Pass the returned next as after to page. names=legacy returns segment_* kinds.",
+    inputSchema: obj({
+      after: S.str,
+      subject: S.str,
+      limit: { type: "integer", minimum: 1, maximum: 1000 },
+      names: { type: "string", enum: ["legacy"] },
+    }),
+    run: (a, c) => {
+      const q = new URLSearchParams();
+      for (const k of ["after", "subject", "names"]) if (opt(a, k)) q.set(k, opt(a, k)!);
+      if (a.limit !== undefined) q.set("limit", String(a.limit));
+      return edge(c, `/v1/profiles/changes?${q}`);
+    },
+  },
+  {
+    name: "alias_identity",
+    access: "sensitive",
+    edge: true,
+    preview: (a) =>
+      `Join anonymous id "${String(a.anonymousId)}" to account "${String(a.accountId)}": ` +
+      "their profiles and events merge.",
+    description:
+      "Join an anonymous id to an account (ID-2) through the edge and say what happened: profileId, merged, accountWasKnown, eventsMoved. Merges profiles, so this needs confirm: true.",
+    inputSchema: obj({ anonymousId: S.str, accountId: S.str, confirm: S.confirm }, [
+      "anonymousId",
+      "accountId",
+    ]),
+    run: (a, c) =>
+      edge(
+        c,
+        "/v1/alias",
+        post({ anonymousId: str(a, "anonymousId"), accountId: str(a, "accountId") }),
       ),
   },
   {

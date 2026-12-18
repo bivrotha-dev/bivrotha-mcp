@@ -74,6 +74,21 @@ const strs = { type: "array", items: { type: "string" } };
 const list = (a: Args, k: string): string | undefined =>
   Array.isArray(a[k]) && (a[k] as unknown[]).length ? (a[k] as string[]).join(",") : undefined;
 
+/** DELETE /events selector from tool arguments; at least one of eventId, subject or from+to. */
+export function eventSelector(a: Args): Record<string, string | undefined> {
+  const sel = {
+    eventId: opt(a, "eventId"),
+    subject: opt(a, "subject"),
+    from: opt(a, "from"),
+    to: opt(a, "to"),
+    propertyId: opt(a, "propertyId"),
+    eventName: opt(a, "eventName"),
+  };
+  if (!sel.eventId && !sel.subject && !(sel.from && sel.to))
+    throw new Error("give eventId, subject, or from and to");
+  return sel;
+}
+
 /** UUIDv7 (RFC 9562): time-ordered ids; the edge accepts any UUID version. */
 export function uuidv7(now = Date.now()): string {
   const b = crypto.getRandomValues(new Uint8Array(16));
@@ -828,6 +843,136 @@ export const TOOLS: Tool[] = [
           jsonSchema: a.jsonSchema,
           ...(a.defaultSharing ? { defaultSharing: a.defaultSharing } : {}),
         }),
+      ),
+  },
+
+  {
+    name: "list_schema_settings",
+    access: "read",
+    description:
+      "Per event name: allowed schema changes (none, minor, major) and sensitive attributes " +
+      "with the purposes allowed to keep each.",
+    inputSchema: obj({ orgId: S.org, event: S.str }),
+    run: (a, c) =>
+      mgmt(c, `/schemas/settings?${orgQuery(orgOf(a, c), { event: opt(a, "event") })}`),
+  },
+  {
+    name: "put_schema_settings",
+    access: "write",
+    description:
+      "Set an event's allowed schema changes and sensitive attributes (attribute -> purposes " +
+      "allowed to keep it; the edge drops it for any other purpose).",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        eventName: S.str,
+        compatibility: { enum: ["none", "minor", "major"] },
+        sensitive: { type: "object", additionalProperties: { type: "array", items: S.str } },
+      },
+      ["eventName"],
+    ),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/schemas/settings?${orgQuery(orgOf(a, c))}`,
+        put({
+          eventName: str(a, "eventName"),
+          compatibility: opt(a, "compatibility") ?? "major",
+          sensitive: a.sensitive ?? {},
+        }),
+      ),
+  },
+
+  // --- stored events: deletion, refunds, revenue (EV-10, EV-12)
+  {
+    name: "delete_events",
+    access: "write",
+    // A dry run only counts; a real deletion cannot be undone.
+    sensitiveWhen: (a) => a.dryRun !== true,
+    preview: (a) =>
+      `Delete stored events matching ${JSON.stringify(eventSelector(a))} for good; ` +
+      "profiles, audiences and rollups are recomputed. Run with dryRun: true first to count.",
+    description:
+      "Delete stored events by eventId, subject (any identifier: every key of the person is " +
+      "covered) or a from/to range, narrowed by propertyId and eventName. dryRun: true counts " +
+      "only; a real deletion needs confirm: true.",
+    inputSchema: obj({
+      orgId: S.org,
+      eventId: S.uuid,
+      subject: S.str,
+      from: { type: "string", format: "date-time" },
+      to: { type: "string", format: "date-time" },
+      propertyId: S.property,
+      eventName: S.str,
+      dryRun: { type: "boolean" },
+      confirm: S.confirm,
+    }),
+    run: (a, c) => {
+      const q = orgQuery(orgOf(a, c), { ...eventSelector(a), dryRun: a.dryRun ? "1" : undefined });
+      return mgmt(c, `/events?${q}`, { method: "DELETE" });
+    },
+  },
+  {
+    name: "refund_event",
+    access: "write",
+    description:
+      "Refund a purchase event in full (omit amount) or in part. A purchase not stored yet gets " +
+      "a pending refund that applies when it arrives; 422 when it exceeds what is left.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        eventId: S.uuid,
+        amount: { type: "string", description: 'decimal string, e.g. "12.30"' },
+        currency: { type: "string", description: "ISO 4217, upper case" },
+        reason: S.str,
+      },
+      ["eventId"],
+    ),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/events/refunds?${orgQuery(orgOf(a, c))}`,
+        post({
+          eventId: str(a, "eventId"),
+          ...(opt(a, "amount") ? { amount: opt(a, "amount") } : {}),
+          ...(opt(a, "currency") ? { currency: opt(a, "currency")?.toUpperCase() } : {}),
+          reason: opt(a, "reason") ?? "",
+        }),
+      ),
+  },
+  {
+    name: "list_refunds",
+    access: "read",
+    description: "Refunds recorded against purchases with their status (applied, pending, ...).",
+    inputSchema: obj({ orgId: S.org, eventId: S.uuid }),
+    run: (a, c) =>
+      mgmt(c, `/events/refunds?${orgQuery(orgOf(a, c), { eventId: opt(a, "eventId") })}`),
+  },
+  {
+    name: "revenue_report",
+    access: "read",
+    description:
+      "Gross, refunded and net revenue per currency in [from, to); subject (any identifier) " +
+      "gives one person's lifetime value.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        from: { type: "string", format: "date-time" },
+        to: { type: "string", format: "date-time" },
+        propertyId: S.property,
+        subject: S.str,
+      },
+      ["from", "to"],
+    ),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/events/revenue?${orgQuery(orgOf(a, c), {
+          from: str(a, "from"),
+          to: str(a, "to"),
+          propertyId: opt(a, "propertyId"),
+          subject: opt(a, "subject"),
+        })}`,
       ),
   },
 

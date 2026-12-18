@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { postmanFromOpenApi } from "./postman.ts";
 import {
   type Config,
+  eventSelector,
   explainVerdict,
   handleJson,
   handleLine,
@@ -125,6 +126,12 @@ describe("tools and modes", () => {
       "save_flag",
       "list_schemas",
       "put_schema",
+      "list_schema_settings",
+      "put_schema_settings",
+      "delete_events",
+      "refund_event",
+      "list_refunds",
+      "revenue_report",
       "list_destinations",
       "create_destination",
       "update_destination",
@@ -466,5 +473,22 @@ describe("preferences tools (PREF-5)", () => {
       values: { newsletter: true },
       source: "stated",
     });
+  });
+});
+
+describe("stored events (EV-10, EV-12)", () => {
+  it("a real deletion needs confirm; a dry run does not", async () => {
+    const f = ok({ matched: 3 });
+    const sel = { orgId: "o", subject: "email:a@b.co" };
+    const first = await rpc("tools/call", { name: "delete_events", arguments: sel }, f);
+    expect(JSON.stringify(first)).toContain("confirmationRequired");
+    expect(f).not.toHaveBeenCalled();
+    await rpc("tools/call", { name: "delete_events", arguments: { ...sel, dryRun: true } }, f);
+    expect(String(f.mock.calls[0]?.[0])).toContain("dryRun=1");
+    expect(String(f.mock.calls[0]?.[0])).toContain("subject=email%3Aa%40b.co");
+  });
+  it("needs a selector", () => {
+    expect(() => eventSelector({ propertyId: "p" })).toThrow("eventId");
+    expect(eventSelector({ from: "f", to: "t" })).toMatchObject({ from: "f", to: "t" });
   });
 });

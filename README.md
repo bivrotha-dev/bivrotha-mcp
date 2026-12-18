@@ -51,7 +51,8 @@ Start with `whoami`; run `doctor` when something does not work.
   `profile_changes` (edge), `alias_identity` (edge, confirm), `recommend`, `consent_status`,
   `get_preferences` (with `history: true`: who or what set each value), `set_preferences`
 - **Events**: `send_test_event` (edge), `event_fate` (edge), `recent_events`, `explain_event`
-- **Schemas**: `list_schemas`, `put_schema`
+- **Schemas**: `list_schemas`, `put_schema`, `list_schema_settings`, `put_schema_settings`
+- **Stored events**: `delete_events` (a real deletion needs `confirm: true`; `dryRun` counts), `refund_event`, `list_refunds`, `revenue_report`
 - **Audiences**: `list_audiences`, `preview_audience`, `create_audience`, `update_audience`, `draft_audience`, `list_audience_drafts`
 - **Analytics**: `query_analytics` (`series`, `funnel`, `usage`)
 - **Flags**: `list_flags`, `save_flag`

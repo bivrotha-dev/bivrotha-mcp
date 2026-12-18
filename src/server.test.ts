@@ -111,6 +111,8 @@ describe("tools and modes", () => {
       "lookup_profile",
       "get_group",
       "put_group",
+      "list_groups",
+      "delete_group",
       "recommend",
       "query_analytics",
       "recent_events",

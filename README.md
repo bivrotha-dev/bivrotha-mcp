@@ -46,7 +46,7 @@ Narrow a connection in the URL: `?read_only=1`, `?tools=whoami,lookup_profile`, 
 
 Start with `whoami`; run `doctor` when something does not work.
 
-- **Orientation**: `whoami`, `doctor`, `list_orgs`, `billing_summary`, `list_invoices`, `list_properties`, `register_property`, `update_property`
+- **Orientation**: `whoami`, `doctor`, `list_orgs`, `billing_summary`, `get_billing_identity`, `list_invoices`, `list_properties`, `register_property`, `update_property`
 - **People**: `lookup_profile`, `get_features` (edge), `recommend`, `consent_status`
 - **Events**: `send_test_event` (edge), `recent_events`, `explain_event`
 - **Schemas**: `list_schemas`, `put_schema`

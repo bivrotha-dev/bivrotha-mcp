@@ -56,6 +56,7 @@ Start with `whoami`; run `doctor` when something does not work.
 - **Audiences**: `list_audiences`, `preview_audience`, `create_audience`, `update_audience`, `draft_audience`, `list_audience_drafts`
 - **Analytics**: `query_analytics` (`series`, `funnel`, `usage`)
 - **Flags**: `list_flags`, `save_flag`
+- **Catalog items**: `list_catalog_items`, `upsert_catalog_items`, `replace_catalog_items` (whole-catalog swap, needs confirm)
 - **Destinations**: `list_destinations`, `create_destination`, `update_destination`
 - **Keys**: `list_keys`, `create_key`, `rotate_key`, `revoke_key`
 

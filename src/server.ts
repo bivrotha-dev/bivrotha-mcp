@@ -1287,6 +1287,65 @@ export const TOOLS: Tool[] = [
     },
   },
 
+  // --- recommendation catalog items (REC-3)
+  {
+    name: "list_catalog_items",
+    access: "read",
+    description: "Page a recommendation catalog's items (catalog defaults to `default`), or one item by id.",
+    inputSchema: obj({ catalog: S.str, id: S.str, cursor: S.str, limit: { type: "integer" } }),
+    run: (a, c) => {
+      const q = new URLSearchParams({ catalog: String(a.catalog ?? "default") });
+      for (const k of ["id", "cursor", "limit"]) if (a[k] !== undefined) q.set(k, String(a[k]));
+      return mgmt(c, `/catalogs/items?${q}`);
+    },
+  },
+  {
+    name: "upsert_catalog_items",
+    access: "write",
+    description: "Upsert 1-1000 items into a recommendation catalog. Items not sent are kept.",
+    inputSchema: obj({ catalog: S.str, items: { type: "array", items: { type: "object" } } }, ["items"]),
+    run: (a, c) =>
+      mgmt(c, "/catalogs/items", put({ catalog: a.catalog ?? "default", mode: "upsert", items: a.items })),
+  },
+  {
+    name: "replace_catalog_items",
+    access: "sensitive",
+    preview: (a) =>
+      `Replace catalog "${String(a.catalog ?? "default")}" with ${(a.items as unknown[] | undefined)?.length ?? 0} items: every other item is deleted.`,
+    description:
+      "Replace a whole recommendation catalog (any size): opens a replace session, sends the items in " +
+      "chunks of 1000, then commits. Items not sent are deleted; a failure aborts with nothing deleted. Needs confirm: true.",
+    inputSchema: obj(
+      { catalog: S.str, items: { type: "array", items: { type: "object" } }, confirm: S.confirm },
+      ["items"],
+    ),
+    run: async (a, c) => {
+      const catalog = String(a.catalog ?? "default");
+      const items = (a.items as unknown[]) ?? [];
+      const { replaceId } = (await mgmt(c, "/catalogs/items/replace", post({ catalog }))) as { replaceId: string };
+      try {
+        let upserted = 0;
+        for (let i = 0; i < items.length; i += 1000) {
+          const r = (await mgmt(
+            c,
+            "/catalogs/items",
+            put({ catalog, mode: "replace", replaceId, items: items.slice(i, i + 1000) }),
+          )) as { upserted?: number };
+          upserted += r?.upserted ?? 0;
+        }
+        const done = (await mgmt(c, "/catalogs/items/replace/commit", post({ catalog, replaceId }))) as {
+          deleted?: number;
+        };
+        return { catalog, replaceId, upserted, deleted: done?.deleted ?? 0 };
+      } catch (e) {
+        await mgmt(c, `/catalogs/items/replace?replaceId=${encodeURIComponent(replaceId)}`, {
+          method: "DELETE",
+        }).catch(() => undefined);
+        throw e;
+      }
+    },
+  },
+
   // --- destinations (always sensitive: data leaves the platform)
   {
     name: "list_destinations",

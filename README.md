@@ -33,7 +33,7 @@ Narrow a connection in the URL: `?read_only=1`, `?tools=whoami,lookup_profile`, 
 
 | Variable                                   | Meaning                                                                                                      |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `BIVROTHA_TOKEN`                           | Management bearer token. Prefer an agent token: `POST /api/v1/agents/tokens` (read-only and sandbox options) |
+| `BIVROTHA_TOKEN`                           | Management bearer token (optional after `bivrotha login`: the CLI profile and keychain are reused). Prefer an agent token: `POST /api/v1/agents/tokens` (read-only and sandbox options) |
 | `BIVROTHA_ORG`                             | Default `orgId` for every tool                                                                               |
 | `BIVROTHA_API_KEY`, `BIVROTHA_PROPERTY_ID` | Edge server key and property: enable `send_test_event`, `get_features` and the doctor round trip             |
 | `BIVROTHA_MCP_READ_ONLY=1`                 | Only read tools are listed and callable                                                                      |
@@ -47,7 +47,7 @@ Narrow a connection in the URL: `?read_only=1`, `?tools=whoami,lookup_profile`, 
 Start with `whoami`; run `doctor` when something does not work.
 
 - **Orientation**: `whoami`, `doctor`, `list_orgs`, `billing_summary`, `list_invoices`, `list_properties`, `register_property`, `update_property`
-- **People**: `lookup_profile`, `get_features` (edge), `recommend`, `consent_status`
+- **People**: `lookup_profile`, `get_group`, `put_group`, `get_features` (edge), `recommend`, `consent_status`
 - **Events**: `send_test_event` (edge), `recent_events`, `explain_event`
 - **Schemas**: `list_schemas`, `put_schema`
 - **Audiences**: `list_audiences`, `preview_audience`, `create_audience`, `update_audience`, `draft_audience`, `list_audience_drafts`

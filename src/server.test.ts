@@ -58,6 +58,31 @@ describe("mcp protocol", () => {
   });
 });
 
+describe("group tools", () => {
+  it("reads and writes a group profile", async () => {
+    const f = ok({ groupId: "g1", ok: true });
+    await rpc("tools/call", { name: "get_group", arguments: { orgId: "o", group: "acme" } }, f);
+    expect(String(f.mock.calls[0]?.[0])).toContain("/api/v1/profiles/groups?");
+    expect(String(f.mock.calls[0]?.[0])).toContain("group=acme");
+    await rpc(
+      "tools/call",
+      { name: "put_group", arguments: { orgId: "o", group: "acme", traits: { plan: "pro" } } },
+      f,
+    );
+    const init = f.mock.calls[1]?.[1];
+    expect(init?.method).toBe("PUT");
+    expect(JSON.parse(String(init?.body))).toEqual({ traits: { plan: "pro" } });
+  });
+  it("asks for confirmation before replacing members", async () => {
+    const f = ok();
+    const args = { orgId: "o", group: "acme", members: [{ subject: "u1" }] };
+    await rpc("tools/call", { name: "put_group", arguments: args }, f);
+    expect(f).not.toHaveBeenCalled();
+    await rpc("tools/call", { name: "put_group", arguments: { ...args, confirm: true } }, f);
+    expect(f).toHaveBeenCalledOnce();
+  });
+});
+
 describe("tools and modes", () => {
   it("lists the job tools with annotations", async () => {
     const r = await rpc("tools/list", {});
@@ -65,6 +90,8 @@ describe("tools and modes", () => {
       "whoami",
       "doctor",
       "lookup_profile",
+      "get_group",
+      "put_group",
       "recommend",
       "query_analytics",
       "recent_events",

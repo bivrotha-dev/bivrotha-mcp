@@ -420,6 +420,83 @@ export const TOOLS: Tool[] = [
     run: (a, c) => mgmt(c, `/billing/identity?${orgQuery(orgOf(a, c))}`),
   },
   {
+    name: "list_aspects",
+    access: "read",
+    description:
+      "Standard aspects (what a profile can say about a person, e.g. demographics.age_band) with this " +
+      "org's overrides (GET /aspects). search matches key/label/description; domain is a comma list; " +
+      "page with cursor. GET /aspects/domains lists the domains.",
+    inputSchema: obj({ orgId: S.org, search: S.str, domain: S.str, cursor: S.str, limit: { type: "integer" } }),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/aspects?${orgQuery(orgOf(a, c), {
+          search: opt(a, "search"),
+          domain: opt(a, "domain"),
+          cursor: opt(a, "cursor"),
+          limit: a.limit === undefined ? undefined : String(a.limit),
+        })}`,
+      ),
+  },
+  {
+    name: "get_aspect",
+    access: "read",
+    description:
+      "One aspect with its consent rules, outgoing/incoming relations (derived_from, implies, " +
+      "correlates_with, ...) and the relation graph around it (GET /aspects/{key}; depth 1 or 2).",
+    inputSchema: obj({ orgId: S.org, key: S.str, depth: { type: "integer" } }, ["key"]),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/aspects/${enc(str(a, "key"))}?${orgQuery(orgOf(a, c), {
+          depth: a.depth === undefined ? undefined : String(a.depth),
+        })}`,
+      ),
+  },
+  {
+    name: "override_aspect",
+    access: "write",
+    sensitiveWhen: (a) => a.purposes !== undefined || a.explicitConsent !== undefined,
+    preview: (a) =>
+      `change consent of aspect ${String(a.key)}: purposes ${JSON.stringify(a.purposes ?? "unchanged")}, ` +
+      `explicit consent ${String(a.explicitConsent ?? "unchanged")}`,
+    description:
+      "Override a standard aspect for this org (PUT /aspects/{key}/override): disabled, label, " +
+      "purposes, explicitConsent. Special categories stay site-only with explicit consent.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        key: S.str,
+        disabled: { type: "boolean" },
+        label: S.str,
+        purposes: strs,
+        explicitConsent: { type: "boolean" },
+      },
+      ["key"],
+    ),
+    run: (a, c) =>
+      mgmt(c, `/aspects/${enc(str(a, "key"))}/override?${orgQuery(orgOf(a, c))}`, {
+        method: "PUT",
+        ...json(
+          Object.fromEntries(
+            ["disabled", "label", "purposes", "explicitConsent"]
+              .filter((k) => a[k] !== undefined)
+              .map((k) => [k, a[k]]),
+          ),
+        ),
+      }),
+  },
+  {
+    name: "clear_aspect_override",
+    access: "write",
+    description: "Remove this org's override of an aspect (DELETE /aspects/{key}/override).",
+    inputSchema: obj({ orgId: S.org, key: S.str }, ["key"]),
+    run: (a, c) =>
+      mgmt(c, `/aspects/${enc(str(a, "key"))}/override?${orgQuery(orgOf(a, c))}`, {
+        method: "DELETE",
+      }),
+  },
+  {
     name: "find_by_labels",
     access: "read",
     description:

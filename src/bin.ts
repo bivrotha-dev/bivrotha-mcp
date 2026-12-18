@@ -13,13 +13,15 @@ if (flag === "--postman") {
 } else if (flag === "--version") {
   process.stdout.write(`${VERSION}\n`);
 } else {
+  // The same variables as the CLI and server SDKs; NET_* are the deprecated pre-rename names.
+  const v = (k: string) => env[`BIVROTHA_${k}`] ?? env[`NET_${k}`];
   const cfg = {
-    apiUrl: (env.BIVROTHA_API_URL ?? "https://app.bivrotha.com").replace(/\/+$/, ""),
-    edgeUrl: (env.BIVROTHA_EDGE_URL ?? "https://edge.bivrotha.com").replace(/\/+$/, ""),
-    token: env.BIVROTHA_TOKEN,
-    apiKey: env.BIVROTHA_API_KEY,
-    propertyId: env.BIVROTHA_PROPERTY_ID,
-    orgId: env.BIVROTHA_ORG,
+    apiUrl: (v("API_URL") ?? "https://app.bivrotha.com").replace(/\/+$/, ""),
+    edgeUrl: (v("EDGE_URL") ?? "https://edge.bivrotha.com").replace(/\/+$/, ""),
+    token: v("TOKEN") ?? env.NET_API_TOKEN,
+    apiKey: v("API_KEY"),
+    propertyId: v("PROPERTY_ID"),
+    orgId: v("ORG"),
     readOnly: /^(1|true|yes)$/i.test(env.BIVROTHA_MCP_READ_ONLY ?? ""),
     tools: env.BIVROTHA_MCP_TOOLS?.split(",")
       .map((t) => t.trim())

@@ -534,6 +534,63 @@ export const TOOLS: Tool[] = [
     run: (a, c) =>
       mgmt(c, `/agents/consent?${orgQuery(orgOf(a, c), { subject: str(a, "subject") })}`),
   },
+  // --- preferences (PREF-1, PREF-5)
+  {
+    name: "get_preferences",
+    access: "read",
+    description:
+      "Stored preferences of a subject (stated, inferred and network values). With history: true, who or what set each value and when, newest first.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        subject: S.str,
+        propertyId: S.property,
+        history: { type: "boolean", description: "List who or what set each value" },
+        limit: { type: "integer", minimum: 1, maximum: 1000 },
+      },
+      ["subject"],
+    ),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/profiles/preferences?${orgQuery(orgOf(a, c), {
+          subject: str(a, "subject"),
+          property: opt(a, "propertyId") ?? c.propertyId,
+          history: a.history === true ? "1" : undefined,
+          limit: typeof a.limit === "number" ? String(a.limit) : undefined,
+        })}`,
+      ),
+  },
+  {
+    name: "set_preferences",
+    access: "write",
+    description:
+      "Set preferences of a subject: values maps key to value (null clears a key). Recorded as set by your member id; a stated value wins over inferred and network ones.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        subject: S.str,
+        propertyId: S.property,
+        values: { type: "object" },
+        source: { type: "string", enum: ["stated", "inferred", "network"] },
+        confidence: { type: "number", minimum: 0, maximum: 1 },
+      },
+      ["subject", "values"],
+    ),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/profiles/preferences?${orgQuery(orgOf(a, c), {
+          subject: str(a, "subject"),
+          property: opt(a, "propertyId") ?? c.propertyId,
+        })}`,
+        put({
+          values: a.values,
+          ...(a.source ? { source: a.source } : {}),
+          ...(typeof a.confidence === "number" ? { confidence: a.confidence } : {}),
+        }),
+      ),
+  },
 
   // --- events
   {

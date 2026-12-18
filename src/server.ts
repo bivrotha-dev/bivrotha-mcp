@@ -907,6 +907,14 @@ export const TOOLS: Tool[] = [
         orgId: S.org,
         propertyId: S.property,
         expiresInDays: { type: "integer", minimum: 1, maximum: 730 },
+        scopes: {
+          type: "array",
+          items: {
+            type: "string",
+            enum: ["full", "ingest", "read", "read:features", "read:recommend", "read:segments"],
+          },
+          description: "Permission scopes (at least one); default [\"ingest\"].",
+        },
       },
       ["propertyId"],
     ),
@@ -917,7 +925,7 @@ export const TOOLS: Tool[] = [
         post({
           orgId: orgOf(a, c),
           propertyId: str(a, "propertyId"),
-          scopes: [],
+          scopes: Array.isArray(a.scopes) && a.scopes.length ? a.scopes : ["ingest"],
           ...(a.expiresInDays ? { expiresInDays: a.expiresInDays } : {}),
         }),
       ),

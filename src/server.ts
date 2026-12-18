@@ -384,6 +384,21 @@ export const TOOLS: Tool[] = [
     run: (_a, c) => mgmt(c, "/orgs"),
   },
   {
+    name: "billing_summary",
+    access: "read",
+    description:
+      "The org's plan, usage against its quota and the month-end forecast (GET /billing).",
+    inputSchema: obj({ orgId: S.org }),
+    run: (a, c) => mgmt(c, `/billing?${orgQuery(orgOf(a, c))}`),
+  },
+  {
+    name: "list_invoices",
+    access: "read",
+    description: "The org's invoices, newest first (GET /billing/invoices).",
+    inputSchema: obj({ orgId: S.org }),
+    run: (a, c) => mgmt(c, `/billing/invoices?${orgQuery(orgOf(a, c))}`),
+  },
+  {
     name: "list_properties",
     access: "read",
     description:

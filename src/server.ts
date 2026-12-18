@@ -530,8 +530,7 @@ export const TOOLS: Tool[] = [
     description:
       "Account or group profile (a company, team or household): its traits and members, with member profiles rolled up.",
     inputSchema: obj({ orgId: S.org, group: S.str }, ["group"]),
-    run: (a, c) =>
-      mgmt(c, `/profiles/groups?${orgQuery(orgOf(a, c), { group: str(a, "group") })}`),
+    run: (a, c) => mgmt(c, `/profiles/groups?${orgQuery(orgOf(a, c), { group: str(a, "group") })}`),
   },
   {
     name: "put_group",
@@ -1263,7 +1262,7 @@ export const TOOLS: Tool[] = [
             type: "string",
             enum: ["full", "ingest", "read", "read:features", "read:recommend", "read:segments"],
           },
-          description: "Permission scopes (at least one); default [\"ingest\"].",
+          description: 'Permission scopes (at least one); default ["ingest"].',
         },
       },
       ["propertyId"],

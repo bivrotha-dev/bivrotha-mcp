@@ -31,14 +31,14 @@ Narrow a connection in the URL: `?read_only=1`, `?tools=whoami,lookup_profile`, 
 }
 ```
 
-| Variable                                   | Meaning                                                                                                      |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Variable                                   | Meaning                                                                                                                                                                                 |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `BIVROTHA_TOKEN`                           | Management bearer token (optional after `bivrotha login`: the CLI profile and keychain are reused). Prefer an agent token: `POST /api/v1/agents/tokens` (read-only and sandbox options) |
-| `BIVROTHA_ORG`                             | Default `orgId` for every tool                                                                               |
-| `BIVROTHA_API_KEY`, `BIVROTHA_PROPERTY_ID` | Edge server key and property: enable `send_test_event`, `get_features` and the doctor round trip             |
-| `BIVROTHA_MCP_READ_ONLY=1`                 | Only read tools are listed and callable                                                                      |
-| `BIVROTHA_MCP_TOOLS=a,b`                   | Tool allowlist                                                                                               |
-| `BIVROTHA_API_URL`, `BIVROTHA_EDGE_URL`    | Override `https://app.bivrotha.com` and `https://edge.bivrotha.com`                                          |
+| `BIVROTHA_ORG`                             | Default `orgId` for every tool                                                                                                                                                          |
+| `BIVROTHA_API_KEY`, `BIVROTHA_PROPERTY_ID` | Edge server key and property: enable `send_test_event`, `get_features` and the doctor round trip                                                                                        |
+| `BIVROTHA_MCP_READ_ONLY=1`                 | Only read tools are listed and callable                                                                                                                                                 |
+| `BIVROTHA_MCP_TOOLS=a,b`                   | Tool allowlist                                                                                                                                                                          |
+| `BIVROTHA_API_URL`, `BIVROTHA_EDGE_URL`    | Override `https://app.bivrotha.com` and `https://edge.bivrotha.com`                                                                                                                     |
 
 `npx @bivrotha/mcp --version` prints the version; `--postman openapi.json` turns the OpenAPI document into a Postman collection.
 

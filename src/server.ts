@@ -921,7 +921,7 @@ export const TOOLS: Tool[] = [
       {
         orgId: S.org,
         propertyId: S.property,
-        expiresInDays: { type: "integer", minimum: 1, maximum: 730 },
+        expiresInDays: { type: "integer", minimum: 1, maximum: 365 },
         scopes: {
           type: "array",
           items: {

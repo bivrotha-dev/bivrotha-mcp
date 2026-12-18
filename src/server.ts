@@ -642,6 +642,36 @@ export const TOOLS: Tool[] = [
     },
   },
   {
+    name: "list_groups",
+    access: "read",
+    description:
+      "List the org's group profiles (accounts, teams, households) by id with kind and member count. Groups come from put_group or from `group` events. Page with after = next.",
+    inputSchema: obj({
+      orgId: S.org,
+      after: { type: "string", description: "next from the last page" },
+      limit: { type: "integer", minimum: 1, maximum: 1000 },
+    }),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/profiles/groups/list?${orgQuery(orgOf(a, c), {
+          after: opt(a, "after"),
+          limit: a.limit === undefined ? undefined : String(a.limit),
+        })}`,
+      ),
+  },
+  {
+    name: "delete_group",
+    access: "sensitive",
+    preview: (a) => `Delete group "${String(a.group)}" and its memberships (member profiles stay).`,
+    description: "Delete a group profile and its member list; member profiles are kept. Needs confirm: true.",
+    inputSchema: obj({ orgId: S.org, group: S.str, confirm: S.confirm }, ["group"]),
+    run: (a, c) =>
+      mgmt(c, `/profiles/groups?${orgQuery(orgOf(a, c), { group: str(a, "group") })}`, {
+        method: "DELETE",
+      }),
+  },
+  {
     name: "get_features",
     access: "read",
     edge: true,

@@ -17,7 +17,7 @@ export const tool: Tool = {
       : `Add ${n("addMembers")} and remove ${n("removeMembers")} member(s) of group "${String(a.group)}".`;
   },
   description:
-    "Create or update a group profile: traits merge into the stored ones (the reserved trait network: false keeps every event that names the group out of the network, forward-only; any other type of network is refused); members replaces the member list, addMembers/removeMembers change it (up to 5000 each). Member changes need the user's confirmation (confirmationToken).",
+    "Create or update a group profile: traits merge into the stored ones (the reserved trait network: false keeps every event that names the group out of the network, forward-only; any other type of network is refused); members replaces the whole member list (destructive), addMembers/removeMembers change it (up to 5000 each). Member changes need the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,

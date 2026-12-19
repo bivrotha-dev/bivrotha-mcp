@@ -1,4 +1,4 @@
-import { REASON_HINTS } from "./_lib.js";
+import { fixFor, hintFor } from "./_rules.ts";
 
 /** One event's fate as GET /v1/events/{id} returns it (the fields explainFate reads). */
 export interface Fate {
@@ -59,7 +59,8 @@ export function explainFate(f: Fate): { why: string; next: string } {
       if (prefix === "consent")
         return {
           why: `The engine consumed the event but stored nothing: consent dropped every purpose (${code}). Claimed: ${list(p?.claimed)}.`,
-          next: CONSENT_HINTS[code] ?? `The policy code is ${code}; see the consent settings.`,
+          next:
+            fixFor(`consent:${code}`) ?? `The policy code is ${code}; see the consent settings.`,
         };
       return {
         why: "The engine consumed the event but did not store it; the receipt predates the recorded reason.",
@@ -71,7 +72,7 @@ export function explainFate(f: Fate): { why: string; next: string } {
         why: `Held, not processed: ${f.reason ?? "quarantined"}${f.detail?.length ? ` (${f.detail.join("; ")})` : ""}.`,
         next:
           prefix === "schema"
-            ? (REASON_HINTS[code] ?? `Fix the event for the schema rule ${code}.`)
+            ? (fixFor(`schema:${code}`) ?? `Fix the event for the schema rule ${code}.`)
             : prefix === "policy"
               ? `The property's event policy held it (${code}); change the policy with set_event_policy or fix the event.`
               : `The edge held it as bot traffic (${code}); a real visitor should not be sending this.`,
@@ -91,10 +92,17 @@ export function explainFate(f: Fate): { why: string; next: string } {
         why: "A test event: kept for the debugger, never in profiles, audiences, billing or the network.",
         next: "Send it without the test flag to go live.",
       };
+    case "dropped":
+      return {
+        why: `The engine consumed the event and dropped it before storage: ${f.reason ?? "no reason recorded"}.`,
+        next: hintFor(f.reason ?? "") ?? "See the consent settings and the subject's consent.",
+      };
     case "anonymous":
       return {
         why: `Consent lane: counted in aggregates, never stored or profiled (${f.reason ?? "no reason recorded"}).`,
-        next: "Record the subject's consent, or send the event with a subject that has granted it.",
+        next:
+          fixFor(f.reason ?? "") ??
+          "Record the subject's consent, or send the event with a subject that has granted it.",
       };
     default:
       return { why: `Status ${f.status}.`, next: "" };

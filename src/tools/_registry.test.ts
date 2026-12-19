@@ -31,6 +31,7 @@ const NAMES = [
   "event_id_from",
   "events_counts",
   "experiment_results",
+  "explain_code",
   "explain_event",
   "find_by_labels",
   "get_aspect",

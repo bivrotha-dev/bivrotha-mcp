@@ -16,6 +16,7 @@ import {
 import { type HttpError, mgmt } from "./tools/_lib.ts";
 import type { Args, Config, Tool } from "./tools/_types.ts";
 import { TOOLS } from "./tools/index.generated.ts";
+import { TOOL_SINCE } from "./tools-since.ts";
 import { VERSION } from "./version.ts";
 
 export { VERSION };
@@ -137,10 +138,12 @@ async function dryRunRefusal(c: Config): Promise<string | undefined> {
   return undefined;
 }
 
+/** `since` (DX-101) is the release that added the tool, from tools-since.ts; "unreleased" is the next one. */
 const annotations = (t: Tool) => ({
   readOnlyHint: t.access === "read",
   destructiveHint: t.access === "sensitive",
   openWorldHint: false,
+  ...(TOOL_SINCE[t.name] ? { since: TOOL_SINCE[t.name] } : {}),
 });
 
 // ---------- JSON-RPC ----------

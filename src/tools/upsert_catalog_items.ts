@@ -6,7 +6,7 @@ export const tool: Tool = {
   name: "upsert_catalog_items",
   access: "write",
   description:
-    "Upsert 1-1000 items into a recommendation catalog. Items not sent are kept. Each item sent REPLACES the stored one: fields you omit are cleared (use patch_catalog_items to change a few fields). Send `updatedAt` (RFC 3339) or `version` so an older write is skipped (listed in `skipped`). An item may carry `vector` (an array of numbers) once the catalog declares a vector space; `vector: null` removes it.",
+    "Upsert 1-1000 items into a recommendation catalog. Items not sent are kept. Each item sent REPLACES the stored one: fields you omit are cleared (use patch_catalog_items to change a few fields). The exception is `listedAt` (when the item was first offered; newest and new_for_you rank on it; `createdAt` is its alias on write): leaving it out never moves it. An attribute value may be a list of up to 32 strings. Send `updatedAt` (RFC 3339) or `version` so an older write is skipped (listed in `skipped`). An item may carry `vector` (an array of numbers) once the catalog declares a vector space; `vector: null` removes it.",
   inputSchema: obj({ catalog: S.str, items: { type: "array", items: { type: "object" } } }, [
     "items",
   ]),

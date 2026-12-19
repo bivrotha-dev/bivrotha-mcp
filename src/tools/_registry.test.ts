@@ -28,6 +28,7 @@ const NAMES = [
   "doctor",
   "draft_audience",
   "dry_run_event",
+  "erase_subject",
   "evaluate_flag",
   "event_exclude",
   "event_fate",

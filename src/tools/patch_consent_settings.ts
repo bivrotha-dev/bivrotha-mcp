@@ -1,0 +1,31 @@
+import { mgmt, obj, orgOf, S } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
+
+/** Group: consent region policies (docs/consent/regions-and-defaults.md). */
+export const tool: Tool = {
+  name: "patch_consent_settings",
+  access: "write",
+  description:
+    "Add, replace or remove single region policy rows of the org (or one property) without touching the others: upsert is a list of rows (region, mode, defaultPurposes, honorGpc, honorDnt, verifyConsentRef; at most 50), remove a list of regions (404 region_not_found when one has no row). One transaction; records a version. dryRun: true writes nothing and returns the estimated impact over the last 7 days of events (changedEvents, share, byCountry). ifVersion (from get_consent_settings) refuses with 409 version_conflict when the settings moved on. Needs property.manage and may require approval.",
+  inputSchema: obj({
+    orgId: S.org,
+    propertyId: S.property,
+    upsert: { type: "array", maxItems: 50, items: { type: "object" } },
+    remove: { type: "array", maxItems: 50, items: { type: "string" } },
+    note: { type: "string", maxLength: 500 },
+    ifVersion: { type: "integer", minimum: 0 },
+    dryRun: { type: "boolean", description: "Estimate the impact; write nothing" },
+  }),
+  run: (a, c) =>
+    mgmt(c, `/consent/settings${a.dryRun ? "?dryRun=1" : ""}`, {
+      method: "PATCH",
+      body: JSON.stringify({
+        orgId: orgOf(a, c),
+        ...(typeof a.propertyId === "string" ? { propertyId: a.propertyId } : {}),
+        ...(a.upsert ? { upsert: a.upsert } : {}),
+        ...(a.remove ? { remove: a.remove } : {}),
+        ...(typeof a.note === "string" ? { note: a.note } : {}),
+        ...(typeof a.ifVersion === "number" ? { ifVersion: a.ifVersion } : {}),
+      }),
+    }),
+};

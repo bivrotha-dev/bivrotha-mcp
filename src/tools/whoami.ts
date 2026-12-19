@@ -6,7 +6,7 @@ export const tool: Tool = {
   name: "whoami",
   access: "read",
   description:
-    "Who this token is: user, agent label, read-only and sandbox flags, and the orgs and roles it can use. Call this first.",
+    "Who this token is: user, agent label, read-only and sandbox flags, the property and environment it is bound to, whether it redacts personal data, its requests-per-minute limit, and the orgs and roles it can use. Call this first.",
   inputSchema: obj({}),
   run: (_a, c) => mgmt(c, "/agents/me"),
 };

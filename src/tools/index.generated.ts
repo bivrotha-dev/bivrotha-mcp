@@ -19,6 +19,7 @@ import { tool as find_by_labels } from "./find_by_labels.js";
 import { tool as get_aspect } from "./get_aspect.js";
 import { tool as get_billing_identity } from "./get_billing_identity.js";
 import { tool as get_consent_settings } from "./get_consent_settings.js";
+import { tool as get_event_fates } from "./get_event_fates.js";
 import { tool as get_event_policy } from "./get_event_policy.js";
 import { tool as get_features } from "./get_features.js";
 import { tool as get_group } from "./get_group.js";
@@ -31,6 +32,7 @@ import { tool as list_audience_drafts } from "./list_audience_drafts.js";
 import { tool as list_audiences } from "./list_audiences.js";
 import { tool as list_catalog_items } from "./list_catalog_items.js";
 import { tool as list_destinations } from "./list_destinations.js";
+import { tool as list_events } from "./list_events.js";
 import { tool as list_flags } from "./list_flags.js";
 import { tool as list_groups } from "./list_groups.js";
 import { tool as list_invoices } from "./list_invoices.js";
@@ -91,6 +93,7 @@ export const TOOLS: Tool[] = [
   get_aspect,
   get_billing_identity,
   get_consent_settings,
+  get_event_fates,
   get_event_policy,
   get_features,
   get_group,
@@ -103,6 +106,7 @@ export const TOOLS: Tool[] = [
   list_audiences,
   list_catalog_items,
   list_destinations,
+  list_events,
   list_flags,
   list_groups,
   list_invoices,

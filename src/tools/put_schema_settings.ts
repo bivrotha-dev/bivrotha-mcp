@@ -10,11 +10,13 @@ export const tool: Tool = {
     "allowed to keep it; the edge drops it for any other purpose) and the fields that describe " +
     "an item, not the person (subjectMatter: path -> item; a sensitive word in a product title " +
     "then keeps the event, and nothing is inferred from the field). eventName * is the default " +
-    "row for every event and takes subjectMatter only. Replaces the whole row.",
+    "row for every event and takes subjectMatter only. With propertyId the row is that " +
+    "property's own and replaces the org-wide one for it. Replaces the whole row.",
   inputSchema: obj(
     {
       orgId: S.org,
       eventName: S.str,
+      propertyId: S.property,
       compatibility: { enum: ["none", "minor", "major"] },
       sensitive: { type: "object", additionalProperties: { type: "array", items: S.str } },
       subjectMatter: {
@@ -32,6 +34,7 @@ export const tool: Tool = {
       `/schemas/settings?${orgQuery(orgOf(a, c))}`,
       put({
         eventName: str(a, "eventName"),
+        ...(a.propertyId ? { propertyId: a.propertyId } : {}),
         compatibility: opt(a, "compatibility") ?? "major",
         sensitive: a.sensitive ?? {},
         subjectMatter: a.subjectMatter ?? {},

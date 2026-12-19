@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import whole from "../../conformance.json" with { type: "json" };
+import whole from "../testdata/conformance.json" with { type: "json" };
 import { type Config, handleLine } from "./server.ts";
 
 type Ex = { request: Record<string, unknown>; status: number; response: unknown };

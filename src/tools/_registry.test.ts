@@ -94,6 +94,8 @@ const NAMES = [
   "lookalike_score",
   "lookalike_seeds",
   "lookup_profile",
+  "operator_access_decide",
+  "operator_access_list",
   "override_aspect",
   "preview_audience",
   "propose_taxonomy_nodes",

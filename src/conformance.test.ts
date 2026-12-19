@@ -55,6 +55,15 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
         "replay_webhooks",
         { webhookId: a.id, afterSeq: a.afterSeq, limit: a.limit, confirm: true },
       ];
+    case "operatorAccess.list":
+      return ["operator_access_list", a];
+    case "operatorAccess.approve":
+    case "operatorAccess.deny":
+    case "operatorAccess.revoke":
+      return [
+        "operator_access_decide",
+        { id: a.id, decision: op.split(".")[1], confirm: true },
+      ];
     case "tombstone.get":
       return ["get_tombstone", a];
     case "tombstone.lift":

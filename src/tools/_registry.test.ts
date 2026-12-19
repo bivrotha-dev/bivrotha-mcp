@@ -112,6 +112,7 @@ const NAMES = [
   "query_analytics",
   "recent_events",
   "recommend",
+  "recommend_batch",
   "recommend_evaluation_get",
   "recommend_evaluation_start",
   "recommend_strategies",

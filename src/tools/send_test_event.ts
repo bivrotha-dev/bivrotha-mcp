@@ -7,7 +7,7 @@ export const tool: Tool = {
   access: "write",
   edge: true,
   description:
-    "Send one test event through the edge (fresh UUID id, analytics purpose) to validate a schema and key. Then call explain_event with the returned eventId.",
+    "Send one test event through the edge (fresh UUID id, analytics purpose) to validate a schema and key. The edge normalises the event name to lower-case snake/dot case ('Order Completed' is stored as order_completed, with a name_normalised warning). Then call explain_event with the returned eventId.",
   inputSchema: obj(
     {
       event: S.str,

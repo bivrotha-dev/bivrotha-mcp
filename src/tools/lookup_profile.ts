@@ -13,7 +13,7 @@ export const tool: Tool = {
       subject: S.str,
       purpose: S.str,
       include: { ...strs, description: "Sections only, e.g. features, preferences, audiences" },
-      keys: { ...strs, description: "Feature keys or globs, e.g. interest.*" },
+      keys: { ...strs, description: "Globs over <section>.<key>, e.g. interest.fashion/*, trait.plan" },
       explain: { type: "boolean", description: "Add why each value is there (PRO-4)" },
     },
     ["subject"],

@@ -42,6 +42,7 @@ const NAMES = [
   "list_audience_drafts",
   "list_audiences",
   "list_catalog_items",
+  "list_deprecations",
   "list_destinations",
   "list_events",
   "list_events",

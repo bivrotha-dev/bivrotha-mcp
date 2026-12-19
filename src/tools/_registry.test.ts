@@ -20,6 +20,7 @@ const NAMES = [
   "delete_source",
   "doctor",
   "draft_audience",
+  "dry_run_event",
   "event_fate",
   "explain_event",
   "find_by_labels",

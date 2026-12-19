@@ -6,7 +6,7 @@ export const tool: Tool = {
   name: "get_catalog_import",
   access: "read",
   description:
-    "A catalog import by id: status (queued, running, succeeded, failed, cancelled), progress (bytesRead, linesRead, upserted, skipped, rejected, deleted) and its error. With `rejects: true`, the rejected lines instead ({line, reason, raw} per NDJSON line). Call it again to follow a running import.",
+    "A catalog import by id: status (queued, running, succeeded, failed, cancelled), progress (bytesRead, linesRead, upserted, skipped, rejected, deleted) and its error. With `rejects: true`, the rejected lines instead, as an array of {line, reason, raw}. Call it again to follow a running import.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -15,8 +15,16 @@ export const tool: Tool = {
     },
     ["id"],
   ),
-  run: (a, c) => {
+  run: async (a, c) => {
     const q = orgQuery(orgOf(a, c), { id: str(a, "id") });
-    return mgmt(c, `/catalogs/items/import${a.rejects ? "/rejects" : ""}?${q}`);
+    const r = await mgmt(c, `/catalogs/items/import${a.rejects ? "/rejects" : ""}?${q}`);
+    if (!a.rejects) return r;
+    // The rejects answer is NDJSON: call() hands back text for several lines and an object for one.
+    if (typeof r === "string")
+      return r
+        .split("\n")
+        .filter((l) => l.trim())
+        .map((l) => JSON.parse(l) as unknown);
+    return r === null ? [] : [r];
   },
 };

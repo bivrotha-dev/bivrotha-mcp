@@ -65,4 +65,19 @@ describe("catalog write tools (RC-24, RC-27)", () => {
       "/api/v1/catalogs/items/import/rejects",
     );
   });
+
+  it("get_catalog_import rejects: true returns one array for one line and for several", async () => {
+    const id = "018f3c1e-7b2a-7c4d-9e1f-2a3b4c5d6e7f";
+    const l1 = { line: 1, reason: "no id", raw: "{}" };
+    const l2 = { line: 4, reason: "not JSON", raw: "x" };
+    const many = vi.fn<typeof fetch>(
+      async () => new Response(`${JSON.stringify(l1)}\n${JSON.stringify(l2)}\n`),
+    );
+    const one = vi.fn<typeof fetch>(async () => new Response(`${JSON.stringify(l1)}\n`));
+    const a = await rpc("get_catalog_import", { id, rejects: true }, many);
+    const b = await rpc("get_catalog_import", { id, rejects: true }, one);
+    expect(a.result.isError).toBeFalsy();
+    expect(JSON.parse(a.result.content[0].text)).toEqual([l1, l2]);
+    expect(JSON.parse(b.result.content[0].text)).toEqual([l1]);
+  });
 });

@@ -28,6 +28,7 @@ const NAMES = [
   "get_labels",
   "get_preferences",
   "install_vocabulary",
+  "known_issues",
   "list_all",
   "list_aspects",
   "list_audience_drafts",

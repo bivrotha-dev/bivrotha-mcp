@@ -25,6 +25,7 @@ import { tool as get_group } from "./get_group.js";
 import { tool as get_labels } from "./get_labels.js";
 import { tool as get_preferences } from "./get_preferences.js";
 import { tool as install_vocabulary } from "./install_vocabulary.js";
+import { tool as known_issues } from "./known_issues.js";
 import { tool as list_all } from "./list_all.js";
 import { tool as list_aspects } from "./list_aspects.js";
 import { tool as list_audience_drafts } from "./list_audience_drafts.js";
@@ -97,6 +98,7 @@ export const TOOLS: Tool[] = [
   get_labels,
   get_preferences,
   install_vocabulary,
+  known_issues,
   list_all,
   list_aspects,
   list_audience_drafts,

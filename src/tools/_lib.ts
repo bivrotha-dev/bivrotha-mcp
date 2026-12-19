@@ -380,7 +380,7 @@ export async function doctor(a: Args, c: Config): Promise<unknown> {
   return summarize(checks);
 }
 
-/** Tool arguments -> the edge-shaped lookalike request (docs/design/lookalike.md section 5). */
+/** Tool arguments -> the edge-shaped lookalike request (docs/specs/design/lookalike.md section 5). */
 export function lookalikeQuery(a: Args): Record<string, unknown> {
   const anon = opt(a, "anonymousId");
   const acct = opt(a, "accountId");

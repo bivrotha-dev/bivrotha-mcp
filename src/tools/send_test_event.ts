@@ -14,6 +14,9 @@ export const tool: Tool = {
       props: { type: "object" },
       accountId: S.str,
       groupId: { type: "string", description: "The group (store, team, account) the event is about" },
+      country: S.str,
+      subdivision: S.str,
+      gpc: { type: "boolean" },
       test: testFlag,
     },
     ["event"],
@@ -24,6 +27,14 @@ export const tool: Tool = {
     if (a.accountId) (env.subject as Record<string, unknown>).accountId = a.accountId;
     if (a.groupId) (env as Record<string, unknown>).groupId = a.groupId;
     (env as Record<string, unknown>).actor = { kind: "agent", id: "mcp" };
+    // CS-3, CS-4: where the person is and their GPC signal, for the region's consent default
+    const country = str(a, "country");
+    const where = {
+      ...(country ? { country } : {}),
+      ...(country && str(a, "subdivision") ? { subdivision: str(a, "subdivision") } : {}),
+      ...(a.gpc === true ? { gpc: true } : {}),
+    };
+    if (Object.keys(where).length) (env as Record<string, unknown>).context = where;
     const r = await edge(c, "/v1/events", post(env), a.test === true);
     return { eventId: env.eventId, response: r };
   },

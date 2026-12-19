@@ -594,6 +594,18 @@ describe("calls", () => {
     expect(JSON.parse(r.result.content[0].text).eventId).toBe(b.eventId);
     expect(uuidv7(0).startsWith("00000000-0000-7")).toBe(true);
   });
+  it("send_test_event states the region and GPC on the event context (CS-3, CS-4)", async () => {
+    const f = vi.fn<typeof fetch>(async () => new Response('{"accepted":1}'));
+    const args = { event: "e", country: "US", subdivision: "CA", gpc: true };
+    await rpc("tools/call", { name: "send_test_event", arguments: args }, f);
+    const b = JSON.parse((f.mock.calls[0]?.[1] as RequestInit).body as string);
+    expect(b.context).toEqual({ country: "US", subdivision: "CA", gpc: true });
+    // a subdivision without a country is dropped, and no context is sent when nothing is set
+    const bare = { event: "e", subdivision: "CA" };
+    await rpc("tools/call", { name: "send_test_event", arguments: bare }, f);
+    const b2 = JSON.parse((f.mock.calls[1]?.[1] as RequestInit).body as string);
+    expect(b2.context).toBeUndefined();
+  });
   it("query_analytics passes the property filter for every kind and any kind of query", async () => {
     const f = ok();
     const P = "11111111-1111-4111-8111-111111111111";

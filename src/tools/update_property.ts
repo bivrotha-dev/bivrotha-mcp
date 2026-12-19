@@ -8,7 +8,9 @@ export const tool: Tool = {
   sensitiveWhen: (a) => a.sharingMode !== undefined,
   preview: (a) => `Change the property's sharing mode to "${String(a.sharingMode)}".`,
   description:
-    "Change a property's niche, environment or sharing mode. Changing sharing mode needs the user's confirmation (confirmationToken).",
+    "Change a property's niche, environment, sharing mode or test mode (testMode: every call to the property, " +
+    "its public key included, is a test call; events are kept out of profiles, destinations, billing and " +
+    "the network). Changing sharing mode needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -16,6 +18,7 @@ export const tool: Tool = {
       nicheNode: { type: ["string", "null"] },
       sharingMode: { enum: ["private", "network", "collab"] },
       environment: { enum: ["dev", "staging", "prod"] },
+      testMode: { type: "boolean", description: "true: every call to this property is a test call" },
       confirm: S.confirm,
     },
     ["propertyId"],

@@ -87,6 +87,7 @@ import { tool as set_labels } from "./set_labels.ts";
 import { tool as set_preferences } from "./set_preferences.ts";
 import { tool as update_audience } from "./update_audience.ts";
 import { tool as update_destination } from "./update_destination.ts";
+import { tool as update_key } from "./update_key.ts";
 import { tool as update_property } from "./update_property.ts";
 import { tool as update_source } from "./update_source.ts";
 import { tool as upsert_catalog_items } from "./upsert_catalog_items.ts";
@@ -179,6 +180,7 @@ export const TOOLS: Tool[] = [
   set_preferences,
   update_audience,
   update_destination,
+  update_key,
   update_property,
   update_source,
   upsert_catalog_items,

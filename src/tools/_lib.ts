@@ -147,7 +147,13 @@ export const mgmt = (
     },
   });
 };
-export const edge = (c: Config, path: string, init: RequestInit = {}) => {
+/** The test-mode switch of the edge tools: `test: true` in the arguments marks the call as a test call. */
+export const testFlag = {
+  type: "boolean",
+  description:
+    "Test mode: the edge keeps the call out of profiles, destinations and billing (X-Bivrotha-Test)",
+};
+export const edge = (c: Config, path: string, init: RequestInit = {}, test = false) => {
   if (!c.apiKey || !c.propertyId)
     throw new Error("BIVROTHA_API_KEY (bvk_ secret) and BIVROTHA_PROPERTY_ID must be set");
   return call(c, `${c.edgeUrl}${path}`, {
@@ -155,6 +161,7 @@ export const edge = (c: Config, path: string, init: RequestInit = {}) => {
     headers: {
       "x-bivrotha-property": c.propertyId,
       "x-bivrotha-secret": c.apiKey,
+      ...(test ? { "x-bivrotha-test": "1" } : {}),
       ...(init.body ? { "content-type": "application/json" } : {}),
     },
   });

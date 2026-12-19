@@ -7,7 +7,9 @@ export const tool: Tool = {
   access: "read",
   description:
     "Per event name: allowed schema changes (none, minor, major) and sensitive attributes " +
-    "with the purposes allowed to keep each.",
+    "with the purposes allowed to keep each. Rows with source vocabulary are the default " +
+    "restrictions of standard events (a seller's cost, fees and net); effective lists what is " +
+    "restricted now.",
   inputSchema: obj({ orgId: S.org, event: S.str }),
   run: (a, c) => mgmt(c, `/schemas/settings?${orgQuery(orgOf(a, c), { event: opt(a, "event") })}`),
 };

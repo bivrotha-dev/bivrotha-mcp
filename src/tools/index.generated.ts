@@ -65,6 +65,7 @@ import { tool as lookalike_query } from "./lookalike_query.ts";
 import { tool as lookalike_score } from "./lookalike_score.ts";
 import { tool as lookalike_seeds } from "./lookalike_seeds.ts";
 import { tool as lookup_profile } from "./lookup_profile.ts";
+import { tool as mrr_report } from "./mrr_report.ts";
 import { tool as override_aspect } from "./override_aspect.ts";
 import { tool as preview_audience } from "./preview_audience.ts";
 import { tool as profile_changes } from "./profile_changes.ts";
@@ -168,6 +169,7 @@ export const TOOLS: Tool[] = [
   lookalike_score,
   lookalike_seeds,
   lookup_profile,
+  mrr_report,
   override_aspect,
   preview_audience,
   profile_changes,

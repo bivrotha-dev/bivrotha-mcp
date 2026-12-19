@@ -1,4 +1,4 @@
-import { enc, json, mgmt, obj, orgOf, orgQuery, put, S, str } from "./_lib.ts";
+import { enc, json, mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: destinations (always sensitive: data leaves the platform). */
@@ -10,7 +10,10 @@ export const tool: Tool = {
       ? `${a.enabled ? "Enable" : "Disable"} destination ${String(a.id)}.`
       : `Change the configuration of destination ${String(a.id)}.`,
   description:
-    "Change a destination's name/config, or enable/disable it (pass only enabled). Needs the user's confirmation (confirmationToken).",
+    "Change part of a destination and keep the rest (PATCH): pass only what changes. `config` merges key by key, so to rotate one " +
+    "secret pass just that key; a value of null removes a key, and a key left out keeps its value (secrets are never shown, only " +
+    "{set, last4, setAt}). Also enable/disable, the consent fields (requirePurposes, regions), acceptTestEvents and delivery " +
+    "(maxBatch, maxPerSecond, ordering). Needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -21,7 +24,37 @@ export const tool: Tool = {
         description:
           "Catalog id (crm.<name>, ads.<name>, ...) or an alias such as the bare name; the answer carries the canonical id",
       },
-      config: { type: "object", additionalProperties: { type: "string" } },
+      config: {
+        type: "object",
+        description:
+          "Keys to set or remove: a string, a number (for an integer key such as pixel_id), a boolean, or null to remove the key. Keys left out are kept.",
+        additionalProperties: { type: ["string", "number", "boolean", "null"] },
+      },
+      acceptTestEvents: {
+        type: "boolean",
+        description:
+          "Also receive test events (X-Bivrotha-Test); an ads destination then needs the vendor's test code in config",
+      },
+      requirePurposes: {
+        type: "array",
+        items: { type: "string" },
+        description:
+          "Purposes the person must hold besides the destination's own (for example personalization); an empty list clears it",
+      },
+      regions: {
+        type: "array",
+        items: { type: "string" },
+        description:
+          "Only people in these regions (DE, US-CA, EU, EEA, UK); an empty list means everywhere",
+      },
+      delivery: {
+        type: "object",
+        properties: {
+          maxBatch: { type: "integer", minimum: 1, description: "Events per request, at most the catalog entry's limits.maxBatch" },
+          maxPerSecond: { type: "number", minimum: 0, description: "Requests per second at most; 0 = no limit" },
+          ordering: { type: "string", enum: ["none", "per_subject"] },
+        },
+      },
       eventMap: {
         type: "object",
         additionalProperties: { type: "string" },
@@ -50,14 +83,14 @@ export const tool: Tool = {
         minimum: 1,
         maximum: 64,
         description:
-          "Failed attempts before a delivery is dead-lettered (default 33); left out, it is reset to the default",
+          "Failed attempts before a delivery is dead-lettered (default 33); left out, it is kept",
       },
       maxAgeHours: {
         type: "integer",
         minimum: 1,
         maximum: 168,
         description:
-          "Hours a delivery is retried after it was queued (default 24); left out, it is reset to the default",
+          "Hours a delivery is retried after it was queued (default 24); left out, it is kept",
       },
       enabled: { type: "boolean" },
       confirm: S.confirm,
@@ -66,23 +99,23 @@ export const tool: Tool = {
   ),
   run: (a, c) => {
     const path = `/destinations/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c))}`;
-    if (typeof a.enabled === "boolean")
-      return mgmt(c, path, { method: "PATCH", ...json({ enabled: a.enabled }) });
-    if (!a.config) throw new Error("config is required (or pass enabled)");
-    return mgmt(
-      c,
-      path,
-      put({
-        config: a.config,
-        ...(a.name ? { name: a.name } : {}),
-        ...(a.catalogId ? { catalogId: a.catalogId } : {}),
-        ...(a.eventMap ? { eventMap: a.eventMap } : {}),
-        ...(a.propertyIds ? { propertyIds: a.propertyIds } : {}),
-        ...(a.environments ? { environments: a.environments } : {}),
-        ...(a.filter ? { filter: a.filter } : {}),
-        ...(a.maxAttempts !== undefined ? { maxAttempts: a.maxAttempts } : {}),
-        ...(a.maxAgeHours !== undefined ? { maxAgeHours: a.maxAgeHours } : {}),
-      }),
-    );
+    const keep = [
+      "name",
+      "enabled",
+      "config",
+      "eventMap",
+      "propertyIds",
+      "environments",
+      "filter",
+      "maxAttempts",
+      "maxAgeHours",
+      "acceptTestEvents",
+      "requirePurposes",
+      "regions",
+      "delivery",
+    ];
+    const body = Object.fromEntries(keep.filter((k) => a[k] !== undefined).map((k) => [k, a[k]]));
+    if (!Object.keys(body).length) throw new Error("pass at least one field to change");
+    return mgmt(c, path, { method: "PATCH", ...json(body) });
   },
 };

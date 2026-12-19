@@ -57,3 +57,39 @@ describe("destination retry limits (IN-1)", () => {
     expect(body).not.toHaveProperty("maxAgeHours");
   });
 });
+
+describe("update_destination is a partial update (IN-19, IN-20, IN-22, IN-26)", () => {
+  it("PATCHes only what is passed: one secret, null to remove a key, the consent and delivery fields", async () => {
+    const f = vi.fn<typeof fetch>(async () => Response.json({ id: "d" }));
+    await confirmed(
+      "update_destination",
+      {
+        orgId: "o",
+        id: "d",
+        config: { access_token: "new", pixel_id: 123456, test_event_code: null },
+        acceptTestEvents: true,
+        requirePurposes: ["personalization"],
+        regions: ["EU"],
+        delivery: { maxBatch: 50, ordering: "per_subject" },
+      },
+      f,
+    );
+    const init = f.mock.calls[0]?.[1] as RequestInit;
+    expect(init.method).toBe("PATCH");
+    expect(JSON.parse(String(init.body))).toEqual({
+      config: { access_token: "new", pixel_id: 123456, test_event_code: null },
+      acceptTestEvents: true,
+      requirePurposes: ["personalization"],
+      regions: ["EU"],
+      delivery: { maxBatch: 50, ordering: "per_subject" },
+    });
+  });
+  it("enable and disable still go as a one-field patch, and an empty call is refused", async () => {
+    const f = vi.fn<typeof fetch>(async () => Response.json({ id: "d" }));
+    await confirmed("update_destination", { orgId: "o", id: "d", enabled: false }, f);
+    expect(JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit).body))).toEqual({ enabled: false });
+    const g = vi.fn<typeof fetch>(async () => Response.json({}));
+    const r = await confirmed("update_destination", { orgId: "o", id: "d" }, g);
+    expect(JSON.stringify(r)).toContain("at least one field");
+  });
+});

@@ -12,9 +12,19 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       orgId: S.org,
-      catalogId: S.str,
+      catalogId: {
+        type: "string",
+        description:
+          "Catalog id (crm.<name>, ads.<name>, ...) or an alias such as the bare name; the answer carries the canonical id",
+      },
       name: S.str,
       config: { type: "object", additionalProperties: { type: "string" } },
+      eventMap: {
+        type: "object",
+        additionalProperties: { type: "string" },
+        description:
+          "Event name -> the name the destination receives, sent as it is (for example offer_made -> Lead)",
+      },
       confirm: S.confirm,
     },
     ["catalogId", "name", "config"],
@@ -23,6 +33,11 @@ export const tool: Tool = {
     mgmt(
       c,
       `/destinations?${orgQuery(orgOf(a, c))}`,
-      post({ catalogId: a.catalogId, name: a.name, config: a.config }),
+      post({
+        catalogId: a.catalogId,
+        name: a.name,
+        config: a.config,
+        ...(a.eventMap ? { eventMap: a.eventMap } : {}),
+      }),
     ),
 };

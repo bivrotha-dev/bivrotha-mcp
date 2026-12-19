@@ -16,8 +16,18 @@ export const tool: Tool = {
       orgId: S.org,
       id: S.str,
       name: S.str,
-      catalogId: S.str,
+      catalogId: {
+        type: "string",
+        description:
+          "Catalog id (crm.<name>, ads.<name>, ...) or an alias such as the bare name; the answer carries the canonical id",
+      },
       config: { type: "object", additionalProperties: { type: "string" } },
+      eventMap: {
+        type: "object",
+        additionalProperties: { type: "string" },
+        description:
+          "Event name -> the name the destination receives, sent as it is (for example offer_made -> Lead)",
+      },
       enabled: { type: "boolean" },
       confirm: S.confirm,
     },
@@ -35,6 +45,7 @@ export const tool: Tool = {
         config: a.config,
         ...(a.name ? { name: a.name } : {}),
         ...(a.catalogId ? { catalogId: a.catalogId } : {}),
+        ...(a.eventMap ? { eventMap: a.eventMap } : {}),
       }),
     );
   },

@@ -25,6 +25,12 @@ export const tool: Tool = {
         description:
           "Event name -> the name the destination receives, sent as it is (for example offer_made -> Lead)",
       },
+      captureBodies: {
+        type: "string",
+        enum: ["off", "failed", "all"],
+        description:
+          "Keep the redacted request and reply of deliveries for 7 days: off, failed (default) or all",
+      },
       confirm: S.confirm,
     },
     ["catalogId", "name", "config"],
@@ -38,6 +44,7 @@ export const tool: Tool = {
         name: a.name,
         config: a.config,
         ...(a.eventMap ? { eventMap: a.eventMap } : {}),
+        ...(a.captureBodies ? { captureBodies: a.captureBodies } : {}),
       }),
     ),
 };

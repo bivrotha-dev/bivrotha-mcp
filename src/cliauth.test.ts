@@ -32,4 +32,11 @@ describe("cli credentials", () => {
     expect(cliConfigDir({ XDG_CONFIG_HOME: "/x" })).toBe("/x/bivrotha");
     expect(cliConfigDir({ HOME: "/h" })).toBe("/h/.config/bivrotha");
   });
+  it("uses %APPDATA% on Windows unless XDG_CONFIG_HOME or BIVROTHA_CONFIG_DIR say otherwise", () => {
+    const env = { APPDATA: "/nonexistent/AppData/Roaming", USERPROFILE: "/nonexistent/u" };
+    expect(cliConfigDir(env, "win32")).toBe("/nonexistent/AppData/Roaming/bivrotha");
+    expect(cliConfigDir({ ...env, XDG_CONFIG_HOME: "/x" }, "win32")).toBe("/x/bivrotha");
+    expect(cliConfigDir({ ...env, BIVROTHA_CONFIG_DIR: "/c" }, "win32")).toBe("/c");
+    expect(cliConfigDir(env, "linux")).toBe("/.config/bivrotha");
+  });
 });

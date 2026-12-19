@@ -17,12 +17,17 @@ if (flag === "--postman") {
 } else {
   // Env first (NET_* are the deprecated pre-rename names), then the `bivrotha login` profile.
   const v = (k: string) => env[`BIVROTHA_${k}`] ?? env[`NET_${k}`];
+  // BIVROTHA_TOKEN, then the deprecated BIVROTHA_API_TOKEN and NET_API_TOKEN (same order as the CLI)
+  const old = ["BIVROTHA_API_TOKEN", "NET_API_TOKEN"].find((n) => env[n]);
+  const token = env.BIVROTHA_TOKEN || env.BIVROTHA_API_TOKEN || env.NET_API_TOKEN || v("TOKEN");
+  if (!env.BIVROTHA_TOKEN && old)
+    process.stderr.write(`warning: ${old} is deprecated; use BIVROTHA_TOKEN\n`);
   const cli = loadCliCreds(
     {
       ...env,
       BIVROTHA_API_URL: v("API_URL"),
       BIVROTHA_EDGE_URL: v("EDGE_URL"),
-      BIVROTHA_TOKEN: v("TOKEN") ?? env.NET_API_TOKEN,
+      BIVROTHA_TOKEN: token,
       BIVROTHA_API_KEY: v("API_KEY"),
       BIVROTHA_PROPERTY_ID: v("PROPERTY_ID"),
       BIVROTHA_ORG: v("ORG"),

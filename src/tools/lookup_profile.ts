@@ -31,6 +31,7 @@ export const tool: Tool = {
             "identities",
             "computed",
             "groups",
+            "behavior",
           ],
         },
         description:
@@ -40,6 +41,17 @@ export const tool: Tool = {
         ...strs,
         description:
           "<section>[.<pattern>] globs split at the first dot, * matches any run; e.g. interest.private/brand/*, trait.apparel.*",
+      },
+      scope: {
+        type: "string",
+        enum: ["merged", "property"],
+        description:
+          "merged (default) reads the person as one profile; property reads only what one property's events built (needs property). Audiences, consent and flags do not change.",
+      },
+      property: {
+        ...S.str,
+        description:
+          "Property id. Resolves anonymous ids as that property's, applies its network allow/block lists and evaluates its flags; it does not filter (use scope=property for that).",
       },
       explain: { type: "boolean", description: "Add why each value is there (PRO-4)" },
       interestsLimit: {
@@ -77,6 +89,8 @@ export const tool: Tool = {
         include: list(a, "include"),
         keys: list(a, "keys"),
         explain: a.explain === true ? "1" : undefined,
+        scope: opt(a, "scope"),
+        property: opt(a, "property"),
         "interests.limit": num(a, "interestsLimit"),
         "interests.minScore": num(a, "interestsMinScore"),
         "interests.prefix": list(a, "interestsPrefix"),

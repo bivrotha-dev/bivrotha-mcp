@@ -665,6 +665,33 @@ describe("calls", () => {
     const b2 = JSON.parse((f.mock.calls[1]?.[1] as RequestInit).body as string);
     expect(b2.context).toBeUndefined();
   });
+  it("send_test_event carries the sender's seq and refuses a negative one (EV-26)", async () => {
+    const f = vi.fn<typeof fetch>(async () => new Response('{"accepted":1}'));
+    await rpc("tools/call", { name: "send_test_event", arguments: { event: "e", seq: 5 } }, f);
+    expect(JSON.parse((f.mock.calls[0]?.[1] as RequestInit).body as string).seq).toBe(5);
+    await rpc("tools/call", { name: "send_test_event", arguments: { event: "e" } }, f);
+    expect(JSON.parse((f.mock.calls[1]?.[1] as RequestInit).body as string)).not.toHaveProperty(
+      "seq",
+    );
+    const bad = await rpc(
+      "tools/call",
+      { name: "send_test_event", arguments: { event: "e", seq: -1 } },
+      f,
+    );
+    expect(f).toHaveBeenCalledTimes(2);
+    expect(JSON.stringify(bad)).toContain("seq must be a non-negative whole number");
+  });
+  it("register_property and update_property send the time zone (EV-30)", async () => {
+    const f = ok();
+    await call("register_property", { orgId: "o", timezone: "Europe/Oslo" }, f);
+    expect(JSON.parse((f.mock.calls[0]?.[1] as RequestInit).body as string).timezone).toBe(
+      "Europe/Oslo",
+    );
+    await call("update_property", { orgId: "o", propertyId: "p", timezone: "UTC" }, f);
+    expect(JSON.parse((f.mock.calls[1]?.[1] as RequestInit).body as string)).toEqual({
+      timezone: "UTC",
+    });
+  });
   it("query_analytics passes the property filter for every kind and any kind of query", async () => {
     const f = ok();
     const P = "11111111-1111-4111-8111-111111111111";

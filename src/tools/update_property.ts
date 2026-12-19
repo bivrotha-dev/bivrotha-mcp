@@ -8,7 +8,7 @@ export const tool: Tool = {
   sensitiveWhen: (a) => a.sharingMode !== undefined,
   preview: (a) => `Change the property's sharing mode to "${String(a.sharingMode)}".`,
   description:
-    "Change a property's niche, environment, sharing mode or test mode (testMode: every call to the property, " +
+    "Change a property's niche, environment, time zone, sharing mode or test mode (testMode: every call to the property, " +
     "its public key included, is a test call; events are kept out of profiles, destinations, billing and " +
     "the network), and declare the origins that are not websites (origins.add / origins.remove: browser extensions " +
     "like chrome-extension://<id>, desktop webviews like tauri://localhost, `native` for apps that send no Origin, " +
@@ -21,6 +21,11 @@ export const tool: Tool = {
       nicheNode: { type: ["string", "null"] },
       sharingMode: { enum: ["private", "network", "collab"] },
       environment: { enum: ["dev", "staging", "prod"] },
+      timezone: {
+        type: "string",
+        description:
+          "IANA time zone (for example America/Los_Angeles) that defines the property's day: daily event budgets reset at its local midnight and analytics days start there. Default UTC.",
+      },
       testMode: { type: "boolean", description: "true: every call to this property is a test call" },
       origins: obj({
         add: { type: "array", items: S.str, maxItems: 50 },

@@ -94,6 +94,7 @@ const NAMES = [
   "rotate_source",
   "save_flag",
   "sdk_status",
+  "schema_violations",
   "send_test_event",
   "set_consent_category_map",
   "set_consent_settings",

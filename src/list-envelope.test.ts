@@ -7,12 +7,14 @@ const accept = (f: ReturnType<typeof vi.fn>, i: number) =>
   ((f.mock.calls[i] as [string, RequestInit])[1].headers as Record<string, string>).accept;
 
 describe("list envelope (DX-87)", () => {
-  it("a management GET asks for the envelope, a write does not", async () => {
+  it("only the list paths ask for the envelope; a plain read and a write do not", async () => {
     const f = vi.fn<typeof fetch>(async () => Response.json({}));
-    await mgmt(cfg(f), "/flags");
+    await mgmt(cfg(f), "/taxonomy");
     await mgmt(cfg(f), "/flags", { method: "POST", body: "{}" });
-    expect(accept(f, 0)).toBe(LIST_ACCEPT);
+    await listPages(cfg(f), "/flags", new URLSearchParams(), false);
+    expect(accept(f, 0)).toBeUndefined();
     expect(accept(f, 1)).toBeUndefined();
+    expect(accept(f, 2)).toBe(LIST_ACCEPT);
   });
 
   it("listPages reads every page of an envelope", async () => {

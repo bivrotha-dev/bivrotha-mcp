@@ -84,6 +84,7 @@ import { tool as revoke_key } from "./revoke_key.ts";
 import { tool as rotate_key } from "./rotate_key.ts";
 import { tool as rotate_source } from "./rotate_source.ts";
 import { tool as save_flag } from "./save_flag.ts";
+import { tool as sdk_status } from "./sdk_status.ts";
 import { tool as send_test_event } from "./send_test_event.ts";
 import { tool as set_consent_settings } from "./set_consent_settings.ts";
 import { tool as set_event_policy } from "./set_event_policy.ts";
@@ -182,6 +183,7 @@ export const TOOLS: Tool[] = [
   rotate_key,
   rotate_source,
   save_flag,
+  sdk_status,
   send_test_event,
   set_consent_settings,
   set_event_policy,

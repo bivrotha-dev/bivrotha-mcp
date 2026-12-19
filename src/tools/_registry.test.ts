@@ -91,6 +91,7 @@ const NAMES = [
   "rotate_key",
   "rotate_source",
   "save_flag",
+  "sdk_status",
   "send_test_event",
   "set_consent_settings",
   "set_event_policy",

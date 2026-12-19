@@ -40,6 +40,7 @@ import { tool as list_aspects } from "./list_aspects.ts";
 import { tool as list_audience_drafts } from "./list_audience_drafts.ts";
 import { tool as list_audiences } from "./list_audiences.ts";
 import { tool as list_catalog_items } from "./list_catalog_items.ts";
+import { tool as list_deprecations } from "./list_deprecations.ts";
 import { tool as list_destinations } from "./list_destinations.ts";
 import { tool as list_events } from "./list_events.ts";
 import { tool as list_flags } from "./list_flags.ts";
@@ -133,6 +134,7 @@ export const TOOLS: Tool[] = [
   list_audience_drafts,
   list_audiences,
   list_catalog_items,
+  list_deprecations,
   list_destinations,
   list_events,
   list_flags,

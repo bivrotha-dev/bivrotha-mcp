@@ -689,7 +689,9 @@ describe("explain and doctor", () => {
       "edge.send",
       "edge.stored",
       "edge.profile",
+      "deprecations",
     ]);
+    expect(out.checks.at(-1)).toMatchObject({ name: "deprecations", status: "skip" });
     expect(out.ok).toBe(true);
   });
   it("doctor reports a bad token and skips the rest", async () => {

@@ -25,6 +25,7 @@ import { tool as delete_events } from "./delete_events.ts";
 import { tool as delete_group } from "./delete_group.ts";
 import { tool as delete_source } from "./delete_source.ts";
 import { tool as destination_stats } from "./destination_stats.ts";
+import { tool as discard_events } from "./discard_events.ts";
 import { tool as doctor } from "./doctor.ts";
 import { tool as draft_audience } from "./draft_audience.ts";
 import { tool as dry_run_event } from "./dry_run_event.ts";
@@ -77,6 +78,7 @@ import { tool as list_events } from "./list_events.ts";
 import { tool as list_export_schemas } from "./list_export_schemas.ts";
 import { tool as list_flags } from "./list_flags.ts";
 import { tool as list_groups } from "./list_groups.ts";
+import { tool as list_held_events } from "./list_held_events.ts";
 import { tool as list_identity_contacts } from "./list_identity_contacts.ts";
 import { tool as list_identity_kinds } from "./list_identity_kinds.ts";
 import { tool as list_interest_aliases } from "./list_interest_aliases.ts";
@@ -126,6 +128,7 @@ import { tool as register_property } from "./register_property.ts";
 import { tool as remove_identity_contact } from "./remove_identity_contact.ts";
 import { tool as remove_trait } from "./remove_trait.ts";
 import { tool as replace_catalog_items } from "./replace_catalog_items.ts";
+import { tool as replay_events } from "./replay_events.ts";
 import { tool as replay_webhooks } from "./replay_webhooks.ts";
 import { tool as retention_preview } from "./retention_preview.ts";
 import { tool as retention_stores_get } from "./retention_stores_get.ts";
@@ -192,6 +195,7 @@ export const TOOLS: Tool[] = [
   delete_group,
   delete_source,
   destination_stats,
+  discard_events,
   doctor,
   draft_audience,
   dry_run_event,
@@ -244,6 +248,7 @@ export const TOOLS: Tool[] = [
   list_export_schemas,
   list_flags,
   list_groups,
+  list_held_events,
   list_identity_contacts,
   list_identity_kinds,
   list_interest_aliases,
@@ -293,6 +298,7 @@ export const TOOLS: Tool[] = [
   remove_identity_contact,
   remove_trait,
   replace_catalog_items,
+  replay_events,
   replay_webhooks,
   retention_preview,
   retention_stores_get,

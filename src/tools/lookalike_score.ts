@@ -1,0 +1,28 @@
+import { edge, lookalikeQuery, obj, post, S, str } from "./_lib.js";
+import type { Tool } from "./_types.js";
+
+/** Group: lookalikes (docs/lookalikes.md): aggregates over >= 50 similar past visitors, never ids. */
+export const tool: Tool = {
+  name: "lookalike_score",
+  access: "read",
+  edge: true,
+  description:
+    "How similar one visitor is to a seed (e.g. best_customers): {score, percentile} from the edge " +
+    "(POST /v1/lookalike/score). Give anonymousId or accountId, or context for a first-time visitor.",
+  inputSchema: obj(
+    {
+      seed: S.str,
+      anonymousId: S.str,
+      accountId: S.str,
+      context: {
+        type: "object",
+        description: "First request and session, as for lookalike_query",
+      },
+    },
+    ["seed"],
+  ),
+  run: (a, c) => {
+    const { subject, context } = lookalikeQuery(a);
+    return edge(c, "/v1/lookalike/score", post({ seed: str(a, "seed"), subject, context }));
+  },
+};

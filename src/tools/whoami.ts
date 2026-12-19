@@ -1,0 +1,12 @@
+import { mgmt, obj } from "./_lib.js";
+import type { Tool } from "./_types.js";
+
+/** Group: orientation. */
+export const tool: Tool = {
+  name: "whoami",
+  access: "read",
+  description:
+    "Who this token is: user, agent label, read-only and sandbox flags, and the orgs and roles it can use. Call this first.",
+  inputSchema: obj({}),
+  run: (_a, c) => mgmt(c, "/agents/me"),
+};

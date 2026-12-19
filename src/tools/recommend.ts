@@ -1,0 +1,33 @@
+import { mgmt, obj, orgOf, orgQuery, post, S, str } from "./_lib.js";
+import type { Tool } from "./_types.js";
+
+/** Group: profiles and recommendations. */
+export const tool: Tool = {
+  name: "recommend",
+  access: "read",
+  description:
+    "Rank candidate items for a subject (co-visitation and interests), excluding seen items. Returns item ids with scores.",
+  inputSchema: obj(
+    {
+      orgId: S.org,
+      subject: S.str,
+      purpose: { type: "string", description: "e.g. recommendations or personalization" },
+      candidateIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
+      seenIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
+      limit: { type: "integer", minimum: 1, maximum: 100 },
+    },
+    ["subject", "purpose", "candidateIds"],
+  ),
+  run: (a, c) =>
+    mgmt(
+      c,
+      `/audiences/recommend?${orgQuery(orgOf(a, c))}`,
+      post({
+        subjectId: str(a, "subject"),
+        purpose: str(a, "purpose"),
+        candidateIds: a.candidateIds,
+        ...(a.seenIds ? { seenIds: a.seenIds } : {}),
+        ...(a.limit ? { limit: a.limit } : {}),
+      }),
+    ),
+};

@@ -1,0 +1,13 @@
+import { mgmt, obj, orgOf, post, S, str } from "./_lib.js";
+import type { Tool } from "./_types.js";
+
+/** Group: audiences. */
+export const tool: Tool = {
+  name: "draft_audience",
+  access: "write",
+  description:
+    "Draft an audience from a natural-language description. Creates a DRAFT only (audited as actor=agent); a human, or a different token whose user holds the approver role, must approve it.",
+  inputSchema: obj({ orgId: S.org, description: S.str }, ["description"]),
+  run: (a, c) =>
+    mgmt(c, "/assistant/drafts", post({ orgId: orgOf(a, c), description: str(a, "description") })),
+};

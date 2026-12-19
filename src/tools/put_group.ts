@@ -1,0 +1,50 @@
+import { mgmt, obj, orgOf, orgQuery, put, S, str } from "./_lib.js";
+import type { Tool } from "./_types.js";
+
+/** Group: profiles and recommendations. */
+export const tool: Tool = {
+  name: "put_group",
+  access: "write",
+  sensitiveWhen: (a) => ["members", "addMembers", "removeMembers"].some((k) => Array.isArray(a[k])),
+  preview: (a) => {
+    const n = (k: string) => (Array.isArray(a[k]) ? (a[k] as unknown[]).length : 0);
+    return Array.isArray(a.members)
+      ? `Replace the members of group "${String(a.group)}" with ${n("members")} subject(s).`
+      : `Add ${n("addMembers")} and remove ${n("removeMembers")} member(s) of group "${String(a.group)}".`;
+  },
+  description:
+    "Create or update a group profile: traits merge into the stored ones; members replaces the member list, addMembers/removeMembers change it (up to 5000 each). Member changes need confirm: true.",
+  inputSchema: obj(
+    {
+      orgId: S.org,
+      group: S.str,
+      kind: { type: "string", description: "e.g. account, team, household" },
+      traits: { type: "object" },
+      members: {
+        type: "array",
+        items: obj({ subject: S.str, role: S.str }, ["subject"]),
+        maxItems: 10000,
+      },
+      addMembers: {
+        type: "array",
+        items: obj({ subject: S.str, role: S.str }, ["subject"]),
+        maxItems: 5000,
+      },
+      removeMembers: {
+        type: "array",
+        items: obj({ subject: S.str, role: S.str }, ["subject"]),
+        maxItems: 5000,
+      },
+      confirm: S.confirm,
+    },
+    ["group"],
+  ),
+  run: (a, c) => {
+    const { orgId: _o, group: _g, confirm: _c, ...body } = a;
+    return mgmt(
+      c,
+      `/profiles/groups?${orgQuery(orgOf(a, c), { group: str(a, "group") })}`,
+      put(body),
+    );
+  },
+};

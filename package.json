@@ -11,7 +11,10 @@
   "scripts": {
     "typecheck": "tsc --noEmit -p .",
     "lint": "biome ci .",
+    "gen": "node scripts/gen-tools.mjs",
+    "pretest": "node scripts/gen-tools.mjs",
     "test": "vitest run",
+    "prebuild": "node scripts/gen-tools.mjs",
     "build": "tsc -p tsconfig.build.json"
   },
   "devDependencies": {

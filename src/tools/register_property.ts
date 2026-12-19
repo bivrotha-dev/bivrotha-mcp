@@ -1,0 +1,38 @@
+import { mgmt, obj, orgOf, post, S } from "./_lib.js";
+import type { Tool } from "./_types.js";
+
+/** Group: orientation. */
+export const tool: Tool = {
+  name: "register_property",
+  access: "write",
+  sensitiveWhen: (a) => a.sharingMode !== undefined && a.sharingMode !== "private",
+  preview: (a) =>
+    `Create a property with sharing mode "${String(a.sharingMode)}": its data becomes available beyond this org.`,
+  description:
+    "Register a new property (site/app) in an org. Sharing modes other than private need confirm: true.",
+  inputSchema: obj({
+    orgId: S.org,
+    nicheNode: {
+      type: "string",
+      description: "Taxonomy node id from GET /api/v1/network/taxonomy, e.g. commerce.fashion",
+    },
+    sharingMode: {
+      enum: ["private", "network", "collab"],
+      description:
+        "private: nothing leaves the org. network: consenting visitors' scored interests cross; get cold-start interests, lookalikes, benchmarks. collab: network plus clean rooms you approve. See /docs/network",
+    },
+    environment: { enum: ["dev", "staging", "prod"] },
+    confirm: S.confirm,
+  }),
+  run: (a, c) =>
+    mgmt(
+      c,
+      "/properties",
+      post({
+        orgId: orgOf(a, c),
+        ...(a.nicheNode ? { nicheNode: a.nicheNode } : {}),
+        ...(a.sharingMode ? { sharingMode: a.sharingMode } : {}),
+        ...(a.environment ? { environment: a.environment } : {}),
+      }),
+    ),
+};

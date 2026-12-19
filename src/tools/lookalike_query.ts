@@ -1,0 +1,29 @@
+import { lookalikeQuery, mgmt, obj, orgOf, orgQuery, post, S, strs } from "./_lib.js";
+import type { Tool } from "./_types.js";
+
+/** Group: lookalikes (docs/lookalikes.md): aggregates over >= 50 similar past visitors, never ids. */
+export const tool: Tool = {
+  name: "lookalike_query",
+  access: "read",
+  description:
+    "What visitors like this one went on to do: conversion (with lift over the base rate), AOV, LTV band, top categories/brands/sizes, next items, discount responsiveness, return and churn risk, channel and best send hour. Works for a first-time visitor from context alone (referrer, utm, userAgent, landingUrl, localHour, in-session events). Returns status insufficient_support, no_consent or index_building with no numbers when it cannot answer.",
+  inputSchema: obj({
+    orgId: S.org,
+    context: {
+      type: "object",
+      description:
+        'First request and session, e.g. {"utm":{"source":"tiktok","medium":"paid"},"landingUrl":"https://shop/dresses","localHour":21,"events":[{"type":"viewed","itemId":"sku1"}]}',
+    },
+    anonymousId: S.str,
+    accountId: S.str,
+    consentPurposes: {
+      ...strs,
+      description:
+        'The site\'s consent state, e.g. ["personalization_site"]; without it only non-personal context is used',
+    },
+    scope: { type: "string", enum: ["site", "network", "auto"] },
+    outcomes: { ...strs, description: 'Limit the answer, e.g. ["conversion","categories"]' },
+    explain: { type: "boolean", description: "Top contributing dimensions" },
+  }),
+  run: (a, c) => mgmt(c, `/lookalike/query?${orgQuery(orgOf(a, c))}`, post(lookalikeQuery(a))),
+};

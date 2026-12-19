@@ -1,0 +1,11 @@
+import { mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.js";
+import type { Tool } from "./_types.js";
+
+/** Group: flags. */
+export const tool: Tool = {
+  name: "list_flags",
+  access: "read",
+  description: "List feature flags and experiments of a property.",
+  inputSchema: obj({ orgId: S.org, propertyId: S.property }, ["propertyId"]),
+  run: (a, c) => mgmt(c, `/flags?${orgQuery(orgOf(a, c), { propertyId: str(a, "propertyId") })}`),
+};

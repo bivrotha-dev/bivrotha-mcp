@@ -1,0 +1,30 @@
+import { enc, json, mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.js";
+import type { Tool } from "./_types.js";
+
+/** Group: orientation. */
+export const tool: Tool = {
+  name: "update_property",
+  access: "write",
+  sensitiveWhen: (a) => a.sharingMode !== undefined,
+  preview: (a) => `Change the property's sharing mode to "${String(a.sharingMode)}".`,
+  description:
+    "Change a property's niche, environment or sharing mode. Changing sharing mode needs confirm: true.",
+  inputSchema: obj(
+    {
+      orgId: S.org,
+      propertyId: S.property,
+      nicheNode: { type: ["string", "null"] },
+      sharingMode: { enum: ["private", "network", "collab"] },
+      environment: { enum: ["dev", "staging", "prod"] },
+      confirm: S.confirm,
+    },
+    ["propertyId"],
+  ),
+  run: (a, c) => {
+    const { orgId: _o, propertyId: _p, confirm: _c, ...body } = a;
+    return mgmt(c, `/properties/${enc(str(a, "propertyId"))}?${orgQuery(orgOf(a, c))}`, {
+      method: "PUT",
+      ...json(body),
+    });
+  },
+};

@@ -1,0 +1,33 @@
+import { mgmt, obj, orgOf, orgQuery, put, S, str } from "./_lib.js";
+import type { Tool } from "./_types.js";
+
+/** Group: schemas. */
+export const tool: Tool = {
+  name: "put_schema",
+  access: "write",
+  sensitiveWhen: (a) => a.defaultSharing === "network",
+  preview: () =>
+    "Register the schema with default sharing network: matching events are shared on the network.",
+  description:
+    "Create or replace the JSON Schema for an event name. defaultSharing network needs confirm: true.",
+  inputSchema: obj(
+    {
+      orgId: S.org,
+      eventName: S.str,
+      jsonSchema: { type: "object" },
+      defaultSharing: { enum: ["private", "network"] },
+      confirm: S.confirm,
+    },
+    ["eventName", "jsonSchema"],
+  ),
+  run: (a, c) =>
+    mgmt(
+      c,
+      `/schemas?${orgQuery(orgOf(a, c))}`,
+      put({
+        eventName: str(a, "eventName"),
+        jsonSchema: a.jsonSchema,
+        ...(a.defaultSharing ? { defaultSharing: a.defaultSharing } : {}),
+      }),
+    ),
+};

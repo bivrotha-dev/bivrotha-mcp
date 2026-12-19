@@ -1,0 +1,109 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { isTool, render, toolFiles } from "../../scripts/gen-tools.mjs";
+import { handleLine, TOOLS } from "../server.ts";
+
+/** The tool names before the one-file-per-tool split; a tool added later is appended here. */
+const NAMES = [
+  "alias_identity",
+  "billing_summary",
+  "clear_aspect_override",
+  "consent_status",
+  "create_audience",
+  "create_destination",
+  "create_key",
+  "delete_events",
+  "delete_group",
+  "doctor",
+  "draft_audience",
+  "event_fate",
+  "explain_event",
+  "find_by_labels",
+  "get_aspect",
+  "get_billing_identity",
+  "get_consent_settings",
+  "get_event_policy",
+  "get_features",
+  "get_group",
+  "get_labels",
+  "get_preferences",
+  "install_vocabulary",
+  "list_all",
+  "list_aspects",
+  "list_audience_drafts",
+  "list_audiences",
+  "list_catalog_items",
+  "list_destinations",
+  "list_flags",
+  "list_groups",
+  "list_invoices",
+  "list_keys",
+  "list_orgs",
+  "list_properties",
+  "list_refunds",
+  "list_schema_settings",
+  "list_schemas",
+  "lookalike_backtest",
+  "lookalike_query",
+  "lookalike_score",
+  "lookalike_seeds",
+  "lookup_profile",
+  "override_aspect",
+  "preview_audience",
+  "profile_changes",
+  "put_group",
+  "put_schema",
+  "put_schema_settings",
+  "query_analytics",
+  "recent_events",
+  "recommend",
+  "refund_event",
+  "register_property",
+  "replace_catalog_items",
+  "revenue_report",
+  "revoke_key",
+  "rotate_key",
+  "save_flag",
+  "send_test_event",
+  "set_consent_settings",
+  "set_event_policy",
+  "set_labels",
+  "set_preferences",
+  "update_audience",
+  "update_destination",
+  "update_property",
+  "upsert_catalog_items",
+  "whoami",
+];
+
+describe("tool registry (one file per tool)", () => {
+  it("lists the same tool names as before the split", async () => {
+    expect(TOOLS.map((t) => t.name).sort()).toEqual(NAMES);
+    const out = await handleLine(
+      JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
+      { apiUrl: "http://a", edgeUrl: "http://e", token: "t", apiKey: "bvk_x", propertyId: "p" },
+    );
+    const listed = (JSON.parse(out ?? "{}") as { result: { tools: { name: string }[] } }).result
+      .tools;
+    expect(listed.map((t) => t.name).sort()).toEqual(NAMES);
+  });
+
+  it("every tool file is named after its tool and the index is up to date", () => {
+    const files = toolFiles("src/tools");
+    expect(files).toEqual(TOOLS.map((t) => t.name));
+    expect(readFileSync("src/tools/index.generated.ts", "utf8")).toBe(render(files));
+  });
+
+  it("a new file exporting `tool` is listed by the generator with no edit to server.ts", () => {
+    const src =
+      'import type { Tool } from "../server.ts";\nexport const tool: Tool = {} as Tool;\n';
+    expect(isTool("x-y.ts", src)).toBe(true);
+    // helpers, tests, the index itself and files without the export are not tools
+    for (const f of ["_lib.ts", "x.test.ts", "index.generated.ts", "x.json"])
+      expect(isTool(f, src), f).toBe(false);
+    expect(isTool("helper.ts", "export const other = 1;\n")).toBe(false);
+    const text = render(["b", "x-y"]);
+    expect(text).toContain('import { tool as x_y } from "./x-y.js";');
+    expect(text).toContain("export const TOOLS: Tool[] = [\n  b,\n  x_y,\n];");
+  });
+});

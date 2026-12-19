@@ -6,7 +6,8 @@ interface EventType {
   family: string;
   summary: string;
   since: string;
-  deprecated: { successor: string } | null;
+  deprecated: boolean;
+  successor?: string;
 }
 
 /** Group: webhooks. */
@@ -41,7 +42,7 @@ export const tool: Tool = {
           family: t.family,
           summary: t.summary,
           since: t.since,
-          ...(t.deprecated && { deprecated: t.deprecated }),
+          ...(t.deprecated && { deprecated: true, successor: t.successor }),
         })),
     };
   },

@@ -21,7 +21,7 @@ const items = [
     family: "management",
     summary: "An API key was rotated.",
     since: "2026-12-17",
-    deprecated: null,
+    deprecated: false,
     example: { type: "key.rotate" },
     schema: { type: "object" },
   },
@@ -30,7 +30,8 @@ const items = [
     family: "data",
     summary: "Old name.",
     since: "2026-12-17",
-    deprecated: { successor: "audience_entered" },
+    deprecated: true,
+    successor: "audience_entered",
     example: {},
     schema: {},
   },
@@ -53,7 +54,8 @@ describe("webhook tools", () => {
         family: "data",
         summary: "Old name.",
         since: "2026-12-17",
-        deprecated: { successor: "audience_entered" },
+        deprecated: true,
+        successor: "audience_entered",
       },
     ]);
     const data = JSON.parse((await call("list_webhook_event_types", { family: "data" }, f)).text);

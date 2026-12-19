@@ -9,8 +9,10 @@ import { tool as consent_status } from "./consent_status.js";
 import { tool as create_audience } from "./create_audience.js";
 import { tool as create_destination } from "./create_destination.js";
 import { tool as create_key } from "./create_key.js";
+import { tool as create_source } from "./create_source.js";
 import { tool as delete_events } from "./delete_events.js";
 import { tool as delete_group } from "./delete_group.js";
+import { tool as delete_source } from "./delete_source.js";
 import { tool as doctor } from "./doctor.js";
 import { tool as draft_audience } from "./draft_audience.js";
 import { tool as event_fate } from "./event_fate.js";
@@ -40,6 +42,7 @@ import { tool as list_properties } from "./list_properties.js";
 import { tool as list_refunds } from "./list_refunds.js";
 import { tool as list_schema_settings } from "./list_schema_settings.js";
 import { tool as list_schemas } from "./list_schemas.js";
+import { tool as list_sources } from "./list_sources.js";
 import { tool as lookalike_backtest } from "./lookalike_backtest.js";
 import { tool as lookalike_query } from "./lookalike_query.js";
 import { tool as lookalike_score } from "./lookalike_score.js";
@@ -60,6 +63,7 @@ import { tool as replace_catalog_items } from "./replace_catalog_items.js";
 import { tool as revenue_report } from "./revenue_report.js";
 import { tool as revoke_key } from "./revoke_key.js";
 import { tool as rotate_key } from "./rotate_key.js";
+import { tool as rotate_source } from "./rotate_source.js";
 import { tool as save_flag } from "./save_flag.js";
 import { tool as send_test_event } from "./send_test_event.js";
 import { tool as set_consent_settings } from "./set_consent_settings.js";
@@ -69,6 +73,7 @@ import { tool as set_preferences } from "./set_preferences.js";
 import { tool as update_audience } from "./update_audience.js";
 import { tool as update_destination } from "./update_destination.js";
 import { tool as update_property } from "./update_property.js";
+import { tool as update_source } from "./update_source.js";
 import { tool as upsert_catalog_items } from "./upsert_catalog_items.js";
 import { tool as whoami } from "./whoami.js";
 
@@ -81,8 +86,10 @@ export const TOOLS: Tool[] = [
   create_audience,
   create_destination,
   create_key,
+  create_source,
   delete_events,
   delete_group,
+  delete_source,
   doctor,
   draft_audience,
   event_fate,
@@ -112,6 +119,7 @@ export const TOOLS: Tool[] = [
   list_refunds,
   list_schema_settings,
   list_schemas,
+  list_sources,
   lookalike_backtest,
   lookalike_query,
   lookalike_score,
@@ -132,6 +140,7 @@ export const TOOLS: Tool[] = [
   revenue_report,
   revoke_key,
   rotate_key,
+  rotate_source,
   save_flag,
   send_test_event,
   set_consent_settings,
@@ -141,6 +150,7 @@ export const TOOLS: Tool[] = [
   update_audience,
   update_destination,
   update_property,
+  update_source,
   upsert_catalog_items,
   whoami,
 ];

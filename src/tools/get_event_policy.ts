@@ -7,6 +7,7 @@ export const tool: Tool = {
   access: "read",
   description:
     "A property's event policy (EV-3, EV-5, EV-13): schemaMode, piiMode, sessionTimeoutSeconds (how long inactivity ends a session), clockSkew (whether sentAt corrects occurredAt and the largest difference corrected, EV-28) and per-event rules (sampleRate, dailyBudget), " +
+    "the PII guard (piiKinds, piiRules, piiAllow, urlStripParams, piiSubjectIds), " +
     "its `version` (1 for the first save, +1 on every change; 0 = never saved) and `updatedAt`. " +
     "Events carry the version the edge judged them by as policyVersion (EV-69).",
   inputSchema: obj({ orgId: S.org, propertyId: S.property }, ["propertyId"]),

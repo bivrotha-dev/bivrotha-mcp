@@ -109,18 +109,48 @@ const S = {
   property: { type: "string", format: "uuid" },
   uuid: { type: "string", format: "uuid" },
   str: { type: "string" },
+  all: {
+    type: "boolean",
+    description: "Follow nextCursor and return every page's items (keeps the sort)",
+  },
   confirm: {
     type: "boolean",
     description: "Set true only after the user has explicitly agreed to this change",
   },
 };
 
+/** Typed text for the errors an agent can act on: 402 plan upgrade, 403 server_only/forbidden, invalid_cursor. */
+export function errorHint(status: number, body: string): string | undefined {
+  let j: Record<string, unknown>;
+  try {
+    j = JSON.parse(body) as Record<string, unknown>;
+  } catch {
+    return undefined;
+  }
+  if (status === 402 && j.error === "plan_upgrade_required")
+    return `plan_upgrade_required: ${j.featureName ?? j.feature ?? "this feature"} needs the ${j.requiredPlan ?? "a higher"} plan (current: ${j.plan ?? "unknown"}). Tell the user; do not retry.`;
+  if (
+    Array.isArray(j.fields) &&
+    (j.fields as { rule?: string }[]).some((f) => f?.rule === "invalid_cursor")
+  )
+    return "invalid_cursor: the cursor is unknown, expired or from another sort/filter. List again without cursor, with the same sort.";
+  if (status === 403 && typeof j.error === "string")
+    return j.error === "server_only"
+      ? "server_only: this call needs a server key (bvk_ secret), or a visitor token for a known subject. Do not retry with the same key."
+      : `${j.error}: ${j.message ?? "not allowed with this token or key"}`;
+  return undefined;
+}
+
 export class HttpError extends Error {
+  /** API error code (body.error), or invalid_cursor for that field rule. */
+  readonly code: string | undefined;
   constructor(
     readonly status: number,
     readonly body: string,
   ) {
-    super(`HTTP ${status}: ${body.slice(0, 500)}`);
+    const hint = errorHint(status, body);
+    super(`HTTP ${status}: ${hint ? `${hint} ` : ""}${body.slice(0, 500)}`);
+    this.code = hint?.split(":")[0];
   }
 }
 
@@ -166,6 +196,33 @@ const edge = (c: Config, path: string, init: RequestInit = {}) => {
 const json = (body: unknown): RequestInit => ({ body: JSON.stringify(body) });
 const post = (body: unknown): RequestInit => ({ method: "POST", ...json(body) });
 const put = (body: unknown): RequestInit => ({ method: "PUT", ...json(body) });
+
+/** One page as the API returns it, or (all) every page's items until nextCursor is null, up to max. */
+async function listPages(
+  c: Config,
+  path: string,
+  q: URLSearchParams,
+  all: boolean,
+  max = 1000,
+): Promise<unknown> {
+  if (!all) return mgmt(c, `${path}?${q}`);
+  const items: unknown[] = [];
+  let total: unknown;
+  for (;;) {
+    const j = (await mgmt(c, `${path}?${q}`)) as Record<string, unknown> | unknown[] | null;
+    const page = Array.isArray(j)
+      ? j
+      : ((["items", "rows", "members", "nodes"].map((k) => j?.[k]).find(Array.isArray) ??
+          []) as unknown[]);
+    items.push(...page);
+    total ??= Array.isArray(j) ? undefined : j?.total;
+    const next = Array.isArray(j) ? null : (j?.nextCursor as string | null | undefined);
+    if (!next) return { items, total, complete: true };
+    if (items.length >= max)
+      return { items: items.slice(0, max), total, complete: false, nextCursor: next };
+    q.set("cursor", next);
+  }
+}
 
 // ---------- explain / doctor (pure parts exported for tests) ----------
 
@@ -443,24 +500,67 @@ export const TOOLS: Tool[] = [
     description:
       "Standard aspects (what a profile can say about a person, e.g. demographics.age_band) with this " +
       "org's overrides (GET /aspects). search matches key/label/description; domain is a comma list; " +
-      "page with cursor. GET /aspects/domains lists the domains.",
+      "page with cursor (or all: true for every page). GET /aspects/domains lists the domains.",
     inputSchema: obj({
       orgId: S.org,
       search: S.str,
       domain: S.str,
+      sensitivity: S.str,
+      sort: S.str,
       cursor: S.str,
       limit: { type: "integer" },
+      all: S.all,
     }),
     run: (a, c) =>
-      mgmt(
+      listPages(
         c,
-        `/aspects?${orgQuery(orgOf(a, c), {
+        "/aspects",
+        orgQuery(orgOf(a, c), {
           search: opt(a, "search"),
           domain: opt(a, "domain"),
+          sensitivity: opt(a, "sensitivity"),
+          sort: opt(a, "sort"),
           cursor: opt(a, "cursor"),
           limit: a.limit === undefined ? undefined : String(a.limit),
-        })}`,
+        }),
+        a.all === true,
       ),
+  },
+  {
+    name: "list_all",
+    access: "read",
+    description:
+      "Any management list (path like /audiences, /flags, /schemas, /aspects), keyset-paged: one page with " +
+      "cursor, or all: true to follow nextCursor to the end (capped at maxItems, default 1000). query takes " +
+      "sort (e.g. -createdAt,name), search, limit and filter[field]; the same sort is kept across pages.",
+    inputSchema: obj(
+      {
+        orgId: S.org,
+        path: S.str,
+        query: { type: "object", additionalProperties: { type: "string" } },
+        cursor: S.str,
+        all: S.all,
+        maxItems: { type: "integer" },
+      },
+      ["path"],
+    ),
+    run: (a, c) => {
+      const path = `/${str(a, "path")
+        .replace(/^\/+/, "")
+        .replace(/^api\/v1\//, "")}`;
+      if (path.includes("?")) throw new Error("put parameters in query, not in path");
+      const q = orgQuery(orgOf(a, c), {
+        ...((a.query as Record<string, string> | undefined) ?? {}),
+        cursor: opt(a, "cursor"),
+      });
+      return listPages(
+        c,
+        path,
+        q,
+        a.all === true,
+        typeof a.maxItems === "number" ? a.maxItems : 1000,
+      );
+    },
   },
   {
     name: "get_aspect",
@@ -855,6 +955,30 @@ export const TOOLS: Tool[] = [
       explain: { type: "boolean", description: "Top contributing dimensions" },
     }),
     run: (a, c) => mgmt(c, `/lookalike/query?${orgQuery(orgOf(a, c))}`, post(lookalikeQuery(a))),
+  },
+  {
+    name: "lookalike_score",
+    access: "read",
+    edge: true,
+    description:
+      "How similar one visitor is to a seed (e.g. best_customers): {score, percentile} from the edge " +
+      "(POST /v1/lookalike/score). Give anonymousId or accountId, or context for a first-time visitor.",
+    inputSchema: obj(
+      {
+        seed: S.str,
+        anonymousId: S.str,
+        accountId: S.str,
+        context: {
+          type: "object",
+          description: "First request and session, as for lookalike_query",
+        },
+      },
+      ["seed"],
+    ),
+    run: (a, c) => {
+      const { subject, context } = lookalikeQuery(a);
+      return edge(c, "/v1/lookalike/score", post({ seed: str(a, "seed"), subject, context }));
+    },
   },
   {
     name: "lookalike_seeds",

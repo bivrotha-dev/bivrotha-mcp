@@ -52,7 +52,11 @@ Start with `whoami`; run `doctor` when something does not work.
   `get_consent_settings`, `set_consent_settings` (`cmp`: the org's consent platform),
   `get_preferences` (with `history: true`: who or what set each value), `set_preferences`
 - **Lookalikes**: `lookalike_query` (what visitors like this one went on to do, from context alone for a first visit),
+  `lookalike_score` (edge: one visitor's `{score, percentile}` against a seed),
   `lookalike_seeds` (list, add, remove), `lookalike_backtest` (run, show)
+- **Aspects**: `list_aspects` (`search`, `domain`, `sensitivity`, `sort`, `cursor`, `all`), `get_aspect` (in/out relations and the graph, `depth` 1 or 2),
+  `override_aspect`, `clear_aspect_override`
+- **Paging**: `list_all` pages any management list (`path`, `query` with `sort`/`search`/`filter[field]`, `cursor`, or `all: true` up to `maxItems`, default 1000)
 - **Events**: `send_test_event` (edge), `event_fate` (edge), `recent_events`, `explain_event`
 - **Schemas**: `list_schemas`, `put_schema`, `list_schema_settings`, `put_schema_settings`
 - **Stored events**: `delete_events` (a real deletion needs `confirm: true`; `dryRun` counts), `refund_event`, `list_refunds`, `revenue_report`
@@ -62,6 +66,9 @@ Start with `whoami`; run `doctor` when something does not work.
 - **Catalog items**: `list_catalog_items`, `upsert_catalog_items`, `replace_catalog_items` (whole-catalog swap, needs confirm)
 - **Destinations**: `list_destinations`, `create_destination`, `update_destination`
 - **Keys**: `list_keys`, `create_key`, `rotate_key`, `revoke_key`
+
+Errors an agent can act on come back as one line first: `plan_upgrade_required: <feature> needs the <plan> plan` (402),
+`server_only: ...` / `forbidden: ...` (403) and `invalid_cursor: ...` (list again without the cursor).
 
 Changes to sharing, consent, destinations and keys return `confirmationRequired` first and run only when called again with `confirm: true`, after the user agrees. Tools carry `readOnlyHint` / `destructiveHint` annotations.
 

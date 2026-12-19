@@ -106,3 +106,84 @@ describe("lookalike tools", () => {
     expect(r.error.message).toMatch(/not available/);
   });
 });
+
+describe("0.4.0: score, paging, typed errors", () => {
+  it("lookalike_score posts seed and subject to the edge", async () => {
+    const f = ok({ score: 0.7, percentile: 91 });
+    const r = await rpc("lookalike_score", { seed: "best_customers", accountId: "u1" }, f, {
+      apiKey: "bvk_x",
+      propertyId: "p",
+    });
+    expect(r.result.isError).toBeUndefined();
+    expect(sent(f)).toMatchObject({
+      url: "http://e/v1/lookalike/score",
+      method: "POST",
+      body: { seed: "best_customers", subject: { accountId: "u1" } },
+    });
+  });
+
+  it("list_all follows nextCursor and keeps sort", async () => {
+    const pages = [
+      { rows: [{ id: 1 }], total: 2, nextCursor: "c1" },
+      { rows: [{ id: 2 }], total: 2, nextCursor: null },
+    ];
+    const f = vi.fn<typeof fetch>(async () => Response.json(pages.shift()));
+    const r = await rpc(
+      "list_all",
+      { path: "/audiences", query: { sort: "-createdAt" }, all: true },
+      f,
+    );
+    expect(JSON.parse(r.result.content[0].text)).toEqual({
+      items: [{ id: 1 }, { id: 2 }],
+      total: 2,
+      complete: true,
+    });
+    const u = new URL(sent(f, 1).url);
+    expect(u.pathname).toBe("/api/v1/audiences");
+    expect([u.searchParams.get("sort"), u.searchParams.get("cursor")]).toEqual([
+      "-createdAt",
+      "c1",
+    ]);
+  });
+
+  it("list_aspects passes sensitivity", async () => {
+    const f = ok({ items: [], nextCursor: null });
+    await rpc("list_aspects", { search: "age", sensitivity: "special" }, f);
+    expect(new URL(sent(f).url).searchParams.get("sensitivity")).toBe("special");
+  });
+
+  it("402, 403 and invalid_cursor come back as typed text", async () => {
+    const err = (status: number, body: unknown) =>
+      vi.fn<typeof fetch>(async () => Response.json(body, { status }));
+    const r402 = await rpc(
+      "list_aspects",
+      {},
+      err(402, {
+        error: "plan_upgrade_required",
+        feature: "aspects",
+        requiredPlan: "growth",
+        plan: "free",
+      }),
+    );
+    expect(r402.result.isError).toBe(true);
+    expect(r402.result.content[0].text).toContain(
+      "plan_upgrade_required: aspects needs the growth plan",
+    );
+    const rc = await rpc(
+      "list_aspects",
+      { cursor: "x" },
+      err(400, { error: "invalid_request", fields: [{ path: "cursor", rule: "invalid_cursor" }] }),
+    );
+    expect(rc.result.content[0].text).toContain("invalid_cursor:");
+    const r403 = await rpc(
+      "lookalike_score",
+      { seed: "s", accountId: "u" },
+      err(403, { error: "server_only" }),
+      {
+        apiKey: "bvk_x",
+        propertyId: "p",
+      },
+    );
+    expect(r403.result.content[0].text).toContain("server_only:");
+  });
+});

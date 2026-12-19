@@ -4,9 +4,15 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-18
+
 ### Added
 
 - Tools `lookalike_query`, `lookalike_seeds`, `lookalike_backtest`.
+- Tools `lookalike_score` (edge) and `list_all` (any management list, one page or every page).
+- `list_aspects` takes `sensitivity`, `sort` and `all`.
+- Typed error text for 402 `plan_upgrade_required` (required plan), 403 `server_only`/`forbidden`
+  and `invalid_cursor`; `HttpError.code` carries the code.
 
 ## [0.3.0] - 2026-12-18
 

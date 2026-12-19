@@ -25,6 +25,7 @@ const NAMES = [
   "draft_audience",
   "event_exclude",
   "dry_run_event",
+  "evaluate_flag",
   "event_fate",
   "explain_event",
   "find_by_labels",

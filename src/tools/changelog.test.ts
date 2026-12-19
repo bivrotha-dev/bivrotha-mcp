@@ -37,6 +37,13 @@ describe("changelog tool", () => {
     expect(String(f.mock.calls[1]?.[0])).toBe("http://a/api/v1/changelog");
   });
 
+  it("sends kind and released as the API filters", async () => {
+    const f = ok();
+    await rpc({ since: "2026-12-18T09:00:00Z", kind: "pricing,limits", released: false }, f);
+    const query = "released=false&since=2026-12-18T09%3A00%3A00Z&kind=pricing%2Climits";
+    expect(String(f.mock.calls[0]?.[0])).toBe(`http://a/api/v1/changelog?${query}`);
+  });
+
   it("is a read tool, so a read-only server lists it", async () => {
     const out = await handleLine(
       JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),

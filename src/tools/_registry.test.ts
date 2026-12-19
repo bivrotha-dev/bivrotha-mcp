@@ -9,6 +9,7 @@ const NAMES = [
   "alias_identity",
   "batch",
   "billing_summary",
+  "billing_usage",
   "bind_audience_destination",
   "catalog_feeds",
   "changelog",

@@ -98,6 +98,7 @@ import { tool as update_key } from "./update_key.ts";
 import { tool as update_property } from "./update_property.ts";
 import { tool as update_source } from "./update_source.ts";
 import { tool as upsert_catalog_items } from "./upsert_catalog_items.ts";
+import { tool as verify_integration } from "./verify_integration.ts";
 import { tool as whoami } from "./whoami.ts";
 
 /** Every tool, in file-name order. */
@@ -198,5 +199,6 @@ export const TOOLS: Tool[] = [
   update_property,
   update_source,
   upsert_catalog_items,
+  verify_integration,
   whoami,
 ];

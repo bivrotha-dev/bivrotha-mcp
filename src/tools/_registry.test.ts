@@ -118,6 +118,7 @@ const NAMES = [
   "update_property",
   "update_source",
   "upsert_catalog_items",
+  "verify_integration",
   "whoami",
 ];
 

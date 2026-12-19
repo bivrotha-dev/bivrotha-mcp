@@ -21,6 +21,7 @@ const NAMES = [
   "doctor",
   "draft_audience",
   "event_fate",
+  "events_counts",
   "explain_event",
   "find_by_labels",
   "get_aspect",

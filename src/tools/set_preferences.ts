@@ -6,7 +6,7 @@ export const tool: Tool = {
   name: "set_preferences",
   access: "write",
   description:
-    "Set preferences of a subject: values maps key to value (null clears a key). Recorded as set by your member id; a stated value wins over inferred and network ones.",
+    "Set preferences of a subject: values maps key to value (null clears a key). Recorded as set by your member id; a stated value wins over inferred and network ones. not_interested and category take a network node (dotted, from the taxonomy), private/<kind>/<value> or an item id; an entry that looks like a node but is not one is saved and answered in `warnings` (unknown_interest_node, with a suggestion).",
   inputSchema: obj(
     {
       orgId: S.org,

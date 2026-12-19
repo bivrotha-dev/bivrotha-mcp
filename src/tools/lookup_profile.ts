@@ -34,10 +34,12 @@ export const tool: Tool = {
             "behavior",
             "aspects",
             "affinities",
+            "state",
+            "freshness",
           ],
         },
         description:
-          "Sections to return; default all. An unknown name is a 400 that lists the valid ones.",
+          "Sections to return; default all except freshness (when each part was last computed and when the next run is due; ask for it by name). An unknown name is a 400 that lists the valid ones.",
       },
       keys: {
         ...strs,

@@ -145,6 +145,7 @@ const NAMES = [
   "set_preferences",
   "set_preferences_batch",
   "set_profile_panel_layout",
+  "set_property_write_proof",
   "set_recommend_settings",
   "set_traits",
   "source_stats",

@@ -57,6 +57,7 @@ const NAMES = [
   "get_sla",
   "get_slo_history",
   "get_tombstone",
+  "get_vault_key",
   "install_vocabulary",
   "known_issues",
   "lift_tombstone",

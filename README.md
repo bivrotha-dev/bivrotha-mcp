@@ -240,6 +240,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_orgs` | 0.5.0 |
 | `list_preference_topics` | 0.5.0 |
 | `list_properties` | 0.5.0 |
+| `list_push_tokens` | ? |
 | `list_refunds` | 0.5.0 |
 | `list_schema_settings` | 0.5.0 |
 | `list_schemas` | 0.5.0 |

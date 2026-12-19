@@ -24,6 +24,7 @@ import { tool as create_source } from "./create_source.ts";
 import { tool as delete_events } from "./delete_events.ts";
 import { tool as delete_group } from "./delete_group.ts";
 import { tool as delete_source } from "./delete_source.ts";
+import { tool as destination_health } from "./destination_health.ts";
 import { tool as destination_stats } from "./destination_stats.ts";
 import { tool as doctor } from "./doctor.ts";
 import { tool as draft_audience } from "./draft_audience.ts";
@@ -125,6 +126,7 @@ import { tool as remove_identity_contact } from "./remove_identity_contact.ts";
 import { tool as remove_trait } from "./remove_trait.ts";
 import { tool as replace_catalog_items } from "./replace_catalog_items.ts";
 import { tool as replay_webhooks } from "./replay_webhooks.ts";
+import { tool as resume_destination } from "./resume_destination.ts";
 import { tool as retention_preview } from "./retention_preview.ts";
 import { tool as retention_stores_get } from "./retention_stores_get.ts";
 import { tool as retention_stores_set } from "./retention_stores_set.ts";
@@ -189,6 +191,7 @@ export const TOOLS: Tool[] = [
   delete_events,
   delete_group,
   delete_source,
+  destination_health,
   destination_stats,
   doctor,
   draft_audience,
@@ -290,6 +293,7 @@ export const TOOLS: Tool[] = [
   remove_trait,
   replace_catalog_items,
   replay_webhooks,
+  resume_destination,
   retention_preview,
   retention_stores_get,
   retention_stores_set,

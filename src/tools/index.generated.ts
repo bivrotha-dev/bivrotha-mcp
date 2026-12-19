@@ -2,6 +2,7 @@
 // biome-ignore-all format: generated
 // biome-ignore-all assist/source/organizeImports: generated, sorted by file name
 import type { Tool } from "./_types.ts";
+import { tool as alias_identities_batch } from "./alias_identities_batch.ts";
 import { tool as alias_identity } from "./alias_identity.ts";
 import { tool as billing_summary } from "./billing_summary.ts";
 import { tool as catalog_feeds } from "./catalog_feeds.ts";
@@ -104,6 +105,7 @@ import { tool as whoami } from "./whoami.ts";
 
 /** Every tool, in file-name order. */
 export const TOOLS: Tool[] = [
+  alias_identities_batch,
   alias_identity,
   billing_summary,
   catalog_feeds,

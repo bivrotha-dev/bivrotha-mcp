@@ -8,6 +8,7 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 - Tool `update_org`: change the org's legal name, display name, jurisdictions or notice contacts (`contacts`: technical, billing, security, privacy).
 - Tool `get_limits` (read): the edge's limits and `rateLimits.buckets` (public, no key).
+- Tool `alias_identities_batch` (up to 1000 anonymous-id/account pairs in one call, per-pair status, `observedAt`, `dryRun`; a real run needs confirmation).
 - Tool `catalog_feeds` (list, columns, create, update, run, rotate_token, delete): pull feeds that fill a catalog, changed in place with PATCH, with `fieldMap`, delta runs (`full`) and hook token rotation.
 
 ### Changed

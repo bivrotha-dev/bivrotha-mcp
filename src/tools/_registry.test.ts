@@ -5,6 +5,7 @@ import { handleLine, TOOLS } from "../server.ts";
 
 /** The tool names before the one-file-per-tool split; a tool added later is appended here. */
 const NAMES = [
+  "alias_identities_batch",
   "alias_identity",
   "billing_summary",
   "catalog_feeds",

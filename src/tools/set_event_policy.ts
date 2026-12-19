@@ -9,7 +9,7 @@ export const tool: Tool = {
     `Replace the event policy of property ${String(a.propertyId)}: schemaMode=${String(a.schemaMode ?? "warn")}, ` +
     `piiMode=${String(a.piiMode ?? "flag")}, ${Object.keys((a.rules as object) ?? {}).length} rule(s). The edge applies it within ~30 seconds.`,
   description:
-    "Replace a property's event policy: schemaMode, piiMode, sessionTimeoutSeconds (60..86400, default 1800: inactivity that ends a session), unknownEvents and unregisteredFields " +
+    "Replace a property's event policy: schemaMode, piiMode, sessionTimeoutSeconds (60..86400, default 1800: inactivity that ends a session), clockSkew ({correct: boolean, maxSeconds: 60..2592000}: whether sentAt corrects occurredAt and the largest clock difference corrected, default on and 86400), unknownEvents and unregisteredFields " +
     "(allow, warn, quarantine or reject; null follows schemaMode) and rules (event name or * -> " +
     "{sampleRate 0..1, dailyBudget, schemaMode, piiMode}). Events over budget or sampled out are dropped, so this needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
@@ -19,6 +19,10 @@ export const tool: Tool = {
       schemaMode: { type: "string", enum: ["off", "warn", "quarantine", "reject"] },
       piiMode: { type: "string", enum: ["off", "flag", "redact", "block"] },
       sessionTimeoutSeconds: { type: "integer", minimum: 60, maximum: 86400 },
+      clockSkew: obj({
+        correct: { type: "boolean" },
+        maxSeconds: { type: "integer", minimum: 60, maximum: 2592000 },
+      }),
       unknownEvents: { enum: ["allow", "warn", "quarantine", "reject", null] },
       unregisteredFields: { enum: ["allow", "warn", "quarantine", "reject", null] },
       rules: {

@@ -11,9 +11,13 @@ export interface RuleEntry {
   action: "retry" | "fix_sender" | "fix_config" | "none";
   fix: string;
   pattern?: string;
+  /** Old spellings of the code: no longer sent, found on receipts stored before the rename. */
+  deprecatedAliases?: string[];
 }
 
-const byCode = new Map(RULES.map((r) => [r.code, r]));
+const byCode = new Map(
+  RULES.flatMap((r) => [[r.code, r] as const, ...(r.deprecatedAliases ?? []).map((a) => [a, r] as const)]),
+);
 const patterns = RULES.filter((r) => r.pattern).map(
   (r) => [new RegExp(r.pattern as string), r] as const,
 );

@@ -21,6 +21,8 @@ describe("the bundled rule registry (EV-35)", () => {
       retryable: false,
     });
     expect(lookupRule("bot:ua:curl/")?.code).toBe("bot:ua:<token>");
+    // the old spelling of server_only is a deprecated alias of the one code
+    expect(lookupRule("identifiers_server_only")?.code).toBe("server_only");
     expect(lookupRule("bot:origin_score:0.85")?.code).toBe("bot:origin_score:<0.00-1.00>");
     expect(lookupRule("unknown_event:use_item_added")?.code).toBe("unknown_event:use_<eventName>");
     expect(lookupRule("items_1_to_100")?.kind).toBe("rule");

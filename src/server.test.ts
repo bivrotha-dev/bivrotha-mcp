@@ -744,6 +744,37 @@ describe("preferences tools (PREF-5)", () => {
       source: "stated",
     });
   });
+  it("clear_preferences DELETEs with the chosen source", async () => {
+    const f = ok({});
+    await rpc(
+      "tools/call",
+      { name: "clear_preferences", arguments: { orgId: "o", subject: "u1", source: "inferred" } },
+      f,
+    );
+    const init = f.mock.calls[0]?.[1] as RequestInit;
+    expect(init.method).toBe("DELETE");
+    const url = String(f.mock.calls[0]?.[0]);
+    expect(url).toContain("/api/v1/profiles/preferences?");
+    expect(url).toContain("subject=u1");
+    expect(url).toContain("source=inferred");
+  });
+  it("set_preferences_batch PUTs the rows to the batch route and caps them at 1000", async () => {
+    const f = ok({ results: [], written: 0, failed: 0, ok: true });
+    const rows = [{ subject: "u1", values: { size: ["M"] }, setAt: "2025-03-01T10:00:00Z" }];
+    await rpc("tools/call", { name: "set_preferences_batch", arguments: { orgId: "o", rows } }, f);
+    const init = f.mock.calls[0]?.[1] as RequestInit;
+    expect(init.method).toBe("PUT");
+    expect(String(f.mock.calls[0]?.[0])).toContain("/api/v1/profiles/preferences/batch?");
+    expect(JSON.parse(String(init.body))).toEqual({ rows });
+    const many = Array.from({ length: 1001 }, (_, i) => ({ subject: `u${i}`, values: {} }));
+    const r = await rpc(
+      "tools/call",
+      { name: "set_preferences_batch", arguments: { orgId: "o", rows: many } },
+      f,
+    );
+    expect(f).toHaveBeenCalledOnce();
+    expect(JSON.stringify(r)).toContain("1..1000");
+  });
 });
 
 describe("stored events (EV-10, EV-12)", () => {

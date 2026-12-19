@@ -7,6 +7,7 @@ import { handleLine, TOOLS } from "../server.ts";
 const NAMES = [
   "alias_identities_batch",
   "alias_identity",
+  "batch",
   "billing_summary",
   "bind_audience_destination",
   "catalog_feeds",

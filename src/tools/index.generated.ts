@@ -24,7 +24,9 @@ import { tool as get_features } from "./get_features.js";
 import { tool as get_group } from "./get_group.js";
 import { tool as get_labels } from "./get_labels.js";
 import { tool as get_preferences } from "./get_preferences.js";
+import { tool as get_tombstone } from "./get_tombstone.js";
 import { tool as install_vocabulary } from "./install_vocabulary.js";
+import { tool as lift_tombstone } from "./lift_tombstone.js";
 import { tool as list_all } from "./list_all.js";
 import { tool as list_aspects } from "./list_aspects.js";
 import { tool as list_audience_drafts } from "./list_audience_drafts.js";
@@ -96,7 +98,9 @@ export const TOOLS: Tool[] = [
   get_group,
   get_labels,
   get_preferences,
+  get_tombstone,
   install_vocabulary,
+  lift_tombstone,
   list_all,
   list_aspects,
   list_audience_drafts,

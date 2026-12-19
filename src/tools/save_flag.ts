@@ -15,22 +15,22 @@ export const tool: Tool = {
       propertyId: S.property,
       key: { type: "string", pattern: "^[a-z][a-z0-9_.-]{0,63}$" },
       enabled: { type: "boolean" },
-      default_variant: S.str,
+      defaultVariant: S.str,
       variants: {
         type: "array",
         items: obj({ key: S.str, weight: { type: "integer", minimum: 0 } }, ["key", "weight"]),
       },
       audience: { type: ["string", "null"] },
-      rollout_pct: { type: "number", minimum: 0, maximum: 100 },
+      rolloutPct: { type: "number", minimum: 0, maximum: 100 },
       confirm: S.confirm,
     },
-    ["propertyId", "key", "enabled", "default_variant", "variants", "rollout_pct"],
+    ["propertyId", "key", "enabled", "defaultVariant", "variants", "rolloutPct"],
   ),
   run: (a, c) => {
     const { orgId: _o, propertyId: _p, confirm, ...body } = a;
     return mgmt(
       c,
-      `/flags?${orgQuery(orgOf(a, c), { propertyId: str(a, "propertyId") })}`,
+      `/flags/${encodeURIComponent(str(a, "key"))}?${orgQuery(orgOf(a, c), { propertyId: str(a, "propertyId") })}`,
       put({ audience: null, ...body }),
       confirm === true ? { "x-confirm-environment": "prod" } : {},
     );

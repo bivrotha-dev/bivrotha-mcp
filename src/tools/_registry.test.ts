@@ -117,6 +117,7 @@ const NAMES = [
   "remove_trait",
   "replace_catalog_items",
   "replay_webhooks",
+  "report_docs_problem",
   "retention_preview",
   "retention_stores_get",
   "retention_stores_set",

@@ -11,7 +11,7 @@ export const tool: Tool = {
     `Replace the event policy of property ${String(a.propertyId)}: schemaMode=${String(a.schemaMode ?? "warn")}, ` +
     `piiMode=${String(a.piiMode ?? "redact")}, ${Object.keys((a.rules as object) ?? {}).length} rule(s). The edge applies it within ~30 seconds.`,
   description:
-    "Replace a property's event policy: schemaMode, piiMode (off, flag, redact or block; default redact, which replaces email, phone, card, IP address, IBAN, national id, API key and token values, and address and name fields, with [redacted]), sessionTimeoutSeconds (60..86400, default 1800: inactivity that ends a session), clockSkew ({correct: boolean, maxSeconds: 60..2592000}: whether sentAt corrects occurredAt and the largest clock difference corrected, default on and 86400), unknownEvents and unregisteredFields " +
+    "Replace a property's event policy: schemaMode, piiMode (off, flag, redact or block; default redact, which replaces email, phone, card, IP address, IBAN, national id, API key and token values, and address and name fields, with [redacted]), sessionTimeoutSeconds (60..86400, default 1800: inactivity that ends a session), clockSkew ({correct: boolean, maxSeconds: 60..2592000}: whether sentAt corrects occurredAt and the largest clock difference corrected, default on and 86400), lateEvents ({lateAfterSeconds 60..86400, action mark|profile_only, journeysMaxAgeSeconds 60..34128000: the age past which an event starts no journey, destinationsMaxAgeSeconds 60..34128000: the age past which an event is not sent to ads, CRM, chat or automation destinations; null = no limit}), unknownEvents and unregisteredFields " +
     "(allow, warn, quarantine or reject; null follows schemaMode), oversize (reject, the default, refuses an event with a string over 4096 characters; truncate cuts it and warns) and rules (event name or * -> " +
     "{sampleRate 0..1, dailyBudget, schemaMode, piiMode}). The PII guard: piiKinds overrides piiMode per kind (email, phone, card, secret, ip), " +
     "piiRules adds your own patterns {name, pattern (RE2: no lookaround or backreferences), action} (max 20, reported as pii:<name>), " +
@@ -29,6 +29,12 @@ export const tool: Tool = {
       clockSkew: obj({
         correct: { type: "boolean" },
         maxSeconds: { type: "integer", minimum: 60, maximum: 2592000 },
+      }),
+      lateEvents: obj({
+        lateAfterSeconds: { type: "integer", minimum: 60, maximum: 86400 },
+        action: { type: "string", enum: ["mark", "profile_only"] },
+        journeysMaxAgeSeconds: { type: ["integer", "null"], minimum: 60, maximum: 34128000 },
+        destinationsMaxAgeSeconds: { type: ["integer", "null"], minimum: 60, maximum: 34128000 },
       }),
       unknownEvents: { enum: ["allow", "warn", "quarantine", "reject", null] },
       unregisteredFields: { enum: ["allow", "warn", "quarantine", "reject", null] },

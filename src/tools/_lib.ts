@@ -151,10 +151,27 @@ export class HttpError extends Error {
   }
 }
 
+/** The edge routes that answer ?dryRun=1 (DX-74); the edge ignores the flag anywhere else, so a write there would run. */
+const EDGE_DRY_RUN = new Set(["/v1/events", "/v1/batch", "/v1/alias"]);
+const isDryRun = (c: Config, init: RequestInit) =>
+  c.dryRun === true && !["GET", "HEAD"].includes((init.method ?? "GET").toUpperCase());
+
 export async function call(c: Config, url: string, init: RequestInit): Promise<unknown> {
+  const dry = isDryRun(c, init);
+  if (dry) {
+    const path = new URL(url).pathname;
+    // Refuse before sending: an edge route without dry-run support would write for real.
+    if (!path.startsWith("/api/v1/") && !EDGE_DRY_RUN.has(path))
+      throw new Error(`dry run is not available for ${path}: nothing was sent`);
+    if (!/[?&]dryRun=/.test(url)) url += `${url.includes("?") ? "&" : "?"}dryRun=1`;
+  }
   const res = await (c.fetch ?? fetch)(url, init);
   const text = await res.text();
   if (!res.ok) throw new HttpError(res.status, text, res.headers.get("retry-after"));
+  if (dry && !/\bdry-run\b/.test(res.headers.get("preference-applied") ?? ""))
+    throw new Error(
+      "dry run not honoured: the server did not answer with Preference-Applied: dry-run, so the call may have run for real. Check the current state before trying again.",
+    );
   if (!text) return null;
   try {
     return JSON.parse(text);

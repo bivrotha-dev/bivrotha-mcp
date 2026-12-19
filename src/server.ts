@@ -13,7 +13,7 @@ import {
   redeemToken,
   runWithApproval,
 } from "./tools/_confirm.ts";
-import type { HttpError } from "./tools/_lib.ts";
+import { type HttpError, mgmt } from "./tools/_lib.ts";
 import type { Args, Config, Tool } from "./tools/_types.ts";
 import { TOOLS } from "./tools/index.generated.ts";
 import { VERSION } from "./version.ts";
@@ -58,9 +58,18 @@ export { TOOLS };
 
 // ---------- modes ----------
 
+/** A tool that declares its own `dryRun` (delete_events, event_exclude) keeps its own meaning of it. */
+const ownDryRun = (t: Tool) =>
+  "dryRun" in ((t.inputSchema as { properties?: object }).properties ?? {});
+
+/** A call of a write or sensitive tool with `dryRun: true` (DX-74): it changes nothing, so it needs no confirmation. */
+export const isDryRun = (t: Tool, a: Args) =>
+  a.dryRun === true && t.access !== "read" && !ownDryRun(t);
+
 /** A bare confirm: true counts too: the model must not be able to switch a gate off by setting it. */
 export const isSensitive = (t: Tool, a: Args) =>
-  t.access === "sensitive" || (t.sensitiveWhen?.(a) ?? false) || a.confirm === true;
+  !isDryRun(t, a) &&
+  (t.access === "sensitive" || (t.sensitiveWhen?.(a) ?? false) || a.confirm === true);
 
 /** Whether a message is a tools/call that will ask for confirmation (the hosted endpoint then streams). */
 export function wantsConfirmation(msg: unknown, c: Config): boolean {
@@ -94,6 +103,39 @@ const withToken = (t: Tool) => {
     return t.inputSchema;
   return { ...t.inputSchema, properties: { ...props, confirmationToken: CONFIRMATION_TOKEN } };
 };
+
+const DRY_RUN = {
+  type: "boolean",
+  description:
+    "Validate and return the diff, needed approval/plan and audit entry; changes nothing. Needs no confirmation.",
+};
+/** Every write or sensitive tool takes dryRun, in one place (a tool that declares its own keeps it). */
+const withDryRun = (t: Tool, schema: Record<string, unknown>) =>
+  t.access === "read" || ownDryRun(t)
+    ? schema
+    : {
+        ...schema,
+        properties: { ...(schema.properties as Record<string, unknown>), dryRun: DRY_RUN },
+      };
+
+// APIs that reported capabilities.dryRun in this process; a dry run is sent only to one of them.
+const dryRunApis = new Set<string>();
+
+/**
+ * The safety gate of a dry run: an API older than DX-86 ignores ?dryRun=1 and would write for real,
+ * so before the first dry-run call GET /agents/me must say capabilities.dryRun is true.
+ * Returns the refusal text, or undefined when the dry run may go ahead.
+ */
+async function dryRunRefusal(c: Config): Promise<string | undefined> {
+  if (dryRunApis.has(c.apiUrl)) return undefined;
+  if (!c.token)
+    return "this API does not support dry runs, or cannot be checked without BIVROTHA_TOKEN: nothing was sent";
+  const me = (await mgmt(c, "/agents/me")) as { capabilities?: { dryRun?: boolean } } | null;
+  if (me?.capabilities?.dryRun !== true)
+    return "this API does not support dry runs: nothing was sent";
+  dryRunApis.add(c.apiUrl);
+  return undefined;
+}
 
 const annotations = (t: Tool) => ({
   readOnlyHint: t.access === "read",
@@ -191,7 +233,7 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
           tools: visibleTools(c).map((t) => ({
             name: t.name,
             description: t.description,
-            inputSchema: withToken(t),
+            inputSchema: withDryRun(t, withToken(t)),
             annotations: annotations(t),
           })),
         },
@@ -210,6 +252,24 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
         });
       }
       const args = p.arguments ?? {};
+      if (isDryRun(tool, args)) {
+        try {
+          const refusal = await dryRunRefusal(c);
+          if (refusal) return reply(req.id, { result: text(refusal, true) });
+          // Not through runWithApproval: a dry run must not file an approval request.
+          const out = await tool.run(boundArgs(args), { ...c, dryRun: true });
+          return reply(req.id, {
+            result: {
+              content: [
+                { type: "text", text: JSON.stringify(out, null, 2) },
+                { type: "text", text: "To apply: call again without dryRun" },
+              ],
+            },
+          });
+        } catch (e) {
+          return reply(req.id, { result: failure(e) });
+        }
+      }
       let runArgs = args;
       if (isSensitive(tool, args)) {
         const token = typeof args.confirmationToken === "string" ? args.confirmationToken : "";

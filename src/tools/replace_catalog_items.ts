@@ -17,6 +17,28 @@ export const tool: Tool = {
   run: async (a, c) => {
     const catalog = String(a.catalog ?? "default");
     const items = (a.items as unknown[]) ?? [];
+    if (c.dryRun) {
+      // The begin call alone is dry-run (it checks permission, plan and approval); nothing is
+      // uploaded. The counts come from comparing the ids sent with the ids stored.
+      const begin = (await mgmt(c, "/catalogs/items/replace", post({ catalog }))) as object;
+      const stored = new Set<string>();
+      for (let cursor = ""; ; ) {
+        const q = new URLSearchParams({ catalog, limit: "1000", ...(cursor ? { cursor } : {}) });
+        const page = (await mgmt({ ...c, dryRun: false }, `/catalogs/items?${q}`)) as {
+          items?: { id: string }[];
+          nextCursor?: string | null;
+        };
+        for (const i of page?.items ?? []) stored.add(i.id);
+        if (!page?.nextCursor) break;
+        cursor = page.nextCursor;
+      }
+      const sent = new Set(items.map((i) => String((i as { id?: unknown }).id)));
+      const updated = [...sent].filter((id) => stored.has(id)).length;
+      return {
+        ...begin,
+        counts: { created: sent.size - updated, updated, deleted: stored.size - updated },
+      };
+    }
     const { replaceId } = (await mgmt(c, "/catalogs/items/replace", post({ catalog }))) as {
       replaceId: string;
     };

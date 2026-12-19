@@ -15,10 +15,13 @@ export const tool: Tool = {
     "anonymousId",
     "accountId",
   ]),
-  run: (a, c) =>
-    edge(
+  run: async (a, c) => {
+    const r = await edge(
       c,
       "/v1/alias",
       post({ anonymousId: str(a, "anonymousId"), accountId: str(a, "accountId") }),
-    ),
+    );
+    // A dry run: the edge computed what the alias would do and merged nothing (DX-74).
+    return c.dryRun ? { dryRun: true, wouldHappen: r } : r;
+  },
 };

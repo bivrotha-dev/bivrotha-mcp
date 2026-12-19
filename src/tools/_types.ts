@@ -19,6 +19,11 @@ export interface Config {
   tools?: string[] | undefined;
   /** Server name reported on initialize. */
   name?: string | undefined;
+  /**
+   * Set by the server for one tool call that came with `dryRun: true` (DX-74): every non-GET request
+   * of the call asks for a dry run, and the call fails unless the answer says it was one.
+   */
+  dryRun?: boolean | undefined;
   fetch?: typeof fetch;
   /** Injected for tests (doctor polls). */
   sleep?: (ms: number) => Promise<void>;

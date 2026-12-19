@@ -9,11 +9,13 @@ export const tool: Tool = {
   preview: () =>
     "Register the schema with default sharing network: matching events are shared on the network.",
   description:
-    "Create or replace the JSON Schema for an event name. defaultSharing network needs the user's confirmation (confirmationToken).",
+    "Create or replace the JSON Schema for an event name, org-wide or, with propertyId, for that " +
+    "property only (its schema then replaces the org's for it). defaultSharing network needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,
       eventName: S.str,
+      propertyId: S.property,
       jsonSchema: { type: "object" },
       defaultSharing: { enum: ["private", "network"] },
       confirm: S.confirm,
@@ -27,6 +29,7 @@ export const tool: Tool = {
       put({
         eventName: str(a, "eventName"),
         jsonSchema: a.jsonSchema,
+        ...(a.propertyId ? { propertyId: a.propertyId } : {}),
         ...(a.defaultSharing ? { defaultSharing: a.defaultSharing } : {}),
       }),
     ),

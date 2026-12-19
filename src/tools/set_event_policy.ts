@@ -9,18 +9,24 @@ export const tool: Tool = {
     `Replace the event policy of property ${String(a.propertyId)}: schemaMode=${String(a.schemaMode ?? "warn")}, ` +
     `piiMode=${String(a.piiMode ?? "flag")}, ${Object.keys((a.rules as object) ?? {}).length} rule(s). The edge applies it within ~30 seconds.`,
   description:
-    "Replace a property's event policy: schemaMode, piiMode and rules (event glob -> {sampleRate 0..1, dailyBudget}). Events over budget or sampled out are dropped, so this needs the user's confirmation (confirmationToken).",
+    "Replace a property's event policy: schemaMode, piiMode, unknownEvents and unregisteredFields " +
+    "(allow, warn, quarantine or reject; null follows schemaMode) and rules (event name or * -> " +
+    "{sampleRate 0..1, dailyBudget, schemaMode, piiMode}). Events over budget or sampled out are dropped, so this needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,
       propertyId: S.property,
       schemaMode: { type: "string", enum: ["off", "warn", "quarantine", "reject"] },
       piiMode: { type: "string", enum: ["off", "flag", "redact", "block"] },
+      unknownEvents: { enum: ["allow", "warn", "quarantine", "reject", null] },
+      unregisteredFields: { enum: ["allow", "warn", "quarantine", "reject", null] },
       rules: {
         type: "object",
         additionalProperties: obj({
           sampleRate: { type: "number", minimum: 0, maximum: 1 },
           dailyBudget: { type: "integer", minimum: 1 },
+          schemaMode: { type: "string", enum: ["off", "warn", "quarantine", "reject"] },
+          piiMode: { type: "string", enum: ["off", "flag", "redact", "block"] },
         }),
       },
       confirm: S.confirm,

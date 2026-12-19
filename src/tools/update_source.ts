@@ -6,7 +6,7 @@ export const tool: Tool = {
   name: "update_source",
   access: "write",
   description:
-    "Change a source's tags, or a public source's allowedOrigins and appIds (each list replaces the stored one). The name and the kind cannot change; the built-in `default` source cannot be edited.",
+    "Change a source's tags, silentAfterMinutes (alert when it sends nothing for that long; null turns it off), or a public source's allowedOrigins and appIds (each list replaces the stored one). The name and the kind cannot change; the built-in `default` source cannot be edited.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -14,6 +14,7 @@ export const tool: Tool = {
       tags: strs,
       allowedOrigins: strs,
       appIds: strs,
+      silentAfterMinutes: { type: ["integer", "null"], minimum: 5, maximum: 10080 },
     },
     ["id"],
   ),

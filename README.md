@@ -68,7 +68,7 @@ Start with `whoami`; run `doctor` when something does not work.
 - **Catalog items**: `list_catalog_items`, `upsert_catalog_items`, `replace_catalog_items` (whole-catalog swap, needs confirmation), `put_catalog` (declare the item vector space)
 - **Destinations**: `list_destinations`, `create_destination`, `update_destination`
 - **Keys**: `list_keys`, `create_key`, `rotate_key`, `revoke_key`
-- **Sources**: `list_sources`, `create_source` (server or public), `update_source`, `rotate_source`, `delete_source` (rotate and delete need confirmation)
+- **Sources**: `list_sources`, `create_source` (server or public), `update_source`, `source_stats` (outcomes, hourly series, groups by event, reason or SDK version), `rotate_source`, `delete_source` (rotate and delete need confirmation)
 
 Errors an agent can act on come back as one line first: `plan_upgrade_required: <feature> needs the <plan> plan` (402),
 `server_only: ...` / `forbidden: ...` (403) and `invalid_cursor: ...` (list again without the cursor).

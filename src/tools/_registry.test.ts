@@ -92,6 +92,7 @@ const NAMES = [
   "set_labels",
   "set_preferences",
   "set_recommend_settings",
+  "source_stats",
   "update_audience",
   "update_destination",
   "update_key",

@@ -89,6 +89,7 @@ import { tool as set_consent_settings } from "./set_consent_settings.ts";
 import { tool as set_event_policy } from "./set_event_policy.ts";
 import { tool as set_labels } from "./set_labels.ts";
 import { tool as set_preferences } from "./set_preferences.ts";
+import { tool as source_stats } from "./source_stats.ts";
 import { tool as update_audience } from "./update_audience.ts";
 import { tool as update_destination } from "./update_destination.ts";
 import { tool as update_key } from "./update_key.ts";
@@ -186,6 +187,7 @@ export const TOOLS: Tool[] = [
   set_event_policy,
   set_labels,
   set_preferences,
+  source_stats,
   update_audience,
   update_destination,
   update_key,

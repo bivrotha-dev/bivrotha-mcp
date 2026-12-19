@@ -71,6 +71,8 @@ const NAMES = [
   "list_schema_settings",
   "list_schemas",
   "list_sources",
+  "list_taxonomy",
+  "list_taxonomy_proposals",
   "lookalike_backtest",
   "lookalike_query",
   "lookalike_score",

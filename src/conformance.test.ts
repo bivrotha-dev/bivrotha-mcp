@@ -28,6 +28,10 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
     case "aspects.setOverride":
       // the cases never touch purposes/explicitConsent, so no confirmation is involved
       return ["override_aspect", { key: a.key, ...(a.override as object) }];
+    case "taxonomy.propose":
+      return ["propose_taxonomy_nodes", a];
+    case "taxonomy.proposals":
+      return ["list_taxonomy_proposals", a];
     case "aspects.clearOverride":
       return ["clear_aspect_override", a];
     case "paginate":

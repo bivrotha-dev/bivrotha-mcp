@@ -46,6 +46,7 @@ const NAMES = [
   "get_group",
   "get_job",
   "get_labels",
+  "get_prediction_score",
   "get_preferences",
   "get_probe_windows",
   "get_profile_panel",

@@ -66,6 +66,7 @@ const NAMES = [
   "refund_event",
   "register_property",
   "replace_catalog_items",
+  "retention_preview",
   "revenue_report",
   "revoke_key",
   "rotate_key",

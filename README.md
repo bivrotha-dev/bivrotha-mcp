@@ -56,6 +56,7 @@ Start with `whoami`; run `doctor` when something does not work.
   `lookalike_seeds` (list, add, remove), `lookalike_backtest` (run, show)
 - **Aspects**: `list_aspects` (`search`, `domain`, `sensitivity`, `sort`, `cursor`, `all`), `get_aspect` (in/out relations and the graph, `depth` 1 or 2),
   `override_aspect`, `clear_aspect_override`
+- **Privacy**: `retention_preview` (dry run of an event retention policy: how many stored events it would delete on the next hourly run; writes nothing)
 - **Paging**: `list_all` pages any management list (`path`, `query` with `sort`/`search`/`filter[field]`, `cursor`, or `all: true` up to `maxItems`, default 1000)
 - **Events**: `send_test_event` (edge), `event_fate` (edge), `recent_events`, `explain_event`
 - **Schemas**: `list_schemas`, `put_schema`, `list_schema_settings`, `put_schema_settings`

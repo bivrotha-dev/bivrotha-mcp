@@ -42,6 +42,12 @@ export const tool: Tool = {
         description:
           'Condition over the event, at most 4096 bytes: {path, eq|ne|exists|absent|gt|lt|in|contains}, {not}, {all: []}, {any: []} or {audience: "<audience id or name>"}; paths read name, property_id, subject, attributes, context, traits. Events that fail it are logged as filtered',
       },
+      captureBodies: {
+        type: "string",
+        enum: ["off", "failed", "all"],
+        description:
+          "Keep the redacted request and reply of deliveries for 7 days: off, failed (default) or all",
+      },
       confirm: S.confirm,
     },
     ["catalogId", "name", "config"],
@@ -58,6 +64,7 @@ export const tool: Tool = {
         ...(a.propertyIds ? { propertyIds: a.propertyIds } : {}),
         ...(a.environments ? { environments: a.environments } : {}),
         ...(a.filter ? { filter: a.filter } : {}),
+        ...(a.captureBodies ? { captureBodies: a.captureBodies } : {}),
       }),
     ),
 };

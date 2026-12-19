@@ -9,7 +9,9 @@ export const tool: Tool = {
   description:
     "Everything known about one subject (account id or anonymous id) in an org: traits, interests, segments, scores, groups. " +
     "Narrow it with include (sections) and keys (globs); interests are the 50 strongest unless interestsLimit says more, " +
-    "and `truncated` says when a list was cut. Use consent_status for consent.",
+    "and `truncated` says when a list was cut. With at (an RFC 3339 time) it is the profile as it was then: traits, audiences, scores, " +
+    "preferences, consent, interests and activity as of that time, inside the org's event retention window; flags, identities and " +
+    "groups are left out and the answer carries `at`, `asOf` and `historical`. Use consent_status for consent.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -42,6 +44,11 @@ export const tool: Tool = {
           "<section>[.<pattern>] globs split at the first dot, * matches any run; e.g. interest.private/brand/*, trait.apparel.*",
       },
       explain: { type: "boolean", description: "Add why each value is there (PRO-4)" },
+      at: {
+        type: "string",
+        description:
+          "RFC 3339 time: read the profile as it was then (not in the future, inside the retention window). Cannot be combined with explain.",
+      },
       interestsLimit: {
         type: "integer",
         minimum: 1,
@@ -77,6 +84,7 @@ export const tool: Tool = {
         include: list(a, "include"),
         keys: list(a, "keys"),
         explain: a.explain === true ? "1" : undefined,
+        at: opt(a, "at"),
         "interests.limit": num(a, "interestsLimit"),
         "interests.minScore": num(a, "interestsMinScore"),
         "interests.prefix": list(a, "interestsPrefix"),

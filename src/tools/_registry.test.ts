@@ -92,6 +92,7 @@ const NAMES = [
   "register_property",
   "remove_identity_contact",
   "replace_catalog_items",
+  "report_docs_problem",
   "retention_preview",
   "retention_stores_get",
   "retention_stores_set",

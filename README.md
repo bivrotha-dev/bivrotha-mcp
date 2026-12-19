@@ -46,7 +46,7 @@ Narrow a connection in the URL: `?read_only=1`, `?tools=whoami,lookup_profile`, 
 
 Start with `whoami`; run `doctor` when something does not work.
 
-- **Orientation**: `whoami`, `doctor` (with the known issues that affect this setup), `known_issues` (open limits and their workarounds; no token needed), `sdk_status` (which SDKs and packages are published and how to install them; no token needed), `list_orgs`, `billing_summary`, `get_billing_identity`, `list_invoices`, `list_properties`, `register_property`, `update_property`, `update_org` (legal name, jurisdictions and the notice contacts Bivrotha emails)
+- **Orientation**: `whoami`, `doctor` (with the known issues that affect this setup), `known_issues` (open limits and their workarounds; no token needed), `sdk_status` (which SDKs and packages are published and how to install them; no token needed), `report_docs_problem` (report a wrong or missing docs page or package README; no token and no GitHub account needed), `list_orgs`, `billing_summary`, `get_billing_identity`, `list_invoices`, `list_properties`, `register_property`, `update_property`, `update_org` (legal name, jurisdictions and the notice contacts Bivrotha emails)
 - **People**: `lookup_profile` (`include`, `keys`, `explain`), `get_group`, `put_group`, `list_groups`, `delete_group`, `get_event_policy`, `set_event_policy`, `get_features` (edge),
   `profile_changes` (edge), `alias_identity` (edge, confirmation), `recommend`, `consent_status`, `get_tombstone`, `lift_tombstone` (confirmation), `list_identity_contacts`, `remove_identity_contact` (confirmation),
   `get_consent_settings`, `set_consent_settings` (`cmp`: the org's consent platform),
@@ -103,7 +103,7 @@ A test event that returns 202 is only processed if your organization's member po
 
 Apache-2.0.
 
-This repository is a read-only mirror of the package in the Bivrotha monorepo. Open issues here; changes land upstream and sync automatically.
+This repository is a read-only mirror of the package in the Bivrotha monorepo. Open issues [here](https://github.com/bivrotha-dev/bivrotha-mcp/issues/new?template=sdk.yml); changes land upstream and sync automatically.
 
 ## Confirmation, elicitation and tested clients
 

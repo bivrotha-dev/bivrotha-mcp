@@ -7,6 +7,7 @@ import { handleLine, TOOLS } from "../server.ts";
 const NAMES = [
   "alias_identity",
   "billing_summary",
+  "bind_audience_destination",
   "catalog_feeds",
   "changelog",
   "claim_sla",
@@ -97,6 +98,7 @@ const NAMES = [
   "retention_stores_set",
   "revenue_report",
   "revoke_key",
+  "rotate_destination_secret",
   "rotate_key",
   "rotate_source",
   "save_flag",

@@ -40,6 +40,7 @@ import { tool as list_properties } from "./list_properties.js";
 import { tool as list_refunds } from "./list_refunds.js";
 import { tool as list_schema_settings } from "./list_schema_settings.js";
 import { tool as list_schemas } from "./list_schemas.js";
+import { tool as list_webhook_event_types } from "./list_webhook_event_types.js";
 import { tool as lookalike_backtest } from "./lookalike_backtest.js";
 import { tool as lookalike_query } from "./lookalike_query.js";
 import { tool as lookalike_score } from "./lookalike_score.js";
@@ -54,9 +55,11 @@ import { tool as put_schema_settings } from "./put_schema_settings.js";
 import { tool as query_analytics } from "./query_analytics.js";
 import { tool as recent_events } from "./recent_events.js";
 import { tool as recommend } from "./recommend.js";
+import { tool as redeliver_webhook } from "./redeliver_webhook.js";
 import { tool as refund_event } from "./refund_event.js";
 import { tool as register_property } from "./register_property.js";
 import { tool as replace_catalog_items } from "./replace_catalog_items.js";
+import { tool as replay_webhooks } from "./replay_webhooks.js";
 import { tool as revenue_report } from "./revenue_report.js";
 import { tool as revoke_key } from "./revoke_key.js";
 import { tool as rotate_key } from "./rotate_key.js";
@@ -112,6 +115,7 @@ export const TOOLS: Tool[] = [
   list_refunds,
   list_schema_settings,
   list_schemas,
+  list_webhook_event_types,
   lookalike_backtest,
   lookalike_query,
   lookalike_score,
@@ -126,9 +130,11 @@ export const TOOLS: Tool[] = [
   query_analytics,
   recent_events,
   recommend,
+  redeliver_webhook,
   refund_event,
   register_property,
   replace_catalog_items,
+  replay_webhooks,
   revenue_report,
   revoke_key,
   rotate_key,

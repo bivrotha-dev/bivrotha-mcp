@@ -14,6 +14,7 @@ import { tool as claim_sla } from "./claim_sla.ts";
 import { tool as clear_aspect_override } from "./clear_aspect_override.ts";
 import { tool as clear_catalog_vectors } from "./clear_catalog_vectors.ts";
 import { tool as clear_preferences } from "./clear_preferences.ts";
+import { tool as config_drift } from "./config_drift.ts";
 import { tool as consent_coverage } from "./consent_coverage.ts";
 import { tool as consent_status } from "./consent_status.ts";
 import { tool as create_account_export } from "./create_account_export.ts";
@@ -180,6 +181,7 @@ export const TOOLS: Tool[] = [
   clear_aspect_override,
   clear_catalog_vectors,
   clear_preferences,
+  config_drift,
   consent_coverage,
   consent_status,
   create_account_export,

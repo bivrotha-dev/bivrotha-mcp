@@ -11,6 +11,7 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 - Tool `get_limits` (read): the edge's limits and `rateLimits.buckets` (public, no key).
 - Tool `alias_identities_batch` (up to 1000 anonymous-id/account pairs in one call, per-pair status, `observedAt`, `dryRun`; a real run needs confirmation).
 - Tools `recommend_evaluation_start` and `recommend_evaluation_get` (RC-87): evaluate a recommendation slot configuration offline against the current one before shipping it, and read the two metric sets and their difference. `recommend_strategies` (RC-86): the model cards with the daily offline replay per catalog (attribute hit rates, coverage, owner concentration, novelty).
+- Tool `config_drift` (read): the resources a config file manages that were edited outside the file since the last apply (`GET /config/drift`), with who edited them and how.
 - Tool `catalog_feeds` (list, columns, create, update, run, rotate_token, delete): pull feeds that fill a catalog, changed in place with PATCH, with `fieldMap`, delta runs (`full`) and hook token rotation.
 
 ### Changed

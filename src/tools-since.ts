@@ -11,6 +11,7 @@ export const TOOL_SINCE: Record<string, string> = {
   clear_aspect_override: "0.5.0",
   clear_catalog_vectors: "0.5.0",
   clear_preferences: "0.5.0",
+  config_drift: "unreleased",
   consent_coverage: "0.5.0",
   consent_status: "0.5.0",
   create_account_export: "0.5.0",

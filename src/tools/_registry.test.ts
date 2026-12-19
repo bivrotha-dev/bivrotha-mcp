@@ -16,6 +16,7 @@ const NAMES = [
   "clear_aspect_override",
   "clear_catalog_vectors",
   "clear_preferences",
+  "config_drift",
   "consent_change_status",
   "consent_status",
   "create_audience",

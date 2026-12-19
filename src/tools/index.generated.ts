@@ -18,6 +18,7 @@ import { tool as delete_group } from "./delete_group.ts";
 import { tool as delete_source } from "./delete_source.ts";
 import { tool as doctor } from "./doctor.ts";
 import { tool as draft_audience } from "./draft_audience.ts";
+import { tool as dry_run_event } from "./dry_run_event.ts";
 import { tool as event_fate } from "./event_fate.ts";
 import { tool as explain_event } from "./explain_event.ts";
 import { tool as find_by_labels } from "./find_by_labels.ts";
@@ -117,6 +118,7 @@ export const TOOLS: Tool[] = [
   delete_source,
   doctor,
   draft_audience,
+  dry_run_event,
   event_fate,
   explain_event,
   find_by_labels,

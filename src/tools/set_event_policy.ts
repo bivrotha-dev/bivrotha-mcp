@@ -10,7 +10,7 @@ export const tool: Tool = {
     `piiMode=${String(a.piiMode ?? "redact")}, ${Object.keys((a.rules as object) ?? {}).length} rule(s). The edge applies it within ~30 seconds.`,
   description:
     "Replace a property's event policy: schemaMode, piiMode (off, flag, redact or block; default redact, which replaces email, phone, card, IP address, IBAN, national id, API key and token values, and address and name fields, with [redacted]), sessionTimeoutSeconds (60..86400, default 1800: inactivity that ends a session), clockSkew ({correct: boolean, maxSeconds: 60..2592000}: whether sentAt corrects occurredAt and the largest clock difference corrected, default on and 86400), unknownEvents and unregisteredFields " +
-    "(allow, warn, quarantine or reject; null follows schemaMode) and rules (event name or * -> " +
+    "(allow, warn, quarantine or reject; null follows schemaMode), oversize (reject, the default, refuses an event with a string over 4096 characters; truncate cuts it and warns) and rules (event name or * -> " +
     "{sampleRate 0..1, dailyBudget, schemaMode, piiMode}). Events over budget or sampled out are dropped, so this needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
@@ -25,6 +25,7 @@ export const tool: Tool = {
       }),
       unknownEvents: { enum: ["allow", "warn", "quarantine", "reject", null] },
       unregisteredFields: { enum: ["allow", "warn", "quarantine", "reject", null] },
+      oversize: { type: "string", enum: ["reject", "truncate"] },
       rules: {
         type: "object",
         additionalProperties: obj({

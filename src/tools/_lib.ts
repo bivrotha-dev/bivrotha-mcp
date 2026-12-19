@@ -123,6 +123,8 @@ export class HttpError extends Error {
   readonly retryable: boolean;
   /** Seconds to wait before trying again, when the body or Retry-After says so. */
   readonly retryAfter: number | undefined;
+  /** The body's next step (DX-91): the call, command or page that fixes the error. */
+  readonly fix: { cli?: string; api?: object; docs: string } | undefined;
   constructor(
     readonly status: number,
     readonly body: string,
@@ -131,7 +133,7 @@ export class HttpError extends Error {
     const hint = errorHint(status, body);
     super(`HTTP ${status}: ${hint ? `${hint} ` : ""}${body.slice(0, 500)}`);
     this.code = hint?.split(":")[0];
-    let j: { retryable?: unknown; retryAfter?: unknown } = {};
+    let j: { retryable?: unknown; retryAfter?: unknown; fix?: unknown } = {};
     try {
       const parsed: unknown = JSON.parse(body);
       if (parsed && typeof parsed === "object") j = parsed as typeof j;
@@ -146,6 +148,8 @@ export class HttpError extends Error {
       (n): n is number => typeof n === "number" && n > 0,
     );
     this.retryAfter = wait;
+    const fix = j.fix as { docs?: unknown } | null | undefined;
+    this.fix = typeof fix?.docs === "string" ? (j.fix as HttpError["fix"]) : undefined;
   }
 }
 

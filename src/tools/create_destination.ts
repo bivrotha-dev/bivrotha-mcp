@@ -25,6 +25,23 @@ export const tool: Tool = {
         description:
           "Event name -> the name the destination receives, sent as it is (for example offer_made -> Lead)",
       },
+      propertyIds: {
+        type: "array",
+        items: { type: "string" },
+        description:
+          "Only events of these properties (property ids of the organization) are delivered; omit or leave empty for every property",
+      },
+      environments: {
+        type: "array",
+        items: { type: "string", enum: ["dev", "staging", "prod"] },
+        description:
+          "Only events of properties in these environments are delivered; omit or leave empty for every environment",
+      },
+      filter: {
+        type: "object",
+        description:
+          'Condition over the event, at most 4096 bytes: {path, eq|ne|exists|absent|gt|lt|in|contains}, {not}, {all: []}, {any: []} or {audience: "<audience id or name>"}; paths read name, property_id, subject, attributes, context, traits. Events that fail it are logged as filtered',
+      },
       confirm: S.confirm,
     },
     ["catalogId", "name", "config"],
@@ -38,6 +55,9 @@ export const tool: Tool = {
         name: a.name,
         config: a.config,
         ...(a.eventMap ? { eventMap: a.eventMap } : {}),
+        ...(a.propertyIds ? { propertyIds: a.propertyIds } : {}),
+        ...(a.environments ? { environments: a.environments } : {}),
+        ...(a.filter ? { filter: a.filter } : {}),
       }),
     ),
 };

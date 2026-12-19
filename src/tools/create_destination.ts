@@ -8,7 +8,7 @@ export const tool: Tool = {
   preview: (a) =>
     `Create destination "${String(a.name)}" (${String(a.catalogId)}): data will be sent to it.`,
   description:
-    "Create a destination from the catalog. Data leaves Bivrotha, so this needs confirm: true.",
+    "Create a destination from the catalog. Data leaves Bivrotha, so this needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,

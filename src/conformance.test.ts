@@ -22,8 +22,8 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
     case "aspects.get":
       return ["get_aspect", a];
     case "aspects.setOverride":
-      // confirm only matters when purposes/explicitConsent change
-      return ["override_aspect", { key: a.key, ...(a.override as object), confirm: true }];
+      // the cases never touch purposes/explicitConsent, so no confirmation is involved
+      return ["override_aspect", { key: a.key, ...(a.override as object) }];
     case "aspects.clearOverride":
       return ["clear_aspect_override", a];
     case "paginate":

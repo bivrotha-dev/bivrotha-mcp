@@ -4,6 +4,15 @@
  * import it. It holds the protocol, the modes and the dispatch; each tool is one file in tools/ that
  * exports `tool`, listed in tools/index.generated.ts by scripts/gen-tools.mjs (no edit here to add one).
  */
+import {
+  argsHash,
+  boundArgs,
+  CONFIRMATION_TTL_S,
+  issueToken,
+  REDEEM_TEXT,
+  redeemToken,
+  runWithApproval,
+} from "./tools/_confirm.ts";
 import type { Args, Config, Tool } from "./tools/_types.ts";
 import { TOOLS } from "./tools/index.generated.ts";
 import { VERSION } from "./version.ts";
@@ -23,15 +32,44 @@ export {
   summarize,
   uuidv7,
 } from "./tools/_lib.ts";
+// Canonical JSON and its sha256 (the same rule as the CLI's planDigest) for the config and policy packages.
+export {
+  approvalDigest,
+  argsHash,
+  canonicalHash,
+  canonicalJson,
+  newConfirmationToken,
+  sha256Hex,
+} from "./tools/_confirm.ts";
 // Config, Access, Args and Tool are declared in tools/_types.ts (tool files import them from there,
 // so nothing in tools/ imports this file).
-export type { Access, Args, Config, Tool } from "./tools/_types.ts";
+export type {
+  Access,
+  Args,
+  Config,
+  ConfirmationRecord,
+  ConfirmationStore,
+  ElicitRequest,
+  ElicitResult,
+  Tool,
+} from "./tools/_types.ts";
 export { TOOLS };
 
 // ---------- modes ----------
 
-const isSensitive = (t: Tool, a: Args) =>
-  t.access === "sensitive" || (t.sensitiveWhen?.(a) ?? false);
+/** A bare confirm: true counts too: the model must not be able to switch a gate off by setting it. */
+export const isSensitive = (t: Tool, a: Args) =>
+  t.access === "sensitive" || (t.sensitiveWhen?.(a) ?? false) || a.confirm === true;
+
+/** Whether a message is a tools/call that will ask for confirmation (the hosted endpoint then streams). */
+export function wantsConfirmation(msg: unknown, c: Config): boolean {
+  const m = msg as Req | undefined;
+  if (!m || Array.isArray(m) || m.method !== "tools/call" || m.id === undefined) return false;
+  const p = (m.params ?? {}) as { name?: string; arguments?: Args };
+  const tool = visibleTools(c).find((t) => t.name === p.name);
+  const a = p.arguments ?? {};
+  return !!tool && isSensitive(tool, a) && typeof a.confirmationToken !== "string";
+}
 
 /** Tools this configuration exposes: read-only mode, allowlist, and edge credentials. */
 export function visibleTools(c: Config): Tool[] {
@@ -42,6 +80,19 @@ export function visibleTools(c: Config): Tool[] {
       (!t.edge || (c.apiKey && c.propertyId)),
   );
 }
+
+const CONFIRMATION_TOKEN = {
+  type: "string",
+  description:
+    "Single-use token (bvc_...) from the confirmationRequired answer; send it only after the user has agreed to exactly that change",
+};
+/** Tools that can be sensitive take the token (they already take confirm, or are sensitive). */
+const withToken = (t: Tool) => {
+  const props = (t.inputSchema as { properties?: Record<string, unknown> }).properties;
+  if (!props || !(t.access === "sensitive" || t.sensitiveWhen || "confirm" in props))
+    return t.inputSchema;
+  return { ...t.inputSchema, properties: { ...props, confirmationToken: CONFIRMATION_TOKEN } };
+};
 
 const annotations = (t: Tool) => ({
   readOnlyHint: t.access === "read",
@@ -70,7 +121,27 @@ const text = (s: string, isError = false) => ({
 });
 
 const INSTRUCTIONS =
-  "Bivrotha is a consent-first customer data platform. Start with whoami (and doctor when something does not work). Most tools take orgId; it defaults to BIVROTHA_ORG. Tools marked destructive change sharing, consent, destinations or keys: describe the change to the user and only call again with confirm: true after they agree. Never print bvk_ secrets or tokens back to the user unless they asked for them. Docs: https://bivrotha.com/llms.txt";
+  "Bivrotha is a consent-first customer data platform. Start with whoami (and doctor when something does not work). Most tools take orgId; it defaults to BIVROTHA_ORG. Tools marked destructive change sharing, consent, destinations or keys: describe the change to the user and only call again with the confirmationToken from the answer after they agree (a bare confirm: true is refused). Never print bvk_ secrets or tokens back to the user unless they asked for them. Docs: https://bivrotha.com/llms.txt";
+
+/** Asks the user through the client; undefined when the client cannot be asked right now (timeout, transport error). */
+async function ask(tool: Tool, a: Args, c: Config): Promise<"accepted" | "declined" | undefined> {
+  try {
+    const r = await c.elicit?.({
+      message: tool.preview?.(a) ?? `Run ${tool.name}.`,
+      requestedSchema: {
+        type: "object",
+        properties: { approve: { type: "boolean", title: "Apply this change" } },
+        required: ["approve"],
+      },
+      tool: tool.name,
+      argsHash: await argsHash(a),
+    });
+    if (!r) return undefined;
+    return r.action === "accept" && r.content?.approve === true ? "accepted" : "declined";
+  } catch {
+    return undefined;
+  }
+}
 
 /** Handles one parsed JSON-RPC message; undefined for notifications. */
 export async function handleMessage(req: Req, c: Config): Promise<Res | undefined> {
@@ -102,7 +173,7 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
           tools: visibleTools(c).map((t) => ({
             name: t.name,
             description: t.description,
-            inputSchema: t.inputSchema,
+            inputSchema: withToken(t),
             annotations: annotations(t),
           })),
         },
@@ -121,23 +192,41 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
         });
       }
       const args = p.arguments ?? {};
-      if (isSensitive(tool, args) && args.confirm !== true)
-        return reply(req.id, {
-          result: text(
-            JSON.stringify(
-              {
-                confirmationRequired: true,
-                tool: tool.name,
-                change: tool.preview?.(args) ?? `Run ${tool.name}.`,
-                next: "Describe this change to the user. Only if they agree, call the tool again with the same arguments and confirm: true.",
-              },
-              null,
-              2,
+      let runArgs = args;
+      if (isSensitive(tool, args)) {
+        const token = typeof args.confirmationToken === "string" ? args.confirmationToken : "";
+        let confirmed = false;
+        if (token) {
+          const err = await redeemToken(c, token, tool.name, args);
+          if (err) return reply(req.id, { result: text(REDEEM_TEXT[err], true) });
+          confirmed = true;
+        } else if (c.elicit) {
+          const answer = await ask(tool, args, c);
+          if (answer === "declined")
+            return reply(req.id, { result: text("Declined by the user.", true) });
+          confirmed = answer === "accepted";
+        }
+        if (!confirmed)
+          return reply(req.id, {
+            result: text(
+              JSON.stringify(
+                {
+                  confirmationRequired: true,
+                  tool: tool.name,
+                  change: tool.preview?.(args) ?? `Run ${tool.name}.`,
+                  confirmationToken: await issueToken(c, tool.name, args),
+                  expiresInSeconds: CONFIRMATION_TTL_S,
+                  next: "Describe this change to the user. Only if they agree, call the tool again with the same arguments plus this confirmationToken. It works once, for these arguments only.",
+                },
+                null,
+                2,
+              ),
             ),
-          ),
-        });
+          });
+        runArgs = { ...boundArgs(args), confirm: true };
+      } else if ("confirmationToken" in args) runArgs = boundArgs(args);
       try {
-        const out = await tool.run(args, c);
+        const out = await runWithApproval(tool, runArgs, c);
         return reply(req.id, { result: text(JSON.stringify(out, null, 2)) });
       } catch (e) {
         return reply(req.id, { result: text((e as Error).message, true) });

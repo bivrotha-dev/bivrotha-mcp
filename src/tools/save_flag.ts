@@ -5,8 +5,10 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "save_flag",
   access: "write",
+  preview: (a) =>
+    `Save flag ${String(a.key)} on property ${String(a.propertyId)} (a prod property changes live traffic).`,
   description:
-    "Create or update a flag or experiment on a property. Changes to a prod property are refused unless confirm: true (sent as x-confirm-environment: prod).",
+    "Create or update a flag or experiment on a property. Changes to a prod property are refused unless the user confirmed (send confirm: true with the confirmationToken from the first answer; sent as x-confirm-environment: prod).",
   inputSchema: obj(
     {
       orgId: S.org,

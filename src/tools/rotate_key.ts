@@ -6,7 +6,8 @@ export const tool: Tool = {
   name: "rotate_key",
   access: "sensitive",
   preview: (a) => `Rotate key ${String(a.id)}: running services must switch to the new secret.`,
-  description: "Rotate a server key; returns the new secret once. Needs confirm: true.",
+  description:
+    "Rotate a server key; returns the new secret once. Needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,

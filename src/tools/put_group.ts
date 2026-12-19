@@ -13,7 +13,7 @@ export const tool: Tool = {
       : `Add ${n("addMembers")} and remove ${n("removeMembers")} member(s) of group "${String(a.group)}".`;
   },
   description:
-    "Create or update a group profile: traits merge into the stored ones; members replaces the member list, addMembers/removeMembers change it (up to 5000 each). Member changes need confirm: true.",
+    "Create or update a group profile: traits merge into the stored ones; members replaces the member list, addMembers/removeMembers change it (up to 5000 each). Member changes need the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,

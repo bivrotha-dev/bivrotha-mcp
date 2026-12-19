@@ -2,7 +2,8 @@
 import { readFileSync } from "node:fs";
 import { loadCliCreds } from "./cliauth.ts";
 import { postmanFromOpenApi } from "./postman.ts";
-import { handleLine, VERSION } from "./server.ts";
+import { VERSION } from "./server.ts";
+import { stdioServer } from "./stdio.ts";
 
 const env = process.env;
 const [flag, file] = process.argv.slice(2);
@@ -40,6 +41,7 @@ if (flag === "--postman") {
       .map((t) => t.trim())
       .filter(Boolean),
   };
+  const onLine = stdioServer(cfg, (l) => process.stdout.write(`${l}\n`));
   let buf = "";
   process.stdin.setEncoding("utf8");
   process.stdin.on("data", (chunk) => {
@@ -47,7 +49,7 @@ if (flag === "--postman") {
     const lines = buf.split("\n");
     buf = lines.pop() ?? "";
     for (const l of lines) {
-      if (l.trim()) void handleLine(l, cfg).then((r) => r && process.stdout.write(`${r}\n`));
+      if (l.trim()) void onLine(l);
     }
   });
 }

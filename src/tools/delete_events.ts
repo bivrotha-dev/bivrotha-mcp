@@ -13,7 +13,7 @@ export const tool: Tool = {
   description:
     "Delete stored events by eventId, subject (any identifier: every key of the person is " +
     "covered) or a from/to range, narrowed by propertyId and eventName. dryRun: true counts " +
-    "only; a real deletion needs confirm: true.",
+    "only; a real deletion needs the user's confirmation (confirmationToken).",
   inputSchema: obj({
     orgId: S.org,
     eventId: S.uuid,

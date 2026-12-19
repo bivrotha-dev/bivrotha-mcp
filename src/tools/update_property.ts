@@ -8,7 +8,7 @@ export const tool: Tool = {
   sensitiveWhen: (a) => a.sharingMode !== undefined,
   preview: (a) => `Change the property's sharing mode to "${String(a.sharingMode)}".`,
   description:
-    "Change a property's niche, environment or sharing mode. Changing sharing mode needs confirm: true.",
+    "Change a property's niche, environment or sharing mode. Changing sharing mode needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,

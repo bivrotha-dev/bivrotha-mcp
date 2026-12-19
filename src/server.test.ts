@@ -1,11 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
 import { postmanFromOpenApi } from "./postman.ts";
 import {
+  canonicalHash,
+  canonicalJson,
   type Config,
   eventSelector,
   explainVerdict,
   handleJson,
   handleLine,
+  HttpError,
+  sha256Hex,
   summarize,
   TOOLS,
   uuidv7,
@@ -27,6 +31,17 @@ const rpc = async (m: string, params: unknown, f?: typeof fetch, extra: Partial<
       ...(f ? { fetch: f } : {}),
     })) ?? "null",
   );
+/** Calls a sensitive tool the way an agent must: ask, then repeat with the token the server issued. */
+const confirmed = async (
+  name: string,
+  args: object,
+  f?: typeof fetch,
+  extra: Partial<Config> = {},
+) => {
+  const first = await rpc("tools/call", { name, arguments: args }, f, extra);
+  const { confirmationToken } = JSON.parse(first.result.content[0].text);
+  return rpc("tools/call", { name, arguments: { ...args, confirmationToken } }, f, extra);
+};
 const names = (r: { result: { tools: { name: string }[] } }) => r.result.tools.map((t) => t.name);
 const ok = (body: unknown = {}) => vi.fn<typeof fetch>(async () => Response.json(body));
 
@@ -34,7 +49,7 @@ describe("mcp protocol", () => {
   it("negotiates the protocol version and sends instructions", async () => {
     const r = await rpc("initialize", { protocolVersion: "2025-03-26" });
     expect(r.result.protocolVersion).toBe("2025-03-26");
-    expect(r.result.instructions).toContain("confirm: true");
+    expect(r.result.instructions).toContain("confirmationToken");
     const r2 = await rpc("initialize", { protocolVersion: "1999-01-01" });
     expect(r2.result.protocolVersion).toBe("2025-06-18");
   });
@@ -97,7 +112,7 @@ describe("group tools", () => {
     const args = { orgId: "o", group: "acme", members: [{ subject: "u1" }] };
     await rpc("tools/call", { name: "put_group", arguments: args }, f);
     expect(f).not.toHaveBeenCalled();
-    await rpc("tools/call", { name: "put_group", arguments: { ...args, confirm: true } }, f);
+    await confirmed("put_group", args, f);
     expect(f).toHaveBeenCalledOnce();
   });
 });
@@ -189,41 +204,112 @@ describe("tools and modes", () => {
 });
 
 describe("confirmation", () => {
-  it("asks before a sensitive call and runs it with confirm: true", async () => {
+  const ID = "8e1c1d0e-8f43-4d5e-9a57-0d7f0d7d4b8a";
+  const OTHER = "9f2d2e1f-9054-4e6f-8b68-1e8f1e8e5c9b";
+  const call = (name: string, args: object, f?: typeof fetch, extra: Partial<Config> = {}) =>
+    rpc("tools/call", { name, arguments: args }, f, extra);
+  const text = (r: { result: { content: { text: string }[] } }) => r.result.content[0]?.text ?? "";
+
+  it("asks before a sensitive call and runs it with the token it issued", async () => {
     const f = ok({ id: "d" });
-    const first = await rpc(
-      "tools/call",
-      {
-        name: "create_destination",
-        arguments: { orgId: "o", catalogId: "x", name: "n", config: {} },
-      },
-      f,
-    );
+    const args = { orgId: "o", catalogId: "x", name: "n", config: {} };
+    const first = await call("create_destination", args, f);
     expect(f).not.toHaveBeenCalled();
-    expect(JSON.parse(first.result.content[0].text).confirmationRequired).toBe(true);
-    await rpc(
-      "tools/call",
-      {
-        name: "create_destination",
-        arguments: { orgId: "o", catalogId: "x", name: "n", config: {}, confirm: true },
-      },
-      f,
-    );
+    const body = JSON.parse(text(first));
+    expect(body).toMatchObject({ confirmationRequired: true, expiresInSeconds: 300 });
+    expect(body.confirmationToken).toMatch(/^bvc_[0-9a-f]{32}$/);
+    await call("create_destination", { ...args, confirmationToken: body.confirmationToken }, f);
     expect(String(f.mock.calls[0]?.[0])).toBe("http://a/api/v1/destinations?orgId=o&org=o");
-  });
-  it("sharing beyond private needs confirm; private does not", async () => {
-    const f = ok({ id: "p" });
-    const r = await rpc(
-      "tools/call",
-      { name: "register_property", arguments: { orgId: "o", sharingMode: "network" } },
-      f,
+    // neither confirmation field is forwarded to the API
+    expect(JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit).body))).not.toHaveProperty(
+      "confirmationToken",
     );
-    expect(r.result.content[0].text).toContain("confirmationRequired");
+  });
+  it("a bare confirm: true does not confirm anything", async () => {
+    const f = ok({});
+    const r = await call("rotate_key", { orgId: "o", id: ID, confirm: true }, f);
+    expect(JSON.parse(text(r)).confirmationRequired).toBe(true);
     expect(f).not.toHaveBeenCalled();
-    await rpc("tools/call", { name: "register_property", arguments: { orgId: "o" } }, f);
+    const forged = await call("rotate_key", { orgId: "o", id: ID, confirmationToken: "bvc_x" }, f);
+    expect(text(forged)).toContain("confirmation_token_invalid");
+    expect(forged.result.isError).toBe(true);
+    expect(f).not.toHaveBeenCalled();
+  });
+  it("a token works once", async () => {
+    const f = ok({});
+    const args = { orgId: "o", id: ID };
+    const { confirmationToken } = JSON.parse(text(await call("rotate_key", args, f)));
+    await call("rotate_key", { ...args, confirmationToken }, f);
+    expect(f).toHaveBeenCalledOnce();
+    const again = await call("rotate_key", { ...args, confirmationToken }, f);
+    expect(text(again)).toContain("confirmation_token_invalid");
     expect(f).toHaveBeenCalledOnce();
   });
-  it("save_flag sends the prod confirmation header only with confirm", async () => {
+  it("a token for one key cannot rotate another, and is spent by trying", async () => {
+    const f = ok({});
+    const { confirmationToken } = JSON.parse(
+      text(await call("rotate_key", { orgId: "o", id: ID }, f)),
+    );
+    const other = await call("rotate_key", { orgId: "o", id: OTHER, confirmationToken }, f);
+    expect(text(other)).toContain("confirmation_arguments_changed");
+    const back = await call("rotate_key", { orgId: "o", id: ID, confirmationToken }, f);
+    expect(text(back)).toContain("confirmation_token_invalid");
+    expect(f).not.toHaveBeenCalled();
+  });
+  it("a token for one tool cannot run another", async () => {
+    const f = ok({});
+    const { confirmationToken } = JSON.parse(
+      text(await call("rotate_key", { orgId: "o", id: ID }, f)),
+    );
+    const r = await call("revoke_key", { orgId: "o", id: ID, confirmationToken }, f);
+    expect(text(r)).toContain("confirmation_token_invalid");
+    expect(f).not.toHaveBeenCalled();
+  });
+  it("an old token is refused as expired", async () => {
+    const f = ok({});
+    const now = vi.spyOn(Date, "now");
+    try {
+      const args = { orgId: "o", id: ID };
+      const { confirmationToken } = JSON.parse(text(await call("rotate_key", args, f)));
+      now.mockReturnValue(Date.now() + 301_000);
+      const r = await call("rotate_key", { ...args, confirmationToken }, f);
+      expect(text(r)).toContain("confirmation_token_expired");
+      expect(f).not.toHaveBeenCalled();
+    } finally {
+      now.mockRestore();
+    }
+  });
+  it("uses the store the transport injects", async () => {
+    const kept = new Map<string, { hash: string; tool: string; argsHash: string; exp: number }>();
+    const confirmations = {
+      issue: async (r: { hash: string; tool: string; argsHash: string; exp: number }) =>
+        void kept.set(r.hash, r),
+      redeem: async (h: string) => {
+        const r = kept.get(h) ?? null;
+        kept.delete(h);
+        return r;
+      },
+    };
+    const f = ok({});
+    const args = { orgId: "o", id: ID };
+    const { confirmationToken } = JSON.parse(
+      text(await call("rotate_key", args, f, { confirmations })),
+    );
+    expect(kept.size).toBe(1);
+    expect(JSON.stringify([...kept.values()])).not.toContain(confirmationToken);
+    await call("rotate_key", { ...args, confirmationToken }, f, { confirmations });
+    expect(f).toHaveBeenCalledOnce();
+    expect(kept.size).toBe(0);
+  });
+  it("sharing beyond private needs confirmation; private does not", async () => {
+    const f = ok({ id: "p" });
+    const r = await call("register_property", { orgId: "o", sharingMode: "network" }, f);
+    expect(text(r)).toContain("confirmationRequired");
+    expect(f).not.toHaveBeenCalled();
+    await call("register_property", { orgId: "o" }, f);
+    expect(f).toHaveBeenCalledOnce();
+  });
+  it("save_flag sends the prod confirmation header only once the user confirmed", async () => {
     const f = ok();
     const args = {
       orgId: "o",
@@ -234,14 +320,158 @@ describe("confirmation", () => {
       variants: [],
       rollout_pct: 10,
     };
-    await rpc("tools/call", { name: "save_flag", arguments: args }, f);
-    await rpc("tools/call", { name: "save_flag", arguments: { ...args, confirm: true } }, f);
+    await call("save_flag", args, f);
+    await call("save_flag", { ...args, confirm: true }, f); // asks, does not send
+    expect(f).toHaveBeenCalledOnce();
+    await confirmed("save_flag", { ...args, confirm: true }, f);
     const h = (i: number) =>
       (f.mock.calls[i]?.[1] as RequestInit)?.headers as Record<string, string>;
     expect(h(0)["x-confirm-environment"]).toBeUndefined();
     expect(h(1)["x-confirm-environment"]).toBe("prod");
-    expect(JSON.parse((f.mock.calls[0]?.[1] as RequestInit)?.body as string)).not.toHaveProperty(
-      "confirm",
+    const sent = JSON.parse((f.mock.calls[1]?.[1] as RequestInit)?.body as string);
+    expect(sent).not.toHaveProperty("confirm");
+    expect(sent).not.toHaveProperty("confirmationToken");
+  });
+  it("tools that can be sensitive list the token property", async () => {
+    const r = await rpc("tools/list", {});
+    for (const n of ["rotate_key", "override_aspect", "save_flag", "put_group"]) {
+      const t = r.result.tools.find((x: { name: string }) => x.name === n);
+      expect(t.inputSchema.properties.confirmationToken.type).toBe("string");
+    }
+    const who = r.result.tools.find((x: { name: string }) => x.name === "whoami");
+    expect(who.inputSchema.properties.confirmationToken).toBeUndefined();
+  });
+});
+
+describe("confirmation through the client (elicitation)", () => {
+  const ID = "8e1c1d0e-8f43-4d5e-9a57-0d7f0d7d4b8a";
+  const args = { orgId: "o", id: ID };
+  const go = (elicit: NonNullable<Config["elicit"]>, f: typeof fetch) =>
+    rpc("tools/call", { name: "rotate_key", arguments: args }, f, { elicit });
+
+  it("asks the user with the change as the message and runs the tool on accept", async () => {
+    const f = ok({});
+    const elicit = vi.fn<NonNullable<Config["elicit"]>>(async () => ({
+      action: "accept",
+      content: { approve: true },
+    }));
+    const r = await go(elicit, f);
+    expect(elicit).toHaveBeenCalledOnce();
+    const q = elicit.mock.calls[0]?.[0];
+    expect(q?.message).toContain(ID);
+    expect(q?.requestedSchema).toMatchObject({ required: ["approve"] });
+    expect(q?.tool).toBe("rotate_key");
+    expect(f).toHaveBeenCalledOnce();
+    expect(r.result.isError).toBeUndefined();
+  });
+  it("decline, cancel and an accept without approval all stop the call", async () => {
+    for (const answer of [
+      { action: "decline" },
+      { action: "cancel" },
+      { action: "accept", content: { approve: false } },
+    ] as const) {
+      const f = ok({});
+      const r = await go(async () => answer, f);
+      expect(r.result).toMatchObject({
+        isError: true,
+        content: [{ text: "Declined by the user." }],
+      });
+      expect(f).not.toHaveBeenCalled();
+    }
+  });
+  it("a timeout or failure falls back to the token flow", async () => {
+    const f = ok({});
+    const r = await go(async () => {
+      throw new Error("elicitation timed out");
+    }, f);
+    expect(JSON.parse(r.result.content[0].text)).toMatchObject({ confirmationRequired: true });
+    expect(f).not.toHaveBeenCalled();
+  });
+  it("is not used for a call that is not sensitive", async () => {
+    const elicit = vi.fn<NonNullable<Config["elicit"]>>();
+    await rpc("tools/call", { name: "list_keys", arguments: { orgId: "o" } }, ok([]), { elicit });
+    expect(elicit).not.toHaveBeenCalled();
+  });
+});
+
+describe("approval policy (CFG-8)", () => {
+  const ID = "8e1c1d0e-8f43-4d5e-9a57-0d7f0d7d4b8a";
+  const DIGEST = "4238269b15b0e67899468d2eaee2093ee82573bd8d9cf6b60a164761231255c5";
+  const gate = {
+    error: "approval_required",
+    kind: "keys",
+    name: "K",
+    op: "update",
+  };
+  /** An org whose policy gates key rotation: the write is refused until an approved request is sent. */
+  const org = (approved: boolean) => {
+    const filed: unknown[] = [];
+    const f = vi.fn<typeof fetch>(async (u, init) => {
+      const url = String(u);
+      const headers = (init?.headers ?? {}) as Record<string, string>;
+      if (url.includes("/keys/"))
+        return headers["x-config-approval"] === "ap1"
+          ? Response.json({ secret: "bvk_new" })
+          : Response.json(gate, { status: 409 });
+      if (url.includes("/config/approvals") && init?.method === "POST") {
+        filed.push(JSON.parse(String(init.body)));
+        return Response.json({ id: "ap1", status: "pending" }, { status: 201 });
+      }
+      return Response.json(approved ? [{ id: "ap1", status: "approved" }] : []);
+    });
+    return { f, filed };
+  };
+  const rotate = async (f: typeof fetch) => {
+    const r = await confirmed("rotate_key", { orgId: "o", id: ID }, f);
+    return r.result.content[0].text as string;
+  };
+
+  it("files one approval for the refused write and tells the agent to wait", async () => {
+    const { f, filed } = org(false);
+    const out = JSON.parse(await rotate(f));
+    expect(out).toMatchObject({ approvalRequired: true, approvalId: "ap1", status: "pending" });
+    expect(out.next).toContain("second member");
+    expect(filed).toEqual([
+      {
+        planDigest: DIGEST,
+        summary: [{ op: "update", kind: "keys", name: "K", fields: [] }],
+        comment: "requested by agent bivrotha-mcp",
+      },
+    ]);
+    const lookup = String(f.mock.calls[1]?.[0]);
+    expect(lookup).toContain(`digest=${DIGEST}`);
+    expect(lookup).toContain("status=approved");
+  });
+  it("sends the approved request's id with the write", async () => {
+    const { f, filed } = org(true);
+    expect(await rotate(f)).toContain("bvk_new");
+    expect(filed).toHaveLength(0);
+    const last = f.mock.calls.at(-1)?.[1] as RequestInit;
+    expect((last.headers as Record<string, string>)["x-config-approval"]).toBe("ap1");
+  });
+  it("an error that is not the gate passes through untouched", async () => {
+    const f = vi.fn<typeof fetch>(async () => new Response("{}", { status: 500 }));
+    const r = await confirmed("rotate_key", { orgId: "o", id: ID }, f);
+    expect(r.result.isError).toBe(true);
+    expect(f).toHaveBeenCalledOnce();
+  });
+  it("explains a pending or mismatched approval", () => {
+    const hint = (e: string) => new HttpError(409, JSON.stringify({ error: e })).message;
+    expect(hint("approval_not_approved")).toContain("second member must approve");
+    expect(hint("approval_digest_mismatch")).toContain("different change");
+  });
+});
+
+describe("canonical hashes", () => {
+  it("sort keys at every level, as the CLI's planDigest does", async () => {
+    expect(canonicalJson({ b: 1, a: [2, { d: "x", c: undefined }] })).toBe(
+      '{"a":[2,{"c":null,"d":"x"}],"b":1}',
+    );
+    expect(await canonicalHash({ b: 1, a: [2, { d: "x", c: null }] })).toBe(
+      "9fe55546c39bd0823ed23b98aba2318428d7d3bd840e1f8557bfe85ff14c2b5a",
+    );
+    expect(await sha256Hex("")).toBe(
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     );
   });
 });
@@ -256,8 +486,7 @@ describe("calls", () => {
   it("rotate_key passes the overlap window", async () => {
     const f = ok({});
     const id = "8e1c1d0e-8f43-4d5e-9a57-0d7f0d7d4b8a";
-    const args = { orgId: "o", id, overlapHours: 0, confirm: true };
-    await rpc("tools/call", { name: "rotate_key", arguments: args }, f);
+    await confirmed("rotate_key", { orgId: "o", id, overlapHours: 0 }, f);
     expect(String(f.mock.calls[0]?.[0])).toContain(`/keys/${id}/rotate?`);
     expect(String(f.mock.calls[0]?.[0])).toMatch(/&overlapHours=0$/);
   });

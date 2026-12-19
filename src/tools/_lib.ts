@@ -73,7 +73,8 @@ export const S = {
   },
   confirm: {
     type: "boolean",
-    description: "Set true only after the user has explicitly agreed to this change",
+    description:
+      "Kept for compatibility, and not enough on its own: send the confirmationToken from the confirmationRequired answer once the user agreed",
   },
 };
 
@@ -92,6 +93,13 @@ export function errorHint(status: number, body: string): string | undefined {
     (j.fields as { rule?: string }[]).some((f) => f?.rule === "invalid_cursor")
   )
     return "invalid_cursor: the cursor is unknown, expired or from another sort/filter. List again without cursor, with the same sort.";
+  if (status === 409 && j.error === "approval_not_approved")
+    return "approval_not_approved: the approval for this change is still pending or was rejected. A second member must approve it (dashboard, or POST /config/approvals/{id}); do not retry until they have.";
+  if (
+    status === 409 &&
+    (j.error === "approval_digest_mismatch" || j.error === "approval_scope_mismatch")
+  )
+    return `${j.error}: the approval on file covers a different change than this one. Call the tool again without it to file a new request for exactly this change.`;
   if (status === 403 && typeof j.error === "string")
     return j.error === "server_only"
       ? "server_only: this call needs a server key (bvk_ secret), or a visitor token for a known subject. Do not retry with the same key."

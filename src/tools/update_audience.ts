@@ -15,6 +15,8 @@ export const tool: Tool = {
       definition: { type: "object" },
       purpose: S.str,
       kMin: { type: "integer", minimum: 1 },
+      unit: { enum: ["person", "group"] },
+      groupKind: { type: "string", pattern: "^[a-z][a-z0-9_]{0,31}$" },
     },
     ["id", "name", "definition"],
   ),

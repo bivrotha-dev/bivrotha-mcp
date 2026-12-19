@@ -32,6 +32,8 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["billing_summary", {}];
     case "vocabulary.install":
       return ["install_vocabulary", a];
+    case "readiness.get":
+      return ["get_readiness", { propertyId: a.id }];
     case "tombstone.get":
       return ["get_tombstone", a];
     case "tombstone.lift":

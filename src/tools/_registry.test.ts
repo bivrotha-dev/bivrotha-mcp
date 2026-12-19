@@ -33,6 +33,7 @@ const NAMES = [
   "get_group",
   "get_labels",
   "get_preferences",
+  "get_readiness",
   "get_tombstone",
   "install_vocabulary",
   "known_issues",

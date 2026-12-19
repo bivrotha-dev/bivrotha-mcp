@@ -48,7 +48,7 @@ Start with `whoami`; run `doctor` when something does not work.
 
 - **Orientation**: `whoami`, `doctor` (with the known issues that affect this setup), `known_issues` (open limits and their workarounds; no token needed), `list_orgs`, `billing_summary`, `get_billing_identity`, `list_invoices`, `list_properties`, `register_property`, `update_property`
 - **People**: `lookup_profile` (`include`, `keys`, `explain`), `get_group`, `put_group`, `list_groups`, `delete_group`, `get_event_policy`, `set_event_policy`, `get_features` (edge),
-  `profile_changes` (edge), `alias_identity` (edge, confirmation), `recommend`, `consent_status`, `get_tombstone`, `lift_tombstone` (confirmation),
+  `profile_changes` (edge), `alias_identity` (edge, confirmation), `recommend`, `consent_status`, `get_tombstone`, `get_readiness`, `lift_tombstone` (confirmation),
   `get_consent_settings`, `set_consent_settings` (`cmp`: the org's consent platform),
   `get_preferences` (with `history: true`: who or what set each value), `set_preferences`
 - **Lookalikes**: `lookalike_query` (what visitors like this one went on to do, from context alone for a first visit),

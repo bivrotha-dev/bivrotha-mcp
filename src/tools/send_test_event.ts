@@ -9,12 +9,19 @@ export const tool: Tool = {
   description:
     "Send one test event through the edge (fresh UUID id, analytics purpose) to validate a schema and key. Then call explain_event with the returned eventId.",
   inputSchema: obj(
-    { event: S.str, props: { type: "object" }, accountId: S.str, test: testFlag },
+    {
+      event: S.str,
+      props: { type: "object" },
+      accountId: S.str,
+      groupId: { type: "string", description: "The group (store, team, account) the event is about" },
+      test: testFlag,
+    },
     ["event"],
   ),
   run: async (a, c) => {
     const env = testEnvelope(str(a, "event"), a.props, `mcp-test-${crypto.randomUUID()}`);
     if (a.accountId) (env.subject as Record<string, unknown>).accountId = a.accountId;
+    if (a.groupId) (env as Record<string, unknown>).groupId = a.groupId;
     const r = await edge(c, "/v1/events", post(env), a.test === true);
     return { eventId: env.eventId, response: r };
   },

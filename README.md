@@ -56,6 +56,9 @@ Start with `whoami`; run `doctor` when something does not work.
 - **Lookalikes**: `lookalike_query` (what visitors like this one went on to do, from context alone for a first visit),
   `lookalike_score` (edge: one visitor's `{score, percentile}` against a seed),
   `lookalike_seeds` (list, add, remove), `lookalike_backtest` (run, show)
+- **Recommendation quality**: `recommend_strategies` (model cards: live and offline quality per `catalog`),
+  `recommend_evaluation_start` (replay a slot configuration against the current one offline: `slot`, `config`, `baseline`, `days`, `k`),
+  `recommend_evaluation_get` (one evaluation by `evaluationId`, or the latest 50)
 - **Catalog feeds**: `catalog_feeds` (list, columns, create, update in place, run with `full`, rotate_token, delete; rotate_token and delete need `confirm: true`)
 - **Aspects**: `list_aspects` (`search`, `domain`, `sensitivity`, `sort`, `cursor`, `all`), `get_aspect` (in/out relations and the graph, `depth` 1 or 2),
   `list_aspect_changes` (what each release of the map changed: `since`, `change`, `affected`, `all`), `override_aspect`, `clear_aspect_override`

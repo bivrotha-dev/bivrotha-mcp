@@ -65,6 +65,8 @@ const NAMES = [
   "list_aspect_changes",
   "list_aspects",
   "list_audience_drafts",
+  "list_audit",
+  "list_audit_actions",
   "list_audiences",
   "list_catalog_items",
   "list_deprecations",

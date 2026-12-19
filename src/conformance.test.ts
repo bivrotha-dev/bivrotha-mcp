@@ -46,6 +46,15 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["remove_identity_contact", { ...a, confirm: true }];
     case "readiness.get":
       return ["get_readiness", { propertyId: a.id }];
+    case "audit.list":
+      return ["list_audit", a];
+    case "audit.actions":
+      return ["list_audit_actions", a];
+    case "webhooks.replay":
+      return [
+        "replay_webhooks",
+        { webhookId: a.id, afterSeq: a.afterSeq, limit: a.limit, confirm: true },
+      ];
     case "tombstone.get":
       return ["get_tombstone", a];
     case "tombstone.lift":

@@ -1317,6 +1317,23 @@ export const TOOLS: Tool[] = [
     run: (a, c) => mgmt(c, `/schemas?${orgQuery(orgOf(a, c), { event: opt(a, "event") })}`),
   },
   {
+    name: "install_vocabulary",
+    access: "write",
+    description:
+      "Install the standard event vocabulary into the org's schema registry (POST /schemas/vocabulary). " +
+      "version defaults to the latest; merge keeps existing schemas instead of replacing them.",
+    inputSchema: obj({ orgId: S.org, version: S.str, merge: { type: "boolean" } }),
+    run: (a, c) =>
+      mgmt(
+        c,
+        `/schemas/vocabulary?${orgQuery(orgOf(a, c), {
+          version: opt(a, "version"),
+          merge: a.merge === undefined ? undefined : String(a.merge),
+        })}`,
+        { method: "POST" },
+      ),
+  },
+  {
     name: "put_schema",
     access: "write",
     sensitiveWhen: (a) => a.defaultSharing === "network",

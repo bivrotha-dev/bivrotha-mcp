@@ -1,0 +1,85 @@
+import { describe, expect, it } from "vitest";
+import whole from "../../conformance.json" with { type: "json" };
+import { type Config, handleLine } from "./server.ts";
+
+type Ex = { request: Record<string, unknown>; status: number; response: unknown };
+type Case = {
+  name: string;
+  call: Record<string, unknown> & { op: string };
+  exchanges: Ex[];
+  result?: unknown;
+  error?: { status: number; code: string; requiredPlan?: string; feature?: string };
+};
+
+/** Conformance op -> [tool, arguments]; `items` unwraps the all: true envelope to the item list. */
+function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
+  const { op, ...a } = c;
+  switch (op) {
+    case "aspects.list":
+      return ["list_aspects", a];
+    case "aspects.all":
+      return ["list_aspects", { ...a, all: true }, true];
+    case "aspects.get":
+      return ["get_aspect", a];
+    case "aspects.setOverride":
+      // confirm only matters when purposes/explicitConsent change
+      return ["override_aspect", { key: a.key, ...(a.override as object), confirm: true }];
+    case "aspects.clearOverride":
+      return ["clear_aspect_override", a];
+    case "paginate":
+      return ["list_all", { ...a, all: true }, true];
+    case "billing":
+      return ["billing_summary", {}];
+    case "vocabulary.install":
+      return ["install_vocabulary", a];
+  }
+  throw new Error(`unmapped op ${op}`);
+}
+
+describe("shared conformance suite: management (MCP)", () => {
+  for (const c of (whole as unknown as { management: { cases: Case[] } }).management.cases) {
+    it(c.name, async () => {
+      const seen: unknown[] = [];
+      const queue = [...c.exchanges];
+      const f: typeof fetch = async (u, init) => {
+        const url = new URL(String(u));
+        // every tool sends the org both ways (orgId and org); not part of the shared cases
+        url.searchParams.delete("org");
+        url.searchParams.delete("orgId");
+        const ex = queue.shift();
+        seen.push({
+          method: init?.method ?? "GET",
+          path: url.pathname,
+          query: Object.fromEntries(url.searchParams),
+          ...(init?.body ? { body: JSON.parse(String(init.body)) } : {}),
+        });
+        const body = ex?.response == null ? null : JSON.stringify(ex.response);
+        return new Response(body, { status: ex?.status ?? 500 });
+      };
+      const cfg: Config = { apiUrl: "https://app", edgeUrl: "https://e", token: "t", orgId: "o" };
+      const [name, args, items] = tool(c.call);
+      const res = JSON.parse(
+        (await handleLine(
+          JSON.stringify({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "tools/call",
+            params: { name, arguments: args },
+          }),
+          { ...cfg, fetch: f },
+        )) ?? "null",
+      );
+      expect(seen).toEqual(c.exchanges.map((x) => ({ query: {}, ...x.request })));
+      const txt: string = res.result.content[0].text;
+      if (c.error) {
+        expect(res.result.isError).toBe(true);
+        expect(txt).toContain(`HTTP ${c.error.status}: ${c.error.code}`);
+        for (const v of [c.error.requiredPlan, c.error.feature]) if (v) expect(txt).toContain(v);
+        return;
+      }
+      expect(res.result.isError).toBeFalsy();
+      const out = JSON.parse(txt);
+      expect(items ? out.items : out).toEqual(c.result ?? null);
+    });
+  }
+});

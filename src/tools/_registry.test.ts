@@ -141,6 +141,7 @@ const NAMES = [
   "set_preferences_batch",
   "set_profile_panel_layout",
   "set_recommend_settings",
+  "set_traits",
   "source_stats",
   "test_consent_webhook",
   "trait_history",

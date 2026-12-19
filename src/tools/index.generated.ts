@@ -154,6 +154,7 @@ import { tool as set_preferences } from "./set_preferences.ts";
 import { tool as set_preferences_batch } from "./set_preferences_batch.ts";
 import { tool as set_profile_panel_layout } from "./set_profile_panel_layout.ts";
 import { tool as set_recommend_settings } from "./set_recommend_settings.ts";
+import { tool as set_traits } from "./set_traits.ts";
 import { tool as source_stats } from "./source_stats.ts";
 import { tool as test_consent_webhook } from "./test_consent_webhook.ts";
 import { tool as test_warehouse_connection } from "./test_warehouse_connection.ts";
@@ -324,6 +325,7 @@ export const TOOLS: Tool[] = [
   set_preferences_batch,
   set_profile_panel_layout,
   set_recommend_settings,
+  set_traits,
   source_stats,
   test_consent_webhook,
   test_warehouse_connection,

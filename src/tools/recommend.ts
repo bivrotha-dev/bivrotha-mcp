@@ -6,7 +6,7 @@ export const tool: Tool = {
   name: "recommend",
   access: "read",
   description:
-    "Rank candidate items for a subject (co-visitation and interests), excluding seen items. Returns item ids with scores.",
+    "Rank candidate items for a subject (co-visitation and interests), excluding seen items. Returns item ids with scores. This calls /audiences/recommend, which takes no actor: agent-aware ranking applies to the edge route POST /v1/recommend.",
   inputSchema: obj(
     {
       orgId: S.org,

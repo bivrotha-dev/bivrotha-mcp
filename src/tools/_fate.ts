@@ -30,7 +30,8 @@ export const CONSENT_HINTS: Record<string, string> = {
   denied: "The subject explicitly denied the purposes the event asked for.",
   member_policy: "Your organisation's member policy forbids these purposes for this subject.",
   gpc: "The visitor sent a Global Privacy Control signal, which counts as an opt-out of sale and sharing.",
-  erased: "The subject was erased; events for an erased subject are dropped until a new verified consent.",
+  erased:
+    "The subject was erased; events for an erased subject are dropped until a new verified consent.",
 };
 
 const list = (v: string[] | undefined) => (v?.length ? v.join(", ") : "none");

@@ -9,7 +9,8 @@ export const tool: Tool = {
     "One aspect with its consent rules, outgoing/incoming relations (derived_from, implies, " +
     "correlates_with, ...) and the relation graph around it (GET /aspects/{key}; depth 1 or 2). " +
     "filledBy says who fills it: sent (only what you send), derived (from other aspects) or " +
-    "counted (the platform counts it from standard events).",
+    "counted (the platform counts it from standard events). An aspect the org defined itself, " +
+    "x.<name>, answers with origin: org.",
   inputSchema: obj({ orgId: S.org, key: S.str, depth: { type: "integer" } }, ["key"]),
   run: (a, c) =>
     mgmt(

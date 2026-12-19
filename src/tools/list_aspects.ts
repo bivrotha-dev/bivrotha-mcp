@@ -7,13 +7,15 @@ export const tool: Tool = {
   access: "read",
   description:
     "Standard aspects (what a profile can say about a person, e.g. demographics.age_band) with this " +
-    "org's overrides (GET /aspects). search matches key/label/description; domain is a comma list; " +
-    "page with cursor (or all: true for every page). GET /aspects/domains lists the domains.",
+    "org's overrides and the org's own aspects, named x.<name> (GET /aspects). search matches " +
+    "key/label/description; domain is a comma list; origin: standard or org keeps one side; page with " +
+    "cursor (or all: true for every page). GET /aspects/domains lists the domains.",
   inputSchema: obj({
     orgId: S.org,
     search: S.str,
     domain: S.str,
     sensitivity: S.str,
+    origin: { type: "string", enum: ["standard", "org"] },
     sort: S.str,
     cursor: S.str,
     limit: { type: "integer" },
@@ -27,6 +29,7 @@ export const tool: Tool = {
         search: opt(a, "search"),
         domain: opt(a, "domain"),
         sensitivity: opt(a, "sensitivity"),
+        origin: opt(a, "origin"),
         sort: opt(a, "sort"),
         cursor: opt(a, "cursor"),
         limit: a.limit === undefined ? undefined : String(a.limit),

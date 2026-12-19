@@ -7,7 +7,7 @@ export const tool: Tool = {
   name: "lookup_profile",
   access: "read",
   description:
-    "Everything known about one subject (account id or anonymous id) in an org: traits, interests, segments, scores, groups. Every active model is under predictions with a status (scored, or not_scored and why). " +
+    "Everything known about one subject (account id or anonymous id) in an org: traits, interests, segments, scores, groups; ask for include aspects (each value with source, confidence and expiry) or affinities (aspects the person probably has, with via and relation) when you need them. Every active model is under predictions with a status (scored, or not_scored and why). " +
     "Narrow it with include (sections) and keys (globs); interests are the 50 strongest unless interestsLimit says more, " +
     "and `truncated` says when a list was cut. Use consent_status for consent.",
   inputSchema: obj(
@@ -32,6 +32,8 @@ export const tool: Tool = {
             "computed",
             "groups",
             "behavior",
+            "aspects",
+            "affinities",
           ],
         },
         description:

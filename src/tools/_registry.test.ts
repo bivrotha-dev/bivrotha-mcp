@@ -144,6 +144,7 @@ const NAMES = [
   "set_consent_category_map",
   "set_consent_settings",
   "set_event_policy",
+  "set_identity_rules",
   "set_labels",
   "set_preferences",
   "set_preferences_batch",

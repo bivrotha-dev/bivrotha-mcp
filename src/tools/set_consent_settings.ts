@@ -6,7 +6,7 @@ export const tool: Tool = {
   name: "set_consent_settings",
   access: "write",
   description:
-    "Replace consent settings: cmp picks the org's consent platform adapter (catalog id from GET /api/v1/integrations; null = deployment default), regions replaces region policies. With propertyId, cmpWithdrawal sets what a full withdrawal relayed by the CMP does (revoke, the default, or erase; a change that denies only some purposes never erases) and onRevoke what a revoke that does not erase does to the raw events already stored (keep, strip_purpose, or delete_if_no_purpose_left, which deletes events left with no purpose, permanently). dryRun: true writes nothing and returns the estimated impact; ifVersion refuses with 409 version_conflict when the settings moved on. Needs property.manage and may require approval.",
+    "Replace consent settings: cmp picks the org's consent platform adapter (catalog id from GET /api/v1/integrations; null = deployment default), regions replaces region policies. With propertyId, cmpWithdrawal sets what a full withdrawal relayed by the CMP does (revoke, the default, or erase; a change that denies only some purposes never erases) and onRevoke what a revoke that does not erase does to the raw events already stored (keep, strip_purpose, or delete_if_no_purpose_left, which deletes events left with no purpose, permanently). dryRun: true writes nothing and returns the estimated impact; ifVersion refuses with 409 version_conflict when the settings moved on. Without propertyId, defaultScope (property or org) sets where an answer holds when a consent write names no scope. Needs property.manage and may require approval.",
   inputSchema: obj({
     orgId: S.org,
     propertyId: S.property,
@@ -22,6 +22,10 @@ export const tool: Tool = {
       type: "boolean",
       description:
         "Write nothing; answer with the estimated impact over the last 7 days of events (changedEvents, share, byCountry)",
+    },
+    defaultScope: {
+      enum: ["property", "org"],
+      description: "Org-wide only: where an answer holds when a consent write names no scope",
     },
     cmpWithdrawal: {
       enum: ["revoke", "erase"],
@@ -41,6 +45,7 @@ export const tool: Tool = {
         ...(opt(a, "propertyId") ? { propertyId: opt(a, "propertyId") } : {}),
         ...("cmp" in a ? { cmp: a.cmp } : {}),
         ...(a.regions ? { regions: a.regions } : {}),
+        ...(a.defaultScope ? { defaultScope: a.defaultScope } : {}),
         ...(a.cmpWithdrawal ? { cmpWithdrawal: a.cmpWithdrawal } : {}),
         ...(a.onRevoke ? { onRevoke: a.onRevoke } : {}),
         ...(typeof a.note === "string" ? { note: a.note } : {}),

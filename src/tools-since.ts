@@ -48,6 +48,7 @@ export const TOOL_SINCE: Record<string, string> = {
   get_probe_windows: "0.5.0",
   get_recommend_settings: "0.5.0",
   get_sensitive_terms: "0.5.0",
+  get_size_conversions: "unreleased",
   get_sla: "0.5.0",
   get_slo_history: "0.5.0",
   get_tombstone: "0.5.0",

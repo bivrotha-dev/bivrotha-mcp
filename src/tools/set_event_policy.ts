@@ -7,9 +7,9 @@ export const tool: Tool = {
   access: "sensitive",
   preview: (a) =>
     `Replace the event policy of property ${String(a.propertyId)}: schemaMode=${String(a.schemaMode ?? "warn")}, ` +
-    `piiMode=${String(a.piiMode ?? "flag")}, ${Object.keys((a.rules as object) ?? {}).length} rule(s). The edge applies it within ~30 seconds.`,
+    `piiMode=${String(a.piiMode ?? "redact")}, ${Object.keys((a.rules as object) ?? {}).length} rule(s). The edge applies it within ~30 seconds.`,
   description:
-    "Replace a property's event policy: schemaMode, piiMode, sessionTimeoutSeconds (60..86400, default 1800: inactivity that ends a session), unknownEvents and unregisteredFields " +
+    "Replace a property's event policy: schemaMode, piiMode (off, flag, redact or block; default redact, which replaces email, phone, card, IP address, IBAN, national id, API key and token values, and address and name fields, with [redacted]), sessionTimeoutSeconds (60..86400, default 1800: inactivity that ends a session), unknownEvents and unregisteredFields " +
     "(allow, warn, quarantine or reject; null follows schemaMode) and rules (event name or * -> " +
     "{sampleRate 0..1, dailyBudget, schemaMode, piiMode}). Events over budget or sampled out are dropped, so this needs the user's confirmation (confirmationToken).",
   inputSchema: obj(

@@ -587,6 +587,7 @@ describe("calls", () => {
     expect((init.headers as Record<string, string>)["x-bivrotha-secret"]).toBe("k");
     const b = JSON.parse(init.body as string);
     expect(b.eventName).toBe("e");
+    expect(b.actor).toEqual({ kind: "agent", id: "mcp" });
     expect(b.eventId).toMatch(
       /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
     );

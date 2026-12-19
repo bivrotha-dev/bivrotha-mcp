@@ -18,10 +18,12 @@ export const tool: Tool = {
     },
     ["event"],
   ),
+  // A test event is sent by an agent (this server), not by a person, so it never counts as one.
   run: async (a, c) => {
     const env = testEnvelope(str(a, "event"), a.props, `mcp-test-${crypto.randomUUID()}`);
     if (a.accountId) (env.subject as Record<string, unknown>).accountId = a.accountId;
     if (a.groupId) (env as Record<string, unknown>).groupId = a.groupId;
+    (env as Record<string, unknown>).actor = { kind: "agent", id: "mcp" };
     const r = await edge(c, "/v1/events", post(env), a.test === true);
     return { eventId: env.eventId, response: r };
   },

@@ -84,7 +84,11 @@ check("no session id without the capability", plain.session === null);
 
 const list = await (await post(msg("tools/list", {}))).json();
 const tools = list.result?.tools ?? [];
-check("tools/list", tools.some((t) => t.name === "whoami"), `${tools.length} tools`);
+check(
+  "tools/list",
+  tools.some((t) => t.name === "whoami"),
+  `${tools.length} tools`,
+);
 const sensitive = tools.find((t) => t.name === tool);
 const prop = sensitive?.inputSchema?.properties?.confirmationToken;
 check(`${tool} takes confirmationToken`, prop?.type === "string");

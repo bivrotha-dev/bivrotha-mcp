@@ -80,6 +80,7 @@ const NAMES = [
   "list_schemas",
   "list_sources",
   "list_webhook_event_types",
+  "lookalike_backtest",
   "lookalike_query",
   "lookalike_score",
   "lookalike_seeds",

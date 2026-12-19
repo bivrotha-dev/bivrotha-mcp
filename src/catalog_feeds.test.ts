@@ -72,10 +72,16 @@ describe("catalog_feeds tool", () => {
     const held = await rpc({ action: "rotate_token", feedId: ID }, f);
     expect(held.result.content[0].text).toContain("confirmationRequired");
     expect(f).toHaveBeenCalledOnce();
-    await rpc({ action: "rotate_token", feedId: ID, confirm: true }, f);
+    const token = async (a: object) => {
+      const r = await rpc(a, f);
+      return JSON.parse(r.result.content[0].text).confirmationToken as string;
+    };
+    const rotate = { action: "rotate_token", feedId: ID };
+    await rpc({ ...rotate, confirmationToken: await token(rotate) }, f);
     expect(sent(f, 1)).toMatchObject({ method: "POST" });
     expect(sent(f, 1).url).toContain("/catalogs/feeds/rotate-token?");
-    await rpc({ action: "delete", feedId: ID, confirm: true }, f);
+    const del = { action: "delete", feedId: ID };
+    await rpc({ ...del, confirmationToken: await token(del) }, f);
     expect(sent(f, 2).method).toBe("DELETE");
   });
 });

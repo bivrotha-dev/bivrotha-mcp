@@ -45,7 +45,7 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
     case "tombstone.get":
       return ["get_tombstone", a];
     case "tombstone.lift":
-      return ["lift_tombstone", { ...a, confirm: true }];
+      return ["lift_tombstone", a];
     case "preferences.setBatch":
       return ["set_preferences_batch", a];
     case "integration.verify":
@@ -76,17 +76,25 @@ describe("shared conformance suite: management (MCP)", () => {
       };
       const cfg: Config = { apiUrl: "https://app", edgeUrl: "https://e", token: "t", orgId: "o" };
       const [name, args, items] = tool(c.call);
-      const res = JSON.parse(
-        (await handleLine(
-          JSON.stringify({
-            jsonrpc: "2.0",
-            id: 1,
-            method: "tools/call",
-            params: { name, arguments: args },
-          }),
-          { ...cfg, fetch: f },
-        )) ?? "null",
-      );
+      const send = async (a: Record<string, unknown>) =>
+        JSON.parse(
+          (await handleLine(
+            JSON.stringify({
+              jsonrpc: "2.0",
+              id: 1,
+              method: "tools/call",
+              params: { name, arguments: a },
+            }),
+            { ...cfg, fetch: f },
+          )) ?? "null",
+        );
+      let res = await send(args);
+      if (name === "lift_tombstone") {
+        // a sensitive tool answers with a single-use token first; nothing is sent until it comes back
+        expect(seen).toEqual([]);
+        const confirmationToken = JSON.parse(res.result.content[0].text).confirmationToken;
+        res = await send({ ...args, confirmationToken });
+      }
       expect(seen).toEqual(c.exchanges.map((x) => ({ query: {}, ...x.request })));
       const txt: string = res.result.content[0].text;
       if (c.error) {

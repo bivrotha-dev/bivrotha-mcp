@@ -12,7 +12,7 @@ export const tool: Tool = {
     { ids: { ...strs, minItems: 1, maxItems: 1000, description: "Event ids (UUIDs)" } },
     ["ids"],
   ),
-  run: (a, c) => {
+  run: async (a, c) => {
     const ids = Array.isArray(a.ids) ? a.ids.filter((x) => typeof x === "string") : [];
     if (!ids.length || ids.length > 1000) throw new Error("ids needs 1 to 1000 entries");
     return edge(c, "/v1/events/fates", post({ ids }));

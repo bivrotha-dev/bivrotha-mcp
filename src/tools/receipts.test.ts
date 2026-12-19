@@ -58,7 +58,7 @@ describe("event receipts tools (EV-31, EV-32, EV-34)", () => {
   it("explain_event reads the fate: consent drop with the reason code and the fix", async () => {
     const fate = {
       id: "e1",
-      status: "processed",
+      status: "dropped",
       reason: "consent:no_consent_signal",
       eventName: "purchase",
       purposes: { claimed: ["analytics"], kept: [], dropped: ["analytics"] },
@@ -73,7 +73,7 @@ describe("event receipts tools (EV-31, EV-32, EV-34)", () => {
       why: string;
       next: string;
     };
-    expect(r.status).toBe("processed");
+    expect(r.status).toBe("dropped");
     expect(r.why).toContain("no_consent_signal");
     expect(r.next).toContain("PUT /v1/consent/");
   });
@@ -83,6 +83,7 @@ describe("event receipts tools (EV-31, EV-32, EV-34)", () => {
     const purposes = { claimed: ["a"], kept: ["a"], dropped: [] };
     expect(e("stored", { purposes }).why).toContain("kept: a");
     expect(e("processed", { reason: "duplicate", duplicateOf: "y" }).why).toContain("y");
+    expect(e("dropped", { reason: "tombstoned" }).why).toContain("erased");
     expect(e("quarantined", { reason: "schema:schema_violation" }).next).toContain("schema");
     expect(e("quarantined", { reason: "policy:unknown_event" }).next).toContain("policy");
     expect(e("quarantined", { reason: "bot:ua:curl/" }).next).toContain("bot");

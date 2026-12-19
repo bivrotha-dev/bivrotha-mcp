@@ -10,7 +10,7 @@ export const tool: Tool = {
   description:
     "Lift an erased subject's tombstone so its events are accepted again (under their consent). " +
     "What was erased is not restored. reason (3 to 500 characters) is kept in the audit log. " +
-    "404 not_tombstoned when the subject has none. Needs confirm: true.",
+    "404 not_tombstoned when the subject has none. Needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,

@@ -5,6 +5,7 @@
  * server.ts and the files here import each other with ".ts": the app's bundler imports server.ts
  * from source and does not map ".js" to a .ts file.
  */
+import { hintFor } from "./_rules.ts";
 import type { Args, Config } from "./_types.ts";
 
 export const str = (a: Args, k: string): string => {
@@ -192,25 +193,6 @@ export async function listPages(
 
 // ---------- explain / doctor (pure parts exported for tests) ----------
 
-/** What a quarantine reason (engine pg_ports::reason) means and how to fix it. */
-export const REASON_HINTS: Record<string, string> = {
-  invalid_envelope:
-    "The envelope failed validation: eventId must be a UUID (any version), purposes non-empty, occurredAt an RFC 3339 time.",
-  unknown_schema:
-    "No schema is registered for this event name and the property is strict; add one with put_schema.",
-  schema_violation:
-    "The attributes do not match the registered schema; detail names the fields. Compare with list_schemas.",
-  unknown_fields:
-    "The event has attributes the schema does not declare; add them to the schema or stop sending them.",
-  sensitive:
-    "The event carried sensitive data (detail names the fields); remove it or send it only from the server where allowed.",
-  bad_timestamp: "occurredAt is missing, malformed or too far in the past or future.",
-  bad_identifier: "A subject identifier is malformed; detail says which.",
-  identity_frozen:
-    "The subject's identity is frozen (for example during a rights request); events are held.",
-  transform_failed: "A transformation on this event failed; check transformations for the event.",
-};
-
 export function explainVerdict(
   r: {
     accepted: {
@@ -236,7 +218,7 @@ export function explainVerdict(
       status: "rejected" as const,
       event: rej,
       hint:
-        REASON_HINTS[rej.reason] ??
+        hintFor(rej.reason) ??
         `Rejected with reason ${rej.reason}; see detail for the field and rule.`,
     };
   return {
@@ -385,7 +367,45 @@ export async function doctor(a: Args, c: Config): Promise<unknown> {
       add("edge.send", "fail", (e as Error).message);
     }
   }
+  // 5. ingest lag (EV-36): the edge's public status, no key. An edge without the field, or none
+  // reachable, adds no check: the lag is advice, never a reason to fail.
+  const lag = await ingestCheck(c);
+  if (lag) add("ingest", lag.status, lag.detail);
   return summarize(checks);
+}
+
+type IngestStatus = {
+  components?: { ingest?: string };
+  ingest?: {
+    lagMsP50: number | null;
+    lagMsP95: number | null;
+    queued: number;
+    oldestQueuedMs: number;
+  };
+};
+
+const seconds = (ms: number | null) => (ms === null ? "none" : `${(ms / 1000).toFixed(1)}s`);
+
+/** The ingest line of doctor from GET /v1/status: p50, p95, events waiting and how long the oldest has. */
+export function ingestLine(st: IngestStatus): Pick<Check, "status" | "detail"> | undefined {
+  const i = st.ingest;
+  if (!i) return undefined;
+  const delayed = st.components?.ingest === "delayed";
+  return {
+    status: delayed ? "warn" : "ok",
+    detail:
+      `p50 ${seconds(i.lagMsP50)}, p95 ${seconds(i.lagMsP95)} over the last 5 minutes; ` +
+      `${i.queued} waiting${i.queued ? `, the oldest for ${seconds(i.oldestQueuedMs)}` : ""}` +
+      (delayed ? ": events wait more than a minute for the engine; check the engine" : ""),
+  };
+}
+
+async function ingestCheck(c: Config): Promise<Pick<Check, "status" | "detail"> | undefined> {
+  try {
+    return ingestLine((await call(c, `${c.edgeUrl}/v1/status`, {})) as IngestStatus);
+  } catch {
+    return undefined;
+  }
 }
 
 /** Tool arguments -> the edge-shaped lookalike request (docs/specs/design/lookalike.md section 5). */

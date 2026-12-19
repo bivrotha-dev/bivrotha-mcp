@@ -6,6 +6,7 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- Tools `recommend_evaluation_start` and `recommend_evaluation_get` (RC-87): evaluate a recommendation slot configuration offline against the current one before shipping it, and read the two metric sets and their difference. `recommend_strategies` (RC-86): the model cards with the daily offline replay per catalog (attribute hit rates, coverage, owner concentration, novelty).
 - Tool `catalog_feeds` (list, columns, create, update, run, rotate_token, delete): pull feeds that fill a catalog, changed in place with PATCH, with `fieldMap`, delta runs (`full`) and hook token rotation.
 
 ## [0.5.0] - 2026-12-19

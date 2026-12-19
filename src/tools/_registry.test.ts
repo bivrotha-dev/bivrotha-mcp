@@ -10,6 +10,7 @@ const NAMES = [
   "catalog_feeds",
   "changelog",
   "clear_aspect_override",
+  "clear_catalog_vectors",
   "consent_status",
   "create_audience",
   "create_destination",

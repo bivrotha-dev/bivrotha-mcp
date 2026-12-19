@@ -39,6 +39,7 @@ const NAMES = [
   "get_features",
   "get_group",
   "get_labels",
+  "get_prediction_score",
   "get_preferences",
   "get_recommend_settings",
   "get_sensitive_terms",

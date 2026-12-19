@@ -101,6 +101,17 @@ export const tool: Tool = {
         maximum: 168,
         description: "Hours a delivery is retried after it was queued (default 24)",
       },
+      groupId: {
+        type: "string",
+        description:
+          "Make it a destination of this group: it receives only events of the group or of its members, and the group cannot change later",
+      },
+      groupMatch: {
+        type: "string",
+        enum: ["event", "member", "either"],
+        description:
+          "With groupId: event (the event names the group), member (the subject is a member) or either (default)",
+      },
       confirm: S.confirm,
     },
     ["catalogId", "name", "config"],
@@ -121,6 +132,8 @@ export const tool: Tool = {
         ...(a.captureBodies ? { captureBodies: a.captureBodies } : {}),
         ...(a.maxAttempts !== undefined ? { maxAttempts: a.maxAttempts } : {}),
         ...(a.maxAgeHours !== undefined ? { maxAgeHours: a.maxAgeHours } : {}),
+        ...(a.groupId ? { groupId: a.groupId } : {}),
+        ...(a.groupMatch ? { groupMatch: a.groupMatch } : {}),
       }),
     ),
 };

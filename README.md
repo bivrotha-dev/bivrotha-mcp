@@ -54,6 +54,7 @@ Start with `whoami`; run `doctor` when something does not work.
 - **Lookalikes**: `lookalike_query` (what visitors like this one went on to do, from context alone for a first visit),
   `lookalike_score` (edge: one visitor's `{score, percentile}` against a seed),
   `lookalike_seeds` (list, add, remove), `lookalike_backtest` (run, show)
+- **Catalog feeds**: `catalog_feeds` (list, columns, create, update in place, run with `full`, rotate_token, delete; rotate_token and delete need `confirm: true`)
 - **Aspects**: `list_aspects` (`search`, `domain`, `sensitivity`, `sort`, `cursor`, `all`), `get_aspect` (in/out relations and the graph, `depth` 1 or 2),
   `override_aspect`, `clear_aspect_override`
 - **Privacy**: `retention_preview` (dry run of an event retention policy: how many stored events it would delete on the next hourly run; writes nothing)

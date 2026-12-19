@@ -85,6 +85,7 @@ const NAMES = [
   "set_preferences",
   "update_audience",
   "update_destination",
+  "update_org",
   "update_property",
   "update_source",
   "upsert_catalog_items",

@@ -6,7 +6,7 @@ export const tool: Tool = {
   name: "query_analytics",
   access: "read",
   description:
-    "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-5 steps, windowSeconds), usage (events per day by outcome; days), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>...) or query (a full JSON query in `query`: groupBy, filters, measure; see docs/analytics.md). from/to are RFC 3339 times.",
+    "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-5 steps, windowSeconds), usage (events per day by outcome; days), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>...) or query (the POST /analytics/query body in `query`; its own kind is events (groupBy, filters, measure), funnel, retention, paths, time_to_convert or ltv, with per-step where filters; see docs/analytics.md). propertyId (one id or a comma-separated list) and audienceId narrow every kind; `by` also splits a series or funnel into groups. from/to are RFC 3339 times. Answers { rows, meta }: meta says how fresh the data is (asOf, rolledUpTo, partial) and whether a limit cut the rows (rowsTruncated).",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -14,7 +14,8 @@ export const tool: Tool = {
       by: S.str,
       query: {
         type: "object",
-        description: "POST /analytics/query body (event, groupBy, filters, measure, limit)",
+        description:
+          "POST /analytics/query body: kind (default events) plus that kind's fields, filters, by, audienceId, propertyId",
       },
       event: S.str,
       steps: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 5 },
@@ -23,26 +24,33 @@ export const tool: Tool = {
       grain: { enum: ["hour", "day", "h", "d", "hourly", "daily"], default: "day" },
       windowSeconds: { type: "integer", minimum: 1 },
       days: { type: "integer", minimum: 1, maximum: 366 },
-      propertyId: S.property,
+      propertyId: {
+        type: "string",
+        description: "One property id, or a comma-separated list of up to 20 (usage takes one)",
+      },
+      audienceId: { type: "string", format: "uuid" },
     },
     ["kind"],
   ),
   run: (a, c) => {
     const org = orgOf(a, c);
     const kind = str(a, "kind");
+    const propertyId = opt(a, "propertyId");
     if (kind === "usage")
       return mgmt(
         c,
         `/usage?${orgQuery(org, {
           days: a.days === undefined ? undefined : String(a.days),
-          propertyId: opt(a, "propertyId"),
+          propertyId,
         })}`,
       );
     const range = { from: opt(a, "from"), to: opt(a, "to") };
+    // Every analysis is asked for as { rows, meta }, narrowed by the same scope.
+    const scope = { propertyId, audienceId: opt(a, "audienceId"), envelope: "1" };
     if (kind === "series")
       return mgmt(
         c,
-        `/analytics/series?${orgQuery(org, { event: str(a, "event"), grain: opt(a, "grain"), ...range })}`,
+        `/analytics/series?${orgQuery(org, { event: str(a, "event"), grain: opt(a, "grain"), by: opt(a, "by"), ...range, ...scope })}`,
       );
     if (kind === "funnel") {
       if (!Array.isArray(a.steps) || a.steps.length < 2)
@@ -52,20 +60,27 @@ export const tool: Tool = {
         `/analytics/funnel?${orgQuery(org, {
           steps: a.steps.join(","),
           windowSeconds: a.windowSeconds === undefined ? undefined : String(a.windowSeconds),
+          by: opt(a, "by"),
           ...range,
+          ...scope,
         })}`,
       );
     }
     if (kind === "breakdown")
       return mgmt(
         c,
-        `/analytics/breakdown?${orgQuery(org, { event: opt(a, "event"), by: str(a, "by"), propertyId: opt(a, "propertyId"), ...range })}`,
+        `/analytics/breakdown?${orgQuery(org, { event: opt(a, "event"), by: str(a, "by"), ...range, ...scope })}`,
       );
     if (kind === "query") {
       const q = a.query && typeof a.query === "object" ? (a.query as Record<string, unknown>) : {};
-      return mgmt(c, `/analytics/query?${orgQuery(org)}`, {
+      return mgmt(c, `/analytics/query?${orgQuery(org, { envelope: "1" })}`, {
         method: "POST",
-        body: JSON.stringify({ ...range, ...q }),
+        body: JSON.stringify({
+          ...range,
+          ...(propertyId ? { propertyId: propertyId.split(",") } : {}),
+          ...(scope.audienceId ? { audienceId: scope.audienceId } : {}),
+          ...q,
+        }),
       });
     }
     throw new Error("kind must be series, funnel, usage, breakdown or query");

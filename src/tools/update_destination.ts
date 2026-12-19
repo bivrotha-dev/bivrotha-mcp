@@ -28,6 +28,20 @@ export const tool: Tool = {
         description:
           "Event name -> the name the destination receives, sent as it is (for example offer_made -> Lead)",
       },
+      maxAttempts: {
+        type: "integer",
+        minimum: 1,
+        maximum: 64,
+        description:
+          "Failed attempts before a delivery is dead-lettered (default 33); left out, it is reset to the default",
+      },
+      maxAgeHours: {
+        type: "integer",
+        minimum: 1,
+        maximum: 168,
+        description:
+          "Hours a delivery is retried after it was queued (default 24); left out, it is reset to the default",
+      },
       enabled: { type: "boolean" },
       confirm: S.confirm,
     },
@@ -46,6 +60,8 @@ export const tool: Tool = {
         ...(a.name ? { name: a.name } : {}),
         ...(a.catalogId ? { catalogId: a.catalogId } : {}),
         ...(a.eventMap ? { eventMap: a.eventMap } : {}),
+        ...(a.maxAttempts !== undefined ? { maxAttempts: a.maxAttempts } : {}),
+        ...(a.maxAgeHours !== undefined ? { maxAgeHours: a.maxAgeHours } : {}),
       }),
     );
   },

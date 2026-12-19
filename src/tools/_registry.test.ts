@@ -118,6 +118,7 @@ const NAMES = [
   "redeliver_webhook",
   "refund_event",
   "register_property",
+  "release_quarantined_events",
   "remove_identity_contact",
   "remove_trait",
   "replace_catalog_items",

@@ -16,9 +16,29 @@ export const tool: Tool = {
         type: "array",
         items: {
           type: "string",
-          enum: ["full", "ingest", "read", "read:features", "read:recommend", "read:segments"],
+          enum: [
+            "full",
+            "ingest",
+            "read",
+            "read:features",
+            "read:recommend",
+            "read:segments",
+            "consent:write",
+            "consent:read",
+            "erase",
+            "identity:write",
+            "profiles:lookup",
+          ],
         },
-        description: 'Permission scopes (at least one); default ["ingest"].',
+        description:
+          'Permission scopes (at least one); default ["ingest"]. ingest covers consent:write, consent:read and identity:write; read covers consent:read and profiles:lookup. erase (delete a person\'s events and profile) is never implied by another scope, full included: add it only for a key that handles deletion requests.',
+      },
+      eraseLimitPerHour: {
+        type: "integer",
+        minimum: 1,
+        maximum: 100000,
+        description:
+          "Erasures the key may ask for per clock hour (with the erase scope); default 60.",
       },
     },
     ["propertyId"],
@@ -32,6 +52,7 @@ export const tool: Tool = {
         propertyId: str(a, "propertyId"),
         scopes: Array.isArray(a.scopes) && a.scopes.length ? a.scopes : ["ingest"],
         ...(a.expiresInDays ? { expiresInDays: a.expiresInDays } : {}),
+        ...(a.eraseLimitPerHour ? { eraseLimitPerHour: a.eraseLimitPerHour } : {}),
       }),
     ),
 };

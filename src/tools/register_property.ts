@@ -22,6 +22,11 @@ export const tool: Tool = {
         "private: nothing leaves the org. network: consenting visitors' scored interests cross; get cold-start interests, lookalikes, benchmarks. collab: network plus clean rooms you approve. See /docs/network",
     },
     environment: { enum: ["dev", "staging", "prod"] },
+    timezone: {
+      type: "string",
+      description:
+        "IANA time zone (for example America/Los_Angeles) that defines the property's day: daily event budgets reset at its local midnight and analytics days start there. Default UTC.",
+    },
     confirm: S.confirm,
   }),
   run: (a, c) =>
@@ -33,6 +38,7 @@ export const tool: Tool = {
         ...(a.nicheNode ? { nicheNode: a.nicheNode } : {}),
         ...(a.sharingMode ? { sharingMode: a.sharingMode } : {}),
         ...(a.environment ? { environment: a.environment } : {}),
+        ...(a.timezone ? { timezone: a.timezone } : {}),
       }),
     ),
 };

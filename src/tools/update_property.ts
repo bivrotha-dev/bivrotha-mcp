@@ -8,7 +8,7 @@ export const tool: Tool = {
   sensitiveWhen: (a) => a.sharingMode !== undefined,
   preview: (a) => `Change the property's sharing mode to "${String(a.sharingMode)}".`,
   description:
-    "Change a property's niche, environment or sharing mode. Changing sharing mode needs the user's confirmation (confirmationToken).",
+    "Change a property's niche, environment, time zone or sharing mode. Changing sharing mode needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -16,6 +16,11 @@ export const tool: Tool = {
       nicheNode: { type: ["string", "null"] },
       sharingMode: { enum: ["private", "network", "collab"] },
       environment: { enum: ["dev", "staging", "prod"] },
+      timezone: {
+        type: "string",
+        description:
+          "IANA time zone (for example America/Los_Angeles) that defines the property's day: daily event budgets reset at its local midnight and analytics days start there. Default UTC.",
+      },
       confirm: S.confirm,
     },
     ["propertyId"],

@@ -41,6 +41,13 @@ if (flag === "--postman") {
       .map((t) => t.trim())
       .filter(Boolean),
   };
+  // Credential kind by prefix (DX-11): a property key is not a management token. Never printed.
+  if (cfg.token?.startsWith("bvk_") || cfg.token?.startsWith("bvp_")) {
+    process.stderr.write(
+      "not_a_management_token: BIVROTHA_TOKEN is a property key (bvk_ or bvp_); use a bvpat_ management token\n",
+    );
+    process.exit(1);
+  }
   const onLine = stdioServer(cfg, (l) => process.stdout.write(`${l}\n`));
   let buf = "";
   process.stdin.setEncoding("utf8");

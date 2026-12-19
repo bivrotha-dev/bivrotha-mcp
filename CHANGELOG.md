@@ -8,6 +8,11 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 - Tool `catalog_feeds` (list, columns, create, update, run, rotate_token, delete): pull feeds that fill a catalog, changed in place with PATCH, with `fieldMap`, delta runs (`full`) and hook token rotation.
 
+### Changed
+
+- The server exits with `not_a_management_token` when `BIVROTHA_TOKEN` starts with `bvk_` or `bvp_`; the message never holds the token.
+- `lookup_profile` `keys` is described as globs over `<section>.<key>`, e.g. `interest.fashion/*, trait.plan`.
+
 ## [0.5.0] - 2026-12-19
 
 ### Changed

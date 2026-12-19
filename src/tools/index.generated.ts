@@ -30,6 +30,7 @@ import { tool as get_features } from "./get_features.ts";
 import { tool as get_group } from "./get_group.ts";
 import { tool as get_job } from "./get_job.ts";
 import { tool as get_labels } from "./get_labels.ts";
+import { tool as get_limits } from "./get_limits.ts";
 import { tool as get_preferences } from "./get_preferences.ts";
 import { tool as get_tombstone } from "./get_tombstone.ts";
 import { tool as install_vocabulary } from "./install_vocabulary.ts";
@@ -124,6 +125,7 @@ export const TOOLS: Tool[] = [
   get_group,
   get_job,
   get_labels,
+  get_limits,
   get_preferences,
   get_tombstone,
   install_vocabulary,

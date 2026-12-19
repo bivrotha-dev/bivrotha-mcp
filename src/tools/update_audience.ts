@@ -6,7 +6,7 @@ export const tool: Tool = {
   name: "update_audience",
   access: "write",
   description:
-    "Replace an audience's name, definition, purpose and k floor. Windows are in days or exact seconds (window_secs, within_secs); see create_audience.",
+    "Replace an audience's name, definition, purpose and k floor. Windows are in days or exact seconds (window_secs, within_secs); see create_audience (it lists the valid preference keys; an unknown one is a 422).",
   inputSchema: obj(
     {
       orgId: S.org,

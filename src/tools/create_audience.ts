@@ -6,7 +6,7 @@ export const tool: Tool = {
   name: "create_audience",
   access: "write",
   description:
-    "Create an audience from a definition ({version:2, root}; GET /audiences/schema is its JSON Schema). Windows are in days (window_days, within_days) or exact seconds (window_secs, within_secs, 60 s to 31 days). A rule true for everyone or no one is refused. Prefer draft_audience when a human should review it.",
+    "Create an audience from a definition ({version:2, root}; GET /audiences/schema is its JSON Schema). Windows are in days (window_days, within_days) or exact seconds (window_secs, within_secs, 60 s to 31 days). A rule true for everyone or no one is refused. A preference rule's key is a standard key (size, brand, category, price_band, price_bands, condition, locale, channel_email, channel_sms, channel_push, channel_in_app, not_interested, hidden_brands, topics, paused_until) or a custom key declared with PUT /preferences/definitions, optionally followed by a path into the value (price_band.max); an unknown key is a 422. Prefer draft_audience when a human should review it.",
   inputSchema: obj(
     {
       orgId: S.org,

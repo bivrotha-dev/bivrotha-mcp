@@ -12,7 +12,7 @@ export const tool: Tool = {
     "profiles, audiences and rollups are recomputed. Run with dryRun: true first to count.",
   description:
     "Delete stored events by eventId, subject (any identifier: every key of the person is " +
-    "covered) or a from/to range, narrowed by propertyId and eventName. dryRun: true counts " +
+    "covered) or a from/to range, narrowed by propertyId, eventName and source (the name of the source that sent the events, with from/to or subject: the clean-up of a bad deploy). dryRun: true counts " +
     "only; a real deletion needs the user's confirmation (confirmationToken).",
   inputSchema: obj({
     orgId: S.org,
@@ -22,6 +22,7 @@ export const tool: Tool = {
     to: { type: "string", format: "date-time" },
     propertyId: S.property,
     eventName: S.str,
+    source: S.str,
     dryRun: { type: "boolean" },
     confirm: S.confirm,
   }),

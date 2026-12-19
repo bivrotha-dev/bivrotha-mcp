@@ -7,7 +7,7 @@ export const tool: Tool = {
   access: "read",
   edge: true,
   description:
-    "Events of the property in any lane, newest first, from the edge: filter by status, subject, eventName, reason prefix (for example schema: or policy:), source key name (- for none) and a from/to time range. Pass nextCursor back as cursor for the next page.",
+    "Events of the property in any lane, newest first, from the edge: filter by status, subject, eventName, reason prefix (for example schema: or policy:), source name (default, property-key or a named source) and a from/to time range. Pass nextCursor back as cursor for the next page.",
   inputSchema: obj({
     status: {
       type: "string",
@@ -16,7 +16,7 @@ export const tool: Tool = {
     subject: S.str,
     eventName: S.str,
     reason: { type: "string", description: "Prefix of the fate's reason, e.g. schema:" },
-    source: { type: "string", description: "A source write key name; - means no source key" },
+    source: { type: "string", description: "A source name: default, property-key or the name of a named source" },
     from: { type: "string", description: "RFC 3339 time, inclusive" },
     to: { type: "string", description: "RFC 3339 time, exclusive" },
     cursor: S.str,

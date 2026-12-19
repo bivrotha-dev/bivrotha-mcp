@@ -83,6 +83,7 @@ const NAMES = [
   "set_event_policy",
   "set_labels",
   "set_preferences",
+  "source_stats",
   "update_audience",
   "update_destination",
   "update_property",

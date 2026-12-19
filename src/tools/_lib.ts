@@ -41,7 +41,10 @@ export function eventSelector(a: Args): Record<string, string | undefined> {
     to: opt(a, "to"),
     propertyId: opt(a, "propertyId"),
     eventName: opt(a, "eventName"),
+    source: opt(a, "source"),
   };
+  if (sel.source && !sel.subject && !(sel.from && sel.to))
+    throw new Error("source needs from and to, or subject");
   if (!sel.eventId && !sel.subject && !(sel.from && sel.to))
     throw new Error("give eventId, subject, or from and to");
   return sel;

@@ -99,6 +99,41 @@ describe("lookalike tools", () => {
     });
   });
 
+  it("lookalike_backtest takes weights or a preset, tunes, and reads the series", async () => {
+    const f = ok({ id: "bt_2" });
+    await rpc("lookalike_backtest", { action: "run", blockWeights: { F: 0.4 } }, f);
+    await rpc("lookalike_backtest", { action: "run", blockWeightsPreset: "cold_start" }, f);
+    await rpc(
+      "lookalike_backtest",
+      {
+        action: "tune",
+        metric: "auc",
+        params: { horizonDays: 14 },
+        candidates: [{ blockWeights: { A: 0.5 } }],
+      },
+      f,
+    );
+    await rpc(
+      "lookalike_backtest",
+      { action: "series", metric: "outcomes.sizes.hit_at_5", auto: true },
+      f,
+    );
+    expect(sent(f, 0)).toMatchObject({ method: "POST", body: { blockWeights: { F: 0.4 } } });
+    expect(sent(f, 1).body).toEqual({ blockWeightsPreset: "cold_start" });
+    expect(sent(f, 2)).toMatchObject({
+      url: "http://a/api/v1/lookalike/tune?orgId=o&org=o",
+      method: "POST",
+      body: { horizonDays: 14, metric: "auc", candidates: [{ blockWeights: { A: 0.5 } }] },
+    });
+    const s = sent(f, 3);
+    expect(s.method).toBe("GET");
+    expect(s.url).toContain("/lookalike/backtests/series?");
+    expect(s.url).toContain("metric=outcomes.sizes.hit_at_5");
+    expect(s.url).toContain("auto=true");
+    const bad = await rpc("lookalike_backtest", { action: "nope" }, f);
+    expect(JSON.stringify(bad)).toMatch(/run, show, tune or series/);
+  });
+
   it("read-only mode keeps lookalike_query and hides the writers", async () => {
     const f = ok({ status: "ok" });
     expect((await rpc("lookalike_query", {}, f, { readOnly: true })).result).toBeDefined();

@@ -2,7 +2,7 @@
  * Bivrotha MCP server: JSON-RPC 2.0 tools over the management API and the edge. No SDK dependency.
  * One file on purpose: the stdio binary (bin.ts) and the hosted endpoint (app /mcp) both import it.
  */
-export const VERSION = "0.3.0";
+export const VERSION = "0.4.0";
 export const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 export interface Config {

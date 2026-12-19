@@ -39,6 +39,7 @@ const NAMES = [
   "known_issues",
   "lift_tombstone",
   "list_all",
+  "list_aspect_changes",
   "list_aspects",
   "list_audience_drafts",
   "list_audiences",

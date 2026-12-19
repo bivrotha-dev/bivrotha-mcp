@@ -19,6 +19,10 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["list_aspects", a];
     case "aspects.all":
       return ["list_aspects", { ...a, all: true }, true];
+    case "aspects.changes":
+      return ["list_aspect_changes", a];
+    case "aspects.allChanges":
+      return ["list_aspect_changes", { ...a, all: true }, true];
     case "aspects.get":
       return ["get_aspect", a];
     case "aspects.setOverride":

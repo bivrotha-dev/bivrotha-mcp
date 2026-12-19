@@ -7,11 +7,19 @@ export const tool: Tool = {
   access: "write",
   sensitiveWhen: (a) => a.purposes !== undefined || a.explicitConsent !== undefined,
   preview: (a) =>
-    `change consent of aspect ${String(a.key)}: purposes ${JSON.stringify(a.purposes ?? "unchanged")}, ` +
-    `explicit consent ${String(a.explicitConsent ?? "unchanged")}`,
+    `replace the override of aspect ${String(a.key)}: purposes ${JSON.stringify(a.purposes ?? "standard")}, ` +
+    `explicit consent ${String(a.explicitConsent ?? "standard")}, ` +
+    `half-life ${String(a.halfLifeDays ?? "standard")} days, ` +
+    `extra values ${JSON.stringify(a.extraValues ?? "none")}, ` +
+    `value aliases ${JSON.stringify(a.valueAliases ?? "none")}, ` +
+    `inferable ${String(a.inferable ?? "standard")}`,
   description:
     "Override a standard aspect for this org (PUT /aspects/{key}/override): disabled, label, " +
-    "purposes, explicitConsent. Special categories stay site-only with explicit consent.",
+    "purposes, explicitConsent, halfLifeDays (1 to 3650; sensitive aspects can only be shortened), " +
+    "extraValues (members added to an enum aspect), valueAliases (your spelling -> a value, " +
+    "case-insensitive) and inferable (false keeps the value out of interest inference). The call " +
+    "replaces the whole override: anything you leave out goes back to the standard. " +
+    "Special categories stay site-only with explicit consent.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -20,6 +28,10 @@ export const tool: Tool = {
       label: S.str,
       purposes: strs,
       explicitConsent: { type: "boolean" },
+      halfLifeDays: { type: "integer", minimum: 1, maximum: 3650 },
+      extraValues: strs,
+      valueAliases: { type: "object", additionalProperties: { type: "string" } },
+      inferable: { type: "boolean" },
     },
     ["key"],
   ),
@@ -28,7 +40,16 @@ export const tool: Tool = {
       method: "PUT",
       ...json(
         Object.fromEntries(
-          ["disabled", "label", "purposes", "explicitConsent"]
+          [
+            "disabled",
+            "label",
+            "purposes",
+            "explicitConsent",
+            "halfLifeDays",
+            "extraValues",
+            "valueAliases",
+            "inferable",
+          ]
             .filter((k) => a[k] !== undefined)
             .map((k) => [k, a[k]]),
         ),

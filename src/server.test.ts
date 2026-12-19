@@ -332,6 +332,32 @@ describe("confirmation", () => {
     expect(sent).not.toHaveProperty("confirm");
     expect(sent).not.toHaveProperty("confirmationToken");
   });
+  it("override_aspect sends half-life, extra values, aliases and inferable (PF-46)", async () => {
+    const f = ok({ key: "k" });
+    await rpc(
+      "tools/call",
+      {
+        name: "override_aspect",
+        arguments: {
+          orgId: "o",
+          key: "k",
+          halfLifeDays: 1,
+          extraValues: ["new_with_tags"],
+          valueAliases: { NWT: "new_with_tags" },
+          inferable: false,
+        },
+      },
+      f,
+    );
+    const call = f.mock.calls[0];
+    expect(String(call?.[0])).toContain("/aspects/k/override");
+    expect(JSON.parse((call?.[1] as RequestInit)?.body as string)).toEqual({
+      halfLifeDays: 1,
+      extraValues: ["new_with_tags"],
+      valueAliases: { NWT: "new_with_tags" },
+      inferable: false,
+    });
+  });
   it("tools that can be sensitive list the token property", async () => {
     const r = await rpc("tools/list", {});
     for (const n of ["rotate_key", "override_aspect", "save_flag", "put_group"]) {

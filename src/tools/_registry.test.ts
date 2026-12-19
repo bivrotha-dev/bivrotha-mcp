@@ -80,6 +80,7 @@ const NAMES = [
   "lookup_profile",
   "override_aspect",
   "preview_audience",
+  "propose_taxonomy_nodes",
   "profile_changes",
   "put_catalog",
   "put_consent_keys",

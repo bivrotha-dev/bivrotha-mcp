@@ -33,6 +33,5 @@ export const tool: Tool = {
     },
     ["nodes"],
   ),
-  run: (a, c) =>
-    mgmt(c, `/taxonomy/proposals?${orgQuery(orgOf(a, c))}`, post({ nodes: a.nodes })),
+  run: (a, c) => mgmt(c, `/taxonomy/proposals?${orgQuery(orgOf(a, c))}`, post({ nodes: a.nodes })),
 };

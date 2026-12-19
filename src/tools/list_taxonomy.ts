@@ -18,8 +18,6 @@ export const tool: Tool = {
       label: string;
     }[];
     const q = typeof a.search === "string" ? a.search.toLowerCase() : "";
-    return q
-      ? nodes.filter((n) => `${n.id} ${n.label}`.toLowerCase().includes(q))
-      : nodes;
+    return q ? nodes.filter((n) => `${n.id} ${n.label}`.toLowerCase().includes(q)) : nodes;
   },
 };

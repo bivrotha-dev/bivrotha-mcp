@@ -1,6 +1,51 @@
 import { mgmt, obj, orgOf, orgQuery, put, S, str } from "./_lib.ts";
 import type { Tool } from "./_types.ts";
 
+const filter = obj(
+  {
+    dim: { type: "string", description: "attr.<key> or an event dimension (country, currency, ...)" },
+    op: { enum: ["eq", "neq", "in", "contains", "exists", "gt", "lt"] },
+    value: {},
+  },
+  ["dim", "op"],
+);
+
+/** An experiment metric (AJ-78): what is measured per person after the first exposure. */
+const metric = obj(
+  {
+    key: { type: "string", pattern: "^[a-z][a-z0-9_.-]{0,63}$" },
+    event: S.str,
+    where: { type: "array", maxItems: 10, items: filter },
+    kind: { enum: ["conversion", "count", "sum", "retention", "funnel"], default: "conversion" },
+    valueAttr: { type: "string", description: "kind sum: revenue (needs a where on currency) or attr.<key>" },
+    windowSecs: { type: "integer", minimum: 60, maximum: 7776000 },
+    retention: obj(
+      {
+        fromDay: { type: "integer", minimum: 0, maximum: 365 },
+        toDay: { type: "integer", minimum: 1, maximum: 365 },
+      },
+      ["fromDay", "toDay"],
+    ),
+    after: obj({ event: S.str, where: { type: "array", maxItems: 10, items: filter } }, ["event"]),
+  },
+  ["event"],
+);
+
+/** A rollout guardrail (AJ-81): a metric that must not fall (drop) or grow (rise) by more than a limit. */
+const guardrail = obj({
+  event: S.str,
+  metric: { ...metric, description: "default: the conversion of `event`; not a funnel" },
+  direction: { enum: ["drop", "rise"], default: "drop" },
+  max_drop_pct: { type: "number", exclusiveMinimum: 0, maximum: 100 },
+  max_change_pct: {
+    type: "number",
+    exclusiveMinimum: 0,
+    maximum: 10000,
+    description: "direction rise: largest tolerated relative growth, in percent",
+  },
+  min_exposed: { type: "integer", minimum: 50, maximum: 1000000, description: "people per arm before it can trip; default 200" },
+});
+
 /** Group: flags. */
 export const tool: Tool = {
   name: "save_flag",
@@ -22,6 +67,14 @@ export const tool: Tool = {
       },
       audience: { type: ["string", "null"] },
       rollout_pct: { type: "number", minimum: 0, maximum: 100 },
+      guardrails: {
+        type: "array",
+        maxItems: 10,
+        items: guardrail,
+        description:
+          "Rollout guardrails of a flag with no running experiment: a breach kills the flag. Each watches a metric before vs after the rollout for a drop (default) or a rise.",
+      },
+      guardrail_baseline_days: { type: "integer", minimum: 1, maximum: 28 },
       confirm: S.confirm,
     },
     ["propertyId", "key", "enabled", "default_variant", "variants", "rollout_pct"],

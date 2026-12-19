@@ -1,4 +1,4 @@
-import { enc, json, mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.ts";
+import { enc, json, mgmt, obj, orgOf, orgQuery, put, S, str } from "./_lib.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: orientation. */
@@ -8,7 +8,7 @@ export const tool: Tool = {
   sensitiveWhen: (a) => a.sharingMode !== undefined,
   preview: (a) => `Change the property's sharing mode to "${String(a.sharingMode)}".`,
   description:
-    "Change a property's niche, environment or sharing mode. Changing sharing mode needs the user's confirmation (confirmationToken).",
+    "Change a property's niche, environment or sharing mode, and declare the origins that are not websites (origins.add / origins.remove: browser extensions like chrome-extension://<id>, desktop webviews like tauri://localhost, `native` for apps that send no Origin, `null` on dev properties). Changing sharing mode needs the user's confirmation (confirmationToken). Origin changes on a prod property need confirm: true (sent as x-confirm-environment: prod).",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -16,15 +16,28 @@ export const tool: Tool = {
       nicheNode: { type: ["string", "null"] },
       sharingMode: { enum: ["private", "network", "collab"] },
       environment: { enum: ["dev", "staging", "prod"] },
+      origins: obj({
+        add: { type: "array", items: S.str, maxItems: 50 },
+        remove: { type: "array", items: S.str, maxItems: 50 },
+      }),
       confirm: S.confirm,
     },
     ["propertyId"],
   ),
-  run: (a, c) => {
-    const { orgId: _o, propertyId: _p, confirm: _c, ...body } = a;
-    return mgmt(c, `/properties/${enc(str(a, "propertyId"))}?${orgQuery(orgOf(a, c))}`, {
-      method: "PUT",
-      ...json(body),
-    });
+  run: async (a, c) => {
+    const { orgId: _o, propertyId: _p, confirm, origins, ...body } = a;
+    const base = `/properties/${enc(str(a, "propertyId"))}`;
+    // origins are their own resource: PUT /properties/{id}/origins, after the property fields
+    const doc = Object.keys(body).length
+      ? await mgmt(c, `${base}?${orgQuery(orgOf(a, c))}`, { method: "PUT", ...json(body) })
+      : undefined;
+    if (origins === undefined) return doc;
+    const changed = await mgmt(
+      c,
+      `${base}/origins`,
+      put({ orgId: orgOf(a, c), ...(origins as Record<string, unknown>) }),
+      confirm === true ? { "x-confirm-environment": "prod" } : {},
+    );
+    return doc === undefined ? changed : { property: doc, origins: changed };
   },
 };

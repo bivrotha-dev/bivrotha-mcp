@@ -90,6 +90,7 @@ const NAMES = [
   "recommend",
   "refund_event",
   "register_property",
+  "release_quarantined_events",
   "remove_identity_contact",
   "replace_catalog_items",
   "retention_preview",

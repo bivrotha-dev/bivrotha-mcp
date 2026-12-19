@@ -1,0 +1,14 @@
+import { enc, mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.js";
+import type { Tool } from "./_types.js";
+
+/** Group: operations. */
+export const tool: Tool = {
+  name: "get_job",
+  access: "read",
+  description:
+    "One management job by id (GET /jobs/{id}): kind, status (queued, running, succeeded, " +
+    "failed, cancelled), progress and, once it has ended, its result or error. Call it again to " +
+    "follow a job that is still queued or running.",
+  inputSchema: obj({ orgId: S.org, id: S.uuid }, ["id"]),
+  run: (a, c) => mgmt(c, `/jobs/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c))}`),
+};

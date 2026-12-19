@@ -22,6 +22,7 @@ import { tool as get_consent_settings } from "./get_consent_settings.js";
 import { tool as get_event_policy } from "./get_event_policy.js";
 import { tool as get_features } from "./get_features.js";
 import { tool as get_group } from "./get_group.js";
+import { tool as get_job } from "./get_job.js";
 import { tool as get_labels } from "./get_labels.js";
 import { tool as get_preferences } from "./get_preferences.js";
 import { tool as install_vocabulary } from "./install_vocabulary.js";
@@ -34,6 +35,7 @@ import { tool as list_destinations } from "./list_destinations.js";
 import { tool as list_flags } from "./list_flags.js";
 import { tool as list_groups } from "./list_groups.js";
 import { tool as list_invoices } from "./list_invoices.js";
+import { tool as list_jobs } from "./list_jobs.js";
 import { tool as list_keys } from "./list_keys.js";
 import { tool as list_orgs } from "./list_orgs.js";
 import { tool as list_properties } from "./list_properties.js";
@@ -94,6 +96,7 @@ export const TOOLS: Tool[] = [
   get_event_policy,
   get_features,
   get_group,
+  get_job,
   get_labels,
   get_preferences,
   install_vocabulary,
@@ -106,6 +109,7 @@ export const TOOLS: Tool[] = [
   list_flags,
   list_groups,
   list_invoices,
+  list_jobs,
   list_keys,
   list_orgs,
   list_properties,

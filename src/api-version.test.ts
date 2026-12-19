@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { type Config, handleLine } from "./server.ts";
-import { CONTRACT_DATE } from "./version.ts";
+import { apiVersionHeader, CONTRACT_DATE } from "./version.ts";
 
 const base: Config = {
   apiUrl: "http://a",
@@ -24,6 +24,11 @@ const headersOf = (f: ReturnType<typeof vi.fn>) =>
   ((f.mock.calls[0] as [string, RequestInit])[1].headers ?? {}) as Record<string, string>;
 
 describe("API-Version (DX-85)", () => {
+  it("the header is left out once the date is outside the retention window", () => {
+    expect(apiVersionHeader(new Date("2028-12-19"))).toEqual({ "api-version": CONTRACT_DATE });
+    expect(apiVersionHeader(new Date("2029-01-01"))).toEqual({});
+  });
+
   it("the build's contract date is a date", () => {
     expect(CONTRACT_DATE).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });

@@ -565,21 +565,32 @@ describe("calls", () => {
     const o = await rpc("tools/call", { name: "list_schemas", arguments: { orgId: "o" } }, old);
     expect(o.result.structuredContent).toEqual({ retryable: true, retryAfter: 4 });
   });
-  it("maps recommend onto the management body shape", async () => {
+  it("sends recommend as the one recommend body to POST /recommend", async () => {
     const f = ok({ items: [] });
     await rpc(
       "tools/call",
       {
         name: "recommend",
-        arguments: { orgId: "o", subject: "s", purpose: "recommendations", candidateIds: ["a"] },
+        arguments: {
+          orgId: "o",
+          subject: "s",
+          slot: "pdp_cross_sell",
+          strategy: "lookalike",
+          context: { localHour: 21, utm: { source: "google" } },
+          consent: { purposes: ["personalization_site"] },
+          filters: { inStock: true },
+        },
       },
       f,
     );
-    expect(f.mock.calls[0]?.[0]).toBe("http://a/api/v1/audiences/recommend?orgId=o&org=o");
+    expect(f.mock.calls[0]?.[0]).toBe("http://a/api/v1/recommend?orgId=o&org=o");
     expect(JSON.parse((f.mock.calls[0]?.[1] as RequestInit)?.body as string)).toEqual({
-      subjectId: "s",
-      purpose: "recommendations",
-      candidateIds: ["a"],
+      subject: "s",
+      slot: "pdp_cross_sell",
+      strategy: "lookalike",
+      context: { localHour: 21, utm: { source: "google" } },
+      consent: { purposes: ["personalization_site"] },
+      filters: { inStock: true },
     });
   });
   it("routes query_analytics by kind", async () => {

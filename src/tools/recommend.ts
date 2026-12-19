@@ -1,4 +1,4 @@
-import { mgmt, obj, orgOf, orgQuery, post, S, str } from "./_lib.ts";
+import { mgmt, obj, orgOf, orgQuery, post, S } from "./_lib.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: profiles and recommendations. */
@@ -6,28 +6,39 @@ export const tool: Tool = {
   name: "recommend",
   access: "read",
   description:
-    "Rank candidate items for a subject (co-visitation and interests), excluding seen items. Returns item ids with scores.",
-  inputSchema: obj(
-    {
-      orgId: S.org,
-      subject: S.str,
-      purpose: { type: "string", description: "e.g. recommendations or personalization" },
-      candidateIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
-      seenIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
-      limit: { type: "integer", minimum: 1, maximum: 100 },
+    "Rank catalog items for a subject: POST /recommend, the one recommend body (docs/recommendations.md). Name a slot, or a catalog and a strategy; candidateIds re-ranks ids you already have. Strategies: for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, lookalike. Any other field of the body (filters, rules, weights, personalWeight, seenIds, candidates, fields, ...) is passed through. Returns items with reason codes, a recId and the strategy used.",
+  inputSchema: obj({
+    orgId: S.org,
+    subject: {
+      type: "string",
+      description: "The id sent as the event subject; omit for non-personal results",
     },
-    ["subject", "purpose", "candidateIds"],
-  ),
-  run: (a, c) =>
-    mgmt(
-      c,
-      `/audiences/recommend?${orgQuery(orgOf(a, c))}`,
-      post({
-        subjectId: str(a, "subject"),
-        purpose: str(a, "purpose"),
-        candidateIds: a.candidateIds,
-        ...(a.seenIds ? { seenIds: a.seenIds } : {}),
-        ...(a.limit ? { limit: a.limit } : {}),
-      }),
-    ),
+    slot: { type: "string", description: "A slot from PUT /catalogs/slots" },
+    catalog: { type: "string" },
+    strategy: {
+      type: "string",
+      description:
+        "for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest or lookalike",
+    },
+    itemId: { type: "string", description: "Anchor for similar, viewed_together, bought_together" },
+    candidateIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
+    seenIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
+    limit: { type: "integer", minimum: 1, maximum: 1000 },
+    purpose: { type: "string", description: "e.g. recommendations or personalization" },
+    context: {
+      type: "object",
+      description:
+        "Lookalike strategy only: the visitor's first request and session (referrer, utm {source, medium, campaign}, userAgent, landingUrl, localHour 0-23, events[<=50])",
+    },
+    consent: {
+      type: "object",
+      description:
+        "Lookalike strategy only: {purposes: string[]}; personalization_site lets the lookalike use the visitor's personal dimensions",
+      properties: { purposes: { type: "array", items: { type: "string" }, maxItems: 32 } },
+    },
+  }),
+  run: (a, c) => {
+    const { orgId: _org, ...body } = a;
+    return mgmt(c, `/recommend?${orgQuery(orgOf(a, c))}`, post(body));
+  },
 };

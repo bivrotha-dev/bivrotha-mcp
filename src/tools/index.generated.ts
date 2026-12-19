@@ -83,6 +83,7 @@ import { tool as list_interest_aliases } from "./list_interest_aliases.ts";
 import { tool as list_invoices } from "./list_invoices.ts";
 import { tool as list_jobs } from "./list_jobs.ts";
 import { tool as list_keys } from "./list_keys.ts";
+import { tool as list_milestones } from "./list_milestones.ts";
 import { tool as list_orgs } from "./list_orgs.ts";
 import { tool as list_preference_topics } from "./list_preference_topics.ts";
 import { tool as list_properties } from "./list_properties.ts";
@@ -144,6 +145,7 @@ import { tool as set_event_policy } from "./set_event_policy.ts";
 import { tool as set_group_preferences } from "./set_group_preferences.ts";
 import { tool as set_interest_alias } from "./set_interest_alias.ts";
 import { tool as set_labels } from "./set_labels.ts";
+import { tool as set_milestones } from "./set_milestones.ts";
 import { tool as set_preference_topics } from "./set_preference_topics.ts";
 import { tool as set_preferences } from "./set_preferences.ts";
 import { tool as set_preferences_batch } from "./set_preferences_batch.ts";
@@ -248,6 +250,7 @@ export const TOOLS: Tool[] = [
   list_invoices,
   list_jobs,
   list_keys,
+  list_milestones,
   list_orgs,
   list_preference_topics,
   list_properties,
@@ -309,6 +312,7 @@ export const TOOLS: Tool[] = [
   set_group_preferences,
   set_interest_alias,
   set_labels,
+  set_milestones,
   set_preference_topics,
   set_preferences,
   set_preferences_batch,

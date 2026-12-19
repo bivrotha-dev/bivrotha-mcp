@@ -6,7 +6,7 @@ export const tool: Tool = {
   name: "create_audience",
   access: "write",
   description:
-    "Create an audience from a definition. Prefer draft_audience when a human should review it.",
+    "Create an audience from a definition ({version:2, root}; GET /audiences/schema is its JSON Schema). Windows are in days (window_days, within_days) or exact seconds (window_secs, within_secs, 60 s to 31 days). A rule true for everyone or no one is refused. Prefer draft_audience when a human should review it.",
   inputSchema: obj(
     {
       orgId: S.org,

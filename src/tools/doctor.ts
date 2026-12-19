@@ -1,17 +1,66 @@
 import { VERSION } from "../version.ts";
 import { issuesFor } from "./_known_issues.ts";
-import { type Check, doctor, obj, S } from "./_lib.ts";
-import type { Tool } from "./_types.ts";
+import { type Check, doctor, edge, obj, S, summarize } from "./_lib.ts";
+import type { Config, Tool } from "./_types.ts";
+
+type Whoami = {
+  keyId?: string | null;
+  keyType?: string;
+  scopes?: string[];
+  environment?: string;
+  testMode?: boolean;
+  plan?: string;
+  quota?: Record<string, { blocked?: boolean; since?: string | null }>;
+  serverTime?: string;
+};
+
+/** The edge's own view of the key (GET /v1/whoami, OP-71) as one doctor check, with the object itself. */
+export async function whoamiCheck(c: Config) {
+  try {
+    const w = (await edge(c, "/v1/whoami")) as Whoami;
+    const blocked = Object.entries(w.quota ?? {}).filter(([, q]) => q.blocked);
+    const skewMs = w.serverTime ? Date.now() - Date.parse(w.serverTime) : Number.NaN;
+    const parts = [
+      w.keyId ? `key ${w.keyId} (${w.keyType})` : `${w.keyType ?? "key"} without a key id`,
+      `scopes ${w.scopes?.length ? w.scopes.join(" ") : "none listed"}`,
+      `${w.environment ?? "env ?"}${w.testMode ? " (test mode)" : ""}`,
+      w.plan ? `plan ${w.plan}` : "",
+      blocked.length
+        ? `blocked: ${blocked.map(([m, q]) => `${m}${q.since ? ` since ${q.since}` : ""}`).join(", ")}`
+        : "no meter blocked",
+      Number.isNaN(skewMs) ? "" : `clock ${Math.round(skewMs / 1000)}s from the edge`,
+    ].filter(Boolean);
+    const check: Check = {
+      name: "edge.key",
+      status: blocked.length ? "warn" : "ok",
+      detail: parts.join(", "),
+    };
+    return { check, whoami: w };
+  } catch (e) {
+    // an edge from before whoami answers 404: the send below is the key check there
+    if (/^HTTP 404\b/.test((e as Error).message)) return null;
+    return { check: { name: "edge.key", status: "fail", detail: (e as Error).message } as Check };
+  }
+}
 
 /** Group: orientation. */
 export const tool: Tool = {
   name: "doctor",
   access: "read",
   description:
-    "Checks the whole setup and says what is wrong: token, org, property and domains, server keys, clock skew, and (with an edge key) a test event round trip and a profile read-back. Sends one test event to the edge unless roundTrip is false. knownIssues lists the open known issues that affect this server version or the area of a failed check, each with its workaround.",
+    "Checks the whole setup and says what is wrong: token, org, property and domains, server keys, clock skew, and (with an edge key) what the edge itself says about the key (id, scopes, environment, test mode, plan, blocked meters, clock; also returned as whoami), a test event round trip and a profile read-back. Sends one test event to the edge unless roundTrip is false. knownIssues lists the open known issues that affect this server version or the area of a failed check, each with its workaround.",
   inputSchema: obj({ orgId: S.org, propertyId: S.property, roundTrip: { type: "boolean" } }),
   run: async (a, c) => {
-    const report = (await doctor(a, c)) as { ok: boolean; checks: Check[] };
+    const base = (await doctor(a, c)) as { ok: boolean; checks: Check[] };
+    // OP-71: ask the edge about the key first; it sends and meters nothing, so it runs with roundTrip false too.
+    const key = c.apiKey && c.propertyId ? await whoamiCheck(c) : null;
+    let report: { ok: boolean; checks: Check[]; whoami?: Whoami } = base;
+    if (key) {
+      const at = base.checks.findIndex((k) => k.name.startsWith("edge"));
+      const checks = [...base.checks];
+      checks.splice(at < 0 ? checks.length : at, 0, key.check);
+      report = { ...summarize(checks), ...("whoami" in key ? { whoami: key.whoami } : {}) };
+    }
     const failed = report.checks.filter((k) => k.status === "fail").map((k) => k.name);
     try {
       const pkg = { name: "@bivrotha/mcp", version: VERSION };

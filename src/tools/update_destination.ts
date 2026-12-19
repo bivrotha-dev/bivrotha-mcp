@@ -1,5 +1,5 @@
-import { enc, json, mgmt, obj, orgOf, orgQuery, put, S, str } from "./_lib.js";
-import type { Tool } from "./_types.js";
+import { enc, json, mgmt, obj, orgOf, orgQuery, put, S, str } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
 
 /** Group: destinations (always sensitive: data leaves the platform). */
 export const tool: Tool = {

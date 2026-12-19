@@ -2,10 +2,10 @@
  * What the tool files share: argument readers, input-schema pieces, the management and edge HTTP
  * calls (with the configured credentials), and the pure parts of explain/doctor.
  * Files in this directory that start with "_" are not tools (scripts/gen-tools.mjs skips them).
- * server.ts and the files here import each other with ".js": the app imports server.ts and
- * type-checks this tree without allowImportingTsExtensions.
+ * server.ts and the files here import each other with ".ts": the app's bundler imports server.ts
+ * from source and does not map ".js" to a .ts file.
  */
-import type { Args, Config } from "./_types.js";
+import type { Args, Config } from "./_types.ts";
 
 export const str = (a: Args, k: string): string => {
   const v = a[k];

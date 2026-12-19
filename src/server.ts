@@ -4,8 +4,8 @@
  * import it. It holds the protocol, the modes and the dispatch; each tool is one file in tools/ that
  * exports `tool`, listed in tools/index.generated.ts by scripts/gen-tools.mjs (no edit here to add one).
  */
-import type { Args, Config, Tool } from "./tools/_types.js";
-import { TOOLS } from "./tools/index.generated.js";
+import type { Args, Config, Tool } from "./tools/_types.ts";
+import { TOOLS } from "./tools/index.generated.ts";
 
 export const VERSION = "0.4.0";
 export const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
@@ -21,10 +21,10 @@ export {
   REASON_HINTS,
   summarize,
   uuidv7,
-} from "./tools/_lib.js";
+} from "./tools/_lib.ts";
 // Config, Access, Args and Tool are declared in tools/_types.ts (tool files import them from there,
 // so nothing in tools/ imports this file).
-export type { Access, Args, Config, Tool } from "./tools/_types.js";
+export type { Access, Args, Config, Tool } from "./tools/_types.ts";
 export { TOOLS };
 
 // ---------- modes ----------

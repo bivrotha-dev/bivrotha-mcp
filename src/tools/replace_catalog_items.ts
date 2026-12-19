@@ -1,5 +1,5 @@
-import { mgmt, obj, post, put, S } from "./_lib.js";
-import type { Tool } from "./_types.js";
+import { mgmt, obj, post, put, S } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
 
 /** Group: recommendation catalog items (REC-3). */
 export const tool: Tool = {

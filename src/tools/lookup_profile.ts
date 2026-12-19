@@ -1,5 +1,5 @@
-import { list, mgmt, obj, opt, orgOf, orgQuery, S, str, strs } from "./_lib.js";
-import type { Tool } from "./_types.js";
+import { list, mgmt, obj, opt, orgOf, orgQuery, S, str, strs } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
 
 /** Group: profiles and recommendations. */
 export const tool: Tool = {

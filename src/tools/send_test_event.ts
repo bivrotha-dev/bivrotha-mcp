@@ -1,5 +1,5 @@
-import { edge, obj, post, S, str, testEnvelope } from "./_lib.js";
-import type { Tool } from "./_types.js";
+import { edge, obj, post, S, str, testEnvelope } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
 
 /** Group: events. */
 export const tool: Tool = {

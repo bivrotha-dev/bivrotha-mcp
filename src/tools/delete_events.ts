@@ -1,5 +1,5 @@
-import { eventSelector, mgmt, obj, orgOf, orgQuery, S } from "./_lib.js";
-import type { Tool } from "./_types.js";
+import { eventSelector, mgmt, obj, orgOf, orgQuery, S } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
 
 /** Group: stored events: deletion, refunds, revenue (EV-10, EV-12). */
 export const tool: Tool = {

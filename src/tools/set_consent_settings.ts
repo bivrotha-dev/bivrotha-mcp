@@ -1,5 +1,5 @@
-import { mgmt, obj, opt, orgOf, put, S } from "./_lib.js";
-import type { Tool } from "./_types.js";
+import { mgmt, obj, opt, orgOf, put, S } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
 
 /** Group: lookalikes (docs/lookalikes.md): aggregates over >= 50 similar past visitors, never ids. */
 export const tool: Tool = {

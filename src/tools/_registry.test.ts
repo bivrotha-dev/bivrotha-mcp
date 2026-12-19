@@ -103,7 +103,7 @@ describe("tool registry (one file per tool)", () => {
       expect(isTool(f, src), f).toBe(false);
     expect(isTool("helper.ts", "export const other = 1;\n")).toBe(false);
     const text = render(["b", "x-y"]);
-    expect(text).toContain('import { tool as x_y } from "./x-y.js";');
+    expect(text).toContain('import { tool as x_y } from "./x-y.ts";');
     expect(text).toContain("export const TOOLS: Tool[] = [\n  b,\n  x_y,\n];");
   });
 });

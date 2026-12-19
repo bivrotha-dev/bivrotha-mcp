@@ -30,7 +30,10 @@ describe("tombstone tools", () => {
     const args = { subject: "u1", reason: "signed up again" };
     await call("lift_tombstone", args, f);
     expect(f).not.toHaveBeenCalled();
-    await call("lift_tombstone", { ...args, confirm: true }, f);
+    const held = await call("lift_tombstone", { ...args, confirm: true }, f);
+    expect(f).not.toHaveBeenCalled(); // a bare confirm: true confirms nothing
+    const confirmationToken = JSON.parse(held.result.content[0].text).confirmationToken;
+    await call("lift_tombstone", { ...args, confirmationToken }, f);
     const [url, init] = f.mock.calls[0] ?? [];
     expect(String(url)).toContain("/api/v1/consent/tombstones?");
     expect(String(url)).toContain("subject=u1");

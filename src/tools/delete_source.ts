@@ -7,7 +7,8 @@ export const tool: Tool = {
   access: "sensitive",
   preview: (a) =>
     `Delete source ${String(a.id)}: every key it has stops working at once and its clients stop sending data.`,
-  description: "Delete a source and revoke its keys immediately. Needs confirm: true.",
+  description:
+    "Delete a source and revoke its keys immediately. Needs the user's confirmation (confirmationToken).",
   inputSchema: obj({ orgId: S.org, id: S.uuid, confirm: S.confirm }, ["id"]),
   run: (a, c) =>
     mgmt(c, `/sources/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c))}`, { method: "DELETE" }),

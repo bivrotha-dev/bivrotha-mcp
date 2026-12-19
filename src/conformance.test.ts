@@ -40,6 +40,8 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["get_tombstone", a];
     case "tombstone.lift":
       return ["lift_tombstone", { ...a, confirm: true }];
+    case "preferences.setBatch":
+      return ["set_preferences_batch", a];
   }
   throw new Error(`unmapped op ${op}`);
 }

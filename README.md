@@ -50,7 +50,9 @@ Start with `whoami`; run `doctor` when something does not work.
 - **People**: `lookup_profile` (`include`, `keys`, `explain`), `get_group`, `put_group`, `list_groups`, `delete_group`, `get_event_policy`, `set_event_policy`, `get_features` (edge),
   `profile_changes` (edge), `alias_identity` (edge, confirmation), `recommend`, `consent_status`, `get_tombstone`, `lift_tombstone` (confirmation),
   `get_consent_settings`, `set_consent_settings` (`cmp`: the org's consent platform),
-  `get_preferences` (with `history: true`: who or what set each value), `set_preferences`
+  `get_preferences` (with `history: true`: who or what set each value), `set_preferences`,
+  `set_preferences_batch` (up to 1000 people, each row with its own result and an optional original time `setAt`),
+  `clear_preferences` (stated by default; `source`: stated, inferred, network or all)
 - **Lookalikes**: `lookalike_query` (what visitors like this one went on to do, from context alone for a first visit),
   `lookalike_score` (edge: one visitor's `{score, percentile}` against a seed),
   `lookalike_seeds` (list, add, remove), `lookalike_backtest` (run, show)

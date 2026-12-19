@@ -1,0 +1,33 @@
+import { mgmt, obj, opt, orgOf, orgQuery, S, str } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
+
+/** Group: preferences (PF-80). */
+export const tool: Tool = {
+  name: "clear_preferences",
+  access: "write",
+  description:
+    "Clear a subject's stored preferences. By default only stated values go; inferred and network values stay and are shown afterwards. source chooses stated, inferred, network or all (or a list such as inferred,network). Interests and the read-time inferred category are never touched. Answers cleared and bySource.",
+  inputSchema: obj(
+    {
+      orgId: S.org,
+      subject: S.str,
+      propertyId: S.property,
+      source: {
+        type: "string",
+        description:
+          "stated (default), inferred, network, all, or a comma-separated list of the first three",
+      },
+    },
+    ["subject"],
+  ),
+  run: (a, c) =>
+    mgmt(
+      c,
+      `/profiles/preferences?${orgQuery(orgOf(a, c), {
+        subject: str(a, "subject"),
+        property: opt(a, "propertyId") ?? c.propertyId,
+        source: opt(a, "source"),
+      })}`,
+      { method: "DELETE" },
+    ),
+};

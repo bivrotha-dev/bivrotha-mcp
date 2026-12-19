@@ -10,7 +10,7 @@ export const tool: Tool = {
       ? `${a.enabled ? "Enable" : "Disable"} destination ${String(a.id)}.`
       : `Change the configuration of destination ${String(a.id)}.`,
   description:
-    "Change a destination's name/config, or enable/disable it (pass only enabled). Needs confirm: true.",
+    "Change a destination's name/config, or enable/disable it (pass only enabled). Needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,

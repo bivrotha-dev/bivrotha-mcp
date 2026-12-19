@@ -9,7 +9,7 @@ export const tool: Tool = {
   preview: (a) =>
     `Create a property with sharing mode "${String(a.sharingMode)}": its data becomes available beyond this org.`,
   description:
-    "Register a new property (site/app) in an org. Sharing modes other than private need confirm: true.",
+    "Register a new property (site/app) in an org. Sharing modes other than private need the user's confirmation (confirmationToken).",
   inputSchema: obj({
     orgId: S.org,
     nicheNode: {

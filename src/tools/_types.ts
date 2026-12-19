@@ -22,6 +22,45 @@ export interface Config {
   fetch?: typeof fetch;
   /** Injected for tests (doctor polls). */
   sleep?: (ms: number) => Promise<void>;
+  /**
+   * Single-use confirmation tokens (DX-73). Unset = one in-process store, right for the stdio server
+   * (one process); the hosted endpoint injects a Postgres store so any app instance can redeem.
+   */
+  confirmations?: ConfirmationStore | undefined;
+  /**
+   * Asks the user through the client (MCP elicitation) when the client supports it. Resolves with the
+   * user's answer; rejects on timeout or transport failure, and the caller then falls back to a
+   * confirmation token. Set per connection by the transport (bin.ts, app /mcp).
+   */
+  elicit?: ((req: ElicitRequest) => Promise<ElicitResult>) | undefined;
+}
+
+/** What a confirmation token is bound to. `hash` is sha256 of the token; the token itself is never stored. */
+export interface ConfirmationRecord {
+  hash: string;
+  tool: string;
+  /** sha256 of the canonical JSON of the arguments without confirm and confirmationToken. */
+  argsHash: string;
+  /** Expiry, epoch milliseconds. */
+  exp: number;
+}
+
+export interface ConfirmationStore {
+  issue(rec: ConfirmationRecord): Promise<void>;
+  /** Removes and returns the record (single use), or null when unknown. Expiry is checked by the caller. */
+  redeem(hash: string): Promise<ConfirmationRecord | null>;
+}
+
+/** The request of an elicitation: `message` and `requestedSchema` go to the client, the rest is for the transport. */
+export interface ElicitRequest {
+  message: string;
+  requestedSchema: Record<string, unknown>;
+  tool: string;
+  argsHash: string;
+}
+export interface ElicitResult {
+  action: "accept" | "decline" | "cancel";
+  content?: { approve?: boolean } | undefined;
 }
 
 /** read: no side effects. write: changes data. sensitive: changes sharing, consent, destinations or keys; needs confirm. */

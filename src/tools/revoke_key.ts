@@ -6,7 +6,8 @@ export const tool: Tool = {
   name: "revoke_key",
   access: "sensitive",
   preview: (a) => `Revoke key ${String(a.id)}: anything using it stops sending data at once.`,
-  description: "Revoke a server key immediately. Needs confirm: true.",
+  description:
+    "Revoke a server key immediately. Needs the user's confirmation (confirmationToken).",
   inputSchema: obj({ orgId: S.org, id: S.uuid, confirm: S.confirm }, ["id"]),
   run: (a, c) =>
     mgmt(c, `/keys/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c))}`, { method: "DELETE" }),

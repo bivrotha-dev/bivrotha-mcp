@@ -9,7 +9,7 @@ export const tool: Tool = {
     `Replace catalog "${String(a.catalog ?? "default")}" with ${(a.items as unknown[] | undefined)?.length ?? 0} items: every other item is deleted.`,
   description:
     "Replace a whole recommendation catalog (any size): opens a replace session, sends the items in " +
-    "chunks of 1000, then commits. Items not sent are deleted; a failure aborts with nothing deleted. Needs confirm: true.",
+    "chunks of 1000, then commits. Items not sent are deleted; a failure aborts with nothing deleted. Needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     { catalog: S.str, items: { type: "array", items: { type: "object" } }, confirm: S.confirm },
     ["items"],

@@ -48,7 +48,7 @@ Start with `whoami`; run `doctor` when something does not work.
 
 - **Orientation**: `whoami`, `doctor`, `list_orgs`, `billing_summary`, `get_billing_identity`, `list_invoices`, `list_properties`, `register_property`, `update_property`
 - **People**: `lookup_profile` (`include`, `keys`, `explain`), `get_group`, `put_group`, `list_groups`, `delete_group`, `get_event_policy`, `set_event_policy`, `get_features` (edge),
-  `profile_changes` (edge), `alias_identity` (edge, confirm), `recommend`, `consent_status`,
+  `profile_changes` (edge), `alias_identity` (edge, confirmation), `recommend`, `consent_status`,
   `get_consent_settings`, `set_consent_settings` (`cmp`: the org's consent platform),
   `get_preferences` (with `history: true`: who or what set each value), `set_preferences`
 - **Lookalikes**: `lookalike_query` (what visitors like this one went on to do, from context alone for a first visit),
@@ -59,18 +59,18 @@ Start with `whoami`; run `doctor` when something does not work.
 - **Paging**: `list_all` pages any management list (`path`, `query` with `sort`/`search`/`filter[field]`, `cursor`, or `all: true` up to `maxItems`, default 1000)
 - **Events**: `send_test_event` (edge), `event_fate` (edge), `recent_events`, `explain_event`
 - **Schemas**: `list_schemas`, `put_schema`, `list_schema_settings`, `put_schema_settings`
-- **Stored events**: `delete_events` (a real deletion needs `confirm: true`; `dryRun` counts), `refund_event`, `list_refunds`, `revenue_report`
+- **Stored events**: `delete_events` (a real deletion needs confirmation; `dryRun` counts), `refund_event`, `list_refunds`, `revenue_report`
 - **Audiences**: `list_audiences`, `preview_audience`, `create_audience`, `update_audience`, `draft_audience`, `list_audience_drafts`
 - **Analytics**: `query_analytics` (`series`, `funnel`, `usage`)
 - **Flags**: `list_flags`, `save_flag`
-- **Catalog items**: `list_catalog_items`, `upsert_catalog_items`, `replace_catalog_items` (whole-catalog swap, needs confirm)
+- **Catalog items**: `list_catalog_items`, `upsert_catalog_items`, `replace_catalog_items` (whole-catalog swap, needs confirmation)
 - **Destinations**: `list_destinations`, `create_destination`, `update_destination`
 - **Keys**: `list_keys`, `create_key`, `rotate_key`, `revoke_key`
 
 Errors an agent can act on come back as one line first: `plan_upgrade_required: <feature> needs the <plan> plan` (402),
 `server_only: ...` / `forbidden: ...` (403) and `invalid_cursor: ...` (list again without the cursor).
 
-Changes to sharing, consent, destinations and keys return `confirmationRequired` first and run only when called again with `confirm: true`, after the user agrees. Tools carry `readOnlyHint` / `destructiveHint` annotations.
+Changes to sharing, consent, destinations and keys return `confirmationRequired` first, with a single-use `confirmationToken`, and run only when called again with that token after the user agrees. Tools carry `readOnlyHint` / `destructiveHint` annotations. See [Confirmation](#confirmation-elicitation-and-tested-clients).
 
 Full guide: https://bivrotha.com/md/ai-agents.md · Agent docs index: https://bivrotha.com/llms.txt
 
@@ -109,3 +109,14 @@ A test event that returns 202 is only processed if your organization's member po
 Apache-2.0.
 
 This repository is a read-only mirror of the package in the Bivrotha monorepo. Open issues here; changes land upstream and sync automatically.
+
+## Confirmation, elicitation and tested clients
+
+A sensitive call (sharing, consent, destinations, keys, and any call that carries `confirm: true`) never runs because the model said so. A bare `confirm: true` is refused: the model can set it itself. A call is confirmed by one of two things the model cannot make up:
+
+1. **The user answers through the client (elicitation).** When the client declares the `elicitation` capability on `initialize`, the server sends `elicitation/create` with the change as the message and one boolean, `approve`. `accept` with `approve: true` runs the tool; `decline`, `cancel` or `approve: false` ends the call with `Declined by the user.`. No answer within 120 seconds, or a failed request, falls back to the token. This works on stdio (the request goes out on stdout, the answer comes in on stdin) and on the hosted endpoint (an event stream on a signed `Mcp-Session-Id`).
+2. **A confirmation token (every client).** The first call returns `confirmationRequired` with `confirmationToken` (`bvc_` and 32 hex characters, valid 5 minutes). Call again with the same arguments plus that token. It is single use and bound to the tool and the arguments; a wrong or reused token answers `confirmation_token_invalid`, an old one `confirmation_token_expired`, changed arguments `confirmation_arguments_changed`.
+
+An organization's approval policy adds a third gate: with `requireApproval` on, a write to a sensitive kind answers `{"approvalRequired": true, "approvalId": "…"}` and changes nothing until a second member approves it (dashboard, or `POST /config/approvals/{id}`); call the tool again afterwards. Key create, rotate and revoke join the sensitive kinds when the organization adds `keys` to `sensitiveKinds`.
+
+`test/client-smoke.mjs` is a minimal Streamable HTTP client that checks all of this against an endpoint (initialize with and without the capability, `tools/list`, a read tool, a sensitive tool by token and by elicitation) and prints a row for the tested-clients table of the [AI agents guide](https://bivrotha.com/md/ai-agents.md). The same code (`canonicalJson`, `canonicalHash`, `sha256Hex`) is exported for hashing a plan the way the CLI's `planDigest` does.

@@ -7,7 +7,7 @@ export const tool: Tool = {
   access: "sensitive",
   preview: (a) => `Delete group "${String(a.group)}" and its memberships (member profiles stay).`,
   description:
-    "Delete a group profile and its member list; member profiles are kept. Needs confirm: true.",
+    "Delete a group profile and its member list; member profiles are kept. Needs the user's confirmation (confirmationToken).",
   inputSchema: obj({ orgId: S.org, group: S.str, confirm: S.confirm }, ["group"]),
   run: (a, c) =>
     mgmt(c, `/profiles/groups?${orgQuery(orgOf(a, c), { group: str(a, "group") })}`, {

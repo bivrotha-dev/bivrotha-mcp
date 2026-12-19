@@ -4,6 +4,29 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-19
+
+### Changed
+
+- A sensitive call is confirmed with a single-use `confirmationToken` (`bvc_`, 5 minutes, bound to
+  the tool and the arguments), not by the model setting `confirm: true`. A bare `confirm: true`
+  returns `confirmationRequired` again; `confirm` stays in the schemas for this minor version.
+  Errors: `confirmation_token_invalid`, `confirmation_token_expired`,
+  `confirmation_arguments_changed`.
+- `save_flag` with `confirm: true` (a prod property) needs the token too.
+
+### Added
+
+- Elicitation: when the client declares the capability, the user is asked through the client
+  (stdio and the hosted endpoint). `Config.elicit`, `Config.confirmations` and the `stdioServer`
+  transport are the seams.
+- Approval policy: a sensitive write the organization gates answers
+  `{approvalRequired, approvalId, status, next}` and files one request; once approved, the same
+  call sends it as `x-config-approval`. Hints for `approval_not_approved` and
+  `approval_digest_mismatch`.
+- `canonicalJson`, `canonicalHash`, `sha256Hex` exports (the CLI's `planDigest` canonicalisation).
+- `test/client-smoke.mjs`, a minimal Streamable HTTP client for checking an endpoint.
+
 ## [0.4.0] - 2026-12-18
 
 ### Added

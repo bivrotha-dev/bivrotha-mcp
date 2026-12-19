@@ -102,6 +102,8 @@ export function errorHint(status: number, body: string): string | undefined {
     return `${j.error}: the approval on file covers a different change than this one. Call the tool again without it to file a new request for exactly this change.`;
   if (status === 403 && j.error === "redacted_token_no_export")
     return "redacted_token_no_export: this token hides personal data, so file exports (account, warehouse, audience, audit) are refused. Tell the user; use a token created without redact for exports.";
+  if (status === 403 && j.error === "redacted_token_no_secrets")
+    return "redacted_token_no_secrets: this token hides personal data, so it cannot create or change keys, destinations, webhooks or other routes that hold secrets. Tell the user; use a token created without redact.";
   if (status === 429)
     return "rate_limited: this token's per-minute limit is used up (see whoami requestsPerMinute). Wait the Retry-After seconds, then retry; do not loop.";
   if (status === 403 && typeof j.error === "string")

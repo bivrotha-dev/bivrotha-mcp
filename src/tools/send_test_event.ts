@@ -7,12 +7,13 @@ export const tool: Tool = {
   access: "write",
   edge: true,
   description:
-    "Send one test event through the edge (fresh UUID id, analytics purpose) to validate a schema and key. The edge normalises the event name to lower-case snake/dot case ('Order Completed' is stored as order_completed, with a name_normalised warning). Then call explain_event with the returned eventId.",
+    "Send one test event through the edge (fresh UUID id, analytics purpose) to validate a schema and key. The edge normalises the event name to lower-case snake/dot case ('Order Completed' is stored as order_completed, with a name_normalised warning). Then call explain_event with the returned eventId. dedupeKey (1 to 256 characters) makes the event a natural-key send: a later event of the same name with the same key is a duplicate of this one. The response carries replayed, payloadMismatches and, on a duplicate, duplicateOf, firstReceivedAt and payloadMatches as the edge answered.",
   inputSchema: obj(
     {
       event: S.str,
       props: { type: "object" },
       accountId: S.str,
+      dedupeKey: S.str,
       groupId: { type: "string", description: "The group (store, team, account) the event is about" },
       country: S.str,
       subdivision: S.str,
@@ -25,6 +26,7 @@ export const tool: Tool = {
   run: async (a, c) => {
     const env = testEnvelope(str(a, "event"), a.props, `mcp-test-${crypto.randomUUID()}`);
     if (a.accountId) (env.subject as Record<string, unknown>).accountId = a.accountId;
+    if (a.dedupeKey) (env as Record<string, unknown>).dedupeKey = str(a, "dedupeKey");
     if (a.groupId) (env as Record<string, unknown>).groupId = a.groupId;
     (env as Record<string, unknown>).actor = { kind: "agent", id: "mcp" };
     // CS-3, CS-4: where the person is and their GPC signal, for the region's consent default

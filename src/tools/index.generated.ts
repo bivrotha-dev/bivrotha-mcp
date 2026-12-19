@@ -20,6 +20,7 @@ import { tool as doctor } from "./doctor.ts";
 import { tool as draft_audience } from "./draft_audience.ts";
 import { tool as dry_run_event } from "./dry_run_event.ts";
 import { tool as event_fate } from "./event_fate.ts";
+import { tool as event_id_from } from "./event_id_from.ts";
 import { tool as explain_event } from "./explain_event.ts";
 import { tool as find_by_labels } from "./find_by_labels.ts";
 import { tool as get_aspect } from "./get_aspect.ts";
@@ -121,6 +122,7 @@ export const TOOLS: Tool[] = [
   draft_audience,
   dry_run_event,
   event_fate,
+  event_id_from,
   explain_event,
   find_by_labels,
   get_aspect,

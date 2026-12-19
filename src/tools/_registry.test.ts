@@ -27,6 +27,7 @@ const NAMES = [
   "dry_run_event",
   "evaluate_flag",
   "event_fate",
+  "event_id_from",
   "explain_event",
   "find_by_labels",
   "get_aspect",

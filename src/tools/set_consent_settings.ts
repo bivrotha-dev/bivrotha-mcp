@@ -6,12 +6,23 @@ export const tool: Tool = {
   name: "set_consent_settings",
   access: "write",
   description:
-    "Replace consent settings: cmp picks the org's consent platform adapter (catalog id from GET /api/v1/integrations; null = deployment default), regions replaces region policies. With propertyId, cmpWithdrawal sets what a full withdrawal relayed by the CMP does (revoke, the default, or erase; a change that denies only some purposes never erases) and onRevoke what a revoke that does not erase does to the raw events already stored (keep, strip_purpose, or delete_if_no_purpose_left, which deletes events left with no purpose, permanently). Needs property.manage and may require approval.",
+    "Replace consent settings: cmp picks the org's consent platform adapter (catalog id from GET /api/v1/integrations; null = deployment default), regions replaces region policies. With propertyId, cmpWithdrawal sets what a full withdrawal relayed by the CMP does (revoke, the default, or erase; a change that denies only some purposes never erases) and onRevoke what a revoke that does not erase does to the raw events already stored (keep, strip_purpose, or delete_if_no_purpose_left, which deletes events left with no purpose, permanently). dryRun: true writes nothing and returns the estimated impact; ifVersion refuses with 409 version_conflict when the settings moved on. Needs property.manage and may require approval.",
   inputSchema: obj({
     orgId: S.org,
     propertyId: S.property,
     cmp: { type: ["string", "null"], description: "CMP adapter id from the integration catalog" },
     regions: { type: "array", items: { type: "object" } },
+    note: { type: "string", maxLength: 500, description: "Why; kept in the audit entry" },
+    ifVersion: {
+      type: "integer",
+      minimum: 0,
+      description: "The version get_consent_settings returned; 409 version_conflict when it moved on",
+    },
+    dryRun: {
+      type: "boolean",
+      description:
+        "Write nothing; answer with the estimated impact over the last 7 days of events (changedEvents, share, byCountry)",
+    },
     cmpWithdrawal: {
       enum: ["revoke", "erase"],
       description: "Per property: what a full withdrawal relayed by the CMP does",
@@ -24,7 +35,7 @@ export const tool: Tool = {
   run: (a, c) =>
     mgmt(
       c,
-      "/consent/settings",
+      `/consent/settings${a.dryRun ? "?dryRun=1" : ""}`,
       put({
         orgId: orgOf(a, c),
         ...(opt(a, "propertyId") ? { propertyId: opt(a, "propertyId") } : {}),
@@ -32,6 +43,8 @@ export const tool: Tool = {
         ...(a.regions ? { regions: a.regions } : {}),
         ...(a.cmpWithdrawal ? { cmpWithdrawal: a.cmpWithdrawal } : {}),
         ...(a.onRevoke ? { onRevoke: a.onRevoke } : {}),
+        ...(typeof a.note === "string" ? { note: a.note } : {}),
+        ...(typeof a.ifVersion === "number" ? { ifVersion: a.ifVersion } : {}),
       }),
     ),
 };

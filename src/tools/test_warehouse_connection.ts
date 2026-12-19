@@ -15,7 +15,7 @@ export const tool: Tool = {
     connectionId: { ...S.uuid, description: "A saved connection to test" },
     driver: {
       type: "string",
-      description: "Unsaved connection: postgres, mysql, bigquery, snowflake, databricks, s3, gcs or azure",
+      description: "Unsaved connection: the driver id, as in the warehouse connection reference",
     },
     config: { ...strings, description: "Unsaved connection: non-secret settings (bucket, table ...)" },
     secrets: { ...strings, description: "Unsaved connection: dsn, or the sink keys" },

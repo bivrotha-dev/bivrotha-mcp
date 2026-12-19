@@ -36,6 +36,10 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["billing_summary", {}];
     case "vocabulary.install":
       return ["install_vocabulary", a];
+    case "identity.contacts.list":
+      return ["list_identity_contacts", a];
+    case "identity.contacts.remove":
+      return ["remove_identity_contact", { ...a, confirm: true }];
     case "tombstone.get":
       return ["get_tombstone", a];
     case "tombstone.lift":

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import whole from "../../conformance.json" with { type: "json" };
-import { type Config, handleLine } from "./server.ts";
+import { type Config, handleLine, TOOLS } from "./server.ts";
 
 type Ex = { request: Record<string, unknown>; status: number; response: unknown };
 type Case = {
@@ -80,6 +80,30 @@ describe("shared conformance suite: management (MCP)", () => {
       expect(res.result.isError).toBeFalsy();
       const out = JSON.parse(txt);
       expect(items ? out.items : out).toEqual(c.result ?? null);
+    });
+  }
+});
+
+type ToolInputCase = {
+  name: string;
+  tool: string;
+  schema: string;
+  properties: string[];
+  required: string[];
+  extra: string[];
+};
+
+// EV-12: a tool that sends its arguments as an edge request body takes what the edge schema takes.
+describe("shared conformance suite: tool inputs", () => {
+  for (const c of (whole as unknown as { toolInputs: { cases: ToolInputCase[] } }).toolInputs
+    .cases) {
+    it(c.name, () => {
+      const t = TOOLS.find((x) => x.name === c.tool);
+      expect(t).toBeDefined();
+      const input = t?.inputSchema as { properties: Record<string, unknown>; required?: string[] };
+      const own = (k: string) => !c.extra.includes(k);
+      expect(Object.keys(input.properties).filter(own).sort()).toEqual([...c.properties].sort());
+      expect((input.required ?? []).filter(own)).toEqual(expect.arrayContaining(c.required));
     });
   }
 });

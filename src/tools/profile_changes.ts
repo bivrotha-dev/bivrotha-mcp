@@ -7,16 +7,18 @@ export const tool: Tool = {
   access: "read",
   edge: true,
   description:
-    "Profile change feed from the edge (PRO-10): audiences entered or left, interests crossed, scores moved, after a cursor. Pass the returned next as after to page. names=legacy returns segment_* kinds.",
+    "Profile change feed from the edge (PRO-10): audiences entered or left, interests crossed, scores moved, preferences changed, and a person's consent changes (consent_changed: what was granted and withdrawn, from where), after a cursor. Pass the returned next as after to page. kinds keeps only those kinds, e.g. ["consent_changed"]; names=legacy returns segment_* kinds.",
   inputSchema: obj({
     after: S.str,
     subject: S.str,
     limit: { type: "integer", minimum: 1, maximum: 1000 },
     names: { type: "string", enum: ["legacy"] },
+    kinds: { type: "array", items: { type: "string" }, maxItems: 20 },
   }),
   run: (a, c) => {
     const q = new URLSearchParams();
     for (const k of ["after", "subject", "names"]) if (opt(a, k)) q.set(k, opt(a, k)!);
+    if (Array.isArray(a.kinds) && a.kinds.length) q.set("kinds", a.kinds.join(","));
     if (a.limit !== undefined) q.set("limit", String(a.limit));
     return edge(c, `/v1/profiles/changes?${q}`);
   },

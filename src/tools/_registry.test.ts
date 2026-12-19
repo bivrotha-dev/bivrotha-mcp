@@ -98,6 +98,7 @@ const NAMES = [
   "preview_audience",
   "propose_taxonomy_nodes",
   "profile_changes",
+  "property_app_clients_set",
   "put_catalog",
   "put_consent_keys",
   "put_group",

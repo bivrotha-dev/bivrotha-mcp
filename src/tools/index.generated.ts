@@ -106,6 +106,7 @@ import { tool as preference_definitions } from "./preference_definitions.ts";
 import { tool as preview_audience } from "./preview_audience.ts";
 import { tool as preview_warehouse_model } from "./preview_warehouse_model.ts";
 import { tool as profile_changes } from "./profile_changes.ts";
+import { tool as property_app_clients_set } from "./property_app_clients_set.ts";
 import { tool as put_catalog } from "./put_catalog.ts";
 import { tool as put_consent_keys } from "./put_consent_keys.ts";
 import { tool as put_group } from "./put_group.ts";
@@ -272,6 +273,7 @@ export const TOOLS: Tool[] = [
   preview_audience,
   preview_warehouse_model,
   profile_changes,
+  property_app_clients_set,
   put_catalog,
   put_consent_keys,
   put_group,

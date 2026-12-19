@@ -6,7 +6,7 @@ export const tool: Tool = {
   name: "update_audience",
   access: "write",
   description:
-    "Replace an audience's name, definition, purpose, k floor, dwell time (enterAfterSecs) and exit grace (exitGraceSecs). Windows are in days or exact seconds (window_secs, within_secs); see create_audience. A changed definition is applied to everyone within seconds and announces the people it moves unless emit is none. Call with dryRun: true first: the answer carries wouldEnter, wouldExit, size and sizeAfter (null under the k floor).",
+    "Replace an audience's name, definition, purpose, k floor, dwell time (enterAfterSecs) and exit grace (exitGraceSecs). Windows are in days or exact seconds (window_secs, within_secs); see create_audience. A changed definition is applied to everyone within seconds and announces the people it moves unless emit is none (a person whose own live event arrives just before the new definition loads can still be announced). Call with dryRun: true first: the answer carries wouldEnter, wouldExit, size and sizeAfter (null under the k floor).",
   inputSchema: obj(
     {
       orgId: S.org,

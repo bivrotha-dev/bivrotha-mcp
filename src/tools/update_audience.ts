@@ -17,6 +17,7 @@ export const tool: Tool = {
       kMin: { type: "integer", minimum: 1 },
       unit: { enum: ["person", "group"] },
       groupKind: { type: "string", pattern: "^[a-z][a-z0-9_]{0,31}$" },
+      activationRole: { type: "string", pattern: "^[a-z][a-z0-9_]{0,31}$" },
     },
     ["id", "name", "definition"],
   ),

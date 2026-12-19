@@ -80,6 +80,7 @@ const NAMES = [
   "list_invoices",
   "list_jobs",
   "list_keys",
+  "list_member_tokens",
   "list_orgs",
   "list_properties",
   "list_refunds",

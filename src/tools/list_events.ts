@@ -7,7 +7,7 @@ export const tool: Tool = {
   access: "read",
   edge: true,
   description:
-    "Events of the property in any lane, newest first, from the edge: filter by status, subject, eventName, reason prefix (for example schema: or policy:), source key name (- for none) and a from/to time range. Pass nextCursor back as cursor for the next page.",
+    "Events of the property in any lane, newest first, from the edge: filter by status, subject, eventName, reason prefix (for example schema: or policy:), source key name (- for none), W3C trace id (traceId) and a from/to time range. Pass nextCursor back as cursor for the next page.",
   inputSchema: obj({
     status: {
       type: "string",
@@ -19,13 +19,18 @@ export const tool: Tool = {
     source: { type: "string", description: "A source write key name; - means no source key" },
     from: { type: "string", description: "RFC 3339 time, inclusive" },
     to: { type: "string", description: "RFC 3339 time, exclusive" },
+    traceId: {
+      type: "string",
+      pattern: "^[0-9a-fA-F]{32}$",
+      description: "Only events that arrived with this W3C trace id (32 hex)",
+    },
     cursor: S.str,
     limit: { type: "integer", minimum: 1, maximum: 500 },
   }),
   run: (a, c) => {
     const q = new URLSearchParams();
-    for (const k of ["status", "subject", "eventName", "reason", "source", "from", "to", "cursor"])
-      if (opt(a, k)) q.set(k, opt(a, k) as string);
+    const keys = ["status", "subject", "eventName", "reason", "source", "traceId", "from", "to"];
+    for (const k of [...keys, "cursor"]) if (opt(a, k)) q.set(k, opt(a, k) as string);
     if (a.limit !== undefined) q.set("limit", String(a.limit));
     return edge(c, `/v1/events${q.size ? `?${q}` : ""}`);
   },

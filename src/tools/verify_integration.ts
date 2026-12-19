@@ -12,7 +12,7 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       orgId: S.org,
-      id: { type: "string", description: "Integration id, e.g. formflow." },
+      id: { type: "string", description: "Integration id, a catalog id." },
       sourceKey: {
         type: "string",
         description: "The connected source to check (default: the only one).",

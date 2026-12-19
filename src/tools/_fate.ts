@@ -56,15 +56,20 @@ export function explainFate(f: Fate): { why: string; next: string } {
           why: `The engine had already handled an event with this id (${f.duplicateOf ?? f.id}); nothing was stored again.`,
           next: "Send a new eventId if this is a different event.",
         };
-      if (prefix === "consent")
-        return {
-          why: `The engine consumed the event but stored nothing: consent dropped every purpose (${code}). Claimed: ${list(p?.claimed)}.`,
-          next:
-            fixFor(`consent:${code}`) ?? `The policy code is ${code}; see the consent settings.`,
-        };
       return {
         why: "The engine consumed the event but did not store it; the receipt predates the recorded reason.",
         next: "Send it again and read its fate to see the reason.",
+      };
+    }
+    case "dropped": {
+      if (f.reason === "tombstoned")
+        return {
+          why: "The subject was erased, so the engine dropped the event and kept nothing.",
+          next: fixFor("tombstoned") ?? CONSENT_HINTS.erased ?? "",
+        };
+      return {
+        why: `The engine consumed the event but stored nothing: consent dropped every purpose (${code}). Claimed: ${list(p?.claimed)}.`,
+        next: fixFor(`consent:${code}`) ?? `The policy code is ${code}; see the consent settings.`,
       };
     }
     case "quarantined":

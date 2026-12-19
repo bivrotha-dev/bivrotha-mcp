@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 import { postmanFromOpenApi } from "./postman.ts";
 import {
+  type Config,
   canonicalHash,
   canonicalJson,
-  type Config,
   eventSelector,
   explainVerdict,
+  HttpError,
   handleJson,
   handleLine,
-  HttpError,
   sha256Hex,
   summarize,
   TOOLS,
@@ -222,7 +222,7 @@ describe("confirmation", () => {
     await call("create_destination", { ...args, confirmationToken: body.confirmationToken }, f);
     expect(String(f.mock.calls[0]?.[0])).toBe("http://a/api/v1/destinations?orgId=o&org=o");
     // neither confirmation field is forwarded to the API
-    expect(JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit).body))).not.toHaveProperty(
+    expect(JSON.parse(String(((f.mock.calls[0] ?? [])[1] as RequestInit).body))).not.toHaveProperty(
       "confirmationToken",
     );
   });

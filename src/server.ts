@@ -6,8 +6,9 @@
  */
 import type { Args, Config, Tool } from "./tools/_types.ts";
 import { TOOLS } from "./tools/index.generated.ts";
+import { VERSION } from "./version.ts";
 
-export const VERSION = "0.4.0";
+export { VERSION };
 export const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 // The shared helpers live in tools/_lib.ts (tool files import them from there); these stay exported here.

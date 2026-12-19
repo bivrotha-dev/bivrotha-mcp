@@ -32,6 +32,7 @@ const NAMES = [
   "get_preferences",
   "get_tombstone",
   "install_vocabulary",
+  "known_issues",
   "lift_tombstone",
   "list_all",
   "list_aspects",

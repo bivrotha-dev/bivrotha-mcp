@@ -46,7 +46,7 @@ Narrow a connection in the URL: `?read_only=1`, `?tools=whoami,lookup_profile`, 
 
 Start with `whoami`; run `doctor` when something does not work.
 
-- **Orientation**: `whoami`, `doctor`, `list_orgs`, `billing_summary`, `get_billing_identity`, `list_invoices`, `list_properties`, `register_property`, `update_property`
+- **Orientation**: `whoami`, `doctor` (with the known issues that affect this setup), `known_issues` (open limits and their workarounds; no token needed), `list_orgs`, `billing_summary`, `get_billing_identity`, `list_invoices`, `list_properties`, `register_property`, `update_property`
 - **People**: `lookup_profile` (`include`, `keys`, `explain`), `get_group`, `put_group`, `list_groups`, `delete_group`, `get_event_policy`, `set_event_policy`, `get_features` (edge),
   `profile_changes` (edge), `alias_identity` (edge, confirm), `recommend`, `consent_status`, `get_tombstone`, `lift_tombstone` (confirm),
   `get_consent_settings`, `set_consent_settings` (`cmp`: the org's consent platform),
@@ -84,17 +84,6 @@ Full guide: https://bivrotha.com/md/ai-agents.md · Agent docs index: https://bi
 | `BIVROTHA_EDGE_URL`                        |                                   | `https://edge.bivrotha.com` |
 
 Give the agent its own short-lived token (`POST /api/v1/tokens` with `expiresInDays`), never your personal one.
-
-## Tools
-
-| Tool                   | Input                                 | Does                                                                                                     |
-| ---------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `register_property`    | `orgId`, `nicheNode?`, `sharingMode?` | Creates a property                                                                                       |
-| `send_test_event`      | `event`, `props?`, `accountId?`       | Sends one analytics-purpose event   with a fresh test subject                                            |
-| `list_schemas`         | `orgId`, `event?`                     | Lists schemas or fetches one                                                                             |
-| `get_features`         | `subject`, `purpose`, `names?`        | Reads profile features; use the short purpose (`personalization`)                                        |
-| `draft_audience`       | `orgId`, `description`                | Drafts an audience from plain English; a human approves it in the dashboard (audited as an agent action) |
-| `list_audience_drafts` | `orgId`                               | Drafts and their approval status                                                                         |
 
 A test event that returns 202 is only processed if your organization's member policy and a consent receipt allow it ([purposes](https://bivrotha.com/docs/concepts/purposes)).
 

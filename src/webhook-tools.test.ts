@@ -68,6 +68,31 @@ describe("webhook tools", () => {
     expect(none.text).toContain("unknown webhook event type nope");
   });
 
+  it("list_webhook_events: the management events, narrowed by prefix and by automatic", async () => {
+    const row = (type: string, automatic: boolean) => ({
+      type,
+      summary: type,
+      description: "when",
+      detail: ["propertyId"],
+      since: "2026-12-19",
+      automatic,
+      deprecated: false,
+    });
+    const f = ok({
+      items: [row("flag.kill", true), row("flag.save", false), row("experiment.rollback", true)],
+    });
+    const all = JSON.parse((await call("list_webhook_events", {}, f)).text);
+    expect(String(f.mock.calls[0]?.[0])).toBe("http://a/api/v1/webhooks/events");
+    expect(all.items).toHaveLength(3);
+    const flags = JSON.parse((await call("list_webhook_events", { prefix: "flag." }, f)).text);
+    expect(flags.items.map((t: { type: string }) => t.type)).toEqual(["flag.kill", "flag.save"]);
+    const auto = JSON.parse((await call("list_webhook_events", { automatic: true }, f)).text);
+    expect(auto.items.map((t: { type: string }) => t.type)).toEqual([
+      "flag.kill",
+      "experiment.rollback",
+    ]);
+  });
+
   it("redeliver_webhook posts to the delivery", async () => {
     const f = ok({ id: "d", status: "pending" });
     const r = await call("redeliver_webhook", { orgId: "o", webhookId: "w", deliveryId: "d" }, f);

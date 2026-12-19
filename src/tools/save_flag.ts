@@ -30,7 +30,7 @@ export const tool: Tool = {
     const { orgId: _o, propertyId: _p, confirm, ...body } = a;
     return mgmt(
       c,
-      `/flags?${orgQuery(orgOf(a, c), { propertyId: str(a, "propertyId") })}`,
+      `/flags/${encodeURIComponent(str(a, "key"))}?${orgQuery(orgOf(a, c), { propertyId: str(a, "propertyId") })}`,
       put({ audience: null, ...body }),
       confirm === true ? { "x-confirm-environment": "prod" } : {},
     );

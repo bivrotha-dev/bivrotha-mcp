@@ -58,6 +58,7 @@ import { tool as list_schema_settings } from "./list_schema_settings.ts";
 import { tool as list_schemas } from "./list_schemas.ts";
 import { tool as list_sources } from "./list_sources.ts";
 import { tool as list_webhook_event_types } from "./list_webhook_event_types.ts";
+import { tool as list_webhook_events } from "./list_webhook_events.ts";
 import { tool as lookalike_backtest } from "./lookalike_backtest.ts";
 import { tool as lookalike_query } from "./lookalike_query.ts";
 import { tool as lookalike_score } from "./lookalike_score.ts";
@@ -159,6 +160,7 @@ export const TOOLS: Tool[] = [
   list_schemas,
   list_sources,
   list_webhook_event_types,
+  list_webhook_events,
   lookalike_backtest,
   lookalike_query,
   lookalike_score,

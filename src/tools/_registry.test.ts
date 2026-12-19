@@ -132,6 +132,7 @@ const NAMES = [
   "score_catalog_items",
   "sdk_status",
   "send_test_event",
+  "set_consent",
   "set_consent_category_map",
   "set_consent_settings",
   "set_event_policy",

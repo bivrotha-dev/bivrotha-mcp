@@ -166,17 +166,25 @@ const text = (s: string, isError = false) => ({
 /**
  * A tool's error. An HTTP error also says whether the same call can work later (`retryable`, in
  * `structuredContent` and in the text) and how long to wait (`retryAfter`), so an agent knows
- * whether to try again or to change the call (DX-81).
+ * whether to try again or to change the call (DX-81). When the code has a next step the error
+ * carries `fix` (DX-91): it is appended as JSON, and in `structuredContent`, so an agent can make
+ * the call. A fix that widens access (an origin, the prod confirmation) is only a suggestion: the
+ * tool that makes the write keeps its own confirmation step.
  */
 const failure = (e: unknown) => {
-  const { retryable, retryAfter } = e as Partial<HttpError>;
+  const { retryable, retryAfter, fix } = e as Partial<HttpError>;
   const message = (e as Error).message;
   if (typeof retryable !== "boolean") return text(message, true);
   const wait = retryAfter ? `, wait ${retryAfter} s` : "";
   const note = retryable ? `retryable${wait}` : "not retryable";
+  const next = fix ? `\nnext: ${JSON.stringify(fix)}` : "";
   return {
-    ...text(`${message}\n(${note})`, true),
-    structuredContent: { retryable, ...(retryAfter ? { retryAfter } : {}) },
+    ...text(`${message}\n(${note})${next}`, true),
+    structuredContent: {
+      retryable,
+      ...(retryAfter ? { retryAfter } : {}),
+      ...(fix ? { fix } : {}),
+    },
   };
 };
 

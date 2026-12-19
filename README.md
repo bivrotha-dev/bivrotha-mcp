@@ -69,6 +69,7 @@ Start with `whoami`; run `doctor` when something does not work.
 - **Destinations**: `list_destinations`, `create_destination`, `update_destination`
 - **Keys**: `list_keys`, `create_key`, `rotate_key`, `revoke_key`
 - **Sources**: `list_sources`, `create_source` (server or public), `update_source`, `rotate_source`, `delete_source` (rotate and delete need confirmation)
+- **Credentials**: `webhook_rotate_secret` (needs confirmation), `visitor_token_revoke` (revoke every visitor token of one anonymous id)
 
 Errors an agent can act on come back as one line first: `plan_upgrade_required: <feature> needs the <plan> plan` (402),
 `server_only: ...` / `forbidden: ...` (403) and `invalid_cursor: ...` (list again without the cursor).

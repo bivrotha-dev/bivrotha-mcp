@@ -123,6 +123,7 @@ describe("tools and modes", () => {
     for (const n of [
       "whoami",
       "doctor",
+      "get_readiness",
       "lookup_profile",
       "get_group",
       "put_group",
@@ -773,6 +774,17 @@ describe("explain and doctor", () => {
       if (u.includes("/agents/events?"))
         return Response.json({ accepted: [{ ...acc, eventId }], rejected: [] });
       if (u.includes("/features?")) return Response.json({ features: {} });
+      if (u.includes("/properties/p/readiness"))
+        return Response.json({
+          propertyId: "p",
+          ready: false,
+          done: 1,
+          total: 2,
+          steps: [
+            { id: "api_reachable", ok: true, manual: false, detail: "ok", fixUrl: "http://a/x" },
+            { id: "dpa_signed", ok: false, manual: false, detail: "Sign it.", fixUrl: "http://a/y" },
+          ],
+        });
       return new Response("?", { status: 404 });
     });
     const r = await rpc("tools/call", { name: "doctor", arguments: {} }, f, {
@@ -789,8 +801,12 @@ describe("explain and doctor", () => {
       "edge.stored",
       "edge.profile",
       "deprecations",
+      "readiness:api_reachable",
+      "readiness:dpa_signed",
     ]);
-    expect(out.checks.at(-1)).toMatchObject({ name: "deprecations", status: "skip" });
+    // an open readiness step warns with the page that fixes it; it never fails the doctor run
+    expect(out.checks.at(-1)).toMatchObject({ status: "warn" });
+    expect(out.checks.at(-1).detail).toContain("Fix: http://a/y");
     expect(out.ok).toBe(true);
   });
   it("doctor reports a bad token and skips the rest", async () => {

@@ -43,6 +43,7 @@ const NAMES = [
   "get_group",
   "get_labels",
   "get_preferences",
+  "get_readiness",
   "get_recommend_settings",
   "get_sensitive_terms",
   "get_probe_windows",

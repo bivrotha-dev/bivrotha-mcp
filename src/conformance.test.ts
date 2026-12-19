@@ -40,6 +40,8 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["list_identity_contacts", a];
     case "identity.contacts.remove":
       return ["remove_identity_contact", { ...a, confirm: true }];
+    case "readiness.get":
+      return ["get_readiness", { propertyId: a.id }];
     case "tombstone.get":
       return ["get_tombstone", a];
     case "tombstone.lift":

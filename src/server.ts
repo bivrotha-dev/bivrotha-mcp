@@ -16,11 +16,21 @@ import {
 import type { HttpError } from "./tools/_lib.ts";
 import type { Args, Config, Tool } from "./tools/_types.ts";
 import { TOOLS } from "./tools/index.generated.ts";
+import { TOOL_SINCE } from "./tools-since.ts";
 import { VERSION } from "./version.ts";
 
 export { VERSION };
 export const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
+// Canonical JSON and its sha256 (the same rule as the CLI's planDigest) for the config and policy packages.
+export {
+  approvalDigest,
+  argsHash,
+  canonicalHash,
+  canonicalJson,
+  newConfirmationToken,
+  sha256Hex,
+} from "./tools/_confirm.ts";
 // The shared helpers live in tools/_lib.ts (tool files import them from there); these stay exported here.
 export {
   type Check,
@@ -33,15 +43,6 @@ export {
   summarize,
   uuidv7,
 } from "./tools/_lib.ts";
-// Canonical JSON and its sha256 (the same rule as the CLI's planDigest) for the config and policy packages.
-export {
-  approvalDigest,
-  argsHash,
-  canonicalHash,
-  canonicalJson,
-  newConfirmationToken,
-  sha256Hex,
-} from "./tools/_confirm.ts";
 // Config, Access, Args and Tool are declared in tools/_types.ts (tool files import them from there,
 // so nothing in tools/ imports this file).
 export type {
@@ -95,10 +96,12 @@ const withToken = (t: Tool) => {
   return { ...t.inputSchema, properties: { ...props, confirmationToken: CONFIRMATION_TOKEN } };
 };
 
+/** `since` (DX-101) is the release that added the tool, from tools-since.ts; "unreleased" is the next one. */
 const annotations = (t: Tool) => ({
   readOnlyHint: t.access === "read",
   destructiveHint: t.access === "sensitive",
   openWorldHint: false,
+  ...(TOOL_SINCE[t.name] ? { since: TOOL_SINCE[t.name] } : {}),
 });
 
 // ---------- JSON-RPC ----------

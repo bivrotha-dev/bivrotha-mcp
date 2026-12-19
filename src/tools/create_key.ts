@@ -28,10 +28,11 @@ export const tool: Tool = {
             "erase",
             "identity:write",
             "profiles:lookup",
+            "events:correct",
           ],
         },
         description:
-          'Permission scopes (at least one); default ["ingest"]. ingest covers consent:write, consent:read and identity:write; read covers consent:read and profiles:lookup. erase (delete a person\'s events and profile) is never implied by another scope, full included: add it only for a key that handles deletion requests.',
+          'Permission scopes (at least one); default ["ingest"]. ingest covers consent:write, consent:read and identity:write; read covers consent:read and profiles:lookup. events:correct (replace a stored event in place) is never implied by ingest, full covers it. erase (delete a person\'s events and profile) is never implied by another scope, full included: add it only for a key that handles deletion requests.',
       },
       eraseLimitPerHour: {
         type: "integer",

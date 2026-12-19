@@ -6,11 +6,13 @@ export const tool: Tool = {
   name: "put_catalog",
   access: "write",
   description:
-    "Create or update a recommendation catalog by name. `vector` {name, dimensions 8-1024, metric cosine|dot|l2} declares the item vector space that items' `vector` is checked against; omitted leaves the declaration as it is (clear_catalog_vectors removes it). Changing it while items hold vectors answers 409 vector_declared.",
+    "Create or update a recommendation catalog by name. `vector` {name, dimensions 8-1024, metric cosine|dot|l2} declares the item vector space that items' `vector` is checked against; omitted leaves the declaration as it is (clear_catalog_vectors removes it). Changing it while items hold vectors answers 409 vector_declared. `soldRetentionDays` (1-365, default 90) is how long a sold or ended item stays readable before the catalog job deletes it; `stockFromEvents` (default false) lets a server-key purchase, order_completed or inventory_sold event lower stock and mark an item sold at 0 (restock with patch_catalog_items). Either one left out keeps its setting.",
   inputSchema: obj(
     {
       name: S.str,
       description: S.str,
+      soldRetentionDays: { type: "integer", minimum: 1, maximum: 365 },
+      stockFromEvents: { type: "boolean" },
       vector: {
         type: "object",
         properties: {
@@ -31,6 +33,8 @@ export const tool: Tool = {
         name: a.name,
         description: a.description ?? "",
         ...(a.vector ? { vector: a.vector } : {}),
+        ...(a.soldRetentionDays === undefined ? {} : { soldRetentionDays: a.soldRetentionDays }),
+        ...(a.stockFromEvents === undefined ? {} : { stockFromEvents: a.stockFromEvents }),
       }),
     ),
 };

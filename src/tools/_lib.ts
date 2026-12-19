@@ -183,6 +183,9 @@ export async function call(c: Config, url: string, init: RequestInit): Promise<u
     return text;
   }
 }
+/** DX-87: every management GET asks for lists as the `{items, total, nextCursor}` envelope. */
+export const LIST_ACCEPT = "application/vnd.bivrotha.list+json, application/json;q=0.9";
+
 export const mgmt = (
   c: Config,
   path: string,
@@ -194,6 +197,7 @@ export const mgmt = (
     ...init,
     headers: {
       authorization: `Bearer ${c.token}`,
+      ...((init.method ?? "GET") === "GET" ? { accept: LIST_ACCEPT } : {}),
       ...apiVersionHeader(),
       ...(init.body ? { "content-type": "application/json" } : {}),
       ...extra,

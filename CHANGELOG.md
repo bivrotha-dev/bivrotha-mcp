@@ -6,6 +6,8 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- List envelope (DX-87): every management read sends `Accept: application/vnd.bivrotha.list+json`, so a list tool answers `{items, total, nextCursor}` (default page 100) instead of a bare array; `all: true` reads every page as before.
+
 - `dryRun: true` on every write and sensitive tool: returns the diff, what the write needs (permission, plan, approval) and the audit events, changes nothing and needs no confirmation. Refused unless `GET /agents/me` reports `capabilities.dryRun`; fails with `dry run not honoured` when an answer lacks `Preference-Applied: dry-run`. `replace_catalog_items` returns the created, updated and deleted counts; `alias_identity` previews the merge.
 - Tool `update_org`: change the org's legal name, display name, jurisdictions or notice contacts (`contacts`: technical, billing, security, privacy).
 - Tool `get_limits` (read): the edge's limits and `rateLimits.buckets` (public, no key).

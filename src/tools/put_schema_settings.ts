@@ -11,7 +11,10 @@ export const tool: Tool = {
     "an item, not the person (subjectMatter: path -> item; a sensitive word in a product title " +
     "then keeps the event, and nothing is inferred from the field). eventName * is the default " +
     "row for every event and takes subjectMatter only. With propertyId the row is that " +
-    "property's own and replaces the org-wide one for it. Replaces the whole row.",
+    "property's own and replaces the org-wide one for it. interestSignal (none, weak, normal, " +
+    "strong; default normal) sets how much the event builds interest: none keeps the event and " +
+    "builds no interest, session or action; interestSignalByRole overrides it per context.role " +
+    "(staff and support build none unless set). Replaces the whole row.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -24,6 +27,12 @@ export const tool: Tool = {
         description:
           "Attribute path -> item. Top-level names or dotted paths; array items without an index (items.title)",
         additionalProperties: { enum: ["item"] },
+      },
+      interestSignal: { enum: ["none", "weak", "normal", "strong"] },
+      interestSignalByRole: {
+        type: "object",
+        description: "context.role (a lower-case slug) -> none, weak, normal or strong",
+        additionalProperties: { enum: ["none", "weak", "normal", "strong"] },
       },
     },
     ["eventName"],
@@ -38,6 +47,8 @@ export const tool: Tool = {
         compatibility: opt(a, "compatibility") ?? "major",
         sensitive: a.sensitive ?? {},
         subjectMatter: a.subjectMatter ?? {},
+        interestSignal: opt(a, "interestSignal") ?? "normal",
+        interestSignalByRole: a.interestSignalByRole ?? {},
       }),
     ),
 };

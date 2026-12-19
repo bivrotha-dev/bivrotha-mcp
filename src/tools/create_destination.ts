@@ -48,6 +48,17 @@ export const tool: Tool = {
         description:
           "Keep the redacted request and reply of deliveries for 7 days: off, failed (default) or all",
       },
+      groupId: {
+        type: "string",
+        description:
+          "Make it a destination of this group: it receives only events of the group or of its members, and the group cannot change later",
+      },
+      groupMatch: {
+        type: "string",
+        enum: ["event", "member", "either"],
+        description:
+          "With groupId: event (the event names the group), member (the subject is a member) or either (default)",
+      },
       confirm: S.confirm,
     },
     ["catalogId", "name", "config"],
@@ -65,6 +76,8 @@ export const tool: Tool = {
         ...(a.environments ? { environments: a.environments } : {}),
         ...(a.filter ? { filter: a.filter } : {}),
         ...(a.captureBodies ? { captureBodies: a.captureBodies } : {}),
+        ...(a.groupId ? { groupId: a.groupId } : {}),
+        ...(a.groupMatch ? { groupMatch: a.groupMatch } : {}),
       }),
     ),
 };

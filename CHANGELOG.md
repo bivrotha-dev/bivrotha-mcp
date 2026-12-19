@@ -6,6 +6,7 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- Tools `destination_data_flow` (read: what a destination, or every destination of a group, received per purpose, country and field name, with the vendor and its role) and `connect_destination_session` (sensitive: a single-use hosted link where a group's tenant creates its own destination). `create_destination` takes `groupId` and `groupMatch`.
 - Tool `update_org`: change the org's legal name, display name, jurisdictions or notice contacts (`contacts`: technical, billing, security, privacy).
 - Tool `get_limits` (read): the edge's limits and `rateLimits.buckets` (public, no key).
 - Tool `catalog_feeds` (list, columns, create, update, run, rotate_token, delete): pull feeds that fill a catalog, changed in place with PATCH, with `fieldMap`, delta runs (`full`) and hook token rotation.

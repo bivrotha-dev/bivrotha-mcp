@@ -60,8 +60,8 @@ Start with `whoami`; run `doctor` when something does not work.
   `recommend_evaluation_start` (replay a slot configuration against the current one offline: `slot`, `config`, `baseline`, `days`, `k`),
   `recommend_evaluation_get` (one evaluation by `evaluationId`, or the latest 50)
 - **Catalog feeds**: `catalog_feeds` (list, columns, create, update in place, run with `full`, rotate_token, delete; rotate_token and delete need `confirm: true`)
-- **Aspects**: `list_aspects` (`search`, `domain`, `sensitivity`, `sort`, `cursor`, `all`), `get_aspect` (in/out relations and the graph, `depth` 1 or 2),
-  `list_aspect_changes` (what each release of the map changed: `since`, `change`, `affected`, `all`), `list_taxonomy`, `propose_taxonomy_nodes` (up to 500 nodes, reviewed by the platform owner in 5 business days), `list_taxonomy_proposals`, `override_aspect`, `clear_aspect_override`
+- **Aspects**: `list_aspects` (`search`, `domain`, `sensitivity`, `sort`, `cursor`, `all`), `get_aspect` (value schema, range, in/out relations with weight and origin, and the graph, `depth` 1 or 2, `types`, `minWeight`),
+  `list_aspect_types` (the closed list of value types with JSON Schema and example), `list_aspect_changes` (what each release of the map changed: `since`, `change`, `affected`, `all`), `list_taxonomy`, `propose_taxonomy_nodes` (up to 500 nodes, reviewed by the platform owner in 5 business days), `list_taxonomy_proposals`, `override_aspect`, `clear_aspect_override`
 - **Privacy**: `retention_preview` (dry run of an event retention policy: how many stored events it would delete on the next hourly run; writes nothing), `retention_stores_get` (how long every store keeps its data: default, range, your setting), `retention_stores_set` (one store's days, or `null` for its default; needs confirmation)
 - **Paging**: `list_all` pages any management list (`path`, `query` with `sort`/`search`/`filter[field]`, `cursor`, or `all: true` up to `maxItems`, default 1000)
 - **Events**: `send_test_event` (edge), `event_fate` (edge), `recent_events`, `explain_event`

@@ -64,6 +64,7 @@ const NAMES = [
   "lift_tombstone",
   "list_all",
   "list_aspect_changes",
+  "list_aspect_types",
   "list_aspects",
   "list_audience_drafts",
   "list_audit",

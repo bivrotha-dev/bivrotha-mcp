@@ -7,12 +7,13 @@ export const tool: Tool = {
   access: "read",
   description:
     "Standard aspects (what a profile can say about a person, e.g. demographics.age_band) with this " +
-    "org's overrides (GET /aspects). search matches key/label/description; domain is a comma list; " +
+    "org's overrides (GET /aspects). search matches key/label/description; domain and type (a value type, see list_aspect_types) are comma lists; " +
     "page with cursor (or all: true for every page). GET /aspects/domains lists the domains.",
   inputSchema: obj({
     orgId: S.org,
     search: S.str,
     domain: S.str,
+    type: S.str,
     sensitivity: S.str,
     sort: S.str,
     cursor: S.str,
@@ -26,6 +27,7 @@ export const tool: Tool = {
       orgQuery(orgOf(a, c), {
         search: opt(a, "search"),
         domain: opt(a, "domain"),
+        type: opt(a, "type"),
         sensitivity: opt(a, "sensitivity"),
         sort: opt(a, "sort"),
         cursor: opt(a, "cursor"),

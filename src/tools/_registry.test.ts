@@ -111,6 +111,7 @@ const NAMES = [
   "set_recommend_settings",
   "source_stats",
   "set_preferences_batch",
+  "set_property_write_proof",
   "test_consent_webhook",
   "update_audience",
   "update_destination",

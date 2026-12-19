@@ -4,6 +4,7 @@
 import type { Tool } from "./_types.js";
 import { tool as alias_identity } from "./alias_identity.js";
 import { tool as billing_summary } from "./billing_summary.js";
+import { tool as catalog_feeds } from "./catalog_feeds.js";
 import { tool as clear_aspect_override } from "./clear_aspect_override.js";
 import { tool as consent_status } from "./consent_status.js";
 import { tool as create_audience } from "./create_audience.js";
@@ -76,6 +77,7 @@ import { tool as whoami } from "./whoami.js";
 export const TOOLS: Tool[] = [
   alias_identity,
   billing_summary,
+  catalog_feeds,
   clear_aspect_override,
   consent_status,
   create_audience,

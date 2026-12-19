@@ -140,6 +140,7 @@ const NAMES = [
   "schema_violations",
   "score_catalog_items",
   "sdk_status",
+  "search_aspects",
   "send_test_event",
   "set_consent_category_map",
   "set_consent_settings",

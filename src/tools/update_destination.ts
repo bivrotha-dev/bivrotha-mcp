@@ -28,6 +28,47 @@ export const tool: Tool = {
         description:
           "Event name -> the name the destination receives, sent as it is (for example offer_made -> Lead)",
       },
+      events: {
+        type: "array",
+        items: {
+          anyOf: [
+            { type: "string" },
+            {
+              type: "object",
+              required: ["kind"],
+              additionalProperties: false,
+              properties: {
+                kind: {
+                  type: "string",
+                  enum: ["score_moved", "interest_crossed", "preference_changed"],
+                },
+                name: {
+                  type: "string",
+                  description:
+                    "Model (score_moved) or interest (interest_crossed); omit for every one",
+                },
+                key: {
+                  type: "string",
+                  description: "Preference key (preference_changed); omit for every key",
+                },
+                crosses: {
+                  type: "number",
+                  exclusiveMinimum: 0,
+                  maximum: 1,
+                  description: "The line the value must cross",
+                },
+                direction: {
+                  type: "string",
+                  enum: ["up", "down", "either"],
+                  description: "Needs crosses; default up",
+                },
+              },
+            },
+          ],
+        },
+        description:
+          'Event names to deliver (a trailing * is a prefix; omit or leave empty for every event). A profile change kind (score_moved, interest_crossed, preference_changed, audience_entered, ...) named here delivers every change of that kind; an object {kind, name, key, crosses, direction} delivers only the changes that meet it, for example {kind: "score_moved", name: "likely_to_churn", crosses: 0.7} when the score rises from below 0.7 to 0.7 or above. Changes are opt in: an empty list or * selects none',
+      },
       propertyIds: {
         type: "array",
         items: { type: "string" },
@@ -62,6 +103,7 @@ export const tool: Tool = {
         config: a.config,
         ...(a.name ? { name: a.name } : {}),
         ...(a.catalogId ? { catalogId: a.catalogId } : {}),
+        ...(a.events ? { events: a.events } : {}),
         ...(a.eventMap ? { eventMap: a.eventMap } : {}),
         ...(a.propertyIds ? { propertyIds: a.propertyIds } : {}),
         ...(a.environments ? { environments: a.environments } : {}),

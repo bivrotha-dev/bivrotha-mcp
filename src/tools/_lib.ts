@@ -6,6 +6,7 @@
  * from source and does not map ".js" to a .ts file.
  */
 import { hintFor } from "./_rules.ts";
+import { apiVersionHeader } from "../version.ts";
 import type { Args, Config } from "./_types.ts";
 
 export const str = (a: Args, k: string): string => {
@@ -172,6 +173,7 @@ export const mgmt = (
     ...init,
     headers: {
       authorization: `Bearer ${c.token}`,
+      ...apiVersionHeader(),
       ...(init.body ? { "content-type": "application/json" } : {}),
       ...extra,
     },
@@ -191,6 +193,7 @@ export const edge = (c: Config, path: string, init: RequestInit = {}, test = fal
     headers: {
       "x-bivrotha-property": c.propertyId,
       "x-bivrotha-secret": c.apiKey,
+      ...apiVersionHeader(),
       ...(test ? { "x-bivrotha-test": "1" } : {}),
       ...(init.body ? { "content-type": "application/json" } : {}),
     },

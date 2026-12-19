@@ -829,6 +829,20 @@ describe("postman", () => {
     }) as { item: { name: string }[] };
     expect(c.item[0]?.name).toBe("DELETE /keys/{id}");
   });
+
+  it("keeps the server of an operation that names its own (the merged document)", () => {
+    const c = postmanFromOpenApi({
+      info: { title: "T" },
+      servers: [{ url: "/api/v1" }],
+      paths: {
+        "/v1/events": {
+          post: { summary: "x", servers: [{ url: "https://edge.example.test" }] },
+        },
+      },
+    }) as { item: { request: { url: { raw: string; host: string[] } } }[] };
+    expect(c.item[0]?.request.url.raw).toBe("https://edge.example.test/v1/events");
+    expect(c.item[0]?.request.url.host).toEqual(["https://edge.example.test"]);
+  });
 });
 
 describe("preferences tools (PREF-5)", () => {

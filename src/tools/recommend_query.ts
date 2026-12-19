@@ -24,7 +24,12 @@ export const tool: Tool = {
       candidateIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
       personalWeight: { type: "number", minimum: 0, maximum: 1 },
       offset: { type: "integer", minimum: 0, maximum: 900 },
-      limit: { type: "integer", minimum: 1, maximum: 1000 },
+      limit: {
+        type: "integer",
+        minimum: 1,
+        maximum: 100,
+        description: "1 to 100 (the edge allows up to 1000 only with candidateIds or candidates)",
+      },
       filters: { type: "object" },
       purpose: { type: "string", description: "default personalization" },
     },

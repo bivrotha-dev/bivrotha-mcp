@@ -46,6 +46,7 @@ import { tool as list_destinations } from "./list_destinations.ts";
 import { tool as list_events } from "./list_events.ts";
 import { tool as list_flags } from "./list_flags.ts";
 import { tool as list_groups } from "./list_groups.ts";
+import { tool as list_identity_kinds } from "./list_identity_kinds.ts";
 import { tool as list_invoices } from "./list_invoices.ts";
 import { tool as list_jobs } from "./list_jobs.ts";
 import { tool as list_keys } from "./list_keys.ts";
@@ -66,6 +67,7 @@ import { tool as preview_audience } from "./preview_audience.ts";
 import { tool as profile_changes } from "./profile_changes.ts";
 import { tool as put_catalog } from "./put_catalog.ts";
 import { tool as put_group } from "./put_group.ts";
+import { tool as put_identity_kind } from "./put_identity_kind.ts";
 import { tool as put_schema } from "./put_schema.ts";
 import { tool as put_schema_settings } from "./put_schema_settings.ts";
 import { tool as query_analytics } from "./query_analytics.ts";
@@ -141,6 +143,7 @@ export const TOOLS: Tool[] = [
   list_events,
   list_flags,
   list_groups,
+  list_identity_kinds,
   list_invoices,
   list_jobs,
   list_keys,
@@ -161,6 +164,7 @@ export const TOOLS: Tool[] = [
   profile_changes,
   put_catalog,
   put_group,
+  put_identity_kind,
   put_schema,
   put_schema_settings,
   query_analytics,

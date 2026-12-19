@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "set_preference_topics",
   access: "write",
+  toolset: "people",
+  op: "PUT /preferences/topics",
+  idempotent: true,
   description:
     "Replace the topic registry (list the current topics first and send them all back). Each topic: key (a-z, 0-9, _), label, description, defaults {email, sms, push, in_app, chat: boolean} for someone with no stated choice, required (transactional: ignores a pause and a topic opt-out). Choose the defaults to match your consent basis; none are set for you.",
   inputSchema: obj(
@@ -28,5 +31,6 @@ export const tool: Tool = {
     },
     ["topics"],
   ),
-  run: (a, c) => mgmt(c, `/preferences/topics?${orgQuery(orgOf(a, c), {})}`, put({ topics: a.topics })),
+  run: (a, c) =>
+    mgmt(c, `/preferences/topics?${orgQuery(orgOf(a, c), {})}`, put({ topics: a.topics })),
 };

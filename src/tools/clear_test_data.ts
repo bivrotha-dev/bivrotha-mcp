@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "clear_test_data",
   access: "write",
+  toolset: "events",
+  op: "DELETE /properties/{id}/test-data",
+  destructive: true,
   description:
     "Delete the test lane of one property: the profiles, events, audience memberships and journey " +
     "instances that test-mode events created (events sent with ?test=1, a test key or the sandbox " +

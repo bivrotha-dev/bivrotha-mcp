@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "revenue_report",
   access: "read",
+  toolset: "analytics",
+  op: "GET /events/revenue",
   description:
     "Gross, refunded and net revenue per currency in [from, to); subject (any identifier) " +
     "gives one person's lifetime value.",

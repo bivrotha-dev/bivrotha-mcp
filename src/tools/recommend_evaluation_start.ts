@@ -19,6 +19,8 @@ const CONFIG = {
 export const tool: Tool = {
   name: "recommend_evaluation_start",
   access: "write",
+  toolset: "analytics",
+  op: "POST /recommend/evaluations",
   description:
     "Evaluate a recommendation slot configuration offline against the current one before shipping it. The engine replays the last `days` days of interactions twice, once per configuration, with only items listed and not yet sold at each held-out time as candidates. `slot` alone evaluates the stored slot against the catalog's popular strategy; `slot` + `config` evaluates the config laid over the slot against the stored slot; `config` alone needs config.catalog and compares with `baseline` or popular. Returns {id, status: queued}: read it with recommend_evaluation_get. One at a time per org (409 evaluation_running). The result ranks configurations; it does not predict the live rate.",
   inputSchema: obj({

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_refunds",
   access: "read",
+  toolset: "events",
+  op: "GET /events/refunds",
   description: "Refunds recorded against purchases with their status (applied, pending, ...).",
   inputSchema: obj({ orgId: S.org, eventId: S.uuid }),
   run: (a, c) =>

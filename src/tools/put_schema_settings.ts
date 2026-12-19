@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "put_schema_settings",
   access: "write",
+  toolset: "events",
+  op: "PUT /schemas/settings",
+  idempotent: true,
   description:
     "Set an event's allowed schema changes, sensitive attributes (attribute -> purposes " +
     "allowed to keep it; the edge drops it for any other purpose) and the fields that describe " +

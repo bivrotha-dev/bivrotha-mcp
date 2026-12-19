@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "bind_audience_destination",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /destinations/{id}/bindings",
   preview: (a) =>
     `Send audience ${String(a.audienceId)} to destination ${String(a.destinationId)}: its members will be sent there.`,
   description:

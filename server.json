@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "com.bivrotha/mcp",
   "title": "Bivrotha",
-  "description": "Consent-first CDP for agents: profiles, recommendations, analytics, event debugging, audiences, flags, schemas, destinations and keys.",
+  "description": "Consent-first CDP for agents: profiles, recommendations, analytics, event debugging, audiences, flags, schemas, destinations and keys. Tools in toolsets, typed results, docs resources and prompts.",
   "version": "0.2.0",
   "websiteUrl": "https://bivrotha.com/md/ai-agents.md",
   "repository": { "url": "https://github.com/bivrotha-dev/bivrotha-mcp", "source": "github" },
@@ -19,7 +19,8 @@
         { "name": "BIVROTHA_API_KEY", "description": "Edge server key (bvk_...) for test events and features", "isRequired": false, "isSecret": true },
         { "name": "BIVROTHA_PROPERTY_ID", "description": "Property the bvk_ key belongs to", "isRequired": false },
         { "name": "BIVROTHA_MCP_READ_ONLY", "description": "1 = read tools only", "isRequired": false },
-        { "name": "BIVROTHA_MCP_TOOLS", "description": "Comma-separated tool allowlist", "isRequired": false }
+        { "name": "BIVROTHA_MCP_TOOLS", "description": "Comma-separated tool allowlist", "isRequired": false },
+        { "name": "BIVROTHA_MCP_TOOLSETS", "description": "Comma-separated toolsets to serve (core is always served): core, people, events, debug, config, analytics, audiences, catalog, keys, billing", "isRequired": false }
       ]
     }
   ]

@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "update_destination",
   access: "sensitive",
+  toolset: "config",
+  op: "PATCH /destinations/{id}",
+  openWorld: true,
   preview: (a) =>
     a.enabled !== undefined
       ? `${a.enabled ? "Enable" : "Disable"} destination ${String(a.id)}.`

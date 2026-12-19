@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "resolve_consent_policy",
   access: "read",
+  toolset: "people",
+  op: "GET /consent/settings/resolve",
   description:
     "Which region policy row applies to a place, and what an event there keeps: the names tried in order (CC-SUB, CC, groups, '*'), the row that matched with its scope and updatedAt, its mode and default purposes, what GPC and DNT would remove, and the outcome (purposes kept and removed, lane profile or anonymous, reason). country is an ISO code (CA), subdivision the part after the dash (QC). gpc / dnt assume the signal; subject reads that person's stored consent. Use it to answer why an event was kept or dropped.",
   inputSchema: obj(

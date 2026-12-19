@@ -1,4 +1,5 @@
 import { enc, mgmt, obj, opt, orgQuery, S } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Args, Config, Tool } from "./_types.ts";
 
 /** One step of `GET /properties/{id}/readiness`. */
@@ -31,6 +32,8 @@ export const readinessOf = (a: Args, c: Config): Promise<Readiness> => {
 export const tool: Tool = {
   name: "get_readiness",
   access: "read",
+  toolset: "config",
+  output: OUT.get_readiness,
   description:
     "Is the property ready? The integration checklist (API reachable, key issued, domain and " +
     "consent gate, events with consent, test event, schemas and quarantine, no client secrets) " +

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "verify_integration",
   access: "write",
+  toolset: "events",
+  op: "POST /integrations/{id}/verify",
   preview: (a) =>
     `Run the conformance check for integration ${String(a.id)}${a.sourceKey ? ` (source ${String(a.sourceKey)})` : ""}: a passing ping stamps the source as verified.`,
   description:

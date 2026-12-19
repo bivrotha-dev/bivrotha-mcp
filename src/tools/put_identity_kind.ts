@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "put_identity_kind",
   access: "sensitive",
+  toolset: "people",
+  op: "PUT /identity/kinds",
+  idempotent: true,
   preview: (a) =>
     `Declare identifier kind "${String(a.name)}"` +
     (a.mayMerge

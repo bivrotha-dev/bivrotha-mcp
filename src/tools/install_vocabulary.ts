@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "install_vocabulary",
   access: "write",
+  toolset: "events",
+  op: "POST /schemas/vocabulary",
   description:
     "Install the standard event vocabulary into the org's schema registry (POST /schemas/vocabulary). " +
     "version defaults to the latest; merge keeps existing schemas instead of replacing them.",

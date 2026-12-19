@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_properties",
   access: "read",
+  toolset: "config",
+  op: "GET /properties",
   description:
     "List the properties (sites/apps) of an org, with environment, sharing mode and verified domains.",
   inputSchema: obj({ orgId: S.org }),

@@ -38,6 +38,7 @@ Narrow a connection in the URL: `?read_only=1`, `?tools=whoami,lookup_profile`, 
 | `BIVROTHA_API_KEY`, `BIVROTHA_PROPERTY_ID` | Edge server key and property: enable `send_test_event`, `get_features` and the doctor round trip                                                                                        |
 | `BIVROTHA_MCP_READ_ONLY=1`                 | Only read tools are listed and callable                                                                                                                                                 |
 | `BIVROTHA_MCP_TOOLS=a,b`                   | Tool allowlist                                                                                                                                                                          |
+| `BIVROTHA_MCP_TOOLSETS=debug,config`       | Serve only these toolsets, and `core` (always); unset = all                                                                                                                             |
 | `BIVROTHA_API_URL`, `BIVROTHA_EDGE_URL`    | Override `https://app.bivrotha.com` and `https://edge.bivrotha.com`                                                                                                                     |
 
 `npx @bivrotha/mcp --version` prints the version; `--postman openapi.json` turns the OpenAPI document into a Postman collection.
@@ -96,6 +97,18 @@ Give the agent its own short-lived token (`POST /api/v1/tokens` with `expiresInD
 
 A test event that returns 202 is only processed if your organization's member policy and a consent receipt allow it ([purposes](https://bivrotha.com/docs/concepts/purposes)).
 
+## Toolsets
+
+Every tool is in one toolset: `core`, `people`, `events`, `debug`, `config`, `analytics`, `audiences`, `catalog`, `keys` or `billing`. A connection serves all of them by default; narrow it with `BIVROTHA_MCP_TOOLSETS=debug,config` (hosted: `?toolsets=debug,config` on the URL). `core` (`whoami`, `doctor`, `list_orgs`, `list_all`, `search_docs`) is always served, an unknown name is an error that lists the valid ones, and `initialize` says which toolsets are served. `BIVROTHA_MCP_TOOLSETS=debug` serves fewer than 15 tools: `get_request`, `list_requests`, `data_health`, `debug_traces`, `event_fate`, `explain_event`, `recent_events`, `explain_code`, `known_issues` and the core ones. The other new tools: `config_state`, `config_plan` (what a change would need approved), `list_connectors`, `connector_catalog`, `list_webhooks`, `webhook_deliveries`, `test_webhook`, `start_experiment`, `stop_experiment`, `journey_dry_run`, `journey_stats`, `test_transformation`, `list_dsr`, `get_dsr`, `create_dsr` and `search_docs`.
+
+## Typed results
+
+`tools/list` gives every tool an `outputSchema`; `tools/call` answers with the JSON as text and the same value as `structuredContent` (an array becomes `{"items": [...]}`). Schemas of tools that call one route come from the OpenAPI documents (`src/outputs.generated.ts`, written by `tools/sdk-gen/mcp-outputs.mjs`); tools that compose calls have their own. Annotations: `readOnlyHint` for read tools, `destructiveHint` only for a tool that deletes or overwrites, `openWorldHint` for a tool that reaches a system outside the platform, `idempotentHint` for the PUT-style tools.
+
+## Docs as resources and prompts
+
+`resources/list` returns one `bivrotha://docs/<slug>` per page of `<apiUrl>/llms.txt`, `resources/templates/list` the template `bivrotha://docs/{slug}`, and `resources/read` the page as Markdown from `<apiUrl>/md/<slug>.md`; the server keeps no copy of the docs. `prompts/list` and `prompts/get` serve `integrate_web_app` (`framework`), `integrate_server` (`language`), `debug_missing_event` (`eventId`, `eventName`, `subject`), `build_audience` (`goal`), `review_consent_setup` and `rotate_key_safely` (`keyId`).
+
 ## Documentation
 
 - [AI agents guide](https://bivrotha.com/docs/ai-agents)
@@ -129,22 +142,35 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | Tool | Since |
 |---|---|
 | `account_export_schema` | 0.5.0 |
+| `activate_consent_settings_version` | next release |
+| `alias_identities_batch` | next release |
 | `alias_identity` | 0.5.0 |
+| `batch` | next release |
 | `billing_summary` | 0.5.0 |
+| `bind_audience_destination` | next release |
 | `cancel_account_export` | 0.5.0 |
 | `catalog_feeds` | next release |
+| `catalog_slots` | next release |
 | `changelog` | 0.5.0 |
 | `claim_sla` | 0.5.0 |
 | `clear_aspect_override` | 0.5.0 |
 | `clear_catalog_vectors` | 0.5.0 |
 | `clear_preferences` | 0.5.0 |
+| `clear_test_data` | next release |
+| `config_plan` | next release |
+| `config_state` | next release |
+| `connector_catalog` | next release |
+| `consent_change_status` | next release |
 | `consent_coverage` | 0.5.0 |
 | `consent_status` | 0.5.0 |
 | `create_account_export` | 0.5.0 |
 | `create_audience` | 0.5.0 |
 | `create_destination` | 0.5.0 |
+| `create_dsr` | next release |
 | `create_key` | 0.5.0 |
 | `create_source` | 0.5.0 |
+| `data_health` | next release |
+| `debug_traces` | next release |
 | `delete_events` | 0.5.0 |
 | `delete_group` | 0.5.0 |
 | `delete_source` | 0.5.0 |
@@ -155,6 +181,10 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `evaluate_flag` | 0.5.0 |
 | `event_exclude` | 0.5.0 |
 | `event_fate` | 0.5.0 |
+| `event_id_from` | next release |
+| `events_counts` | next release |
+| `experiment_results` | next release |
+| `explain_code` | next release |
 | `explain_event` | 0.5.0 |
 | `find_by_labels` | 0.5.0 |
 | `get_account_export` | 0.5.0 |
@@ -163,6 +193,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_consent_keys` | 0.5.0 |
 | `get_consent_settings` | 0.5.0 |
 | `get_destination_delivery` | 0.5.0 |
+| `get_dsr` | next release |
 | `get_event_fates` | 0.5.0 |
 | `get_event_policy` | 0.5.0 |
 | `get_features` | 0.5.0 |
@@ -171,14 +202,22 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_job` | 0.5.0 |
 | `get_labels` | 0.5.0 |
 | `get_limits` | next release |
+| `get_prediction_score` | next release |
 | `get_preferences` | 0.5.0 |
 | `get_probe_windows` | 0.5.0 |
+| `get_profile_panel` | next release |
+| `get_profile_panel_layout` | next release |
+| `get_readiness` | next release |
 | `get_recommend_settings` | 0.5.0 |
+| `get_request` | next release |
 | `get_sensitive_terms` | 0.5.0 |
 | `get_sla` | 0.5.0 |
 | `get_slo_history` | 0.5.0 |
 | `get_tombstone` | 0.5.0 |
+| `get_vault_key` | next release |
 | `install_vocabulary` | 0.5.0 |
+| `journey_dry_run` | next release |
+| `journey_stats` | next release |
 | `known_issues` | 0.5.0 |
 | `lift_tombstone` | 0.5.0 |
 | `list_account_exports` | 0.5.0 |
@@ -187,9 +226,16 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_aspects` | 0.5.0 |
 | `list_audience_drafts` | 0.5.0 |
 | `list_audiences` | 0.5.0 |
+| `list_audit` | next release |
+| `list_audit_actions` | next release |
 | `list_catalog_items` | 0.5.0 |
+| `list_connectors` | next release |
+| `list_consent_region_groups` | next release |
+| `list_consent_settings_versions` | next release |
+| `list_consent_subjects` | next release |
 | `list_deprecations` | 0.5.0 |
 | `list_destinations` | 0.5.0 |
+| `list_dsr` | next release |
 | `list_events` | 0.5.0 |
 | `list_export_schemas` | 0.5.0 |
 | `list_flags` | 0.5.0 |
@@ -200,26 +246,37 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_invoices` | 0.5.0 |
 | `list_jobs` | 0.5.0 |
 | `list_keys` | 0.5.0 |
+| `list_limit_increase_requests` | next release |
 | `list_orgs` | 0.5.0 |
 | `list_preference_topics` | 0.5.0 |
 | `list_properties` | 0.5.0 |
 | `list_refunds` | 0.5.0 |
+| `list_requests` | next release |
 | `list_schema_settings` | 0.5.0 |
 | `list_schemas` | 0.5.0 |
+| `list_sdk_versions` | next release |
 | `list_sources` | 0.5.0 |
+| `list_taxonomy` | next release |
+| `list_taxonomy_proposals` | next release |
 | `list_versions` | 0.5.0 |
 | `list_webhook_event_types` | 0.5.0 |
+| `list_webhook_events` | next release |
+| `list_webhooks` | next release |
 | `lookalike_backtest` | 0.5.0 |
 | `lookalike_query` | 0.5.0 |
 | `lookalike_score` | 0.5.0 |
 | `lookalike_seeds` | 0.5.0 |
 | `lookup_profile` | 0.5.0 |
+| `mrr_report` | next release |
 | `network_status` | 0.5.0 |
 | `normalize_interest_values` | 0.5.0 |
 | `override_aspect` | 0.5.0 |
+| `patch_consent_settings` | next release |
+| `preference_definitions` | next release |
 | `preview_audience` | 0.5.0 |
 | `preview_warehouse_model` | 0.5.0 |
 | `profile_changes` | 0.5.0 |
+| `propose_taxonomy_nodes` | next release |
 | `put_catalog` | 0.5.0 |
 | `put_consent_keys` | 0.5.0 |
 | `put_group` | 0.5.0 |
@@ -229,25 +286,41 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `query_analytics` | 0.5.0 |
 | `recent_events` | 0.5.0 |
 | `recommend` | 0.5.0 |
+| `recommend_catalog` | next release |
+| `recommend_evaluation_get` | next release |
+| `recommend_evaluation_start` | next release |
+| `recommend_strategies` | next release |
 | `redeliver_webhook` | 0.5.0 |
 | `refund_event` | 0.5.0 |
 | `register_property` | 0.5.0 |
 | `remove_identity_contact` | 0.5.0 |
+| `remove_trait` | next release |
 | `replace_catalog_items` | 0.5.0 |
+| `replace_event` | next release |
 | `replay_webhooks` | 0.5.0 |
+| `report_docs_problem` | next release |
+| `request_limit_increase` | next release |
+| `reset_sandbox` | next release |
+| `resolve_consent_policy` | next release |
 | `retention_preview` | 0.5.0 |
 | `retention_stores_get` | 0.5.0 |
 | `retention_stores_set` | 0.5.0 |
 | `revenue_report` | 0.5.0 |
 | `revert_version` | 0.5.0 |
 | `revoke_key` | 0.5.0 |
+| `rotate_destination_secret` | next release |
 | `rotate_key` | 0.5.0 |
 | `rotate_source` | 0.5.0 |
+| `sandbox_status` | next release |
 | `save_flag` | 0.5.0 |
+| `schema_impact` | next release |
 | `schema_violations` | 0.5.0 |
+| `score_catalog_items` | next release |
 | `sdk_status` | 0.5.0 |
+| `search_docs` | next release |
 | `send_test_event` | 0.5.0 |
 | `set_consent_category_map` | 0.5.0 |
+| `set_consent_region_group` | next release |
 | `set_consent_settings` | 0.5.0 |
 | `set_event_policy` | 0.5.0 |
 | `set_group_preferences` | 0.5.0 |
@@ -256,10 +329,17 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `set_preference_topics` | 0.5.0 |
 | `set_preferences` | 0.5.0 |
 | `set_preferences_batch` | 0.5.0 |
+| `set_profile_panel_layout` | next release |
 | `set_recommend_settings` | 0.5.0 |
 | `source_stats` | 0.5.0 |
+| `start_experiment` | next release |
+| `stop_experiment` | next release |
 | `test_consent_webhook` | 0.5.0 |
+| `test_destination` | next release |
+| `test_transformation` | next release |
 | `test_warehouse_connection` | 0.5.0 |
+| `test_webhook` | next release |
+| `trait_history` | next release |
 | `update_audience` | 0.5.0 |
 | `update_destination` | 0.5.0 |
 | `update_key` | 0.5.0 |
@@ -268,5 +348,8 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `update_source` | 0.5.0 |
 | `upsert_catalog_items` | 0.5.0 |
 | `verify_integration` | 0.5.0 |
+| `visitor_token_revoke` | next release |
+| `webhook_deliveries` | next release |
+| `webhook_rotate_secret` | next release |
 | `whoami` | 0.5.0 |
 <!-- since:tools:end -->

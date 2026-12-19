@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "list_identity_contacts",
   access: "read",
+  toolset: "people",
+  op: "GET /identity/contacts",
   description:
     "A subject's emails and phone numbers as masked hints (o***@example.com, +1***23) with the " +
     "id to pass to remove_identity_contact, when each was added and by which event. The raw " +

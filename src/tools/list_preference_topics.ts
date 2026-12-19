@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_preference_topics",
   access: "read",
+  toolset: "people",
+  op: "GET /preferences/topics",
   description:
     "The topics the preference centre offers: key, label, per-channel defaults for someone with no stated choice, and whether the topic is required (transactional).",
   inputSchema: obj({ orgId: S.org }, []),

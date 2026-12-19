@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "test_destination",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /destinations/{id}/test",
+  openWorld: true,
   preview: (a) =>
     a.subject
       ? `Send the latest event of ${String(a.subject)} to destination ${String(a.id)}, if they consent to its purpose.`

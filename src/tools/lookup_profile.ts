@@ -6,6 +6,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "lookup_profile",
   access: "read",
+  toolset: "people",
+  op: "GET /profiles",
   description:
     "Everything known about one subject (account id or anonymous id) in an org: traits, interests, segments, scores, groups. Every active model is under predictions with a status (scored, or not_scored and why). " +
     "Narrow it with include (sections) and keys (globs); interests are the 50 strongest unless interestsLimit says more, " +

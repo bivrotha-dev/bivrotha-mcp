@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_sensitive_terms",
   access: "read",
+  toolset: "people",
+  op: "GET /consent/sensitive-terms",
   description:
     "The sensitive-term list the event scanner holds events against, with its version and " +
     "matching rule (GET /consent/sensitive-terms; public, needs no token). Each entry has the " +

@@ -5,6 +5,10 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "put_group",
   access: "write",
+  toolset: "people",
+  op: "PUT /profiles/groups",
+  destructive: true,
+  idempotent: true,
   sensitiveWhen: (a) => ["members", "addMembers", "removeMembers"].some((k) => Array.isArray(a[k])),
   preview: (a) => {
     const n = (k: string) => (Array.isArray(a[k]) ? (a[k] as unknown[]).length : 0);

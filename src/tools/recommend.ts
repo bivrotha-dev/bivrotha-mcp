@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "recommend",
   access: "read",
+  toolset: "audiences",
+  op: "POST /audiences/recommend",
   description:
     "Rank candidate items for a subject (co-visitation and interests), excluding seen items. Returns item ids with scores.",
   inputSchema: obj(

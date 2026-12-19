@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "account_export_schema",
   access: "read",
+  toolset: "config",
+  op: "GET /account/export/schema",
   description:
     "What an account export contains, without rows (GET /account/export/schema): for every table " +
     "its columns and types, the JSON Schema of a row, its scope (config or data), whether `since` " +

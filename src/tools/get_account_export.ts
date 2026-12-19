@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_account_export",
   access: "read",
+  toolset: "config",
+  op: "GET /account/exports/{id}",
   description:
     "One account export (GET /account/exports/{id}): status, progress and, once done, its parts " +
     "with their sha256. An export kept in the platform bucket carries a download link per part, " +

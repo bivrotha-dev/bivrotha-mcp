@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "lift_tombstone",
   access: "sensitive",
+  toolset: "people",
+  op: "DELETE /consent/tombstones",
   preview: (a) =>
     `Lift the tombstone of subject "${String(a.subject)}" (reason: ${String(a.reason)}): its events are accepted again and it can have a profile.`,
   description:

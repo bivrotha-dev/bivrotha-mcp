@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_aspects",
   access: "read",
+  toolset: "events",
+  op: "GET /aspects",
   description:
     "Standard aspects (what a profile can say about a person, e.g. demographics.age_band) with this " +
     "org's overrides (GET /aspects). search matches key/label/description; domain is a comma list; " +

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_audiences",
   access: "read",
+  toolset: "audiences",
+  op: "GET /audiences",
   description:
     "List audiences (segments) of an org with their definitions, purpose and k-anonymity floor.",
   inputSchema: obj({ orgId: S.org }),

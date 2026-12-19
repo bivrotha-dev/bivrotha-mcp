@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "alias_identity",
   access: "sensitive",
+  toolset: "people",
+  op: "POST /v1/alias",
   edge: true,
   preview: (a) =>
     `Join anonymous id "${String(a.anonymousId)}" to account "${String(a.accountId)}": ` +

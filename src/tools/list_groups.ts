@@ -6,6 +6,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_groups",
   access: "read",
+  toolset: "people",
+  op: "GET /profiles/groups/list",
   description:
     "List the org's group profiles (accounts, teams, households, stores) by id with kind and member count. " +
     "Groups come from put_group or from `group` events. Filter by kind, by a trait value " +

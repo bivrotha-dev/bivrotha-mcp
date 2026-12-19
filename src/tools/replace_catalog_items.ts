@@ -1,10 +1,14 @@
 import { mgmt, obj, post, put, S } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: recommendation catalog items (REC-3). */
 export const tool: Tool = {
   name: "replace_catalog_items",
   access: "sensitive",
+  toolset: "catalog",
+  output: OUT.replace_catalog_items,
+  destructive: true,
   preview: (a) =>
     `Replace catalog "${String(a.catalog ?? "default")}" with ${(a.items as unknown[] | undefined)?.length ?? 0} items: every other item is deleted.`,
   description:

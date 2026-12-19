@@ -8,6 +8,8 @@ const SENSITIVE = new Set(["consent", "handoff", "destinations", "connectors", "
 export const tool: Tool = {
   name: "revert_version",
   access: "write",
+  toolset: "config",
+  op: "POST /versions/{kind}/{name}/{n}/revert",
   sensitiveWhen: (a) => SENSITIVE.has(String(a.kind)),
   preview: (a) =>
     `Put version ${String(a.version)} of ${String(a.kind)} ${String(a.id)} back: the current configuration is replaced.`,

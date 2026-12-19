@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "save_flag",
   access: "write",
+  toolset: "analytics",
+  op: "PUT /flags/{key}",
+  idempotent: true,
   preview: (a) =>
     `Save flag ${String(a.key)} on property ${String(a.propertyId)} (a prod property changes live traffic).`,
   description:

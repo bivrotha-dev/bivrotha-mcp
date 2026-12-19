@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "list_jobs",
   access: "read",
+  toolset: "config",
+  op: "GET /jobs",
   description:
     "Long-running management operations of the org (imports, exports, bulk requests, backfills), " +
     "newest first (GET /jobs). kind is `<area>.<verb>` such as events.import; status is queued, " +

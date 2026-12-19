@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "find_by_labels",
   access: "read",
+  toolset: "people",
+  op: "GET /labels",
   description:
     "Resources of any kind whose labels match a selector like team=growth,tier!=gold,owner,!legacy " +
     "(GET /labels). kind limits the kinds (comma list, e.g. flags,journeys).",

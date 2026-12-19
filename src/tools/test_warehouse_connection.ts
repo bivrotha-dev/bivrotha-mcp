@@ -1,5 +1,6 @@
 import { settled } from "./_check.ts";
 import { enc, mgmt, obj, orgOf, orgQuery, post, S } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 const strings = { type: "object", additionalProperties: { type: "string" } };
@@ -8,6 +9,9 @@ const strings = { type: "object", additionalProperties: { type: "string" } };
 export const tool: Tool = {
   name: "test_warehouse_connection",
   access: "write",
+  toolset: "config",
+  output: OUT.test_warehouse_connection,
+  openWorld: true,
   description:
     "Test a warehouse connection with the warehouse worker, which connects the way a sync or export would. Give connectionId for a saved connection, or driver, config and secrets for one that is not saved yet (the secrets are used once and never returned). Answers ok and the steps resolve, tls, auth, pull_select (SELECT 1) and, for export sinks, export_write and export_delete (a probe file is written and removed; a table sink gets one row inserted and deleted), each with a plain message and the missing grant when there is one. At most 10 tests a minute per org.",
   inputSchema: obj({
@@ -15,9 +19,13 @@ export const tool: Tool = {
     connectionId: { ...S.uuid, description: "A saved connection to test" },
     driver: {
       type: "string",
-      description: "Unsaved connection: postgres, mysql, bigquery, snowflake, databricks, s3, gcs or azure",
+      description:
+        "Unsaved connection: postgres, mysql, bigquery, snowflake, databricks, s3, gcs or azure",
     },
-    config: { ...strings, description: "Unsaved connection: non-secret settings (bucket, table ...)" },
+    config: {
+      ...strings,
+      description: "Unsaved connection: non-secret settings (bucket, table ...)",
+    },
     secrets: { ...strings, description: "Unsaved connection: dsn, or the sink keys" },
     uses: {
       type: "array",

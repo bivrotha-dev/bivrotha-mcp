@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "register_property",
   access: "write",
+  toolset: "config",
+  op: "POST /properties",
   sensitiveWhen: (a) => a.sharingMode !== undefined && a.sharingMode !== "private",
   preview: (a) =>
     `Create a property with sharing mode "${String(a.sharingMode)}": its data becomes available beyond this org.`,

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "update_audience",
   access: "write",
+  toolset: "audiences",
+  op: "PUT /audiences/{id}",
   description:
     "Replace an audience's name, definition, purpose and k floor. Windows are in days or exact seconds (window_secs, within_secs); see create_audience.",
   inputSchema: obj(

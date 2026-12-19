@@ -1,4 +1,5 @@
 import { json, mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 const ACTIONS = ["list", "put", "delete"];
@@ -8,6 +9,8 @@ const TYPES = ["string", "number", "boolean", "string_list", "enum", "enum_list"
 export const tool: Tool = {
   name: "preference_definitions",
   access: "write",
+  toolset: "people",
+  output: OUT.preference_definitions,
   description:
     "The preference vocabulary: list the standard keys and this org's custom keys; put declares a custom key (key, type, allowed, description) and, with match {field, mode lift|filter, weight}, binds it to an item field so recommend can rank by it (field is id, brand, category, owner, locale, currency or attributes.<key>); delete removes a custom key.",
   inputSchema: obj(

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "list_audit_actions",
   access: "read",
+  toolset: "config",
+  op: "GET /audit/actions",
   description:
     "Every action the audit log records (GET /audit/actions): the action name, which log it is in (admin or data), " +
     "what writes it, what its target is and what it means. Use it to pick the action filter of list_audit.",

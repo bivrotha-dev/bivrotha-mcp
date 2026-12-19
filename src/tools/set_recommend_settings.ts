@@ -11,6 +11,9 @@ const weights = (what: string) => ({
 export const tool: Tool = {
   name: "set_recommend_settings",
   access: "write",
+  toolset: "analytics",
+  op: "PUT /recommend/settings",
+  idempotent: true,
   description:
     "Change the org's signal weights, merged per consumer and event: " +
     "{signalWeights: {popularity: {offer_made: 10}}} makes an offer count 10 in popularity and " +

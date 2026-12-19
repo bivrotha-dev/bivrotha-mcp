@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "set_consent_settings",
   access: "write",
+  toolset: "people",
+  op: "PUT /consent/settings",
+  idempotent: true,
   description:
     "Replace consent settings: cmp picks the org's consent platform adapter (catalog id from GET /api/v1/integrations; null = deployment default), regions replaces region policies. With propertyId, cmpWithdrawal sets what a full withdrawal relayed by the CMP does (revoke, the default, or erase; a change that denies only some purposes never erases) and onRevoke what a revoke that does not erase does to the raw events already stored (keep, strip_purpose, or delete_if_no_purpose_left, which deletes events left with no purpose, permanently). dryRun: true writes nothing and returns the estimated impact; ifVersion refuses with 409 version_conflict when the settings moved on. Without propertyId, defaultScope (property or org) sets where an answer holds when a consent write names no scope. Needs property.manage and may require approval.",
   inputSchema: obj({
@@ -16,7 +19,8 @@ export const tool: Tool = {
     ifVersion: {
       type: "integer",
       minimum: 0,
-      description: "The version get_consent_settings returned; 409 version_conflict when it moved on",
+      description:
+        "The version get_consent_settings returned; 409 version_conflict when it moved on",
     },
     dryRun: {
       type: "boolean",

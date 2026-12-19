@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "whoami",
   access: "read",
+  toolset: "core",
+  op: "GET /agents/me",
   description:
     "Who this token is: user, agent label, read-only and sandbox flags, the property and environment it is bound to, whether it redacts personal data, its requests-per-minute limit, and the orgs and roles it can use. Call this first.",
   inputSchema: obj({}),

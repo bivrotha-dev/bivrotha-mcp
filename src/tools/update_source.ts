@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "update_source",
   access: "write",
+  toolset: "events",
+  op: "PATCH /sources/{id}",
   description:
     "Change a source's tags, silentAfterMinutes (alert when it sends nothing for that long; null turns it off), or a public source's allowedOrigins and appIds (each list replaces the stored one). The name and the kind cannot change; the built-in `default` source cannot be edited.",
   inputSchema: obj(

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_recommend_settings",
   access: "read",
+  toolset: "analytics",
+  op: "GET /recommend/settings",
   description:
     "Signal weights of the org: how much each event (item_viewed, item_shared, item_saved, " +
     "item_added, offer_made, bid_placed, purchase) counts toward taste, popularity and the learned " +

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_flags",
   access: "read",
+  toolset: "analytics",
+  op: "GET /flags",
   description: "List feature flags and experiments of a property.",
   inputSchema: obj({ orgId: S.org, propertyId: S.property }, ["propertyId"]),
   run: (a, c) => mgmt(c, `/flags?${orgQuery(orgOf(a, c), { propertyId: str(a, "propertyId") })}`),

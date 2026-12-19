@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "schema_violations",
   access: "read",
+  toolset: "events",
+  op: "GET /schemas/violations",
   description:
     "Who sends bad events: the edge's hourly counts of schema issues (warned, quarantined, rejected) " +
     "grouped by event, field path, rule, source and SDK version, busiest first. Each row carries up " +

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_event_policy",
   access: "read",
+  toolset: "events",
+  op: "GET /events/policy",
   description:
     "A property's event policy (EV-3, EV-5, EV-13): schemaMode, piiMode, sessionTimeoutSeconds (how long inactivity ends a session), clockSkew (whether sentAt corrects occurredAt and the largest difference corrected, EV-28) and per-event rules (sampleRate, dailyBudget), " +
     "its `version` (1 for the first save, +1 on every change; 0 = never saved) and `updatedAt`. " +

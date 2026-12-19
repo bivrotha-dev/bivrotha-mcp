@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "changelog",
   access: "read",
+  toolset: "config",
+  op: "GET /changelog",
   description:
     "Dated changes to the APIs, SDKs, CLI, MCP server and dashboard, newest first, each with " +
     "breaking, area and the package versions it shipped in (GET /changelog; public, needs no " +

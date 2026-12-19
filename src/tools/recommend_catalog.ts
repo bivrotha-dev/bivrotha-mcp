@@ -15,6 +15,8 @@ const LIST = (max: number) => ({ type: "array", items: { type: "string" }, maxIt
 export const tool: Tool = {
   name: "recommend_catalog",
   access: "read",
+  toolset: "analytics",
+  op: "POST /recommend",
   description:
     "Recommend catalog items with the one recommend body (POST /api/v1/recommend, the edge's /v1/recommend): a slot, or catalog + strategy. scope.owner stays inside one seller's items (an empty store answers fallback empty_scope). preferences sets per-key rules (mode off|lift|filter, weight) for stated preferences. session carries what this conversation asked for (brands, categories, sizes, price range, avoid, anchors); it overrides stored preferences for the call and applies without consent. session.persist records it as inferred preferences (needs actor and subject). The answer says why each item was picked (reason, reason.matched, preferences). Use `recommend` instead to re-rank ids with the engine only.",
   inputSchema: obj(

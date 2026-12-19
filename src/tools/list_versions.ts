@@ -1,10 +1,13 @@
 import { enc, listPages, obj, opt, orgOf, orgQuery, S, str } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: configuration history (OP-28). */
 export const tool: Tool = {
   name: "list_versions",
   access: "read",
+  toolset: "config",
+  output: OUT.list_versions,
   description:
     "Version history of one configurable resource, newest first (GET /versions/{kind}/{id}): " +
     "for each version who changed it, when, the request id, which top-level fields changed and " +

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "trait_history",
   access: "read",
+  toolset: "people",
+  op: "GET /profiles/traits/history",
   description:
     "How a person's customer traits changed, newest first: key, value after and before (null value = removed), source, who set it (event, api:<actor>, engine), the event and when. Pass key for one trait; nextCursor goes back as cursor.",
   inputSchema: obj(

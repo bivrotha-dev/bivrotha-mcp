@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "get_job",
   access: "read",
+  toolset: "config",
+  op: "GET /jobs/{id}",
   description:
     "One management job by id (GET /jobs/{id}): kind, status (queued, running, succeeded, " +
     "failed, cancelled), progress and, once it has ended, its result or error. Call it again to " +

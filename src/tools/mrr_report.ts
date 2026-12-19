@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "mrr_report",
   access: "read",
+  toolset: "analytics",
+  op: "GET /analytics/mrr",
   description:
     "Monthly recurring revenue of the live subscriptions per product, plan or kind, one row per currency (nothing is converted). A person or a group can hold several subscriptions; a trialing, paused, unpaid or cancelled one is not counted (GET /analytics/mrr).",
   inputSchema: obj({

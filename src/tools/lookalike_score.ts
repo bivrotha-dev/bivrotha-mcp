@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "lookalike_score",
   access: "read",
+  toolset: "analytics",
+  op: "POST /v1/lookalike/score",
   edge: true,
   description:
     "How similar one visitor is to a seed (e.g. best_customers): {score, percentile} from the edge " +

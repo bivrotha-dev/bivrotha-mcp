@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "update_property",
   access: "write",
+  toolset: "config",
+  op: "PUT /properties/{id}",
+  idempotent: true,
   sensitiveWhen: (a) => a.sharingMode !== undefined,
   preview: (a) => `Change the property's sharing mode to "${String(a.sharingMode)}".`,
   description:
@@ -26,7 +29,10 @@ export const tool: Tool = {
         description:
           "IANA time zone (for example America/Los_Angeles) that defines the property's day: daily event budgets reset at its local midnight and analytics days start there. Default UTC.",
       },
-      testMode: { type: "boolean", description: "true: every call to this property is a test call" },
+      testMode: {
+        type: "boolean",
+        description: "true: every call to this property is a test call",
+      },
       origins: obj({
         add: { type: "array", items: S.str, maxItems: 50 },
         remove: { type: "array", items: S.str, maxItems: 50 },

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "create_key",
   access: "write",
+  toolset: "keys",
+  op: "POST /keys",
   description:
     "Issue a server key (bvk_) for a property. The secret is returned once: store it in a secret manager, never in code or chat logs.",
   inputSchema: obj(

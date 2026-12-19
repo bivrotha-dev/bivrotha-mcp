@@ -10,6 +10,8 @@ const writes = (a: Args) => requests(a).filter((r) => r.method !== "GET");
 export const tool: Tool = {
   name: "batch",
   access: "write",
+  toolset: "events",
+  op: "POST /batch",
   // A dry run changes nothing; a real batch with a write can change anything the token may.
   sensitiveWhen: (a) => a.dryRun !== true && writes(a).length > 0,
   preview: (a) =>

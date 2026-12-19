@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "rotate_destination_secret",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /destinations/{id}/rotate-secret",
+  destructive: true,
   preview: (a) =>
     a.finish === true
       ? `Finish the secret rotation of destination ${String(a.id)}: the old secret stops signing.`

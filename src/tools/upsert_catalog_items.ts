@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "upsert_catalog_items",
   access: "write",
+  toolset: "catalog",
+  op: "PUT /catalogs/items",
+  idempotent: true,
   description:
     "Upsert 1-1000 items into a recommendation catalog. Items not sent are kept. An item may carry `vector` (an array of numbers) once the catalog declares a vector space; `vector: null` removes it.",
   inputSchema: obj({ catalog: S.str, items: { type: "array", items: { type: "object" } } }, [

@@ -1,10 +1,13 @@
 import { edge, enc, obj, opt, S } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: events. */
 export const tool: Tool = {
   name: "event_fate",
   access: "read",
+  toolset: "debug",
+  output: OUT.event_fate,
   edge: true,
   description:
     "Did it arrive, from the edge: one event's fate (accepted, quarantined with a reason, dropped for consent) by eventId, or the newest events of the property filtered by status, subject and W3C trace id. A fate carries traceId and parentSpanId when the sender gave a traceparent. With eventId, waitMs (100 to 10000) holds the answer until the event leaves queued or the time is up.",

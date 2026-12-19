@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "update_key",
   access: "write",
+  toolset: "keys",
+  op: "PATCH /keys/{id}",
   description:
     "Change a server key without rotating it: switch test mode on or off (testMode: a key in test mode " +
     "marks every call made with it as a test call; events are kept out of profiles, destinations, " +

@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "set_labels",
   access: "write",
+  toolset: "people",
+  op: "PATCH /labels/{kind}/{id}",
+  idempotent: true,
   description:
     "Set the name (flags, connectors, properties, api-keys, alert-channels), description and/or " +
     "replace the labels of one resource (PATCH /labels/{kind}/{id}; send labels {} to clear).",

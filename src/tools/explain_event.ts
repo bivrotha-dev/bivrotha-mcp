@@ -11,12 +11,15 @@ import {
   orgQuery,
   S,
 } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: events. */
 export const tool: Tool = {
   name: "explain_event",
   access: "read",
+  toolset: "debug",
+  output: OUT.explain_event,
   description:
     "Why an event did or did not land: its fate from the edge when the server key is configured (stored, dropped by consent with the reason code, quarantined, failed, which purposes were kept and dropped), else accepted, rejected (with the reason and the fix) or not found, plus its schema. Give eventId (best) or event name.",
   inputSchema: obj({ orgId: S.org, eventId: S.str, event: S.str }),

@@ -6,7 +6,9 @@ export const tool: Tool = {
   name: "list_catalog_items",
   access: "read",
   description:
-    "Page a recommendation catalog's items (catalog defaults to `default`), or one item by id.",
+    "Page a recommendation catalog's items (catalog defaults to `default`), or one item by id. " +
+    "An item the catalog's sell-through score has scored carries sellScore " +
+    "{probability, horizonDays, scoredAt, factors} (factors: up to three {feature, value, effect, text}).",
   inputSchema: obj({
     catalog: S.str,
     id: S.str,

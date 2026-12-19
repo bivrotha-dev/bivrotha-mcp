@@ -65,6 +65,17 @@ export const tool: Tool = {
         maximum: 50,
         description: "How many recent events (default 10)",
       },
+      afterEvent: {
+        type: "string",
+        description:
+          "An event id from a track call: wait until it is processed, so the profile includes it (read your own write, PF-7)",
+      },
+      waitMs: {
+        type: "integer",
+        minimum: 0,
+        maximum: 2000,
+        description: "With afterEvent: the longest wait in ms (default 500)",
+      },
     },
     ["subject"],
   ),
@@ -81,6 +92,8 @@ export const tool: Tool = {
         "interests.minScore": num(a, "interestsMinScore"),
         "interests.prefix": list(a, "interestsPrefix"),
         "lastEvents.limit": num(a, "lastEventsLimit"),
+        afterEvent: opt(a, "afterEvent"),
+        waitMs: opt(a, "afterEvent") ? num(a, "waitMs") : undefined,
       })}`,
     ),
 };

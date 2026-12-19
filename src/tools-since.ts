@@ -102,6 +102,7 @@ export const TOOL_SINCE: Record<string, string> = {
   query_analytics: "0.5.0",
   recent_events: "0.5.0",
   recommend: "0.5.0",
+  record_fixture: "unreleased",
   redeliver_webhook: "0.5.0",
   refund_event: "0.5.0",
   register_property: "0.5.0",

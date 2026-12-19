@@ -531,6 +531,39 @@ describe("calls", () => {
     const bad = await rpc("tools/call", { name: "get_features", arguments: {} });
     expect(bad.result.content[0].text).toContain("purpose is required");
   });
+  it("an HTTP failure says whether to try again and when (DX-81)", async () => {
+    const limited = vi.fn<typeof fetch>(
+      async () =>
+        new Response(
+          JSON.stringify({
+            error: "rate_limited",
+            message: "slow",
+            retryable: true,
+            retryAfter: 12,
+          }),
+          { status: 429 },
+        ),
+    );
+    const r = await rpc("tools/call", { name: "list_schemas", arguments: { orgId: "o" } }, limited);
+    expect(r.result.isError).toBe(true);
+    expect(r.result.structuredContent).toEqual({ retryable: true, retryAfter: 12 });
+    expect(r.result.content[0].text).toContain("(retryable, wait 12 s)");
+    const refused = vi.fn<typeof fetch>(
+      async () =>
+        new Response(JSON.stringify({ error: "invalid_request", retryable: false }), {
+          status: 400,
+        }),
+    );
+    const n = await rpc("tools/call", { name: "list_schemas", arguments: { orgId: "o" } }, refused);
+    expect(n.result.structuredContent).toEqual({ retryable: false });
+    expect(n.result.content[0].text).toContain("(not retryable)");
+    // an older server: the status decides, and Retry-After is read
+    const old = vi.fn<typeof fetch>(
+      async () => new Response("down", { status: 503, headers: { "retry-after": "4" } }),
+    );
+    const o = await rpc("tools/call", { name: "list_schemas", arguments: { orgId: "o" } }, old);
+    expect(o.result.structuredContent).toEqual({ retryable: true, retryAfter: 4 });
+  });
   it("maps recommend onto the management body shape", async () => {
     const f = ok({ items: [] });
     await rpc(

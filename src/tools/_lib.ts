@@ -119,20 +119,40 @@ export function errorHint(status: number, body: string): string | undefined {
 export class HttpError extends Error {
   /** API error code (body.error), or invalid_cursor for that field rule. */
   readonly code: string | undefined;
+  /** Whether the same call can succeed later: the body's `retryable`, else 408/429/5xx. */
+  readonly retryable: boolean;
+  /** Seconds to wait before trying again, when the body or Retry-After says so. */
+  readonly retryAfter: number | undefined;
   constructor(
     readonly status: number,
     readonly body: string,
+    retryAfterHeader?: string | null,
   ) {
     const hint = errorHint(status, body);
     super(`HTTP ${status}: ${hint ? `${hint} ` : ""}${body.slice(0, 500)}`);
     this.code = hint?.split(":")[0];
+    let j: { retryable?: unknown; retryAfter?: unknown } = {};
+    try {
+      const parsed: unknown = JSON.parse(body);
+      if (parsed && typeof parsed === "object") j = parsed as typeof j;
+    } catch {
+      // not JSON (a proxy's page): the status decides
+    }
+    this.retryable =
+      typeof j.retryable === "boolean"
+        ? j.retryable
+        : status === 408 || status === 429 || status >= 500;
+    const wait = [j.retryAfter, Number(retryAfterHeader)].find(
+      (n): n is number => typeof n === "number" && n > 0,
+    );
+    this.retryAfter = wait;
   }
 }
 
 export async function call(c: Config, url: string, init: RequestInit): Promise<unknown> {
   const res = await (c.fetch ?? fetch)(url, init);
   const text = await res.text();
-  if (!res.ok) throw new HttpError(res.status, text);
+  if (!res.ok) throw new HttpError(res.status, text, res.headers.get("retry-after"));
   if (!text) return null;
   try {
     return JSON.parse(text);

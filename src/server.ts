@@ -13,6 +13,7 @@ import {
   redeemToken,
   runWithApproval,
 } from "./tools/_confirm.ts";
+import type { HttpError } from "./tools/_lib.ts";
 import type { Args, Config, Tool } from "./tools/_types.ts";
 import { TOOLS } from "./tools/index.generated.ts";
 import { VERSION } from "./version.ts";
@@ -119,6 +120,23 @@ const text = (s: string, isError = false) => ({
   ...(isError ? { isError: true } : {}),
   content: [{ type: "text", text: s }],
 });
+
+/**
+ * A tool's error. An HTTP error also says whether the same call can work later (`retryable`, in
+ * `structuredContent` and in the text) and how long to wait (`retryAfter`), so an agent knows
+ * whether to try again or to change the call (DX-81).
+ */
+const failure = (e: unknown) => {
+  const { retryable, retryAfter } = e as Partial<HttpError>;
+  const message = (e as Error).message;
+  if (typeof retryable !== "boolean") return text(message, true);
+  const wait = retryAfter ? `, wait ${retryAfter} s` : "";
+  const note = retryable ? `retryable${wait}` : "not retryable";
+  return {
+    ...text(`${message}\n(${note})`, true),
+    structuredContent: { retryable, ...(retryAfter ? { retryAfter } : {}) },
+  };
+};
 
 const INSTRUCTIONS =
   "Bivrotha is a consent-first customer data platform. Start with whoami (and doctor when something does not work). Most tools take orgId; it defaults to BIVROTHA_ORG. Tools marked destructive change sharing, consent, destinations or keys: describe the change to the user and only call again with the confirmationToken from the answer after they agree (a bare confirm: true is refused). Never print bvk_ secrets or tokens back to the user unless they asked for them. Docs: https://bivrotha.com/llms.txt";
@@ -229,7 +247,7 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
         const out = await runWithApproval(tool, runArgs, c);
         return reply(req.id, { result: text(JSON.stringify(out, null, 2)) });
       } catch (e) {
-        return reply(req.id, { result: text((e as Error).message, true) });
+        return reply(req.id, { result: failure(e) });
       }
     }
     default:

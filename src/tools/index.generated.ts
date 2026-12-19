@@ -57,6 +57,7 @@ import { tool as recommend } from "./recommend.js";
 import { tool as refund_event } from "./refund_event.js";
 import { tool as register_property } from "./register_property.js";
 import { tool as replace_catalog_items } from "./replace_catalog_items.js";
+import { tool as retention_preview } from "./retention_preview.js";
 import { tool as revenue_report } from "./revenue_report.js";
 import { tool as revoke_key } from "./revoke_key.js";
 import { tool as rotate_key } from "./rotate_key.js";
@@ -129,6 +130,7 @@ export const TOOLS: Tool[] = [
   refund_event,
   register_property,
   replace_catalog_items,
+  retention_preview,
   revenue_report,
   revoke_key,
   rotate_key,

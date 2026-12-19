@@ -46,6 +46,12 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["lift_tombstone", { ...a, confirm: true }];
     case "preferences.setBatch":
       return ["set_preferences_batch", a];
+    case "profile.stateRules.get":
+      return ["get_profile_state_rules", a];
+    case "profile.stateRules.set":
+      return ["put_profile_state_rules", a];
+    case "profile.stateRules.clear":
+      return ["clear_profile_state_rules", a];
     case "integration.verify":
       return ["verify_integration", { ...a, confirm: true }];
   }

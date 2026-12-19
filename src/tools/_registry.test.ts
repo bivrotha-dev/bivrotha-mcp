@@ -7,6 +7,7 @@ import { handleLine, TOOLS } from "../server.ts";
 const NAMES = [
   "alias_identity",
   "billing_summary",
+  "billing_usage",
   "catalog_feeds",
   "changelog",
   "claim_sla",

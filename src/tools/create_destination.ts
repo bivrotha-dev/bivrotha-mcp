@@ -18,7 +18,34 @@ export const tool: Tool = {
           "Catalog id (crm.<name>, ads.<name>, ...) or an alias such as the bare name; the answer carries the canonical id",
       },
       name: S.str,
-      config: { type: "object", additionalProperties: { type: "string" } },
+      config: {
+        type: "object",
+        description:
+          "Config keys: a string, a number for an integer key (pixel_id: 123456), or a boolean",
+        additionalProperties: { type: ["string", "number", "boolean"] },
+      },
+      acceptTestEvents: {
+        type: "boolean",
+        description: "Also receive test events (X-Bivrotha-Test); default false",
+      },
+      requirePurposes: {
+        type: "array",
+        items: { type: "string" },
+        description: "Purposes the person must hold besides the destination's own (for example personalization)",
+      },
+      regions: {
+        type: "array",
+        items: { type: "string" },
+        description: "Only people in these regions (DE, US-CA, EU, EEA, UK); omit for everywhere",
+      },
+      delivery: {
+        type: "object",
+        properties: {
+          maxBatch: { type: "integer", minimum: 1, description: "Events per request, at most the catalog entry's limits.maxBatch (default 1)" },
+          maxPerSecond: { type: "number", minimum: 0, description: "Requests per second at most; 0 = no limit" },
+          ordering: { type: "string", enum: ["none", "per_subject"] },
+        },
+      },
       eventMap: {
         type: "object",
         additionalProperties: { type: "string" },
@@ -134,6 +161,10 @@ export const tool: Tool = {
         ...(a.maxAgeHours !== undefined ? { maxAgeHours: a.maxAgeHours } : {}),
         ...(a.groupId ? { groupId: a.groupId } : {}),
         ...(a.groupMatch ? { groupMatch: a.groupMatch } : {}),
+        ...(a.acceptTestEvents !== undefined ? { acceptTestEvents: a.acceptTestEvents } : {}),
+        ...(a.requirePurposes ? { requirePurposes: a.requirePurposes } : {}),
+        ...(a.regions ? { regions: a.regions } : {}),
+        ...(a.delivery ? { delivery: a.delivery } : {}),
       }),
     ),
 };

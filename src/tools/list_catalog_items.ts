@@ -7,10 +7,16 @@ export const tool: Tool = {
   access: "read",
   description:
     "Page a recommendation catalog's items (catalog defaults to `default`), or one item by id.",
-  inputSchema: obj({ catalog: S.str, id: S.str, cursor: S.str, limit: { type: "integer" } }),
+  inputSchema: obj({
+    catalog: S.str,
+    id: S.str,
+    cursor: S.str,
+    limit: { type: "integer" },
+    fields: { ...S.str, description: "`vector` also returns each item's vector" },
+  }),
   run: (a, c) => {
     const q = new URLSearchParams({ catalog: String(a.catalog ?? "default") });
-    for (const k of ["id", "cursor", "limit"]) if (a[k] !== undefined) q.set(k, String(a[k]));
+    for (const k of ["id", "cursor", "limit", "fields"]) if (a[k] !== undefined) q.set(k, String(a[k]));
     return mgmt(c, `/catalogs/items?${q}`);
   },
 };

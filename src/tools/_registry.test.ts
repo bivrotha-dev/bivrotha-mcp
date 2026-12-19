@@ -64,6 +64,7 @@ const NAMES = [
   "override_aspect",
   "preview_audience",
   "profile_changes",
+  "put_catalog",
   "put_group",
   "put_schema",
   "put_schema_settings",

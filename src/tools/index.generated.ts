@@ -62,6 +62,7 @@ import { tool as lookup_profile } from "./lookup_profile.ts";
 import { tool as override_aspect } from "./override_aspect.ts";
 import { tool as preview_audience } from "./preview_audience.ts";
 import { tool as profile_changes } from "./profile_changes.ts";
+import { tool as put_catalog } from "./put_catalog.ts";
 import { tool as put_group } from "./put_group.ts";
 import { tool as put_schema } from "./put_schema.ts";
 import { tool as put_schema_settings } from "./put_schema_settings.ts";
@@ -153,6 +154,7 @@ export const TOOLS: Tool[] = [
   override_aspect,
   preview_audience,
   profile_changes,
+  put_catalog,
   put_group,
   put_schema,
   put_schema_settings,

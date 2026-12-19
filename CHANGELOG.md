@@ -6,6 +6,7 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- Tool `search_aspects` (`q`, `limit`, `domain`, `sensitivity`): ranked, explained search over the standard aspect map. `list_aspects` gains `type`, `sources`, `purposes`, `pii`, `explicitConsent`, `overridden`, `enabled`, `fields`, `compact` and `relations`.
 - Tool `update_org`: change the org's legal name, display name, jurisdictions or notice contacts (`contacts`: technical, billing, security, privacy).
 - Tool `get_limits` (read): the edge's limits and `rateLimits.buckets` (public, no key).
 - Tool `catalog_feeds` (list, columns, create, update, run, rotate_token, delete): pull feeds that fill a catalog, changed in place with PATCH, with `fieldMap`, delta runs (`full`) and hook token rotation.

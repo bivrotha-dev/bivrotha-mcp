@@ -102,6 +102,7 @@ const NAMES = [
   "save_flag",
   "sdk_status",
   "schema_violations",
+  "search_aspects",
   "send_test_event",
   "set_consent_category_map",
   "set_consent_settings",

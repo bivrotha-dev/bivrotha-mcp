@@ -57,7 +57,7 @@ Start with `whoami`; run `doctor` when something does not work.
   `lookalike_score` (edge: one visitor's `{score, percentile}` against a seed),
   `lookalike_seeds` (list, add, remove), `lookalike_backtest` (run, show)
 - **Catalog feeds**: `catalog_feeds` (list, columns, create, update in place, run with `full`, rotate_token, delete; rotate_token and delete need `confirm: true`)
-- **Aspects**: `list_aspects` (`search`, `domain`, `sensitivity`, `sort`, `cursor`, `all`), `get_aspect` (in/out relations and the graph, `depth` 1 or 2),
+- **Aspects**: `search_aspects` (ranked, explained search for a word, phrase or sentence: `q`, `limit`, `domain`, `sensitivity`; start here), `list_aspects` (`search`, `domain`, `sensitivity`, `type`, `sources`, `purposes`, `pii`, `explicitConsent`, `overridden`, `enabled`, `fields`, `compact`, `relations`, `sort`, `cursor`, `all`), `get_aspect` (in/out relations and the graph, `depth` 1 or 2),
   `list_aspect_changes` (what each release of the map changed: `since`, `change`, `affected`, `all`), `override_aspect`, `clear_aspect_override`
 - **Privacy**: `retention_preview` (dry run of an event retention policy: how many stored events it would delete on the next hourly run; writes nothing), `retention_stores_get` (how long every store keeps its data: default, range, your setting), `retention_stores_set` (one store's days, or `null` for its default; needs confirmation)
 - **Paging**: `list_all` pages any management list (`path`, `query` with `sort`/`search`/`filter[field]`, `cursor`, or `all: true` up to `maxItems`, default 1000)

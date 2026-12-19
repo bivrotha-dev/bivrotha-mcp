@@ -19,11 +19,6 @@ export const tool: Tool = {
       orgId: S.org,
       id: S.str,
       name: S.str,
-      catalogId: {
-        type: "string",
-        description:
-          "Catalog id (crm.<name>, ads.<name>, ...) or an alias such as the bare name; the answer carries the canonical id",
-      },
       config: {
         type: "object",
         description:
@@ -98,6 +93,7 @@ export const tool: Tool = {
     ["id"],
   ),
   run: (a, c) => {
+    if (a.catalogId !== undefined) throw new Error("catalogId cannot change; create a new destination instead");
     const path = `/destinations/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c))}`;
     const keep = [
       "name",

@@ -127,6 +127,7 @@ const NAMES = [
   "rotate_key",
   "rotate_source",
   "save_flag",
+  "schema_impact",
   "schema_violations",
   "score_catalog_items",
   "sdk_status",

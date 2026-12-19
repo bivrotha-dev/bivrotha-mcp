@@ -93,6 +93,7 @@ const NAMES = [
   "list_taxonomy",
   "list_taxonomy_proposals",
   "lookalike_backtest",
+  "lookalike_budget",
   "lookalike_query",
   "lookalike_score",
   "lookalike_seeds",

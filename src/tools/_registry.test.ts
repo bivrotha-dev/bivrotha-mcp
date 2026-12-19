@@ -82,6 +82,8 @@ const NAMES = [
   "register_property",
   "replace_catalog_items",
   "retention_preview",
+  "retention_stores_get",
+  "retention_stores_set",
   "revenue_report",
   "revoke_key",
   "rotate_key",

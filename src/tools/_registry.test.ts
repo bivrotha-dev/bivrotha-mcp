@@ -89,6 +89,7 @@ const NAMES = [
   "update_audience",
   "update_destination",
   "update_key",
+  "update_org",
   "update_property",
   "update_source",
   "upsert_catalog_items",

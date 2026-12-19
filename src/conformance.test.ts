@@ -36,6 +36,8 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["get_tombstone", a];
     case "tombstone.lift":
       return ["lift_tombstone", { ...a, confirm: true }];
+    case "integration.verify":
+      return ["verify_integration", { ...a, confirm: true }];
   }
   throw new Error(`unmapped op ${op}`);
 }

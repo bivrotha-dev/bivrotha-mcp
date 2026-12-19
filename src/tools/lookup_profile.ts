@@ -53,6 +53,11 @@ export const tool: Tool = {
         description:
           "Property id. Resolves anonymous ids as that property's, applies its network allow/block lists and evaluates its flags; it does not filter (use scope=property for that).",
       },
+      traitProperty: {
+        ...S.str,
+        description:
+          "Property id: read each trait as that property holds it (its own value, including one written for that property only, else the newest org-wide value). Each trait names the property its value came from in propertyId; with explain, traitsExplain.<key>.byProperty lists every property's value. Without it the read is org-wide and leaves out values written for one property only.",
+      },
       explain: { type: "boolean", description: "Add why each value is there (PRO-4)" },
       interestsLimit: {
         type: "integer",
@@ -91,6 +96,7 @@ export const tool: Tool = {
         explain: a.explain === true ? "1" : undefined,
         scope: opt(a, "scope"),
         property: opt(a, "property"),
+        traitProperty: opt(a, "traitProperty"),
         "interests.limit": num(a, "interestsLimit"),
         "interests.minScore": num(a, "interestsMinScore"),
         "interests.prefix": list(a, "interestsPrefix"),

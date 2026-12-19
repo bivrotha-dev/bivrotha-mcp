@@ -32,6 +32,8 @@ export const tool: Tool = {
             "computed",
             "groups",
             "behavior",
+            "milestones",
+            "automation",
           ],
         },
         description:

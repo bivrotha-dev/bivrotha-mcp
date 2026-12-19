@@ -100,4 +100,17 @@ describe("trait and panel tools (PF-12, PF-16)", () => {
     await rpc({ name: "get_profile_panel_layout", arguments: { orgId: O } }, f);
     expect(new URL(String(f.mock.calls[0]?.[0])).pathname).toBe("/api/v1/profiles/panel/layout");
   });
+
+  it("set_milestones PUTs the list and list_milestones asks for stats", async () => {
+    const f = ok({});
+    const milestones = [{ key: "signup", event: "signup" }];
+    await rpc({ name: "set_milestones", arguments: { orgId: O, milestones } }, f);
+    const [url, init] = f.mock.calls[0] ?? [];
+    expect(new URL(String(url)).pathname).toBe("/api/v1/milestones");
+    expect((init as RequestInit).method).toBe("PUT");
+    expect(JSON.parse(String((init as RequestInit).body))).toEqual({ milestones });
+    const g = ok({});
+    await rpc({ name: "list_milestones", arguments: { orgId: O, stats: true } }, g);
+    expect(new URL(String(g.mock.calls[0]?.[0])).searchParams.get("stats")).toBe("true");
+  });
 });

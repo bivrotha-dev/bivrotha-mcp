@@ -48,6 +48,18 @@ export const tool: Tool = {
         description:
           "Keep the redacted request and reply of deliveries for 7 days: off, failed (default) or all",
       },
+      maxAttempts: {
+        type: "integer",
+        minimum: 1,
+        maximum: 64,
+        description: "Failed attempts before a delivery is dead-lettered (default 33)",
+      },
+      maxAgeHours: {
+        type: "integer",
+        minimum: 1,
+        maximum: 168,
+        description: "Hours a delivery is retried after it was queued (default 24)",
+      },
       confirm: S.confirm,
     },
     ["catalogId", "name", "config"],
@@ -65,6 +77,8 @@ export const tool: Tool = {
         ...(a.environments ? { environments: a.environments } : {}),
         ...(a.filter ? { filter: a.filter } : {}),
         ...(a.captureBodies ? { captureBodies: a.captureBodies } : {}),
+        ...(a.maxAttempts !== undefined ? { maxAttempts: a.maxAttempts } : {}),
+        ...(a.maxAgeHours !== undefined ? { maxAgeHours: a.maxAgeHours } : {}),
       }),
     ),
 };

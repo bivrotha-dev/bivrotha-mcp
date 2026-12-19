@@ -45,6 +45,20 @@ export const tool: Tool = {
         description:
           'Condition over the event, at most 4096 bytes: {path, eq|ne|exists|absent|gt|lt|in|contains}, {not}, {all: []}, {any: []} or {audience: "<audience id or name>"}; paths read name, property_id, subject, attributes, context, traits. Events that fail it are logged as filtered',
       },
+      maxAttempts: {
+        type: "integer",
+        minimum: 1,
+        maximum: 64,
+        description:
+          "Failed attempts before a delivery is dead-lettered (default 33); left out, it is reset to the default",
+      },
+      maxAgeHours: {
+        type: "integer",
+        minimum: 1,
+        maximum: 168,
+        description:
+          "Hours a delivery is retried after it was queued (default 24); left out, it is reset to the default",
+      },
       enabled: { type: "boolean" },
       confirm: S.confirm,
     },
@@ -66,6 +80,8 @@ export const tool: Tool = {
         ...(a.propertyIds ? { propertyIds: a.propertyIds } : {}),
         ...(a.environments ? { environments: a.environments } : {}),
         ...(a.filter ? { filter: a.filter } : {}),
+        ...(a.maxAttempts !== undefined ? { maxAttempts: a.maxAttempts } : {}),
+        ...(a.maxAgeHours !== undefined ? { maxAgeHours: a.maxAgeHours } : {}),
       }),
     );
   },

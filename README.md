@@ -136,6 +136,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `batch` | ? |
 | `billing_entitlements` | ? |
 | `billing_summary` | 0.5.0 |
+| `billing_usage` | ? |
 | `bind_audience_destination` | ? |
 | `cancel_account_export` | 0.5.0 |
 | `cancel_account_import` | ? |
@@ -147,6 +148,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `clear_catalog_vectors` | 0.5.0 |
 | `clear_preferences` | 0.5.0 |
 | `clear_test_data` | ? |
+| `connect_destination_session` | ? |
 | `connectors_backfill` | ? |
 | `consent_change_status` | ? |
 | `consent_coverage` | 0.5.0 |
@@ -161,6 +163,8 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `delete_events` | 0.5.0 |
 | `delete_group` | 0.5.0 |
 | `delete_source` | 0.5.0 |
+| `destination_data_flow` | ? |
+| `destination_health` | ? |
 | `destination_stats` | 0.5.0 |
 | `discard_events` | ? |
 | `doctor` | 0.5.0 |
@@ -237,6 +241,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_jobs` | 0.5.0 |
 | `list_keys` | 0.5.0 |
 | `list_limit_increase_requests` | ? |
+| `list_milestones` | ? |
 | `list_orgs` | 0.5.0 |
 | `list_preference_topics` | 0.5.0 |
 | `list_properties` | 0.5.0 |
@@ -283,11 +288,14 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `recommend_catalog` | ? |
 | `recommend_evaluation_get` | ? |
 | `recommend_evaluation_start` | ? |
+| `recommend_monitors` | ? |
 | `recommend_query` | ? |
+| `recommend_report` | ? |
 | `recommend_strategies` | ? |
 | `redeliver_webhook` | 0.5.0 |
 | `refund_event` | 0.5.0 |
 | `register_property` | 0.5.0 |
+| `release_quarantined_events` | ? |
 | `remove_identity_contact` | 0.5.0 |
 | `remove_trait` | ? |
 | `replace_catalog_items` | 0.5.0 |
@@ -300,6 +308,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `request_limit_increase` | ? |
 | `reset_sandbox` | ? |
 | `resolve_consent_policy` | ? |
+| `resume_destination` | ? |
 | `retention_preview` | 0.5.0 |
 | `retention_stores_get` | 0.5.0 |
 | `retention_stores_set` | 0.5.0 |
@@ -323,10 +332,12 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `set_group_preferences` | 0.5.0 |
 | `set_interest_alias` | 0.5.0 |
 | `set_labels` | 0.5.0 |
+| `set_milestones` | ? |
 | `set_preference_topics` | 0.5.0 |
 | `set_preferences` | 0.5.0 |
 | `set_preferences_batch` | 0.5.0 |
 | `set_profile_panel_layout` | ? |
+| `set_property_write_proof` | ? |
 | `set_recommend_settings` | 0.5.0 |
 | `set_traits` | ? |
 | `source_stats` | 0.5.0 |

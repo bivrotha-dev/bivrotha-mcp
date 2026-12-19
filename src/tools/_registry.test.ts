@@ -87,6 +87,7 @@ const NAMES = [
   "override_aspect",
   "preview_audience",
   "profile_changes",
+  "property_app_clients_set",
   "put_catalog",
   "put_consent_keys",
   "put_group",

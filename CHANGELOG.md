@@ -6,6 +6,7 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- Tool `property_app_clients_set` (CS-80): register a property's native apps and set what a public-key call with no Origin must prove (`open`, `visitor_token`, `attested`); a prod property needs `confirm: true`.
 - Tool `update_org`: change the org's legal name, display name, jurisdictions or notice contacts (`contacts`: technical, billing, security, privacy).
 - Tool `get_limits` (read): the edge's limits and `rateLimits.buckets` (public, no key).
 - Tool `alias_identities_batch` (up to 1000 anonymous-id/account pairs in one call, per-pair status, `observedAt`, `dryRun`; a real run needs confirmation).

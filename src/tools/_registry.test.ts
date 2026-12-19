@@ -78,6 +78,7 @@ const NAMES = [
   "rotate_key",
   "rotate_source",
   "save_flag",
+  "schema_violations",
   "send_test_event",
   "set_consent_settings",
   "set_event_policy",

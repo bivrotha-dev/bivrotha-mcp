@@ -23,6 +23,7 @@ import { tool as apply_mapping_suggestions } from "./apply_mapping_suggestions.t
 import { tool as approve_learned_schema } from "./approve_learned_schema.ts";
 import { tool as archive_experiment } from "./archive_experiment.ts";
 import { tool as aspect_coverage } from "./aspect_coverage.ts";
+import { tool as aspect_domain_override } from "./aspect_domain_override.ts";
 import { tool as aspect_question } from "./aspect_question.ts";
 import { tool as aspect_usage } from "./aspect_usage.ts";
 import { tool as attach_audience_destination } from "./attach_audience_destination.ts";
@@ -617,6 +618,7 @@ export const TOOLS: Tool[] = [
   approve_learned_schema,
   archive_experiment,
   aspect_coverage,
+  aspect_domain_override,
   aspect_question,
   aspect_usage,
   attach_audience_destination,

@@ -21,6 +21,7 @@ const NAMES = [
   "apply_interest_aliases",
   "apply_mapping_suggestions",
   "aspect_coverage",
+  "aspect_domain_override",
   "aspect_question",
   "aspect_usage",
   "attach_audience_destination",

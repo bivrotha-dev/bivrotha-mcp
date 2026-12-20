@@ -22,6 +22,7 @@ export const TOOL_SINCE: Record<string, string> = {
   approve_learned_schema: "unreleased",
   archive_experiment: "unreleased",
   aspect_coverage: "unreleased",
+  aspect_domain_override: "unreleased",
   aspect_question: "unreleased",
   aspect_usage: "unreleased",
   attach_audience_destination: "unreleased",

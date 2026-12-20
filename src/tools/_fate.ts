@@ -25,7 +25,7 @@ export const CONSENT_HINTS: Record<string, string> = {
   withdrawn: "The subject withdrew consent for the purposes the event asked for.",
   receipt_failed: "The consent receipt could not be verified; check the CMP receipt signature.",
   notice_version_changed:
-    "The notice changed since the subject consented; ask for consent again under the new notice.",
+    "A material notice replaced the one the subject consented under (its grace days are over); ask for consent again.",
   not_granted: "The subject never granted the purposes the event asked for.",
   denied: "The subject explicitly denied the purposes the event asked for.",
   member_policy: "Your organisation's member policy forbids these purposes for this subject.",

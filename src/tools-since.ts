@@ -5,6 +5,7 @@ export const TOOL_SINCE: Record<string, string> = {
   activate_consent_settings_version: "unreleased",
   alias_identities_batch: "unreleased",
   alias_identity: "0.5.0",
+  audience_similar_interests: "unreleased",
   batch: "unreleased",
   billing_summary: "0.5.0",
   bind_audience_destination: "unreleased",

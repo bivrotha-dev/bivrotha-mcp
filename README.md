@@ -195,6 +195,8 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `cancel_account_export` | 0.5.0 |
 | `cancel_account_import` | next release |
 | `catalog_feeds` | next release |
+| `catalog_owner_list` | ? |
+| `catalog_owner_put` | ? |
 | `catalog_slots` | next release |
 | `changelog` | 0.5.0 |
 | `check_sensitivity` | next release |
@@ -206,6 +208,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `clear_preferences` | 0.5.0 |
 | `clear_profile_state_rules` | next release |
 | `clear_test_data` | next release |
+| `clone_property` | ? |
 | `config_drift` | next release |
 | `config_plan` | next release |
 | `config_state` | next release |
@@ -220,6 +223,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `consent_notice_impact` | next release |
 | `consent_proof` | next release |
 | `consent_status` | 0.5.0 |
+| `consent_timeline` | next release |
 | `copy_flag` | next release |
 | `create_account_export` | 0.5.0 |
 | `create_account_import` | next release |
@@ -360,6 +364,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `journey_version` | next release |
 | `journey_versions` | next release |
 | `known_issues` | 0.5.0 |
+| `legal_processing_record` | next release |
 | `lift_tombstone` | 0.5.0 |
 | `list_account_exports` | 0.5.0 |
 | `list_account_imports` | next release |
@@ -461,7 +466,12 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `move_property` | next release |
 | `move_property_region` | next release |
 | `mrr_report` | next release |
+| `network_agreement_status` | ? |
+| `network_contributions` | ? |
+| `network_ledger` | ? |
 | `network_received` | next release |
+| `network_report` | ? |
+| `network_reports` | ? |
 | `network_status` | 0.5.0 |
 | `next_questions` | next release |
 | `normalize_interest_values` | 0.5.0 |
@@ -487,6 +497,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `profile_changes` | 0.5.0 |
 | `profile_journeys` | next release |
 | `profile_why_not` | next release |
+| `promote_property` | ? |
 | `property_app_clients_set` | next release |
 | `property_group_create` | next release |
 | `property_group_delete` | next release |
@@ -521,6 +532,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `recommend_catalog` | next release |
 | `recommend_evaluation_get` | next release |
 | `recommend_evaluation_start` | next release |
+| `recommend_exposure_report` | next release |
 | `recommend_in_store` | next release |
 | `recommend_monitors` | next release |
 | `recommend_query` | next release |
@@ -568,6 +580,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `retention_stores_get` | 0.5.0 |
 | `retention_stores_set` | 0.5.0 |
 | `revenue_report` | 0.5.0 |
+| `revenue_streams` | next release |
 | `revert_version` | 0.5.0 |
 | `review_identity` | next release |
 | `revoke_key` | 0.5.0 |

@@ -13,7 +13,10 @@ export const tool: Tool = {
     "Register the schema with default sharing network: matching events are shared on the network.",
   description:
     "Create or replace the JSON Schema for an event name, org-wide or, with propertyId, for that " +
-    "property only (its schema then replaces the org's for it). defaultSharing network needs the user's confirmation (confirmationToken).",
+    "property only (its schema then replaces the org's for it). A top-level money field feeds a named " +
+    "revenue stream (gmv, fees, ...; see revenue_streams) when it carries `x-bv-revenue: {stream}` " +
+    "(`revenue: {stream}` in a fields list); a wrong tag answers invalid_revenue_tag. " +
+    "defaultSharing network needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,

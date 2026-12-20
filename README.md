@@ -365,6 +365,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `preview_destination` | next release |
 | `preview_explain_template` | 0.5.0 |
 | `preview_function` | next release |
+| `preview_identity_rules` | next release |
 | `preview_plan_change` | next release |
 | `preview_warehouse_model` | 0.5.0 |
 | `profile_changes` | 0.5.0 |
@@ -403,6 +404,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `redeliver_webhook_deliveries` | next release |
 | `refund_event` | 0.5.0 |
 | `register_property` | 0.5.0 |
+| `reapply_identity_rules` | next release |
 | `rekey_identity` | next release |
 | `release_quarantined_events` | next release |
 | `remove_identity_contact` | 0.5.0 |

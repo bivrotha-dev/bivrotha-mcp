@@ -21,7 +21,11 @@ export const tool: Tool = {
     {
       orgId: S.org,
       owner: { ...S.str, description: "The catalog owner id" },
-      catalogs: { type: "array", items: { type: "string" }, description: "Only these catalogs; default all" },
+      catalogs: {
+        type: "array",
+        items: { type: "string" },
+        description: "Only these catalogs; default all",
+      },
       dryRun: { type: "boolean", description: "Count only, delete nothing" },
       confirm: S.confirm,
     },

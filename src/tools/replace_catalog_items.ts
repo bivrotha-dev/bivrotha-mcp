@@ -14,13 +14,18 @@ export const tool: Tool = {
   description:
     "Replace a whole recommendation catalog (any size): opens a replace session, sends the items in " +
     "chunks of 1000, then commits. Items not sent are deleted; a failure aborts with nothing deleted. With `owner` only that seller's items are replaced (every item must carry that owner). " +
-    "A commit that would delete more than the catalog's replaceMaxDeleteShare, or an empty one, answers 409 and keeps the session's items: `force` accepts it, `takeover` aborts another open session of the same scope. Needs the user's confirmation (confirmationToken).",
+    "A commit that would delete more than the catalog's replaceMaxDeleteShare, or an empty one, answers 409 and keeps the session's items: `force` accepts it, `takeover` aborts another open session of the same scope. `purgeSignals` also deletes the signal rows of the deleted items. Needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       catalog: S.str,
       items: { type: "array", items: { type: "object" } },
       owner: { ...S.str, description: "Replace only this seller's items" },
       force: { type: "boolean", description: "Accept a replace that would delete too much" },
+      purgeSignals: {
+        type: "boolean",
+        description:
+          "Also delete the co-visit, co-buy, popularity and view/purchase rows of every item the commit deletes (for ids that will be reused). 409 item_in_other_catalog when another catalog holds one of them.",
+      },
       takeover: { type: "boolean", description: "Abort another open session of the same scope" },
       confirm: S.confirm,
     },
@@ -72,11 +77,23 @@ export const tool: Tool = {
       const done = (await mgmt(
         c,
         "/catalogs/items/replace/commit",
-        post({ catalog, replaceId, ...(a.force ? { force: true } : {}) }),
+        post({
+          catalog,
+          replaceId,
+          ...(a.force ? { force: true } : {}),
+          ...(a.purgeSignals ? { purgeSignals: true } : {}),
+        }),
       )) as {
         deleted?: number;
+        purged?: unknown;
       };
-      return { catalog, replaceId, upserted, deleted: done?.deleted ?? 0 };
+      return {
+        catalog,
+        replaceId,
+        upserted,
+        deleted: done?.deleted ?? 0,
+        ...(done?.purged ? { purged: done.purged } : {}),
+      };
     } catch (e) {
       await mgmt(c, `/catalogs/items/replace?replaceId=${encodeURIComponent(replaceId)}`, {
         method: "DELETE",

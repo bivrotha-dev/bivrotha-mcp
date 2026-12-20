@@ -16,7 +16,7 @@ export const tool: Tool = {
   name: "catalog_slots",
   access: "write",
   description:
-    "Recommendation slots: named placements with a catalog, default strategy, filters, rules and an experiment binding. list shows each slot with its preference rules; put creates or replaces one (name, catalog, strategy, filters, rules, limit, flagKey + variantStrategies, preferences: {<key>: {mode off|lift|filter, weight}} for stated preference keys: brand and size lift 0.5 by default, category, condition, price_band and locale are off, a custom key needs `match` on its definition; 422 preference_key_unbound otherwise); delete removes by name.",
+    "Recommendation slots: named placements with a catalog, default strategy, filters, rules and an experiment binding. list shows each slot with its preference rules; put creates or replaces one (name, catalog, strategy, filters, rules, limit, flagKey + variants (per flag variant: {strategy, filters, rules, preferences, weights, limit}, a variant sets only what it changes; strategy none shows nothing, a holdout; variantStrategies {variant: strategy} is the deprecated form), preferences: {<key>: {mode off|lift|filter, weight}} for stated preference keys: brand and size lift 0.5 by default, category, condition, price_band and locale are off, a custom key needs `match` on its definition; 422 preference_key_unbound otherwise); delete removes by name.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -29,6 +29,7 @@ export const tool: Tool = {
       preferences: { type: "object", additionalProperties: RULE },
       limit: { type: "integer", minimum: 1, maximum: 100 },
       flagKey: { type: ["string", "null"] },
+      variants: { type: "object", additionalProperties: { type: "object" } },
       variantStrategies: { type: "object", additionalProperties: { type: "string" } },
     },
     ["action"],

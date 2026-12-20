@@ -12,7 +12,9 @@ export const tool: Tool = {
     "gives one person's lifetime value. refundsBy purchase (default) puts a refund in the period of " +
     "its purchase, refund in the period of its own date; kind (comma list of refund, cancellation, " +
     "return, chargeback) narrows the refunds; the answer splits refunded byKind and counts " +
-    "fullyRefundedOrders.",
+    "fullyRefundedOrders. by answers per coupon, offer_id, channel, " +
+    "payment_method, owner (the seller of an order's lines) or group (the store) instead, " +
+    "as rows of {key, currency, orders, gross, refunded, net}.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -22,6 +24,10 @@ export const tool: Tool = {
       subject: S.str,
       refundsBy: { type: "string", enum: ["purchase", "refund"] },
       kind: { type: "string", description: "comma list: refund, cancellation, return, chargeback" },
+      by: {
+        type: "string",
+        enum: ["coupon", "offer_id", "channel", "payment_method", "owner", "group"],
+      },
     },
     ["from", "to"],
   ),
@@ -35,6 +41,7 @@ export const tool: Tool = {
         subject: opt(a, "subject"),
         refundsBy: opt(a, "refundsBy"),
         kind: opt(a, "kind"),
+        by: opt(a, "by"),
       })}`,
     ),
 };

@@ -9,11 +9,13 @@ export const tool: Tool = {
   toolset: "analytics",
   output: OUT.query_analytics,
   description:
-    "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-5 steps, windowSeconds), usage (events per day by outcome; days), attribution (conversions credited to touches: UTM, click-id, referrer and declared touch types such as a partner or a code; model, windowDays, days or from/to, touch, conversion, groupBy touch_id for one row per partner or code; 422 not_a_conversion_event when conversion is not in the property's list), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>: the variant the person was exposed to before the event, at most 3 different flag dimensions per query...) or query (the POST /analytics/query body in `query`; its own kind is events (groupBy, filters, measure), funnel, retention, paths, time_to_convert or ltv, with per-step where filters; see docs/analytics.md). propertyId (one id or a comma-separated list), groupId (only events that name that group; `by` and groupBy accept `group` too) and audienceId narrow every kind; `by` also splits a series or funnel into groups. from/to are RFC 3339 times. Answers { rows, meta, nextCursor? }: meta says how fresh the data is (asOf, rolledUpTo, partial) and whether a limit cut the rows (rowsTruncated). When more rows exist, nextCursor is set: send it back as `cursor` with the same arguments for the next page (breakdown, and query of kind events; up to 100,000 rows deep). tz (an IANA zone; default the org's analytics zone) cuts days and weeks and makes a date-only from/to that zone's midnight; countBy person|subject says what a people figure counts (default person: one per profile); traitAt and segmentAt (event|latest) read trait and segment dimensions as they were at each event; attribution takes currency (an ISO 4217 code) and otherwise answers one block per currency. Query measures also include min, max, median, p99, distinct, p90, per_person and {ratio:[a,b]}, with compareTo and cumulative. Larger results are asynchronous (`bivrotha query json --async` or POST /analytics/query?async=1) and are not run by this tool.",
+    "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-5 steps, windowSeconds), usage (events per day by outcome; days), attribution (conversions credited to touches: UTM, click-id, referrer, referral codes and declared touch types such as a partner or a code; model first|last|linear|position_based|time_decay with halfLifeDays, windowDays, days or from/to (at most 92 days), touch, conversion (any event: one outside the property's conversion list, or with where and valueAttr, is read from the events themselves), where (conditions on the conversion event, each dimension:op:value, e.g. attr.plan:eq:pro), valueAttr (revenue or attr.<key>), groupBy channel|source|campaign|code|touch_type|touch_id; the org's channel rules rename channels, see get_attribution_settings), attribution_paths (the sequences of touches before a conversion, one row per path with conversions and revenue; the attribution arguments plus channel, campaign and limit), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>: the variant the person was exposed to before the event, at most 3 different flag dimensions per query...) or query (the POST /analytics/query body in `query`; its own kind is events (groupBy, filters, measure), funnel, retention, paths, time_to_convert or ltv, with per-step where filters; see docs/analytics.md). propertyId (one id or a comma-separated list), groupId (only events that name that group; `by` and groupBy accept `group` too) and audienceId narrow every kind; `by` also splits a series or funnel into groups. from/to are RFC 3339 times. Answers { rows, meta, nextCursor? }: meta says how fresh the data is (asOf, rolledUpTo, partial) and whether a limit cut the rows (rowsTruncated). When more rows exist, nextCursor is set: send it back as `cursor` with the same arguments for the next page (breakdown, and query of kind events; up to 100,000 rows deep). tz (an IANA zone; default the org's analytics zone) cuts days and weeks and makes a date-only from/to that zone's midnight; countBy person|subject says what a people figure counts (default person: one per profile); traitAt and segmentAt (event|latest) read trait and segment dimensions as they were at each event; attribution takes currency (an ISO 4217 code) and otherwise answers one block per currency. Query measures also include min, max, median, p99, distinct, p90, per_person and {ratio:[a,b]}, with compareTo and cumulative. Larger results are asynchronous (`bivrotha query json --async` or POST /analytics/query?async=1) and are not run by this tool.",
   inputSchema: obj(
     {
       orgId: S.org,
-      kind: { enum: ["series", "funnel", "usage", "breakdown", "attribution", "query"] },
+      kind: {
+        enum: ["series", "funnel", "usage", "breakdown", "attribution", "attribution_paths", "query"],
+      },
       by: S.str,
       query: {
         type: "object",
@@ -31,7 +33,16 @@ export const tool: Tool = {
       to: { type: "string", format: "date-time" },
       grain: { enum: ["hour", "day", "h", "d", "hourly", "daily"], default: "day" },
       windowSeconds: { type: "integer", minimum: 1 },
-      model: { enum: ["first", "last", "linear", "position_based"], description: "attribution: the credit model (default last)" },
+      model: {
+        enum: ["first", "last", "linear", "position_based", "time_decay"],
+        description: "attribution: the credit model (default last)",
+      },
+      halfLifeDays: {
+        type: "integer",
+        minimum: 1,
+        maximum: 90,
+        description: "attribution: half-life of the time_decay model, in days (default 7)",
+      },
       windowDays: { type: "integer", minimum: 1, maximum: 90, description: "attribution: lookback for touches (default 30)" },
       touch: {
         type: "string",
@@ -39,10 +50,26 @@ export const tool: Tool = {
       },
       conversion: {
         type: "string",
-        description: "attribution: only conversions of this event of the property's conversion list",
+        description:
+          "attribution: only conversions of this event. Any event; one outside the property's conversion list is read from the events",
       },
+      where: {
+        type: "array",
+        items: { type: "string" },
+        maxItems: 10,
+        description:
+          "attribution: only events that meet every condition are conversions, each <dimension>:<op>:<value> (op eq, neq, in, contains, exists, gt, lt), e.g. attr.plan:eq:pro. Needs conversion",
+      },
+      valueAttr: {
+        type: "string",
+        description:
+          "attribution: the value of a conversion, revenue or attr.<key> of a number the event carries (default none: a count). Needs conversion",
+      },
+      channel: { type: "string", description: "attribution_paths: only paths with a touch of this channel" },
+      campaign: { type: "string", description: "attribution_paths: only paths with a touch of this campaign" },
+      limit: { type: "integer", minimum: 1, maximum: 200, description: "attribution_paths: most rows (default 25)" },
       groupBy: {
-        enum: ["channel", "touch_type", "touch_id", "campaign"],
+        enum: ["channel", "source", "campaign", "code", "touch_type", "touch_id"],
         description: "attribution: how rows group (default channel)",
       },
       days: { type: "integer", minimum: 1, maximum: 366 },
@@ -122,23 +149,35 @@ export const tool: Tool = {
         c,
         `/analytics/breakdown?${orgQuery(org, { event: opt(a, "event"), by: str(a, "by"), cursor: opt(a, "cursor"), ...range, ...scope })}`,
       );
-    if (kind === "attribution")
-      return mgmt(
-        c,
-        `/analytics/attribution?${orgQuery(org, {
-          model: opt(a, "model"),
-          windowDays: a.windowDays === undefined ? undefined : String(a.windowDays),
-          days: a.days === undefined ? undefined : String(a.days),
-          touch: opt(a, "touch"),
-          conversion: opt(a, "conversion"),
-          groupBy: opt(a, "groupBy"),
-          currency: opt(a, "currency"),
-          propertyId,
-          envelope: "1",
-          tz: zoned.tz,
-          ...range,
-        })}`,
-      );
+    if (kind === "attribution" || kind === "attribution_paths") {
+      const paths = kind === "attribution_paths";
+      const q = orgQuery(org, {
+        model: opt(a, "model"),
+        halfLifeDays: a.halfLifeDays === undefined ? undefined : String(a.halfLifeDays),
+        windowDays: a.windowDays === undefined ? undefined : String(a.windowDays),
+        days: a.days === undefined ? undefined : String(a.days),
+        touch: opt(a, "touch"),
+        conversion: opt(a, "conversion"),
+        valueAttr: opt(a, "valueAttr"),
+        groupBy: opt(a, "groupBy"),
+        currency: opt(a, "currency"),
+        propertyId,
+        envelope: "1",
+        tz: zoned.tz,
+        ...(paths
+          ? {
+              channel: opt(a, "channel"),
+              campaign: opt(a, "campaign"),
+              limit: a.limit === undefined ? undefined : String(a.limit),
+            }
+          : {}),
+        ...range,
+      });
+      // `where` repeats: one parameter per condition
+      if (Array.isArray(a.where))
+        for (const w of a.where) if (typeof w === "string" && w) q.append("where", w);
+      return mgmt(c, `/analytics/attribution${paths ? "/paths" : ""}?${q}`);
+    }
     if (kind === "query") {
       const q = a.query && typeof a.query === "object" ? (a.query as Record<string, unknown>) : {};
       return mgmt(c, `/analytics/query?${orgQuery(org, { envelope: "1" })}`, {
@@ -155,6 +194,8 @@ export const tool: Tool = {
         }),
       });
     }
-    throw new Error("kind must be series, funnel, usage, breakdown, attribution or query");
+    throw new Error(
+      "kind must be series, funnel, usage, breakdown, attribution, attribution_paths or query",
+    );
   },
 };

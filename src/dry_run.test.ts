@@ -176,7 +176,7 @@ describe("dryRun on every write tool (DX-74)", () => {
       await rpc(cfg({ fetch: f }), t.name, { ...sample(t.inputSchema), dryRun: true });
       for (const [url] of writes(f))
         expect(new URL(String(url)).pathname, t.name).toMatch(
-          /^\/(v1\/(events|batch|alias)|api\/v1\/)/,
+          /^\/(v1\/(events|batch|alias|profiles\/[^/]+\/flags\/[^/]+)|api\/v1\/)/,
         );
     }
   });

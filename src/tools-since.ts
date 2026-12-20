@@ -526,6 +526,7 @@ export const TOOL_SINCE: Record<string, string> = {
   set_profile_panel_layout: "unreleased",
   set_property_write_proof: "unreleased",
   set_recommend_settings: "0.5.0",
+  set_risk_flag: "unreleased",
   set_traits: "unreleased",
   set_traits_bulk: "unreleased",
   set_unit: "unreleased",

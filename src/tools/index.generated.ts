@@ -530,6 +530,7 @@ import { tool as set_profile_change_settings } from "./set_profile_change_settin
 import { tool as set_profile_panel_layout } from "./set_profile_panel_layout.ts";
 import { tool as set_property_write_proof } from "./set_property_write_proof.ts";
 import { tool as set_recommend_settings } from "./set_recommend_settings.ts";
+import { tool as set_risk_flag } from "./set_risk_flag.ts";
 import { tool as set_traits } from "./set_traits.ts";
 import { tool as set_traits_bulk } from "./set_traits_bulk.ts";
 import { tool as set_unit } from "./set_unit.ts";
@@ -1110,6 +1111,7 @@ export const TOOLS: Tool[] = [
   set_profile_panel_layout,
   set_property_write_proof,
   set_recommend_settings,
+  set_risk_flag,
   set_traits,
   set_traits_bulk,
   set_unit,

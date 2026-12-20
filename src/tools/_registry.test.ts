@@ -399,6 +399,7 @@ const NAMES = [
   "set_profile_panel_layout",
   "set_property_write_proof",
   "set_recommend_settings",
+  "set_risk_flag",
   "set_traits",
   "set_traits_bulk",
   "source_stats",

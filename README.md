@@ -229,6 +229,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `create_dsr` | next release |
 | `create_function_destination` | next release |
 | `create_key` | 0.5.0 |
+| `create_prediction` | next release |
 | `create_source` | 0.5.0 |
 | `create_template_destination` | next release |
 | `data_health` | next release |
@@ -238,10 +239,12 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `decide_rights_case` | next release |
 | `delete_audience` | next release |
 | `delete_catalog_items` | next release |
+| `delete_computed_trait` | next release |
 | `delete_custom_aspect` | next release |
 | `delete_events` | 0.5.0 |
 | `delete_explain_templates` | 0.5.0 |
 | `delete_group` | 0.5.0 |
+| `delete_preference_definition` | next release |
 | `delete_profile_fixture` | next release |
 | `delete_property` | next release |
 | `delete_refund` | next release |
@@ -315,6 +318,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_org_limits` | next release |
 | `get_org_policy` | next release |
 | `get_outbound_addresses` | next release |
+| `get_prediction` | next release |
 | `get_prediction_score` | next release |
 | `get_preferences` | 0.5.0 |
 | `get_probe_windows` | 0.5.0 |
@@ -341,6 +345,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_vault_key` | next release |
 | `get_webhook_delivery` | next release |
 | `group_trait_history` | next release |
+| `identity_debug` | next release |
 | `import_cancel` | next release |
 | `import_catalog_items` | next release |
 | `import_create` | next release |
@@ -379,6 +384,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_audit_actions` | next release |
 | `list_audit_streams` | next release |
 | `list_catalog_items` | 0.5.0 |
+| `list_computed_traits` | next release |
 | `list_connectors` | next release |
 | `list_consent_region_groups` | next release |
 | `list_consent_settings_versions` | next release |
@@ -410,8 +416,11 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_member_tokens` | next release |
 | `list_milestones` | next release |
 | `list_orgs` | 0.5.0 |
+| `list_predictions` | next release |
+| `list_preference_definitions` | next release |
 | `list_preference_topics` | 0.5.0 |
 | `list_profile_addresses` | next release |
+| `list_profile_changes` | next release |
 | `list_properties` | 0.5.0 |
 | `list_push_tokens` | next release |
 | `list_refunds` | 0.5.0 |
@@ -449,6 +458,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `lookup_customer_relationships` | next release |
 | `lookup_group_subjects` | next release |
 | `lookup_profile` | 0.5.0 |
+| `lookup_profiles` | next release |
 | `lookup_profiles_at` | next release |
 | `map_aspect` | next release |
 | `mapping_coverage` | next release |
@@ -496,6 +506,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `propose_taxonomy_nodes` | next release |
 | `purge_property` | next release |
 | `put_catalog` | 0.5.0 |
+| `put_computed_trait` | next release |
 | `put_consent_keys` | 0.5.0 |
 | `put_custom_aspect` | next release |
 | `put_group` | 0.5.0 |
@@ -504,6 +515,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `put_group_token_policy` | next release |
 | `put_groups_batch` | next release |
 | `put_identity_kind` | 0.5.0 |
+| `put_preference_definition` | next release |
 | `put_profile_fixture` | next release |
 | `put_profile_state_rules` | next release |
 | `put_rights_policy` | next release |
@@ -567,6 +579,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `retention_preview` | 0.5.0 |
 | `retention_stores_get` | 0.5.0 |
 | `retention_stores_set` | 0.5.0 |
+| `retire_prediction` | next release |
 | `revenue_report` | 0.5.0 |
 | `revert_version` | 0.5.0 |
 | `review_identity` | next release |
@@ -642,11 +655,13 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `trash_list` | next release |
 | `unmap_aspect` | next release |
 | `unmerge_identities` | next release |
+| `unmerge_identity` | next release |
 | `update_audience` | 0.5.0 |
 | `update_connector_source` | next release |
 | `update_destination` | 0.5.0 |
 | `update_key` | 0.5.0 |
 | `update_org` | next release |
+| `update_prediction` | next release |
 | `update_property` | 0.5.0 |
 | `update_source` | 0.5.0 |
 | `upsert_catalog_items` | 0.5.0 |

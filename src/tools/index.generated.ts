@@ -37,6 +37,8 @@ import { tool as bind_audience_destination } from "./bind_audience_destination.t
 import { tool as cancel_account_export } from "./cancel_account_export.ts";
 import { tool as cancel_account_import } from "./cancel_account_import.ts";
 import { tool as catalog_feeds } from "./catalog_feeds.ts";
+import { tool as catalog_owner_list } from "./catalog_owner_list.ts";
+import { tool as catalog_owner_put } from "./catalog_owner_put.ts";
 import { tool as catalog_slots } from "./catalog_slots.ts";
 import { tool as changelog } from "./changelog.ts";
 import { tool as check_sensitivity } from "./check_sensitivity.ts";
@@ -63,6 +65,7 @@ import { tool as consent_lookup } from "./consent_lookup.ts";
 import { tool as consent_notice_impact } from "./consent_notice_impact.ts";
 import { tool as consent_proof } from "./consent_proof.ts";
 import { tool as consent_status } from "./consent_status.ts";
+import { tool as consent_timeline } from "./consent_timeline.ts";
 import { tool as copy_flag } from "./copy_flag.ts";
 import { tool as create_account_export } from "./create_account_export.ts";
 import { tool as create_account_import } from "./create_account_import.ts";
@@ -72,6 +75,7 @@ import { tool as create_destination } from "./create_destination.ts";
 import { tool as create_dsr } from "./create_dsr.ts";
 import { tool as create_function_destination } from "./create_function_destination.ts";
 import { tool as create_key } from "./create_key.ts";
+import { tool as create_prediction } from "./create_prediction.ts";
 import { tool as create_source } from "./create_source.ts";
 import { tool as create_template_destination } from "./create_template_destination.ts";
 import { tool as data_health } from "./data_health.ts";
@@ -81,10 +85,12 @@ import { tool as decide_group_proposal } from "./decide_group_proposal.ts";
 import { tool as decide_rights_case } from "./decide_rights_case.ts";
 import { tool as delete_audience } from "./delete_audience.ts";
 import { tool as delete_catalog_items } from "./delete_catalog_items.ts";
+import { tool as delete_computed_trait } from "./delete_computed_trait.ts";
 import { tool as delete_custom_aspect } from "./delete_custom_aspect.ts";
 import { tool as delete_events } from "./delete_events.ts";
 import { tool as delete_explain_templates } from "./delete_explain_templates.ts";
 import { tool as delete_group } from "./delete_group.ts";
+import { tool as delete_preference_definition } from "./delete_preference_definition.ts";
 import { tool as delete_profile_fixture } from "./delete_profile_fixture.ts";
 import { tool as delete_property } from "./delete_property.ts";
 import { tool as delete_refund } from "./delete_refund.ts";
@@ -158,6 +164,7 @@ import { tool as get_limits } from "./get_limits.ts";
 import { tool as get_org_limits } from "./get_org_limits.ts";
 import { tool as get_org_policy } from "./get_org_policy.ts";
 import { tool as get_outbound_addresses } from "./get_outbound_addresses.ts";
+import { tool as get_prediction } from "./get_prediction.ts";
 import { tool as get_prediction_score } from "./get_prediction_score.ts";
 import { tool as get_preferences } from "./get_preferences.ts";
 import { tool as get_probe_windows } from "./get_probe_windows.ts";
@@ -184,6 +191,7 @@ import { tool as get_unmapped_categories } from "./get_unmapped_categories.ts";
 import { tool as get_vault_key } from "./get_vault_key.ts";
 import { tool as get_webhook_delivery } from "./get_webhook_delivery.ts";
 import { tool as group_trait_history } from "./group_trait_history.ts";
+import { tool as identity_debug } from "./identity_debug.ts";
 import { tool as import_cancel } from "./import_cancel.ts";
 import { tool as import_catalog_items } from "./import_catalog_items.ts";
 import { tool as import_create } from "./import_create.ts";
@@ -203,6 +211,7 @@ import { tool as journey_test_send_state } from "./journey_test_send_state.ts";
 import { tool as journey_version } from "./journey_version.ts";
 import { tool as journey_versions } from "./journey_versions.ts";
 import { tool as known_issues } from "./known_issues.ts";
+import { tool as legal_processing_record } from "./legal_processing_record.ts";
 import { tool as lift_tombstone } from "./lift_tombstone.ts";
 import { tool as list_account_exports } from "./list_account_exports.ts";
 import { tool as list_account_imports } from "./list_account_imports.ts";
@@ -222,6 +231,7 @@ import { tool as list_audit } from "./list_audit.ts";
 import { tool as list_audit_actions } from "./list_audit_actions.ts";
 import { tool as list_audit_streams } from "./list_audit_streams.ts";
 import { tool as list_catalog_items } from "./list_catalog_items.ts";
+import { tool as list_computed_traits } from "./list_computed_traits.ts";
 import { tool as list_connectors } from "./list_connectors.ts";
 import { tool as list_consent_region_groups } from "./list_consent_region_groups.ts";
 import { tool as list_consent_settings_versions } from "./list_consent_settings_versions.ts";
@@ -253,8 +263,11 @@ import { tool as list_limit_increase_requests } from "./list_limit_increase_requ
 import { tool as list_member_tokens } from "./list_member_tokens.ts";
 import { tool as list_milestones } from "./list_milestones.ts";
 import { tool as list_orgs } from "./list_orgs.ts";
+import { tool as list_predictions } from "./list_predictions.ts";
+import { tool as list_preference_definitions } from "./list_preference_definitions.ts";
 import { tool as list_preference_topics } from "./list_preference_topics.ts";
 import { tool as list_profile_addresses } from "./list_profile_addresses.ts";
+import { tool as list_profile_changes } from "./list_profile_changes.ts";
 import { tool as list_properties } from "./list_properties.ts";
 import { tool as list_push_tokens } from "./list_push_tokens.ts";
 import { tool as list_refunds } from "./list_refunds.ts";
@@ -292,6 +305,7 @@ import { tool as lookalike_seeds } from "./lookalike_seeds.ts";
 import { tool as lookup_customer_relationships } from "./lookup_customer_relationships.ts";
 import { tool as lookup_group_subjects } from "./lookup_group_subjects.ts";
 import { tool as lookup_profile } from "./lookup_profile.ts";
+import { tool as lookup_profiles } from "./lookup_profiles.ts";
 import { tool as lookup_profiles_at } from "./lookup_profiles_at.ts";
 import { tool as map_aspect } from "./map_aspect.ts";
 import { tool as mapping_coverage } from "./mapping_coverage.ts";
@@ -304,7 +318,12 @@ import { tool as monitor_create } from "./monitor_create.ts";
 import { tool as move_property } from "./move_property.ts";
 import { tool as move_property_region } from "./move_property_region.ts";
 import { tool as mrr_report } from "./mrr_report.ts";
+import { tool as network_agreement_status } from "./network_agreement_status.ts";
+import { tool as network_contributions } from "./network_contributions.ts";
+import { tool as network_ledger } from "./network_ledger.ts";
 import { tool as network_received } from "./network_received.ts";
+import { tool as network_report } from "./network_report.ts";
+import { tool as network_reports } from "./network_reports.ts";
 import { tool as network_status } from "./network_status.ts";
 import { tool as next_questions } from "./next_questions.ts";
 import { tool as normalize_interest_values } from "./normalize_interest_values.ts";
@@ -340,6 +359,7 @@ import { tool as propose_aspect_change } from "./propose_aspect_change.ts";
 import { tool as propose_taxonomy_nodes } from "./propose_taxonomy_nodes.ts";
 import { tool as purge_property } from "./purge_property.ts";
 import { tool as put_catalog } from "./put_catalog.ts";
+import { tool as put_computed_trait } from "./put_computed_trait.ts";
 import { tool as put_consent_keys } from "./put_consent_keys.ts";
 import { tool as put_custom_aspect } from "./put_custom_aspect.ts";
 import { tool as put_group } from "./put_group.ts";
@@ -348,6 +368,7 @@ import { tool as put_group_subject_traits } from "./put_group_subject_traits.ts"
 import { tool as put_group_token_policy } from "./put_group_token_policy.ts";
 import { tool as put_groups_batch } from "./put_groups_batch.ts";
 import { tool as put_identity_kind } from "./put_identity_kind.ts";
+import { tool as put_preference_definition } from "./put_preference_definition.ts";
 import { tool as put_profile_fixture } from "./put_profile_fixture.ts";
 import { tool as put_profile_state_rules } from "./put_profile_state_rules.ts";
 import { tool as put_rights_policy } from "./put_rights_policy.ts";
@@ -365,6 +386,7 @@ import { tool as recommend_bulk_status } from "./recommend_bulk_status.ts";
 import { tool as recommend_catalog } from "./recommend_catalog.ts";
 import { tool as recommend_evaluation_get } from "./recommend_evaluation_get.ts";
 import { tool as recommend_evaluation_start } from "./recommend_evaluation_start.ts";
+import { tool as recommend_exposure_report } from "./recommend_exposure_report.ts";
 import { tool as recommend_in_store } from "./recommend_in_store.ts";
 import { tool as recommend_monitors } from "./recommend_monitors.ts";
 import { tool as recommend_query } from "./recommend_query.ts";
@@ -411,6 +433,7 @@ import { tool as resume_destination } from "./resume_destination.ts";
 import { tool as retention_preview } from "./retention_preview.ts";
 import { tool as retention_stores_get } from "./retention_stores_get.ts";
 import { tool as retention_stores_set } from "./retention_stores_set.ts";
+import { tool as retire_prediction } from "./retire_prediction.ts";
 import { tool as revenue_report } from "./revenue_report.ts";
 import { tool as revert_version } from "./revert_version.ts";
 import { tool as review_identity } from "./review_identity.ts";
@@ -486,11 +509,13 @@ import { tool as transformation_stats } from "./transformation_stats.ts";
 import { tool as trash_list } from "./trash_list.ts";
 import { tool as unmap_aspect } from "./unmap_aspect.ts";
 import { tool as unmerge_identities } from "./unmerge_identities.ts";
+import { tool as unmerge_identity } from "./unmerge_identity.ts";
 import { tool as update_audience } from "./update_audience.ts";
 import { tool as update_connector_source } from "./update_connector_source.ts";
 import { tool as update_destination } from "./update_destination.ts";
 import { tool as update_key } from "./update_key.ts";
 import { tool as update_org } from "./update_org.ts";
+import { tool as update_prediction } from "./update_prediction.ts";
 import { tool as update_property } from "./update_property.ts";
 import { tool as update_source } from "./update_source.ts";
 import { tool as upsert_catalog_items } from "./upsert_catalog_items.ts";
@@ -539,6 +564,8 @@ export const TOOLS: Tool[] = [
   cancel_account_export,
   cancel_account_import,
   catalog_feeds,
+  catalog_owner_list,
+  catalog_owner_put,
   catalog_slots,
   changelog,
   check_sensitivity,
@@ -565,6 +592,7 @@ export const TOOLS: Tool[] = [
   consent_notice_impact,
   consent_proof,
   consent_status,
+  consent_timeline,
   copy_flag,
   create_account_export,
   create_account_import,
@@ -574,6 +602,7 @@ export const TOOLS: Tool[] = [
   create_dsr,
   create_function_destination,
   create_key,
+  create_prediction,
   create_source,
   create_template_destination,
   data_health,
@@ -583,10 +612,12 @@ export const TOOLS: Tool[] = [
   decide_rights_case,
   delete_audience,
   delete_catalog_items,
+  delete_computed_trait,
   delete_custom_aspect,
   delete_events,
   delete_explain_templates,
   delete_group,
+  delete_preference_definition,
   delete_profile_fixture,
   delete_property,
   delete_refund,
@@ -660,6 +691,7 @@ export const TOOLS: Tool[] = [
   get_org_limits,
   get_org_policy,
   get_outbound_addresses,
+  get_prediction,
   get_prediction_score,
   get_preferences,
   get_probe_windows,
@@ -686,6 +718,7 @@ export const TOOLS: Tool[] = [
   get_vault_key,
   get_webhook_delivery,
   group_trait_history,
+  identity_debug,
   import_cancel,
   import_catalog_items,
   import_create,
@@ -705,6 +738,7 @@ export const TOOLS: Tool[] = [
   journey_version,
   journey_versions,
   known_issues,
+  legal_processing_record,
   lift_tombstone,
   list_account_exports,
   list_account_imports,
@@ -724,6 +758,7 @@ export const TOOLS: Tool[] = [
   list_audit_actions,
   list_audit_streams,
   list_catalog_items,
+  list_computed_traits,
   list_connectors,
   list_consent_region_groups,
   list_consent_settings_versions,
@@ -755,8 +790,11 @@ export const TOOLS: Tool[] = [
   list_member_tokens,
   list_milestones,
   list_orgs,
+  list_predictions,
+  list_preference_definitions,
   list_preference_topics,
   list_profile_addresses,
+  list_profile_changes,
   list_properties,
   list_push_tokens,
   list_refunds,
@@ -794,6 +832,7 @@ export const TOOLS: Tool[] = [
   lookup_customer_relationships,
   lookup_group_subjects,
   lookup_profile,
+  lookup_profiles,
   lookup_profiles_at,
   map_aspect,
   mapping_coverage,
@@ -806,7 +845,12 @@ export const TOOLS: Tool[] = [
   move_property,
   move_property_region,
   mrr_report,
+  network_agreement_status,
+  network_contributions,
+  network_ledger,
   network_received,
+  network_report,
+  network_reports,
   network_status,
   next_questions,
   normalize_interest_values,
@@ -842,6 +886,7 @@ export const TOOLS: Tool[] = [
   propose_taxonomy_nodes,
   purge_property,
   put_catalog,
+  put_computed_trait,
   put_consent_keys,
   put_custom_aspect,
   put_group,
@@ -850,6 +895,7 @@ export const TOOLS: Tool[] = [
   put_group_token_policy,
   put_groups_batch,
   put_identity_kind,
+  put_preference_definition,
   put_profile_fixture,
   put_profile_state_rules,
   put_rights_policy,
@@ -867,6 +913,7 @@ export const TOOLS: Tool[] = [
   recommend_catalog,
   recommend_evaluation_get,
   recommend_evaluation_start,
+  recommend_exposure_report,
   recommend_in_store,
   recommend_monitors,
   recommend_query,
@@ -913,6 +960,7 @@ export const TOOLS: Tool[] = [
   retention_preview,
   retention_stores_get,
   retention_stores_set,
+  retire_prediction,
   revenue_report,
   revert_version,
   review_identity,
@@ -988,11 +1036,13 @@ export const TOOLS: Tool[] = [
   trash_list,
   unmap_aspect,
   unmerge_identities,
+  unmerge_identity,
   update_audience,
   update_connector_source,
   update_destination,
   update_key,
   update_org,
+  update_prediction,
   update_property,
   update_source,
   upsert_catalog_items,

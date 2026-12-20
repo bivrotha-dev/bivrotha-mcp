@@ -8,6 +8,15 @@ export const tool: Tool = {
   toolset: "people",
   op: "PUT /profiles/preferences",
   idempotent: true,
+  // a call whose values are all null clears keys of the person: that needs the user's confirmation
+  sensitiveWhen: (a) => {
+    const v = a.values;
+    if (!v || typeof v !== "object" || Array.isArray(v)) return false;
+    const vals = Object.values(v as Record<string, unknown>);
+    return vals.length > 0 && vals.every((x) => x === null);
+  },
+  preview: (a) =>
+    `Clear ${Object.keys((a.values ?? {}) as object).join(", ")} for ${String(a.subject)}: the stored values are removed.`,
   description:
     "Set preferences of a subject: values maps key to value (null clears a key). A key may be an aspect key a person can state: commerce.favorite_brands is the same record as brand (also locale, channel_*, condition, hidden_brands), so write it here and not in `aspects`. Recorded as set by your member id; a stated value wins over inferred and network ones. not_interested and category take a network node (dotted, from the taxonomy), private/<kind>/<value> or an item id; an entry that looks like a node but is not one is saved and answered in `warnings` (unknown_interest_node, with a suggestion). A list value may hold entries {value, weight, expiresAt, note} instead of plain strings; a list over its cap is truncated and answered in `warnings` (truncated), never rejected. `aspects` ({<aspect key>: value | null}, up to 100) is for aspects that have no preference name or cannot be stated as a preference, and for a person's correction of an aspect value: a value is stated at confidence 1 and never overwritten by an observed one, null means unknown (do not hold, derive or infer it); entries merge into the stored object and are removed with clear_preferences aspect=<key>. To add or remove a few entries use add_preference_entries and remove_preference_entries.",
   inputSchema: obj(
@@ -18,6 +27,7 @@ export const tool: Tool = {
       values: { type: "object" },
       source: { type: "string", enum: ["stated", "inferred", "network"] },
       confidence: { type: "number", minimum: 0, maximum: 1 },
+      confirm: S.confirm,
     },
     ["subject", "values"],
   ),

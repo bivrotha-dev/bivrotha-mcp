@@ -19,6 +19,7 @@ const NAMES = [
   "alias_identity",
   "apply_mapping_suggestions",
   "aspect_question",
+  "aspect_usage",
   "batch",
   "billing_entitlements",
   "billing_summary",

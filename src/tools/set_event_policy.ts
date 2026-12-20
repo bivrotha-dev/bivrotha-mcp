@@ -12,7 +12,7 @@ export const tool: Tool = {
   idempotent: true,
   preview: (a) =>
     `Replace the event policy of property ${String(a.propertyId)}: schemaMode=${String(a.schemaMode ?? "warn")}, ` +
-    `piiMode=${String(a.piiMode ?? "redact")}, ${Object.keys((a.rules as object) ?? {}).length} rule(s). The edge applies it within ~30 seconds.`,
+    `piiMode=${String(a.piiMode ?? "redact")}, aspectsMode=${String(a.aspectsMode ?? "auto")}, ${Object.keys((a.rules as object) ?? {}).length} rule(s). The edge applies it within ~30 seconds.`,
   description:
     "Replace a property's event policy: schemaMode, piiMode (off, flag, redact or block; default redact, which replaces email, phone, card, IP address, IBAN, national id, API key and token values, and address and name fields, with [redacted]), sessionTimeoutSeconds (60..86400, default 1800: inactivity that ends a session), clockSkew ({correct: boolean, maxSeconds: 60..2592000}: whether sentAt corrects occurredAt and the largest clock difference corrected, default on and 86400), lateEvents ({lateAfterSeconds 60..86400, action mark|profile_only, journeysMaxAgeSeconds 60..34128000: the age past which an event starts no journey, destinationsMaxAgeSeconds 60..34128000: the age past which an event is not sent to ads, CRM, chat or automation destinations; null = no limit}), unknownEvents and unregisteredFields " +
     "(allow, warn, quarantine or reject; null follows schemaMode), oversize (reject, the default, refuses an event with a string over 4096 characters; truncate cuts it and warns), sensitiveItems (keep, the default: a sensitive word only in a title, name, category or description of an item stores and counts the event, builds no interest and keeps it inside the org; quarantine holds it back) with sensitiveAllow (words of the sensitive-term list accepted in those fields, max 200), and rules (event name or * -> " +
@@ -20,7 +20,9 @@ export const tool: Tool = {
     "piiRules adds your own patterns {name, pattern (RE2: no lookaround or backreferences), action} (max 20, reported as pii:<name>), " +
     "piiAllow lists field paths the guard skips (attributes.support_email, attributes.items[].contact; * is one segment), " +
     "urlStripParams are the parameters removed from page URLs and referrers (null = the default list, [] = none) and " +
-    "piiSubjectIds (warn|block) is what an email-shaped subject id does. Fields left out go back to their defaults. " +
+    "piiSubjectIds (warn|block) is what an email-shaped subject id does. aspectsMode (auto, the default; explicit; off) is how the " +
+    "property's fields are read as aspects: auto reads full aspect keys, retired names and objects named after an aspect domain, explicit " +
+    "reads only full keys and schema fields annotated x-aspect, off reads nothing (an event's own aspects setting in put_schema_settings wins). Fields left out go back to their defaults. " +
     "Events over budget or sampled out are dropped, so this needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
@@ -70,6 +72,7 @@ export const tool: Tool = {
         items: { type: "string" },
       },
       piiSubjectIds: { type: "string", enum: ["warn", "block"] },
+      aspectsMode: { type: "string", enum: ["auto", "explicit", "off"] },
       neverSample: { type: ["array", "null"], items: { type: "string" }, maxItems: 200 },
       rules: {
         type: "object",

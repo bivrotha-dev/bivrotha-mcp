@@ -9,11 +9,13 @@ export const tool: Tool = {
   toolset: "analytics",
   output: OUT.query_analytics,
   description:
-    "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-5 steps, windowSeconds), usage (events per day by outcome; days), attribution (conversions credited to touches: UTM, click-id, referrer and declared touch types such as a partner or a code; model, windowDays, days or from/to, touch, conversion, groupBy touch_id for one row per partner or code; 422 not_a_conversion_event when conversion is not in the property's list), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>: the variant the person was exposed to before the event, at most 3 different flag dimensions per query...) or query (the POST /analytics/query body in `query`; its own kind is events (groupBy, filters, measure), funnel, retention, paths, time_to_convert or ltv, with per-step where filters; see docs/analytics.md). propertyId (one id or a comma-separated list), groupId (only events that name that group; `by` and groupBy accept `group` too) and audienceId narrow every kind; `by` also splits a series or funnel into groups. from/to are RFC 3339 times. Answers { rows, meta, nextCursor? }: meta says how fresh the data is (asOf, rolledUpTo, partial) and whether a limit cut the rows (rowsTruncated). When more rows exist, nextCursor is set: send it back as `cursor` with the same arguments for the next page (breakdown, and query of kind events; up to 100,000 rows deep). tz (an IANA zone; default the org's analytics zone) cuts days and weeks and makes a date-only from/to that zone's midnight; countBy person|subject says what a people figure counts (default person: one per profile); traitAt and segmentAt (event|latest) read trait and segment dimensions as they were at each event; attribution takes currency (an ISO 4217 code) and otherwise answers one block per currency. Query measures also include min, max, median, p99, distinct, p90, per_person and {ratio:[a,b]}, with compareTo and cumulative. Larger results are asynchronous (`bivrotha query json --async` or POST /analytics/query?async=1) and are not run by this tool.",
+    "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-10 steps, windowSeconds up to 90 days, range up to 366 days; stepWindows, order sequence|strict|any, exclude, matchOn attr.<key>, interval day|week|month answers { steps, series }, countBy person|subject|session|group; each step has medianSeconds and p90Seconds), retention (cohorts, periods, startEvent, returnEvent, grain day|week|month, mode on|on_or_after, cohortBy; up to 53 cohorts and 52 periods), paths (event, direction, pathSteps up to 10, limit, exclude, label, withinSeconds, graph: true answers { nodes, edges }), active (daily, weekly and monthly active people and DAU/MAU stickiness per day, from/to, events, windowDays 28|30), usage (events per day by outcome; days), attribution (conversions credited to touches: UTM, click-id, referrer and declared touch types such as a partner or a code; model, windowDays, days or from/to, touch, conversion, groupBy touch_id for one row per partner or code; 422 not_a_conversion_event when conversion is not in the property's list), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>: the variant the person was exposed to before the event, at most 3 different flag dimensions per query...) or query (the POST /analytics/query body in `query`; its own kind is events (groupBy, filters, measure), funnel, retention, paths, time_to_convert or ltv, with per-step where filters; see docs/analytics.md). propertyId (one id or a comma-separated list), groupId (only events that name that group; `by` and groupBy accept `group` too) and audienceId narrow every kind; `by` also splits a series or funnel into groups. from/to are RFC 3339 times. Answers { rows, meta, nextCursor? }: meta says how fresh the data is (asOf, rolledUpTo, partial) and whether a limit cut the rows (rowsTruncated). When more rows exist, nextCursor is set: send it back as `cursor` with the same arguments for the next page (breakdown, and query of kind events; up to 100,000 rows deep). tz (an IANA zone; default the org's analytics zone) cuts days and weeks and makes a date-only from/to that zone's midnight; countBy person|subject says what a people figure counts (default person: one per profile); traitAt and segmentAt (event|latest) read trait and segment dimensions as they were at each event; attribution takes currency (an ISO 4217 code) and otherwise answers one block per currency. Query measures also include min, max, median, p99, distinct, p90, per_person and {ratio:[a,b]}, with compareTo and cumulative. Larger results are asynchronous (`bivrotha query json --async` or POST /analytics/query?async=1) and are not run by this tool.",
   inputSchema: obj(
     {
       orgId: S.org,
-      kind: { enum: ["series", "funnel", "usage", "breakdown", "attribution", "query"] },
+      kind: {
+        enum: ["series", "funnel", "retention", "paths", "active", "usage", "breakdown", "attribution", "query"],
+      },
       by: S.str,
       query: {
         type: "object",
@@ -26,10 +28,39 @@ export const tool: Tool = {
           "nextCursor of the previous page (breakdown or query of kind events); the other arguments must be the same",
       },
       event: S.str,
-      steps: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 5 },
+      steps: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 10 },
+      stepWindows: {
+        type: "string",
+        description: "funnel: seconds each step may follow the one before, comma-separated, one per step after the first (empty to skip one)",
+      },
+      order: { enum: ["sequence", "strict", "any"], description: "funnel: how the steps follow each other (default sequence)" },
+      exclude: {
+        type: "string",
+        description: "funnel (up to 3 events that drop a start) and paths (up to 20 events left out): comma-separated event names",
+      },
+      matchOn: { type: "string", description: "funnel: attr.<key> every step must share" },
+      interval: { enum: ["day", "week", "month"], description: "funnel: also answer one funnel per bucket of the first step" },
+      periods: { type: "integer", minimum: 1, maximum: 52, description: "retention: periods after the cohort's (default 7)" },
+      cohorts: { type: "integer", minimum: 1, maximum: 53, description: "retention: number of cohorts (default 7)" },
+      startEvent: { type: "string", description: "retention: the event that puts a person in a cohort (default any)" },
+      returnEvent: { type: "string", description: "retention: the event that counts as coming back (default any)" },
+      mode: { enum: ["on", "on_or_after"], description: "retention: active in period k, or in period k or later" },
+      cohortBy: { enum: ["first_seen", "first_start_event"], description: "retention: how a person joins a cohort" },
+      direction: { enum: ["next", "prev"], description: "paths: after (default) or before the event" },
+      pathSteps: { type: "integer", minimum: 1, maximum: 10, description: "paths: how many steps to follow (default 1)" },
+      limit: { type: "integer", minimum: 1, maximum: 200, description: "paths: most paths returned (default 25)" },
+      label: { type: "string", description: "paths: attr.<key> or a dimension a step is labelled with" },
+      withinSeconds: { type: "integer", minimum: 1, description: "paths: a step further than this from the anchor is null" },
+      graph: { type: "boolean", description: "paths: answer { nodes, edges } for a flow diagram" },
+      events: { type: "string", description: "active: only these events, comma-separated, up to 20" },
+      windowDays: { enum: [28, 30], description: "active: the monthly window in days (default 28)" },
       from: { type: "string", format: "date-time" },
       to: { type: "string", format: "date-time" },
-      grain: { enum: ["hour", "day", "h", "d", "hourly", "daily"], default: "day" },
+      grain: {
+        enum: ["hour", "day", "h", "d", "hourly", "daily", "week", "month"],
+        default: "day",
+        description: "series: hour or day; retention: day, week or month",
+      },
       windowSeconds: { type: "integer", minimum: 1 },
       model: { enum: ["first", "last", "linear", "position_based"], description: "attribution: the credit model (default last)" },
       windowDays: { type: "integer", minimum: 1, maximum: 90, description: "attribution: lookback for touches (default 30)" },
@@ -56,7 +87,10 @@ export const tool: Tool = {
         description: "Only events that name this group (the event's groupId)",
       },
       tz: { type: "string", description: "IANA time zone of days, weeks and the range, e.g. America/New_York" },
-      countBy: { enum: ["person", "subject"], description: "What people figures count (default person)" },
+      countBy: {
+        enum: ["person", "subject", "session", "group"],
+        description: "What people figures count (default person); session and group only for a funnel",
+      },
       traitAt: { enum: ["event", "latest"], description: "trait dimensions as at each event, or now (default latest)" },
       segmentAt: { enum: ["event", "latest"], description: "segment dimensions as at each event, or now (default latest)" },
       currency: { type: "string", description: "attribution: only this ISO 4217 currency" },
@@ -105,18 +139,67 @@ export const tool: Tool = {
       );
     if (kind === "funnel") {
       if (!Array.isArray(a.steps) || a.steps.length < 2)
-        throw new Error("steps needs 2 to 5 event names");
+        throw new Error("steps needs 2 to 10 event names");
       return mgmt(
         c,
         `/analytics/funnel?${orgQuery(org, {
           steps: a.steps.join(","),
           windowSeconds: a.windowSeconds === undefined ? undefined : String(a.windowSeconds),
+          stepWindows: opt(a, "stepWindows"),
+          order: opt(a, "order"),
+          exclude: opt(a, "exclude"),
+          matchOn: opt(a, "matchOn"),
+          interval: opt(a, "interval"),
           by: opt(a, "by"),
           ...range,
           ...scope,
         })}`,
       );
     }
+    if (kind === "retention")
+      return mgmt(
+        c,
+        `/analytics/retention?${orgQuery(org, {
+          from: (range.from ?? new Date(Date.now() - 7 * 86_400_000).toISOString()).slice(0, 10),
+          cohorts: a.cohorts === undefined ? undefined : String(a.cohorts),
+          periods: a.periods === undefined ? undefined : String(a.periods),
+          startEvent: opt(a, "startEvent"),
+          returnEvent: opt(a, "returnEvent"),
+          grain: opt(a, "grain"),
+          mode: opt(a, "mode"),
+          cohortBy: opt(a, "cohortBy"),
+          by: opt(a, "by"),
+          ...scope,
+        })}`,
+      );
+    if (kind === "paths")
+      return mgmt(
+        c,
+        `/analytics/paths?${orgQuery(org, {
+          event: str(a, "event"),
+          direction: opt(a, "direction"),
+          steps: a.pathSteps === undefined ? undefined : String(a.pathSteps),
+          limit: a.limit === undefined ? undefined : String(a.limit),
+          exclude: opt(a, "exclude"),
+          label: opt(a, "label"),
+          withinSeconds: a.withinSeconds === undefined ? undefined : String(a.withinSeconds),
+          ...(a.graph === true ? { format: "graph" } : {}),
+          by: opt(a, "by"),
+          ...range,
+          ...scope,
+        })}`,
+      );
+    if (kind === "active")
+      return mgmt(
+        c,
+        `/analytics/active?${orgQuery(org, {
+          events: opt(a, "events"),
+          windowDays: a.windowDays === undefined ? undefined : String(a.windowDays),
+          propertyId,
+          envelope: "1",
+          ...range,
+        })}`,
+      );
     if (kind === "breakdown")
       return mgmt(
         c,
@@ -155,6 +238,8 @@ export const tool: Tool = {
         }),
       });
     }
-    throw new Error("kind must be series, funnel, usage, breakdown, attribution or query");
+    throw new Error(
+      "kind must be series, funnel, retention, paths, active, usage, breakdown, attribution or query",
+    );
   },
 };

@@ -45,3 +45,34 @@ describe("destination health tools (IN-17)", () => {
     expect((init as RequestInit).method).toBe("POST");
   });
 });
+
+describe("destination OAuth tools (IN-18)", () => {
+  it("start_destination_oauth asks for confirmation, then posts to /oauth/start", async () => {
+    const f = vi.fn<typeof fetch>(async () =>
+      Response.json({ authorizeUrl: "https://v/a", state: "s", expiresAt: "x" }),
+    );
+    const first = await call("start_destination_oauth", { orgId: "o", id: "d1" }, f);
+    expect(f).not.toHaveBeenCalled();
+    const { confirmationToken } = JSON.parse(first.result.content[0].text);
+    await call(
+      "start_destination_oauth",
+      { orgId: "o", id: "d1", redirectAfter: "/integrations", confirmationToken },
+      f,
+    );
+    const [url, init] = f.mock.calls[0] ?? [];
+    expect(new URL(String(url)).pathname).toBe("/api/v1/destinations/d1/oauth/start");
+    expect((init as RequestInit).method).toBe("POST");
+    expect(JSON.parse(String((init as RequestInit).body))).toEqual({ redirectAfter: "/integrations" });
+  });
+
+  it("disconnect_destination_oauth asks for confirmation, then deletes /oauth", async () => {
+    const f = vi.fn<typeof fetch>(async () => Response.json({ disconnected: true, revoked: false }));
+    const first = await call("disconnect_destination_oauth", { orgId: "o", id: "d1" }, f);
+    expect(f).not.toHaveBeenCalled();
+    const { confirmationToken } = JSON.parse(first.result.content[0].text);
+    await call("disconnect_destination_oauth", { orgId: "o", id: "d1", confirmationToken }, f);
+    const [url, init] = f.mock.calls[0] ?? [];
+    expect(new URL(String(url)).pathname).toBe("/api/v1/destinations/d1/oauth");
+    expect((init as RequestInit).method).toBe("DELETE");
+  });
+});

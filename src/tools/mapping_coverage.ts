@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "mapping_coverage",
   access: "read",
+  toolset: "events",
+  op: "GET /mappings/coverage",
   description:
     "How much of each mapped event field reaches a taxonomy node (GET /mappings/coverage): per field " +
     "the rules, the mapped values, the unmapped values seen on live events with their counts, and " +

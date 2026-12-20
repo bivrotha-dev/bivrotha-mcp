@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "trash_list",
   access: "read",
+  toolset: "config",
+  op: "GET /trash",
   description:
     "Configuration deleted in the last 7 days (GET /trash), newest first: id, kind (audiences, " +
     "flags, schemas, ...), name, deletedAt and restorableUntil. Pass id to read one entry as the " +

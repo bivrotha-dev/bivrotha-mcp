@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_event_deletions",
   access: "read",
+  toolset: "events",
+  op: "GET /events/deletions",
   description:
     "The event deletions that can still be undone (GET /events/deletions), newest first: " +
     "deletionId, what was asked (selector), who, how many events and subjects the 7-day undo copy " +

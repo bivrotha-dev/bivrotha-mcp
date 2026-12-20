@@ -49,6 +49,8 @@ function query(a: Args): string {
 export const tool: Tool = {
   name: "import_events",
   access: "write",
+  toolset: "events",
+  op: "POST /v1/import",
   edge: true,
   // A dry run stores nothing; a real run that opts in to effects acts like live traffic.
   sensitiveWhen: (a) => a.dryRun !== true && a.effects === "all",

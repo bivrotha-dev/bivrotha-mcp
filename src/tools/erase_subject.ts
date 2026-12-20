@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "erase_subject",
   access: "sensitive",
+  toolset: "people",
+  op: "POST /dsr",
   preview: (a) =>
     a.scope === "property"
       ? `Erase subject "${String(a.subject)}" from property ${String(a.propertyId)} only: its events, identifiers, receipts and trait contributions there go for good and the property is tombstoned for the person; the profile stays for the org's other properties.`

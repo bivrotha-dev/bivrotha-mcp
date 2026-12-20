@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "test_connector_source",
   access: "read",
+  toolset: "config",
+  op: "POST /connectors/{connector}/{sourceKey}/test",
   description:
     "Dry run of an inbound connector source (POST /connectors/{connector}/{sourceKey}/test): shows what a sample " +
     "request would become without ingesting, queueing or counting it. Answers wouldAccept with the events " +

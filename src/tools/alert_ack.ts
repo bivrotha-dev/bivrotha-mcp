@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "alert_ack",
   access: "write",
+  toolset: "config",
+  op: "POST /observability/alerts/{id}/ack",
   description:
     "Acknowledge an alert (POST /observability/alerts/{id}/ack): it stops re-notifying but still resolves itself and the " +
     "resolved notice is still sent. note says why (up to 500 characters). Undo with unack: true. Find ids with alerts_list.",

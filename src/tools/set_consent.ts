@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "set_consent",
   access: "sensitive",
+  toolset: "people",
+  op: "PUT /v1/consent/{subject}",
   edge: true,
   preview: (a) =>
     `Record consent for "${String(a.subject)}"` +

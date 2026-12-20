@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "config_drift",
   access: "read",
+  toolset: "config",
+  op: "GET /config/drift",
   description:
     "Resources a config file manages that someone edited outside the file since the last `bivrotha apply`: a dashboard edit, or a write by a token that is not the applier. Each item has kind, name (the key in the file), source, appliedBy, appliedAt, editedAt, editedBy and editedVia (dashboard or token). Newest first; an apply of the file overwrites the edit, `--on-drift adopt` keeps it.",
   inputSchema: obj({

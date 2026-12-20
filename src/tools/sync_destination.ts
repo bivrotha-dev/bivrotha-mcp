@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "sync_destination",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /destinations/{id}/sync",
   preview: (a) =>
     a.bindingId
       ? `Send the current members of the audience bound by ${String(a.bindingId)} to destination ${String(a.id)} again.`

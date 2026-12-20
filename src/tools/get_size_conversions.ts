@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_size_conversions",
   access: "read",
+  toolset: "catalog",
+  op: "GET /aspects/size-conversions",
   description:
     "The size conversion table behind the `size` aspect type (GET /aspects/size-conversions): one " +
     "size in every system, so uk 8 and us 9 in the men's footwear table are one row. domain is " +

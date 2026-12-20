@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "apply_mapping_suggestions",
   access: "write",
+  toolset: "events",
+  op: "POST /mappings/suggestions/apply",
   preview: (a) =>
     `Write the best taxonomy suggestion (score >= ${String(a.minScore ?? 0.5)}) of each unmatched value of ${String(a.eventName)} ${String(a.sourcePath)} into its value map.`,
   description:

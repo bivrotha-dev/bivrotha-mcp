@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_member_tokens",
   access: "read",
+  toolset: "keys",
+  op: "GET /users/{id}/tokens",
   description:
     "A member's live tokens that can act in this org (GET /users/{id}/tokens): name, scopes, " +
     "read-only, agent label, expiry, and when and from where each was last used. Never the " +

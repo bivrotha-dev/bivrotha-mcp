@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "alert_rules_get",
   access: "read",
+  toolset: "config",
+  op: "GET /observability/rules",
   description:
     "The alert rules in force (GET /observability/rules): every alert kind with its threshold, reading window, " +
     "severity, mute and re-notify interval, where the value comes from (default, org or property) and the default. " +

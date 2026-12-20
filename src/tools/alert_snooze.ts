@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "alert_snooze",
   access: "write",
+  toolset: "config",
+  op: "POST /observability/alerts/{id}/snooze",
   description:
     "Snooze an alert (POST /observability/alerts/{id}/snooze) for minutes (5 to 10080) or until a time: no notice before " +
     "then, afterwards one notice if it still fires. It still resolves itself while snoozed. Give minutes or until, not both.",

@@ -7,6 +7,8 @@ const VERBS = ["approve", "deny", "revoke"];
 export const tool: Tool = {
   name: "operator_access_decide",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /operator-access/{id}/approve",
   preview: (a) =>
     a.decision === "approve"
       ? `Approve staff access ${String(a.id)}: a Bivrotha operator can read your org's data, and change it under a write grant, until the grant ends.`

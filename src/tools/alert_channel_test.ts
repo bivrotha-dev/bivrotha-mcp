@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "alert_channel_test",
   access: "write",
+  toolset: "config",
+  op: "POST /observability/channels/{id}/test",
   description:
     "Send a test alert through one channel (POST /observability/channels/{id}/test) and see what its endpoint answered: " +
     "delivered, the HTTP status, the first 2 KB of the body, the request id the receiver shows and whether it was signed. " +

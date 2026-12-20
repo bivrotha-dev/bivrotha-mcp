@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "alert_channel_update",
   access: "write",
+  toolset: "config",
+  op: "PATCH /observability/channels/{id}",
   description:
     "Change an alert channel (PATCH /observability/channels/{id}): its name, target, on/off, or the filter that decides " +
     "which alerts it receives. filter keys propertyIds, environments (e.g. [\"prod\"]), kinds and minSeverity " +

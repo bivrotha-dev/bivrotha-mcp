@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_push_tokens",
   access: "read",
+  toolset: "people",
+  op: "GET /profiles/{id}/push-tokens",
   description:
     "The push devices of a person (GET /profiles/{id}/push-tokens): for each device its provider " +
     "(apns, fcm or relay), deviceId, platform, appId, state (subscribed, unsubscribed or invalid), " +

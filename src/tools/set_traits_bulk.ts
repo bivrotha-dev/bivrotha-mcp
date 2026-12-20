@@ -31,6 +31,8 @@ export function traitRow(r: unknown, i: number): Record<string, unknown> {
 export const tool: Tool = {
   name: "set_traits_bulk",
   access: "write",
+  toolset: "people",
+  op: "POST /v1/traits/batch",
   edge: true,
   description:
     "Write traits for many accounts in one call (POST /v1/traits/batch, property secret): a sync, at most 1000 rows. " +

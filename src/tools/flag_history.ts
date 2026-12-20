@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "flag_history",
   access: "read",
+  toolset: "analytics",
+  op: "GET /flags/{key}/history",
   description:
     "Who changed a flag and what changed, newest first (GET /flags/{key}/history): every save, kill, copy, delete and automatic rollout step, each with the time, the actor, the reason of a kill and the fields it changed as {field, from, to}. Pass the nextCursor of an answer as cursor for the next page. For the full value of one version use list_versions.",
   inputSchema: obj(

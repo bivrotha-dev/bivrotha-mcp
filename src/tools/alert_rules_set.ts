@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "alert_rules_set",
   access: "write",
+  toolset: "config",
+  op: "PUT /observability/rules",
   description:
     "Change alert rules of the org or of one property (PUT /observability/rules). Each rule names a kind and any of " +
     "enabled, threshold, windowMinutes (5 to 1440, volume and quarantine kinds), severity, mutedUntil (ISO time, no alert " +

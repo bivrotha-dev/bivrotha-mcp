@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "connector_source_stats",
   access: "read",
+  toolset: "config",
+  op: "GET /connectors/{connector}/{sourceKey}/stats",
   description:
     "What happened to the requests of one inbound connector source over the last days (GET " +
     "/connectors/{connector}/{sourceKey}/stats): totals for accepted, ignored, bad_signature, stale_timestamp, " +

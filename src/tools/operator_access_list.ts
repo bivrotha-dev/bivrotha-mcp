@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "operator_access_list",
   access: "read",
+  toolset: "config",
+  op: "GET /operator-access",
   description:
     "The requests Bivrotha staff made for access to the org (GET /operator-access), newest first: the operator, " +
     "the reason and ticket, read or write scope, minutes, status (pending, active, denied, expired, revoked, ended), " +

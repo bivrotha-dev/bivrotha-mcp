@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "set_aspect_domain",
   access: "write",
+  toolset: "events",
+  op: "PUT /aspects/domains/{domain}/override",
   preview: (a) =>
     a.disabled === false || a.disabled === undefined
       ? `read aspect domain ${String(a.domain)} from events again`

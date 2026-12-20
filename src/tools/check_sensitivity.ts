@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "check_sensitivity",
   access: "read",
+  toolset: "events",
+  op: "POST /events/sensitivity-check",
   description:
     "The verdict ingest would give events, catalog items and free-text strings, and nothing is stored (POST /events/sensitivity-check, at most 1000 entries in total): clean, redact, sensitive_item (a sensitive word only in a title, name, category or description of an item, which the property keeps because sensitiveItems is keep, and which builds no interest and stays inside the org) or quarantine, with every finding, and a summary by category and term. propertyId applies that property's sensitiveItems and sensitiveAllow. Under keep, brand is never scanned. Use it before importing a catalog or changing sensitiveItems.",
   inputSchema: obj({

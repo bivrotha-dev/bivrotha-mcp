@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "suggest_mappings",
   access: "read",
+  toolset: "events",
+  op: "GET /mappings/suggestions",
   description:
     "For each value of an event field that no mapping rule matched yet, up to three taxonomy nodes " +
     "it looks like, with a score from 0 to 1 (GET /mappings/suggestions). event is required; " +

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_destination_job",
   access: "read",
+  toolset: "config",
+  op: "GET /destinations/{id}/jobs/{jobId}",
   description:
     "Progress of a destination job (GET /destinations/{id}/jobs/{jobId}): a replay, an initial sync or a reconcile. " +
     "Answers kind, status (running, done, failed) and the counts total, enqueued, sent, failed, retrying and skipped, read from the delivery log.",

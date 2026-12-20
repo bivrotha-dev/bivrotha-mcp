@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "events_restore",
   access: "write",
+  toolset: "events",
+  op: "POST /events/restore",
   // A dry run only counts; a real restore writes events back into the store.
   sensitiveWhen: (a) => a.dryRun !== true,
   preview: (a) =>

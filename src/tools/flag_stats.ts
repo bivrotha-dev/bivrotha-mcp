@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "flag_stats",
   access: "read",
+  toolset: "analytics",
+  op: "GET /flags/{key}/stats",
   description:
     "How often each variant of a flag was served and exposed (GET /flags/{key}/stats): per variant evaluations, exposures, lastEvaluatedAt and lastExposedAt over the last days (default 30). Evaluations are counted by the SDKs and reported at most once a minute, so a flag nobody evaluates shows none; this is what marks a flag stale (list_flags with stale: true).",
   inputSchema: obj(

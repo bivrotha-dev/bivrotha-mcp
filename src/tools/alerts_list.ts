@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "alerts_list",
   access: "read",
+  toolset: "config",
+  op: "GET /observability/alerts",
   description:
     "List alert instances (GET /observability/alerts): state open (default), acked, snoozed, resolved or all, filtered by " +
     "propertyId, kind, severity and since. Each has an id (for alert_ack and alert_snooze), the fingerprint the alert webhook " +

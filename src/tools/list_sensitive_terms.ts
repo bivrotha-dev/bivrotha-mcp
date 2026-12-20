@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_sensitive_terms",
   access: "read",
+  toolset: "people",
+  op: "GET /events/sensitive-terms",
   description:
     "The sensitive-term list with the descriptor-field rule (GET /events/sensitive-terms; public, needs no token): the fields that describe an item (title, name, category, description), what a match there does (the event is kept, counted, builds no interest and stays inside the org) and what it does elsewhere (quarantine), and each term with its languages, strength and scope (free_text terms never match a descriptor field).",
   inputSchema: obj({

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_aspect_collisions",
   access: "read",
+  toolset: "events",
+  op: "GET /aspects/collisions",
   description:
     "Fields this org sends that share a name with an aspect key or an aspect domain (GET /aspects/collisions): " +
     "the aspects its children map to, whether the org's own event schema declares it (shielded: never read as an " +

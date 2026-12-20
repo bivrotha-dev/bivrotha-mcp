@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "copy_flag",
   access: "write",
+  toolset: "analytics",
+  op: "POST /flags/{key}/copy",
   preview: (a) =>
     `Copy flag ${String(a.key)} from property ${String(a.propertyId)} to property ${String(a.toPropertyId)} (a prod target changes live traffic).`,
   description:

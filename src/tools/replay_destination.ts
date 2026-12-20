@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "replay_destination",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /destinations/{id}/replay",
   preview: (a) =>
     a.dryRun === true
       ? `Count the events a replay to destination ${String(a.id)} would send (nothing is sent).`

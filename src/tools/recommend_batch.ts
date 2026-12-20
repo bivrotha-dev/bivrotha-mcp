@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "recommend_batch",
   access: "read",
+  toolset: "audiences",
+  op: "POST /recommend/batch",
   description:
     "Several recommendation rails in one call: POST /recommend/batch. The person (subject, purpose, seenIds, context, consent) is stated once; `requests` is one to ten rails, each a recommend body (slot or catalog + strategy, limit, filters, rules, fallbacks, minItems, topUp, ...). One call is one lookup however many rails it holds. dedupe: true runs the rails in order and keeps an item in the first rail that picks it. `results` has one entry per rail, in order: the rail's answer, or {error, message, fields} when that rail alone was refused (the other rails still answer). A rail that sends subject, purpose, seenIds, context or consent is refused by name.",
   inputSchema: obj(

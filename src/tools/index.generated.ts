@@ -192,6 +192,7 @@ import { tool as get_recommend_settings } from "./get_recommend_settings.ts";
 import { tool as get_request } from "./get_request.ts";
 import { tool as get_rights_policy } from "./get_rights_policy.ts";
 import { tool as get_schema_bundle } from "./get_schema_bundle.ts";
+import { tool as get_score_value } from "./get_score_value.ts";
 import { tool as get_sensitive_terms } from "./get_sensitive_terms.ts";
 import { tool as get_size_conversions } from "./get_size_conversions.ts";
 import { tool as get_sla } from "./get_sla.ts";
@@ -249,6 +250,7 @@ import { tool as list_audiences } from "./list_audiences.ts";
 import { tool as list_audit } from "./list_audit.ts";
 import { tool as list_audit_actions } from "./list_audit_actions.ts";
 import { tool as list_audit_streams } from "./list_audit_streams.ts";
+import { tool as list_catalog_actions } from "./list_catalog_actions.ts";
 import { tool as list_catalog_changes } from "./list_catalog_changes.ts";
 import { tool as list_catalog_items } from "./list_catalog_items.ts";
 import { tool as list_computed_traits } from "./list_computed_traits.ts";
@@ -298,6 +300,7 @@ import { tool as list_requests } from "./list_requests.ts";
 import { tool as list_sandboxes } from "./list_sandboxes.ts";
 import { tool as list_schema_settings } from "./list_schema_settings.ts";
 import { tool as list_schemas } from "./list_schemas.ts";
+import { tool as list_scores } from "./list_scores.ts";
 import { tool as list_sdk_versions } from "./list_sdk_versions.ts";
 import { tool as list_sensitive_terms } from "./list_sensitive_terms.ts";
 import { tool as list_sources } from "./list_sources.ts";
@@ -404,6 +407,7 @@ import { tool as put_profile_state_rules } from "./put_profile_state_rules.ts";
 import { tool as put_rights_policy } from "./put_rights_policy.ts";
 import { tool as put_schema } from "./put_schema.ts";
 import { tool as put_schema_settings } from "./put_schema_settings.ts";
+import { tool as put_score } from "./put_score.ts";
 import { tool as put_standing_query } from "./put_standing_query.ts";
 import { tool as put_touch_type } from "./put_touch_type.ts";
 import { tool as put_wearer } from "./put_wearer.ts";
@@ -760,6 +764,7 @@ export const TOOLS: Tool[] = [
   get_request,
   get_rights_policy,
   get_schema_bundle,
+  get_score_value,
   get_sensitive_terms,
   get_size_conversions,
   get_sla,
@@ -817,6 +822,7 @@ export const TOOLS: Tool[] = [
   list_audit,
   list_audit_actions,
   list_audit_streams,
+  list_catalog_actions,
   list_catalog_changes,
   list_catalog_items,
   list_computed_traits,
@@ -866,6 +872,7 @@ export const TOOLS: Tool[] = [
   list_sandboxes,
   list_schema_settings,
   list_schemas,
+  list_scores,
   list_sdk_versions,
   list_sensitive_terms,
   list_sources,
@@ -972,6 +979,7 @@ export const TOOLS: Tool[] = [
   put_rights_policy,
   put_schema,
   put_schema_settings,
+  put_score,
   put_standing_query,
   put_touch_type,
   put_wearer,

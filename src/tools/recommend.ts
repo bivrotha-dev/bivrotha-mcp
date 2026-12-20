@@ -48,6 +48,22 @@ export const tool: Tool = {
         purchased: { type: "array", items: { type: "string" }, maxItems: 100 },
       },
     },
+    links: {
+      description:
+        "true, or {onUnavailable: similar|original, fallbackUrl (https), ttlDays 1-90, image}: every item gets a clickUrl (and imageUrl) for an email or message; followed, it records the click and goes to the item, or to a similar one when it has sold (RC-91). limit at most 100.",
+      oneOf: [
+        { type: "boolean" },
+        {
+          type: "object",
+          properties: {
+            onUnavailable: { enum: ["similar", "original"] },
+            fallbackUrl: { type: "string" },
+            ttlDays: { type: "integer", minimum: 1, maximum: 90 },
+            image: { type: "boolean" },
+          },
+        },
+      ],
+    },
     actor: obj(
       {
         kind: {

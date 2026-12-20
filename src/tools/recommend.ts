@@ -32,6 +32,22 @@ export const tool: Tool = {
       description:
         "Lookalike strategy only: the visitor's first request and session (referrer, utm {source, medium, campaign}, userAgent, landingUrl, localHour 0-23, events[<=50])",
     },
+    links: {
+      description:
+        "true, or {onUnavailable: similar|original, fallbackUrl (https), ttlDays 1-90, image}: every item gets a clickUrl (and imageUrl) for an email or message; followed, it records the click and goes to the item, or to a similar one when it has sold (RC-91). limit at most 100.",
+      oneOf: [
+        { type: "boolean" },
+        {
+          type: "object",
+          properties: {
+            onUnavailable: { enum: ["similar", "original"] },
+            fallbackUrl: { type: "string" },
+            ttlDays: { type: "integer", minimum: 1, maximum: 90 },
+            image: { type: "boolean" },
+          },
+        },
+      ],
+    },
     actor: obj(
       {
         kind: {

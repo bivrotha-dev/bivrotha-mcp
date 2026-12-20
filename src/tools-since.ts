@@ -16,6 +16,7 @@ export const TOOL_SINCE: Record<string, string> = {
   alias_identity: "0.5.0",
   apply_mapping_suggestions: "unreleased",
   approve_learned_schema: "unreleased",
+  aspect_coverage: "unreleased",
   aspect_question: "unreleased",
   audience_from_template: "unreleased",
   audience_history: "unreleased",

@@ -18,6 +18,7 @@ const NAMES = [
   "alias_identities_batch",
   "alias_identity",
   "apply_mapping_suggestions",
+  "aspect_coverage",
   "aspect_question",
   "aspect_usage",
   "audience_from_template",

@@ -8,23 +8,17 @@ export const tool: Tool = {
   toolset: "events",
   op: "PUT /aspects/domains/{domain}/override",
   preview: (a) =>
-    a.disabled === false || a.disabled === undefined
-      ? `read aspect domain ${String(a.domain)} from events again`
-      : `switch aspect domain ${String(a.domain)} off for this org: no aspect of it is read from events, stored or computed`,
+    `switch aspect domain ${String(a.domain)} off for this org: no aspect of it is read from events, stored or computed`,
   description:
-    "Switch a whole aspect domain off for this org, or back on (PUT or DELETE /aspects/domains/{domain}/override). " +
+    "Switch a whole aspect domain off for this org (PUT /aspects/domains/{domain}/override with {disabled: true}). " +
     "Use it when a field you already send (account, location) shares an aspect domain's name and you do not " +
     "want it read as aspects; declaring the field in your event schema shields that field alone. " +
-    "disabled true switches the domain off; disabled false removes the switch. " +
+    "clear_aspect_domain switches the domain back on. " +
     "list_aspect_collisions shows which of your fields clash.",
-  inputSchema: obj({ orgId: S.org, domain: S.str, disabled: { type: "boolean" } }, [
-    "domain",
-    "disabled",
-  ]),
+  inputSchema: obj({ orgId: S.org, domain: S.str }, ["domain"]),
   run: (a, c) =>
-    mgmt(
-      c,
-      `/aspects/domains/${enc(str(a, "domain"))}/override?${orgQuery(orgOf(a, c))}`,
-      a.disabled === true ? { method: "PUT", ...json({ disabled: true }) } : { method: "DELETE" },
-    ),
+    mgmt(c, `/aspects/domains/${enc(str(a, "domain"))}/override?${orgQuery(orgOf(a, c))}`, {
+      method: "PUT",
+      ...json({ disabled: true }),
+    }),
 };

@@ -28,6 +28,7 @@ import { tool as catalog_slots } from "./catalog_slots.ts";
 import { tool as changelog } from "./changelog.ts";
 import { tool as check_sensitivity } from "./check_sensitivity.ts";
 import { tool as claim_sla } from "./claim_sla.ts";
+import { tool as clear_aspect_domain } from "./clear_aspect_domain.ts";
 import { tool as clear_aspect_override } from "./clear_aspect_override.ts";
 import { tool as clear_catalog_vectors } from "./clear_catalog_vectors.ts";
 import { tool as clear_preferences } from "./clear_preferences.ts";
@@ -61,6 +62,7 @@ import { tool as delete_custom_aspect } from "./delete_custom_aspect.ts";
 import { tool as delete_events } from "./delete_events.ts";
 import { tool as delete_explain_templates } from "./delete_explain_templates.ts";
 import { tool as delete_group } from "./delete_group.ts";
+import { tool as delete_property } from "./delete_property.ts";
 import { tool as delete_source } from "./delete_source.ts";
 import { tool as delete_wearer } from "./delete_wearer.ts";
 import { tool as destination_data_flow } from "./destination_data_flow.ts";
@@ -112,6 +114,7 @@ import { tool as get_profile_panel } from "./get_profile_panel.ts";
 import { tool as get_profile_panel_layout } from "./get_profile_panel_layout.ts";
 import { tool as get_profile_state_rules } from "./get_profile_state_rules.ts";
 import { tool as get_property_job } from "./get_property_job.ts";
+import { tool as get_property_reset_job } from "./get_property_reset_job.ts";
 import { tool as get_readiness } from "./get_readiness.ts";
 import { tool as get_recommend_settings } from "./get_recommend_settings.ts";
 import { tool as get_request } from "./get_request.ts";
@@ -202,8 +205,10 @@ import { tool as monitor_create } from "./monitor_create.ts";
 import { tool as mrr_report } from "./mrr_report.ts";
 import { tool as network_status } from "./network_status.ts";
 import { tool as normalize_interest_values } from "./normalize_interest_values.ts";
-import { tool as operator_access_decide } from "./operator_access_decide.ts";
+import { tool as operator_access_approve } from "./operator_access_approve.ts";
+import { tool as operator_access_deny } from "./operator_access_deny.ts";
 import { tool as operator_access_list } from "./operator_access_list.ts";
+import { tool as operator_access_revoke } from "./operator_access_revoke.ts";
 import { tool as override_aspect } from "./override_aspect.ts";
 import { tool as patch_catalog_items } from "./patch_catalog_items.ts";
 import { tool as patch_consent_settings } from "./patch_consent_settings.ts";
@@ -218,6 +223,7 @@ import { tool as profile_changes } from "./profile_changes.ts";
 import { tool as property_app_clients_set } from "./property_app_clients_set.ts";
 import { tool as propose_aspect_change } from "./propose_aspect_change.ts";
 import { tool as propose_taxonomy_nodes } from "./propose_taxonomy_nodes.ts";
+import { tool as purge_property } from "./purge_property.ts";
 import { tool as put_catalog } from "./put_catalog.ts";
 import { tool as put_consent_keys } from "./put_consent_keys.ts";
 import { tool as put_custom_aspect } from "./put_custom_aspect.ts";
@@ -362,6 +368,7 @@ export const TOOLS: Tool[] = [
   changelog,
   check_sensitivity,
   claim_sla,
+  clear_aspect_domain,
   clear_aspect_override,
   clear_catalog_vectors,
   clear_preferences,
@@ -395,6 +402,7 @@ export const TOOLS: Tool[] = [
   delete_events,
   delete_explain_templates,
   delete_group,
+  delete_property,
   delete_source,
   delete_wearer,
   destination_data_flow,
@@ -446,6 +454,7 @@ export const TOOLS: Tool[] = [
   get_profile_panel_layout,
   get_profile_state_rules,
   get_property_job,
+  get_property_reset_job,
   get_readiness,
   get_recommend_settings,
   get_request,
@@ -536,8 +545,10 @@ export const TOOLS: Tool[] = [
   mrr_report,
   network_status,
   normalize_interest_values,
-  operator_access_decide,
+  operator_access_approve,
+  operator_access_deny,
   operator_access_list,
+  operator_access_revoke,
   override_aspect,
   patch_catalog_items,
   patch_consent_settings,
@@ -552,6 +563,7 @@ export const TOOLS: Tool[] = [
   property_app_clients_set,
   propose_aspect_change,
   propose_taxonomy_nodes,
+  purge_property,
   put_catalog,
   put_consent_keys,
   put_custom_aspect,

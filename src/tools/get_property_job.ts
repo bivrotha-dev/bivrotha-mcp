@@ -8,13 +8,7 @@ export const tool: Tool = {
   toolset: "config",
   op: "GET /properties/{id}/seed",
   description:
-    "State of the latest reset or seed of a property: state (none, queued, running, done, failed, cancelled), profilesDone, eventsDone, profiles, days, phase, error, startedAt and finishedAt. kind is reset (reset_property) or seed (seed_property).",
-  inputSchema: obj(
-    { orgId: S.org, propertyId: S.property, kind: { type: "string", enum: ["reset", "seed"] } },
-    ["propertyId", "kind"],
-  ),
-  run: (a, c) => {
-    const kind = a.kind === "seed" ? "seed" : "reset";
-    return mgmt(c, `/properties/${enc(str(a, "propertyId"))}/${kind}?${orgQuery(orgOf(a, c))}`);
-  },
+    "State of the latest seed of a property (seed_property): state (none, queued, running, done, failed, cancelled), profilesDone, eventsDone, profiles, days, phase, error, startedAt and finishedAt. For a reset use get_property_reset_job.",
+  inputSchema: obj({ orgId: S.org, propertyId: S.property }, ["propertyId"]),
+  run: (a, c) => mgmt(c, `/properties/${enc(str(a, "propertyId"))}/seed?${orgQuery(orgOf(a, c))}`),
 };

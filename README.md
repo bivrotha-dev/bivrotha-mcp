@@ -144,97 +144,99 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 |---|---|
 | `account_export_schema` | 0.5.0 |
 | `activate_consent_settings_version` | next release |
-| `add_preference_entries` | ? |
-| `alert_ack` | ? |
-| `alert_channel_test` | ? |
-| `alert_channel_update` | ? |
-| `alert_rules_get` | ? |
-| `alert_rules_set` | ? |
-| `alert_snooze` | ? |
-| `alerts_list` | ? |
+| `add_preference_entries` | next release |
+| `alert_ack` | next release |
+| `alert_channel_test` | next release |
+| `alert_channel_update` | next release |
+| `alert_rules_get` | next release |
+| `alert_rules_set` | next release |
+| `alert_snooze` | next release |
+| `alerts_list` | next release |
 | `alias_identities_batch` | next release |
 | `alias_identity` | 0.5.0 |
-| `apply_mapping_suggestions` | ? |
-| `aspect_question` | ? |
+| `apply_mapping_suggestions` | next release |
+| `aspect_question` | next release |
 | `batch` | next release |
-| `billing_entitlements` | ? |
+| `billing_entitlements` | next release |
 | `billing_summary` | 0.5.0 |
-| `billing_usage` | ? |
+| `billing_usage` | next release |
 | `bind_audience_destination` | next release |
 | `cancel_account_export` | 0.5.0 |
-| `cancel_account_import` | ? |
+| `cancel_account_import` | next release |
 | `catalog_feeds` | next release |
 | `catalog_slots` | next release |
 | `changelog` | 0.5.0 |
-| `check_sensitivity` | ? |
+| `check_sensitivity` | next release |
 | `claim_sla` | 0.5.0 |
+| `clear_aspect_domain` | next release |
 | `clear_aspect_override` | 0.5.0 |
 | `clear_catalog_vectors` | 0.5.0 |
 | `clear_preferences` | 0.5.0 |
-| `clear_profile_state_rules` | ? |
+| `clear_profile_state_rules` | next release |
 | `clear_test_data` | next release |
 | `config_drift` | next release |
 | `config_plan` | next release |
 | `config_state` | next release |
-| `connect_destination_session` | ? |
+| `connect_destination_session` | next release |
 | `connector_catalog` | next release |
-| `connector_source_stats` | ? |
-| `connectors_backfill` | ? |
+| `connector_source_stats` | next release |
+| `connectors_backfill` | next release |
 | `consent_change_status` | next release |
 | `consent_coverage` | 0.5.0 |
 | `consent_notice_impact` | next release |
 | `consent_status` | 0.5.0 |
 | `copy_flag` | next release |
 | `create_account_export` | 0.5.0 |
-| `create_account_import` | ? |
+| `create_account_import` | next release |
 | `create_audience` | 0.5.0 |
 | `create_destination` | 0.5.0 |
 | `create_dsr` | next release |
-| `create_function_destination` | ? |
+| `create_function_destination` | next release |
 | `create_key` | 0.5.0 |
 | `create_source` | 0.5.0 |
-| `create_template_destination` | ? |
+| `create_template_destination` | next release |
 | `data_health` | next release |
 | `debug_traces` | next release |
-| `decide_group_proposal` | ? |
-| `delete_custom_aspect` | ? |
+| `decide_group_proposal` | next release |
+| `delete_custom_aspect` | next release |
 | `delete_events` | 0.5.0 |
 | `delete_explain_templates` | 0.5.0 |
 | `delete_group` | 0.5.0 |
+| `delete_property` | next release |
 | `delete_source` | 0.5.0 |
-| `delete_wearer` | ? |
-| `destination_data_flow` | ? |
-| `destination_health` | ? |
+| `delete_wearer` | next release |
+| `destination_data_flow` | next release |
+| `destination_health` | next release |
 | `destination_stats` | 0.5.0 |
-| `discard_events` | ? |
-| `disconnect_destination_oauth` | ? |
+| `discard_events` | next release |
+| `disconnect_destination_oauth` | next release |
 | `doctor` | 0.5.0 |
 | `draft_audience` | 0.5.0 |
 | `dry_run_event` | 0.5.0 |
-| `edge_limits` | ? |
+| `edge_limits` | next release |
 | `erase_subject` | next release |
 | `evaluate_flag` | 0.5.0 |
 | `event_exclude` | 0.5.0 |
 | `event_fate` | 0.5.0 |
 | `event_id_from` | next release |
 | `events_counts` | next release |
-| `events_restore` | ? |
+| `events_restore` | next release |
 | `experiment_results` | next release |
 | `explain_code` | next release |
 | `explain_event` | 0.5.0 |
-| `export_profiles` | ? |
+| `export_profiles` | next release |
 | `find_by_labels` | 0.5.0 |
 | `flag_history` | next release |
 | `flag_stats` | next release |
 | `get_account_export` | 0.5.0 |
-| `get_account_import` | ? |
+| `get_account_import` | next release |
 | `get_aspect` | 0.5.0 |
 | `get_billing_identity` | 0.5.0 |
-| `get_catalog_import` | ? |
+| `get_catalog_import` | next release |
 | `get_consent_keys` | 0.5.0 |
 | `get_consent_settings` | 0.5.0 |
 | `get_destination_delivery` | 0.5.0 |
-| `get_destination_job` | ? |
+| `get_destination_job` | next release |
 | `get_dsr` | next release |
 | `get_event_fates` | 0.5.0 |
 | `get_event_policy` | 0.5.0 |
@@ -250,8 +252,9 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_probe_windows` | 0.5.0 |
 | `get_profile_panel` | next release |
 | `get_profile_panel_layout` | next release |
-| `get_profile_state_rules` | ? |
-| `get_property_job` | ? |
+| `get_profile_state_rules` | next release |
+| `get_property_job` | next release |
+| `get_property_reset_job` | next release |
 | `get_readiness` | next release |
 | `get_recommend_settings` | 0.5.0 |
 | `get_request` | next release |
@@ -259,23 +262,23 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_size_conversions` | next release |
 | `get_sla` | 0.5.0 |
 | `get_slo_history` | 0.5.0 |
-| `get_support_info` | ? |
+| `get_support_info` | next release |
 | `get_tombstone` | 0.5.0 |
 | `get_vault_key` | next release |
-| `import_catalog_items` | ? |
-| `import_events` | ? |
-| `import_status` | ? |
+| `import_catalog_items` | next release |
+| `import_events` | next release |
+| `import_status` | next release |
 | `install_vocabulary` | 0.5.0 |
 | `journey_dry_run` | next release |
 | `journey_stats` | next release |
 | `known_issues` | 0.5.0 |
 | `lift_tombstone` | 0.5.0 |
 | `list_account_exports` | 0.5.0 |
-| `list_account_imports` | ? |
+| `list_account_imports` | next release |
 | `list_all` | 0.5.0 |
 | `list_aspect_changes` | 0.5.0 |
-| `list_aspect_collisions` | ? |
-| `list_aspect_types` | ? |
+| `list_aspect_collisions` | next release |
+| `list_aspect_types` | next release |
 | `list_aspects` | 0.5.0 |
 | `list_audience_drafts` | 0.5.0 |
 | `list_audiences` | 0.5.0 |
@@ -289,40 +292,40 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_deprecations` | 0.5.0 |
 | `list_destinations` | 0.5.0 |
 | `list_dsr` | next release |
-| `list_event_deletions` | ? |
+| `list_event_deletions` | next release |
 | `list_events` | 0.5.0 |
-| `list_export_contracts` | ? |
+| `list_export_contracts` | next release |
 | `list_export_schemas` | 0.5.0 |
 | `list_flags` | 0.5.0 |
-| `list_group_proposals` | ? |
+| `list_group_proposals` | next release |
 | `list_groups` | 0.5.0 |
-| `list_held_events` | ? |
+| `list_held_events` | next release |
 | `list_identity_contacts` | 0.5.0 |
 | `list_identity_kinds` | 0.5.0 |
-| `list_identity_merges` | ? |
+| `list_identity_merges` | next release |
 | `list_interest_aliases` | 0.5.0 |
 | `list_invoices` | 0.5.0 |
 | `list_jobs` | 0.5.0 |
 | `list_keys` | 0.5.0 |
 | `list_limit_increase_requests` | next release |
-| `list_member_tokens` | ? |
-| `list_milestones` | ? |
+| `list_member_tokens` | next release |
+| `list_milestones` | next release |
 | `list_orgs` | 0.5.0 |
 | `list_preference_topics` | 0.5.0 |
 | `list_properties` | 0.5.0 |
-| `list_push_tokens` | ? |
+| `list_push_tokens` | next release |
 | `list_refunds` | 0.5.0 |
 | `list_requests` | next release |
 | `list_schema_settings` | 0.5.0 |
 | `list_schemas` | 0.5.0 |
 | `list_sdk_versions` | next release |
-| `list_sensitive_terms` | ? |
+| `list_sensitive_terms` | next release |
 | `list_sources` | 0.5.0 |
-| `list_support_tickets` | ? |
+| `list_support_tickets` | next release |
 | `list_taxonomy` | next release |
 | `list_taxonomy_proposals` | next release |
 | `list_versions` | 0.5.0 |
-| `list_wearers` | ? |
+| `list_wearers` | next release |
 | `list_webhook_event_types` | 0.5.0 |
 | `list_webhook_events` | next release |
 | `list_webhooks` | next release |
@@ -336,72 +339,75 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `lookalike_score` | 0.5.0 |
 | `lookalike_seeds` | 0.5.0 |
 | `lookup_profile` | 0.5.0 |
-| `mapping_coverage` | ? |
+| `mapping_coverage` | next release |
 | `metrics_get` | next release |
-| `monitor_create` | ? |
+| `monitor_create` | next release |
 | `mrr_report` | next release |
 | `network_status` | 0.5.0 |
 | `normalize_interest_values` | 0.5.0 |
-| `operator_access_decide` | ? |
-| `operator_access_list` | ? |
+| `operator_access_approve` | next release |
+| `operator_access_deny` | next release |
+| `operator_access_list` | next release |
+| `operator_access_revoke` | next release |
 | `override_aspect` | 0.5.0 |
-| `patch_catalog_items` | ? |
+| `patch_catalog_items` | next release |
 | `patch_consent_settings` | next release |
 | `preference_definitions` | next release |
 | `preview_audience` | 0.5.0 |
-| `preview_destination` | ? |
+| `preview_destination` | next release |
 | `preview_explain_template` | 0.5.0 |
-| `preview_function` | ? |
-| `preview_plan_change` | ? |
+| `preview_function` | next release |
+| `preview_plan_change` | next release |
 | `preview_warehouse_model` | 0.5.0 |
 | `profile_changes` | 0.5.0 |
-| `property_app_clients_set` | ? |
-| `propose_aspect_change` | ? |
+| `property_app_clients_set` | next release |
+| `propose_aspect_change` | next release |
 | `propose_taxonomy_nodes` | next release |
+| `purge_property` | next release |
 | `put_catalog` | 0.5.0 |
 | `put_consent_keys` | 0.5.0 |
-| `put_custom_aspect` | ? |
+| `put_custom_aspect` | next release |
 | `put_group` | 0.5.0 |
 | `put_identity_kind` | 0.5.0 |
-| `put_profile_state_rules` | ? |
+| `put_profile_state_rules` | next release |
 | `put_schema` | 0.5.0 |
 | `put_schema_settings` | 0.5.0 |
-| `put_wearer` | ? |
+| `put_wearer` | next release |
 | `query_analytics` | 0.5.0 |
 | `recent_events` | 0.5.0 |
 | `recommend` | 0.5.0 |
-| `recommend_batch` | ? |
+| `recommend_batch` | next release |
 | `recommend_catalog` | next release |
 | `recommend_evaluation_get` | next release |
 | `recommend_evaluation_start` | next release |
-| `recommend_monitors` | ? |
-| `recommend_query` | ? |
-| `recommend_report` | ? |
+| `recommend_monitors` | next release |
+| `recommend_query` | next release |
+| `recommend_report` | next release |
 | `recommend_strategies` | next release |
 | `record_fixture` | next release |
 | `redeliver_webhook` | 0.5.0 |
 | `refund_event` | 0.5.0 |
 | `register_property` | 0.5.0 |
-| `release_quarantined_events` | ? |
+| `release_quarantined_events` | next release |
 | `remove_identity_contact` | 0.5.0 |
-| `remove_preference_entries` | ? |
+| `remove_preference_entries` | next release |
 | `remove_trait` | next release |
 | `replace_catalog_items` | 0.5.0 |
 | `replace_event` | next release |
-| `replay_destination` | ? |
-| `replay_events` | ? |
-| `replay_transformation_failures` | ? |
+| `replay_destination` | next release |
+| `replay_events` | next release |
+| `replay_transformation_failures` | next release |
 | `replay_webhooks` | 0.5.0 |
 | `report_docs_problem` | next release |
-| `report_problem` | ? |
+| `report_problem` | next release |
 | `request_limit_increase` | next release |
 | `requests_search` | next release |
 | `requests_stats` | next release |
-| `reset_property` | ? |
+| `reset_property` | next release |
 | `reset_sandbox` | next release |
 | `resolve_consent_policy` | next release |
-| `restore_property` | ? |
-| `resume_destination` | ? |
+| `restore_property` | next release |
+| `resume_destination` | next release |
 | `retention_preview` | 0.5.0 |
 | `retention_stores_get` | 0.5.0 |
 | `retention_stores_set` | 0.5.0 |
@@ -417,11 +423,11 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `schema_violations` | 0.5.0 |
 | `score_catalog_items` | next release |
 | `sdk_status` | 0.5.0 |
-| `search_aspects` | ? |
+| `search_aspects` | next release |
 | `search_docs` | next release |
-| `seed_property` | ? |
+| `seed_property` | next release |
 | `send_test_event` | 0.5.0 |
-| `set_aspect_domain` | ? |
+| `set_aspect_domain` | next release |
 | `set_consent` | next release |
 | `set_consent_category_map` | 0.5.0 |
 | `set_consent_region_group` | next release |
@@ -429,38 +435,38 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `set_event_policy` | 0.5.0 |
 | `set_explain_templates` | 0.5.0 |
 | `set_group_preferences` | 0.5.0 |
-| `set_identity_rules` | ? |
+| `set_identity_rules` | next release |
 | `set_interest_alias` | 0.5.0 |
 | `set_labels` | 0.5.0 |
-| `set_milestones` | ? |
+| `set_milestones` | next release |
 | `set_preference_topics` | 0.5.0 |
 | `set_preferences` | 0.5.0 |
 | `set_preferences_batch` | 0.5.0 |
 | `set_profile_panel_layout` | next release |
-| `set_property_write_proof` | ? |
+| `set_property_write_proof` | next release |
 | `set_recommend_settings` | 0.5.0 |
-| `set_traits` | ? |
+| `set_traits` | next release |
 | `set_traits_bulk` | next release |
 | `source_stats` | 0.5.0 |
-| `start_destination_oauth` | ? |
+| `start_destination_oauth` | next release |
 | `start_experiment` | next release |
-| `status_incident_impact` | ? |
-| `status_maintenance` | ? |
+| `status_incident_impact` | next release |
+| `status_maintenance` | next release |
 | `stop_experiment` | next release |
-| `suggest_mappings` | ? |
-| `sync_destination` | ? |
-| `test_connector_source` | ? |
+| `suggest_mappings` | next release |
+| `sync_destination` | next release |
+| `test_connector_source` | next release |
 | `test_consent_webhook` | 0.5.0 |
 | `test_destination` | next release |
 | `test_transformation` | next release |
 | `test_warehouse_connection` | 0.5.0 |
 | `test_webhook` | next release |
 | `trait_history` | next release |
-| `transformation_failures` | ? |
-| `transformation_shadow` | ? |
-| `transformation_stats` | ? |
-| `trash_list` | ? |
-| `unmerge_identities` | ? |
+| `transformation_failures` | next release |
+| `transformation_shadow` | next release |
+| `transformation_stats` | next release |
+| `trash_list` | next release |
+| `unmerge_identities` | next release |
 | `update_audience` | 0.5.0 |
 | `update_destination` | 0.5.0 |
 | `update_key` | 0.5.0 |

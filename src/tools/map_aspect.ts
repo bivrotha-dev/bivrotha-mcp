@@ -33,7 +33,7 @@ export const tool: Tool = {
       },
       aspect: S.str,
       valueMap: { type: "object", additionalProperties: { type: "string" } },
-      unit: S.str,
+      unit: { type: ["string", "null"] },
     },
     ["event", "sourcePath", "aspect"],
   ),
@@ -45,7 +45,7 @@ export const tool: Tool = {
         sourcePath: str(a, "sourcePath"),
         aspect: str(a, "aspect"),
         ...(a.valueMap !== undefined ? { valueMap: a.valueMap } : {}),
-        ...(opt(a, "unit") ? { unit: opt(a, "unit") } : {}),
+        ...(a.unit !== undefined ? { unit: a.unit } : {}),
       }),
     }),
 };

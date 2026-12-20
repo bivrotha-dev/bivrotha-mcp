@@ -9,7 +9,8 @@ export const tool: Tool = {
   op: "POST /predictions",
   description:
     "Create a predictive model (POST /predictions) from an outcome `template` ({kind: likely_to_buy, likely_to_churn, ..., name, targetEvent, windowDays, purpose}) or, for the advanced form, a full `spec` " +
-    "(name, features, purpose, label_event, horizon_days, label_absent, holdout_pct, min_examples, l2, learning_rate, epochs). Give exactly one of them. " +
+    "(name, features, purpose, label_event, horizon_days, label_absent, holdout_pct, min_examples, l2, learning_rate, epochs, population, anchor). Give exactly one of them. " +
+    "To score each person from their own starting point, give spec.anchor {event, observe_hours} or, in a template, anchorEvent and observeHours (1 to 720): a person is scored once, observe_hours after their first anchor event. " +
     "The model trains on the org's stored events and scores people on the engine's next prediction pass, so a new model shows `model_untrained` until it has trained. " +
     "Saving a spec of a name that exists edits it and retrains (update_prediction is the explicit form).",
   inputSchema: obj(
@@ -17,13 +18,15 @@ export const tool: Tool = {
       orgId: S.org,
       template: {
         type: "object",
-        description: "An outcome template: {kind, name?, targetEvent?, windowDays?, purpose?}",
+        description: "An outcome template: {kind, name?, targetEvent?, windowDays?, purpose?, anchorEvent?, observeHours?}",
         properties: {
           kind: { type: "string" },
           name: { type: "string" },
           targetEvent: { type: "string" },
           windowDays: { type: "integer", minimum: 1, maximum: 90 },
           purpose: { type: "string" },
+          anchorEvent: { type: "string", description: "Score each person observeHours after their first of this event" },
+          observeHours: { type: "integer", minimum: 1, maximum: 720 },
         },
         required: ["kind"],
       },

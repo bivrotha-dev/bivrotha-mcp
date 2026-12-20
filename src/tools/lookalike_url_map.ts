@@ -4,6 +4,7 @@ import type { Tool } from "./_types.ts";
 /** Group: lookalikes (docs/lookalikes.md, "Landing page: tell us what it is"): the org's URL map (RC-98). */
 export const tool: Tool = {
   name: "lookalike_url_map",
+  op: "GET /lookalike/url-map",
   access: "write",
   toolset: "analytics",
   description:

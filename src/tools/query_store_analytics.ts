@@ -5,6 +5,7 @@ import type { Tool } from "./_types.ts";
 /** Group mode: one measure over the store's events. */
 export const tool: Tool = {
   name: "query_store_analytics",
+  op: "POST /v1/groups/{group}/analytics/query",
   access: "read",
   toolset: "analytics",
   group: true,

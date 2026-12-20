@@ -5,6 +5,7 @@ import type { Tool } from "./_types.ts";
 /** Group mode: up to 100 customers' relationships with the store. */
 export const tool: Tool = {
   name: "lookup_customer_relationships",
+  op: "POST /v1/groups/{group}/subjects/lookup",
   access: "read",
   toolset: "people",
   group: true,

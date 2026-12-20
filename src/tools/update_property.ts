@@ -23,7 +23,10 @@ export const tool: Tool = {
     "Origin changes on a prod property need confirm: true (sent as x-confirm-environment: prod). " +
     "A sharing mode change in network or collab lists the property's domains publicly (GET /network/members, " +
     "the /network page) when it is a production property; the answer's effect says exactly what, and " +
-    "dryRun: true shows it without saving.",
+    "dryRun: true shows it without saving. Changing environment or testMode needs confirmEnvironment, the new value " +
+    "(the new environment; `test` or `live` for a test-mode change alone), sent as x-confirm-environment; without it " +
+    "the server answers 409 environment_change_unconfirmed and lists what the change does (past usage is never re-rated; " +
+    "in an org with environment isolation a change across environment spaces is 409 environment_change_moves_data: use clone_property).",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -73,16 +76,29 @@ export const tool: Tool = {
         add: { type: "array", items: S.str, maxItems: 50 },
         remove: { type: "array", items: S.str, maxItems: 50 },
       }),
+      confirmEnvironment: {
+        type: "string",
+        enum: ["dev", "staging", "prod", "test", "live"],
+        description:
+          "Required with environment or testMode when it changes: the new environment, or test / live for a test-mode change alone",
+      },
       confirm: S.confirm,
     },
     ["propertyId"],
   ),
   run: async (a, c) => {
-    const { orgId: _o, propertyId: _p, confirm, origins, ...body } = a;
+    const { orgId: _o, propertyId: _p, confirm, confirmEnvironment, origins, ...body } = a;
     const base = `/properties/${enc(str(a, "propertyId"))}`;
     // origins are their own resource: PUT /properties/{id}/origins, after the property fields
     const doc = Object.keys(body).length
-      ? await mgmt(c, `${base}?${orgQuery(orgOf(a, c))}`, { method: "PUT", ...json(body) })
+      ? await mgmt(
+          c,
+          `${base}?${orgQuery(orgOf(a, c))}`,
+          { method: "PUT", ...json(body) },
+          typeof confirmEnvironment === "string"
+            ? { "x-confirm-environment": confirmEnvironment }
+            : {},
+        )
       : undefined;
     if (origins === undefined) return doc;
     const changed = await mgmt(

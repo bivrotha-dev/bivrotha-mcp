@@ -104,6 +104,7 @@ import { tool as delete_refund } from "./delete_refund.ts";
 import { tool as delete_sandbox } from "./delete_sandbox.ts";
 import { tool as delete_source } from "./delete_source.ts";
 import { tool as delete_standing_query } from "./delete_standing_query.ts";
+import { tool as delete_unit } from "./delete_unit.ts";
 import { tool as delete_wearer } from "./delete_wearer.ts";
 import { tool as delivery_log } from "./delivery_log.ts";
 import { tool as delivery_log_stats } from "./delivery_log_stats.ts";
@@ -152,6 +153,7 @@ import { tool as get_catalog_sensitivity } from "./get_catalog_sensitivity.ts";
 import { tool as get_catalog_stats } from "./get_catalog_stats.ts";
 import { tool as get_consent_keys } from "./get_consent_keys.ts";
 import { tool as get_consent_settings } from "./get_consent_settings.ts";
+import { tool as get_conversions } from "./get_conversions.ts";
 import { tool as get_customer_relationship } from "./get_customer_relationship.ts";
 import { tool as get_destination_delivery } from "./get_destination_delivery.ts";
 import { tool as get_destination_job } from "./get_destination_job.ts";
@@ -189,6 +191,7 @@ import { tool as get_readiness } from "./get_readiness.ts";
 import { tool as get_recommend_settings } from "./get_recommend_settings.ts";
 import { tool as get_request } from "./get_request.ts";
 import { tool as get_rights_policy } from "./get_rights_policy.ts";
+import { tool as get_schema_bundle } from "./get_schema_bundle.ts";
 import { tool as get_sensitive_terms } from "./get_sensitive_terms.ts";
 import { tool as get_size_conversions } from "./get_size_conversions.ts";
 import { tool as get_sla } from "./get_sla.ts";
@@ -305,6 +308,8 @@ import { tool as list_suppressions } from "./list_suppressions.ts";
 import { tool as list_taxonomy } from "./list_taxonomy.ts";
 import { tool as list_taxonomy_proposals } from "./list_taxonomy_proposals.ts";
 import { tool as list_teams } from "./list_teams.ts";
+import { tool as list_touch_types } from "./list_touch_types.ts";
+import { tool as list_units } from "./list_units.ts";
 import { tool as list_versions } from "./list_versions.ts";
 import { tool as list_warehouse_export_backfills } from "./list_warehouse_export_backfills.ts";
 import { tool as list_wearers } from "./list_wearers.ts";
@@ -385,6 +390,7 @@ import { tool as purge_property } from "./purge_property.ts";
 import { tool as put_catalog } from "./put_catalog.ts";
 import { tool as put_computed_trait } from "./put_computed_trait.ts";
 import { tool as put_consent_keys } from "./put_consent_keys.ts";
+import { tool as put_conversions } from "./put_conversions.ts";
 import { tool as put_custom_aspect } from "./put_custom_aspect.ts";
 import { tool as put_group } from "./put_group.ts";
 import { tool as put_group_benchmark } from "./put_group_benchmark.ts";
@@ -399,6 +405,7 @@ import { tool as put_rights_policy } from "./put_rights_policy.ts";
 import { tool as put_schema } from "./put_schema.ts";
 import { tool as put_schema_settings } from "./put_schema_settings.ts";
 import { tool as put_standing_query } from "./put_standing_query.ts";
+import { tool as put_touch_type } from "./put_touch_type.ts";
 import { tool as put_wearer } from "./put_wearer.ts";
 import { tool as query_analytics } from "./query_analytics.ts";
 import { tool as query_store_analytics } from "./query_store_analytics.ts";
@@ -513,6 +520,7 @@ import { tool as set_property_write_proof } from "./set_property_write_proof.ts"
 import { tool as set_recommend_settings } from "./set_recommend_settings.ts";
 import { tool as set_traits } from "./set_traits.ts";
 import { tool as set_traits_bulk } from "./set_traits_bulk.ts";
+import { tool as set_unit } from "./set_unit.ts";
 import { tool as source_stats } from "./source_stats.ts";
 import { tool as start_destination_oauth } from "./start_destination_oauth.ts";
 import { tool as start_experiment } from "./start_experiment.ts";
@@ -664,6 +672,7 @@ export const TOOLS: Tool[] = [
   delete_sandbox,
   delete_source,
   delete_standing_query,
+  delete_unit,
   delete_wearer,
   delivery_log,
   delivery_log_stats,
@@ -712,6 +721,7 @@ export const TOOLS: Tool[] = [
   get_catalog_stats,
   get_consent_keys,
   get_consent_settings,
+  get_conversions,
   get_customer_relationship,
   get_destination_delivery,
   get_destination_job,
@@ -749,6 +759,7 @@ export const TOOLS: Tool[] = [
   get_recommend_settings,
   get_request,
   get_rights_policy,
+  get_schema_bundle,
   get_sensitive_terms,
   get_size_conversions,
   get_sla,
@@ -865,6 +876,8 @@ export const TOOLS: Tool[] = [
   list_taxonomy,
   list_taxonomy_proposals,
   list_teams,
+  list_touch_types,
+  list_units,
   list_versions,
   list_warehouse_export_backfills,
   list_wearers,
@@ -945,6 +958,7 @@ export const TOOLS: Tool[] = [
   put_catalog,
   put_computed_trait,
   put_consent_keys,
+  put_conversions,
   put_custom_aspect,
   put_group,
   put_group_benchmark,
@@ -959,6 +973,7 @@ export const TOOLS: Tool[] = [
   put_schema,
   put_schema_settings,
   put_standing_query,
+  put_touch_type,
   put_wearer,
   query_analytics,
   query_store_analytics,
@@ -1073,6 +1088,7 @@ export const TOOLS: Tool[] = [
   set_recommend_settings,
   set_traits,
   set_traits_bulk,
+  set_unit,
   source_stats,
   start_destination_oauth,
   start_experiment,

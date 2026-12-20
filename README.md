@@ -262,6 +262,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `delete_sandbox` | next release |
 | `delete_source` | 0.5.0 |
 | `delete_standing_query` | next release |
+| `delete_unit` | next release |
 | `delete_wearer` | next release |
 | `delivery_log` | next release |
 | `delivery_log_stats` | next release |
@@ -310,6 +311,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_catalog_stats` | next release |
 | `get_consent_keys` | 0.5.0 |
 | `get_consent_settings` | 0.5.0 |
+| `get_conversions` | next release |
 | `get_customer_relationship` | next release |
 | `get_destination_delivery` | 0.5.0 |
 | `get_destination_job` | next release |
@@ -347,6 +349,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_recommend_settings` | 0.5.0 |
 | `get_request` | next release |
 | `get_rights_policy` | next release |
+| `get_schema_bundle` | ? |
 | `get_sensitive_terms` | 0.5.0 |
 | `get_size_conversions` | next release |
 | `get_sla` | 0.5.0 |
@@ -463,6 +466,8 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_taxonomy` | next release |
 | `list_taxonomy_proposals` | next release |
 | `list_teams` | next release |
+| `list_touch_types` | next release |
+| `list_units` | next release |
 | `list_versions` | 0.5.0 |
 | `list_warehouse_export_backfills` | next release |
 | `list_wearers` | next release |
@@ -543,6 +548,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `put_catalog` | 0.5.0 |
 | `put_computed_trait` | next release |
 | `put_consent_keys` | 0.5.0 |
+| `put_conversions` | next release |
 | `put_custom_aspect` | next release |
 | `put_group` | 0.5.0 |
 | `put_group_benchmark` | next release |
@@ -557,6 +563,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `put_schema` | 0.5.0 |
 | `put_schema_settings` | 0.5.0 |
 | `put_standing_query` | next release |
+| `put_touch_type` | next release |
 | `put_wearer` | next release |
 | `query_analytics` | 0.5.0 |
 | `query_store_analytics` | next release |
@@ -671,6 +678,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `set_recommend_settings` | 0.5.0 |
 | `set_traits` | next release |
 | `set_traits_bulk` | next release |
+| `set_unit` | next release |
 | `source_stats` | 0.5.0 |
 | `start_destination_oauth` | next release |
 | `start_experiment` | next release |

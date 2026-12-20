@@ -127,6 +127,10 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["check_sensitivity", a];
     case "catalogSensitivity.get":
       return ["get_catalog_sensitivity", a];
+    case "catalogs.complements.get":
+      return ["get_catalog_complements", a];
+    case "catalogs.complements.put":
+      return ["set_catalog_complements", a];
     case "schemaSettings.put":
       return ["put_schema_settings", a];
     case "limits.get":
@@ -217,6 +221,8 @@ const NOT_ON_MCP: Record<string, string> = {
   "members.remove": "removing a member is CLI only",
   // export_profiles returns one page and `next` (PF-110, PF-118); a walk is the CLI's
   "profiles.export": "one page per call",
+  // set_catalog_complements deletes a category with a null in merge mode (RC-63), so it has no delete tool
+  "catalogs.complements.delete": "set_catalog_complements with mode merge and null deletes",
 };
 
 describe("shared conformance suite: management (MCP)", () => {

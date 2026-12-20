@@ -8,12 +8,16 @@ export const tool: Tool = {
   toolset: "people",
   op: "DELETE /profiles/preferences",
   destructive: true,
+  sensitiveWhen: () => true,
+  preview: (a) =>
+    `Clear every ${String(a.source ?? "stated")} preference of ${String(a.subject)}${a.aspect ? ` for the aspect ${String(a.aspect)}` : ""}.`,
   description:
-    "Clear a subject's stored preferences. By default only stated values go; inferred and network values stay and are shown afterwards. source chooses stated, inferred, network or all (or a list such as inferred,network). Interests and the read-time inferred category are never touched. Answers cleared and bySource.",
+    "Clear a subject's stored preferences. By default only stated values go; inferred and network values stay and are shown afterwards. source chooses stated, inferred, network or all (or a list such as inferred,network). Interests and the read-time inferred category are never touched. Answers cleared and bySource. Needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,
       subject: S.str,
+      confirm: S.confirm,
       propertyId: S.property,
       aspect: {
         type: "string",

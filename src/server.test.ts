@@ -901,11 +901,11 @@ describe("preferences tools (PREF-5)", () => {
   });
   it("clear_preferences DELETEs with the chosen source", async () => {
     const f = ok({});
-    await rpc(
-      "tools/call",
-      { name: "clear_preferences", arguments: { orgId: "o", subject: "u1", source: "inferred" } },
-      f,
-    );
+    const args = { orgId: "o", subject: "u1", source: "inferred" };
+    // clearing is a change the user confirms (PF-118): nothing is sent before the token comes back
+    await rpc("tools/call", { name: "clear_preferences", arguments: args }, f);
+    expect(f).not.toHaveBeenCalled();
+    await confirmed("clear_preferences", args, f);
     const init = f.mock.calls[0]?.[1] as RequestInit;
     expect(init.method).toBe("DELETE");
     const url = String(f.mock.calls[0]?.[0]);

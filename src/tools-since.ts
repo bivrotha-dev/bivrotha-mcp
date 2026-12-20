@@ -12,6 +12,7 @@ export const TOOL_SINCE: Record<string, string> = {
   clear_catalog_vectors: "0.5.0",
   clear_preferences: "0.5.0",
   consent_coverage: "0.5.0",
+  consent_notice_impact: "unreleased",
   consent_status: "0.5.0",
   create_account_export: "0.5.0",
   create_audience: "0.5.0",

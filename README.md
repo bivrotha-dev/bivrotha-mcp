@@ -48,7 +48,7 @@ Start with `whoami`; run `doctor` when something does not work.
 
 - **Orientation**: `whoami`, `doctor` (with the known issues that affect this setup), `known_issues` (open limits and their workarounds; no token needed), `sdk_status` (which SDKs and packages are published and how to install them; no token needed), `report_docs_problem` (report a wrong or missing docs page or package README; no token and no GitHub account needed), `list_orgs`, `billing_summary`, `billing_usage` (one meter by property, key, route, environment, day or label), `get_billing_identity`, `list_invoices`, `list_properties`, `register_property`, `update_property`, `set_property_write_proof` (what public-key writes must prove: Origin, or a visitor token; and whether the image pixel accepts no Origin), `update_org` (legal name, jurisdictions and the notice contacts Bivrotha emails)
 - **People**: `lookup_profile` (`include`, `keys`, `explain`), `list_wearers`, `put_wearer`, `delete_wearer` (named sub-profiles with their own sizes), `get_group`, `put_group`, `list_groups`, `delete_group`, `get_event_policy`, `set_event_policy`, `get_features` (edge),
-  `profile_changes` (edge), `set_traits` (edge: plain values and the operators `setOnce`, `inc`, `append`, `remove`, `unset`; `trait_history` and `lookup_profile` with `explain` say who set each trait), `alias_identity` (edge, confirmation), `alias_identities_batch` (edge, confirmation unless `dryRun`), `recommend`, `consent_status`, `get_tombstone`, `get_readiness`, `lift_tombstone` (confirmation), `list_identity_contacts`, `remove_identity_contact` (confirmation),
+  `profile_changes` (edge), `set_traits` (edge: plain values and the operators `setOnce`, `inc`, `append`, `remove`, `unset`; `trait_history` and `lookup_profile` with `explain` say who set each trait), `alias_identity` (edge, confirmation), `alias_identities_batch` (edge, confirmation unless `dryRun`), `recommend`, `consent_status`, `get_tombstone`, `erase_subject` (confirmation; `scope: property` with `propertyId` erases one property only), `get_readiness`, `lift_tombstone` (confirmation), `list_identity_contacts`, `remove_identity_contact` (confirmation),
   `get_consent_settings`, `set_consent_settings` (`cmp`: the org's consent platform),
   `get_preferences` (with `history: true`: who or what set each value), `set_preferences`,
   `set_preferences_batch` (up to 1000 people, each row with its own result and an optional original time `setAt`),
@@ -171,6 +171,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `draft_audience` | 0.5.0 |
 | `dry_run_event` | 0.5.0 |
 | `edge_limits` | ? |
+| `erase_subject` | unreleased |
 | `evaluate_flag` | 0.5.0 |
 | `event_exclude` | 0.5.0 |
 | `event_fate` | 0.5.0 |

@@ -26,6 +26,7 @@ export const TOOL_SINCE: Record<string, string> = {
   doctor: "0.5.0",
   draft_audience: "0.5.0",
   dry_run_event: "0.5.0",
+  erase_subject: "unreleased",
   evaluate_flag: "0.5.0",
   event_exclude: "0.5.0",
   event_fate: "0.5.0",

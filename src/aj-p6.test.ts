@@ -30,7 +30,7 @@ describe("audience waits and emit (AJ-16, AJ-17)", () => {
     for (const n of ["create_audience", "update_audience"]) {
       const t = TOOLS.find((x) => x.name === n);
       const p = (t?.inputSchema as { properties: Record<string, Record<string, unknown>> })
-        .properties;
+        ?.properties;
       expect(p.enterAfterSecs, n).toMatchObject({ type: "integer", minimum: 0, maximum: 604800 });
       expect(p.exitGraceSecs, n).toMatchObject({ type: "integer", maximum: 604800 });
       expect(p.emit?.enum, n).toEqual(["all", "none"]);

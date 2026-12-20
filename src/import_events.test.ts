@@ -24,7 +24,7 @@ describe("import_events (EV-95, EV-98)", () => {
     const f = vi.fn<typeof fetch>(async () => new Response(JSON.stringify(answer)));
     const r = await call({ events: [row, { ...row, accountId: "u_2", props: { n: 1 } }] }, f);
     expect(String(f.mock.calls[0]?.[0])).toBe("http://e/v1/import?receipts=errors");
-    const body = JSON.parse((f.mock.calls[0]?.[1] as RequestInit).body as string);
+    const body = JSON.parse((f.mock.calls[0]?.[1] as RequestInit)?.body as string);
     expect(body.events).toHaveLength(2);
     expect(body.events[0]).toMatchObject({
       eventName: "order_completed",
@@ -55,7 +55,7 @@ describe("import_events (EV-95, EV-98)", () => {
     expect(String(f.mock.calls[0]?.[0])).toBe(
       "http://e/v1/import?atomic=1&effects=profile_only&dryRun=1&importId=run+1&receipts=all",
     );
-    const sent = JSON.parse((f.mock.calls[0]?.[1] as RequestInit).body as string);
+    const sent = JSON.parse((f.mock.calls[0]?.[1] as RequestInit)?.body as string);
     expect(sent.events[0].effects).toBe("none");
   });
 

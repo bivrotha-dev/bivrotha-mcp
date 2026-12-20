@@ -61,7 +61,7 @@ describe("identity merges tools (EV-84)", () => {
     const held = JSON.parse(first.result.content[0].text);
     expect(held.confirmationRequired).toBe(true);
     await rpc("unmerge_identities", { ...args, confirmationToken: held.confirmationToken }, f);
-    const body = JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit).body));
+    const body = JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit)?.body));
     expect(body).toEqual({ filter: { from: "2026-12-01", to: "2026-12-02" }, dryRun: false });
   });
 

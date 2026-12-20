@@ -67,6 +67,12 @@ export function explainFate(f: Fate): { why: string; next: string } {
           why: "The subject was erased, so the engine dropped the event and kept nothing.",
           next: fixFor("tombstoned") ?? CONSENT_HINTS.erased ?? "",
         };
+      // a reason with its own hint (not a consent code) is explained by that hint
+      if (f.reason && hintFor(f.reason))
+        return {
+          why: `The engine consumed the event and dropped it before storage: ${f.reason}.`,
+          next: hintFor(f.reason) ?? "",
+        };
       return {
         why: `The engine consumed the event but stored nothing: consent dropped every purpose (${code}). Claimed: ${list(p?.claimed)}.`,
         next: fixFor(`consent:${code}`) ?? `The policy code is ${code}; see the consent settings.`,
@@ -96,11 +102,6 @@ export function explainFate(f: Fate): { why: string; next: string } {
       return {
         why: "A test event: kept for the debugger, never in profiles, audiences, billing or the network.",
         next: "Send it without the test flag to go live.",
-      };
-    case "dropped":
-      return {
-        why: `The engine consumed the event and dropped it before storage: ${f.reason ?? "no reason recorded"}.`,
-        next: hintFor(f.reason ?? "") ?? "See the consent settings and the subject's consent.",
       };
     case "anonymous":
       return {

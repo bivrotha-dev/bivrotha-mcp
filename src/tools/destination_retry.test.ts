@@ -53,7 +53,7 @@ describe("destination retry limits (IN-1)", () => {
   it("leaves them out when the caller does not set them", async () => {
     const f = vi.fn<typeof fetch>(async () => Response.json({ id: "d" }));
     await confirmed("create_destination", { orgId: "o", catalogId: "x", name: "n", config: {} }, f);
-    const body = JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit).body));
+    const body = JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit)?.body));
     expect(body).not.toHaveProperty("maxAttempts");
     expect(body).not.toHaveProperty("maxAgeHours");
     expect(body).not.toHaveProperty("ratePerSec");
@@ -89,7 +89,7 @@ describe("update_destination is a partial update (IN-19, IN-20, IN-22, IN-26)", 
   it("enable and disable still go as a one-field patch, and an empty call is refused", async () => {
     const f = vi.fn<typeof fetch>(async () => Response.json({ id: "d" }));
     await confirmed("update_destination", { orgId: "o", id: "d", enabled: false }, f);
-    expect(JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit).body))).toEqual({
+    expect(JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit)?.body))).toEqual({
       enabled: false,
     });
     const g = vi.fn<typeof fetch>(async () => Response.json({}));

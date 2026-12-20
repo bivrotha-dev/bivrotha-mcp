@@ -203,6 +203,8 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `delete_group` | 0.5.0 |
 | `delete_source` | 0.5.0 |
 | `delete_wearer` | ? |
+| `delivery_log` | next release |
+| `delivery_log_stats` | next release |
 | `destination_data_flow` | ? |
 | `destination_health` | ? |
 | `destination_stats` | 0.5.0 |
@@ -245,6 +247,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_job` | 0.5.0 |
 | `get_labels` | 0.5.0 |
 | `get_limits` | next release |
+| `get_outbound_addresses` | next release |
 | `get_prediction_score` | next release |
 | `get_preferences` | 0.5.0 |
 | `get_probe_windows` | 0.5.0 |
@@ -262,6 +265,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_support_info` | ? |
 | `get_tombstone` | 0.5.0 |
 | `get_vault_key` | next release |
+| `get_webhook_delivery` | next release |
 | `import_catalog_items` | ? |
 | `import_events` | ? |
 | `import_status` | ? |
@@ -380,6 +384,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `recommend_strategies` | next release |
 | `record_fixture` | next release |
 | `redeliver_webhook` | 0.5.0 |
+| `redeliver_webhook_deliveries` | next release |
 | `refund_event` | 0.5.0 |
 | `register_property` | 0.5.0 |
 | `release_quarantined_events` | ? |

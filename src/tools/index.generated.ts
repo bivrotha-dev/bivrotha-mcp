@@ -63,6 +63,8 @@ import { tool as delete_explain_templates } from "./delete_explain_templates.ts"
 import { tool as delete_group } from "./delete_group.ts";
 import { tool as delete_source } from "./delete_source.ts";
 import { tool as delete_wearer } from "./delete_wearer.ts";
+import { tool as delivery_log } from "./delivery_log.ts";
+import { tool as delivery_log_stats } from "./delivery_log_stats.ts";
 import { tool as destination_data_flow } from "./destination_data_flow.ts";
 import { tool as destination_health } from "./destination_health.ts";
 import { tool as destination_stats } from "./destination_stats.ts";
@@ -105,6 +107,7 @@ import { tool as get_group_preferences } from "./get_group_preferences.ts";
 import { tool as get_job } from "./get_job.ts";
 import { tool as get_labels } from "./get_labels.ts";
 import { tool as get_limits } from "./get_limits.ts";
+import { tool as get_outbound_addresses } from "./get_outbound_addresses.ts";
 import { tool as get_prediction_score } from "./get_prediction_score.ts";
 import { tool as get_preferences } from "./get_preferences.ts";
 import { tool as get_probe_windows } from "./get_probe_windows.ts";
@@ -122,6 +125,7 @@ import { tool as get_slo_history } from "./get_slo_history.ts";
 import { tool as get_support_info } from "./get_support_info.ts";
 import { tool as get_tombstone } from "./get_tombstone.ts";
 import { tool as get_vault_key } from "./get_vault_key.ts";
+import { tool as get_webhook_delivery } from "./get_webhook_delivery.ts";
 import { tool as import_catalog_items } from "./import_catalog_items.ts";
 import { tool as import_events } from "./import_events.ts";
 import { tool as import_status } from "./import_status.ts";
@@ -240,6 +244,7 @@ import { tool as recommend_report } from "./recommend_report.ts";
 import { tool as recommend_strategies } from "./recommend_strategies.ts";
 import { tool as record_fixture } from "./record_fixture.ts";
 import { tool as redeliver_webhook } from "./redeliver_webhook.ts";
+import { tool as redeliver_webhook_deliveries } from "./redeliver_webhook_deliveries.ts";
 import { tool as refund_event } from "./refund_event.ts";
 import { tool as register_property } from "./register_property.ts";
 import { tool as release_quarantined_events } from "./release_quarantined_events.ts";
@@ -397,6 +402,8 @@ export const TOOLS: Tool[] = [
   delete_group,
   delete_source,
   delete_wearer,
+  delivery_log,
+  delivery_log_stats,
   destination_data_flow,
   destination_health,
   destination_stats,
@@ -439,6 +446,7 @@ export const TOOLS: Tool[] = [
   get_job,
   get_labels,
   get_limits,
+  get_outbound_addresses,
   get_prediction_score,
   get_preferences,
   get_probe_windows,
@@ -456,6 +464,7 @@ export const TOOLS: Tool[] = [
   get_support_info,
   get_tombstone,
   get_vault_key,
+  get_webhook_delivery,
   import_catalog_items,
   import_events,
   import_status,
@@ -574,6 +583,7 @@ export const TOOLS: Tool[] = [
   recommend_strategies,
   record_fixture,
   redeliver_webhook,
+  redeliver_webhook_deliveries,
   refund_event,
   register_property,
   release_quarantined_events,

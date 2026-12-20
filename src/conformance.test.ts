@@ -32,6 +32,10 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["propose_taxonomy_nodes", a];
     case "taxonomy.proposals":
       return ["list_taxonomy_proposals", a];
+    case "mappings.suggestions":
+      return ["suggest_mappings", a];
+    case "taxonomy.proposal":
+      return ["list_taxonomy_proposals", a];
     case "aspects.clearOverride":
       return ["clear_aspect_override", a];
     case "paginate":

@@ -7,6 +7,7 @@ import { handleLine, TOOLS } from "../server.ts";
 const NAMES = [
   "alias_identities_batch",
   "alias_identity",
+  "apply_mapping_suggestions",
   "batch",
   "billing_summary",
   "bind_audience_destination",
@@ -94,6 +95,7 @@ const NAMES = [
   "lookalike_score",
   "lookalike_seeds",
   "lookup_profile",
+  "mapping_coverage",
   "override_aspect",
   "preview_audience",
   "propose_taxonomy_nodes",
@@ -141,6 +143,7 @@ const NAMES = [
   "set_profile_panel_layout",
   "set_recommend_settings",
   "source_stats",
+  "suggest_mappings",
   "test_consent_webhook",
   "trait_history",
   "update_audience",

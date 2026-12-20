@@ -14,7 +14,10 @@ export const tool: Tool = {
     "return, chargeback) narrows the refunds; the answer splits refunded byKind and counts " +
     "fullyRefundedOrders. by answers per coupon, offer_id, channel, " +
     "payment_method, owner (the seller of an order's lines) or group (the store) instead, " +
-    "as rows of {key, currency, orders, gross, refunded, net}.",
+    "as rows of {key, currency, orders, gross, refunded, net}. stream reports one revenue stream " +
+    "(revenue by default: purchases and subscription starts; gmv, fees, tax, ... from " +
+    "revenue_streams); by stream lists every stream side by side as rows of {stream, currency, " +
+    "orders, gross, refunded, net}. Streams are never added together.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -26,7 +29,11 @@ export const tool: Tool = {
       kind: { type: "string", description: "comma list: refund, cancellation, return, chargeback" },
       by: {
         type: "string",
-        enum: ["coupon", "offer_id", "channel", "payment_method", "owner", "group"],
+        enum: ["coupon", "offer_id", "channel", "payment_method", "owner", "group", "stream"],
+      },
+      stream: {
+        type: "string",
+        description: "a revenue stream (default revenue); not with by",
       },
     },
     ["from", "to"],
@@ -42,6 +49,7 @@ export const tool: Tool = {
         refundsBy: opt(a, "refundsBy"),
         kind: opt(a, "kind"),
         by: opt(a, "by"),
+        stream: opt(a, "stream"),
       })}`,
     ),
 };

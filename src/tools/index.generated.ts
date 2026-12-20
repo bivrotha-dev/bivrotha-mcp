@@ -430,6 +430,7 @@ import { tool as retention_stores_get } from "./retention_stores_get.ts";
 import { tool as retention_stores_set } from "./retention_stores_set.ts";
 import { tool as retract_event } from "./retract_event.ts";
 import { tool as revenue_report } from "./revenue_report.ts";
+import { tool as revenue_streams } from "./revenue_streams.ts";
 import { tool as revert_version } from "./revert_version.ts";
 import { tool as review_identity } from "./review_identity.ts";
 import { tool as revoke_key } from "./revoke_key.ts";
@@ -952,6 +953,7 @@ export const TOOLS: Tool[] = [
   retention_stores_set,
   retract_event,
   revenue_report,
+  revenue_streams,
   revert_version,
   review_identity,
   revoke_key,

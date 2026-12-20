@@ -52,7 +52,7 @@ export const tool: Tool = {
     context: {
       type: "object",
       description:
-        "Lookalike strategy only: the visitor's first request and session (referrer, utm {source, medium, campaign}, userAgent, landingUrl, localHour 0-23, events[<=50])",
+        "The visitor's first request and session (referrer, utm {source, medium, campaign}, userAgent, landingUrl, landingCategory, landingItemId, landingOwner, localHour 0-23, events[<=50] of {type: viewed|searched|added_to_cart|saved|offer_made|followed_owner|filtered, itemId, query, owner, category, brand, size, priceMin, priceMax}). The lookalike strategy needs it for a visitor with no subject; for_you, new_for_you and re-rank (candidateIds) read events as the current visit (reason session, rules.sessionBlend 0..1 default 0.6)",
     },
     simulate: {
       type: "object",
@@ -139,7 +139,7 @@ export const tool: Tool = {
     consent: {
       type: "object",
       description:
-        "Lookalike strategy only: {purposes: string[]}; personalization_site lets the lookalike use the visitor's personal dimensions",
+        "{purposes: string[]}: the visitor's banner state. personalization_site lets the lookalike use the visitor's personal dimensions; with no subject the current visit of for_you is read only when it holds recommendations, personalization or personalization_site (else fallback no_consent)",
       properties: { purposes: { type: "array", items: { type: "string" }, maxItems: 32 } },
     },
   }),

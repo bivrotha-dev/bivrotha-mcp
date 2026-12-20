@@ -28,11 +28,11 @@ describe("aspect search and filters (PF-51, PF-55, PF-Q13)", () => {
     expect(r.result.isError).toBeUndefined();
     const u = url(f);
     expect(u.pathname).toBe("/api/v1/aspects/search");
-    expect([u.searchParams.get("q"), u.searchParams.get("limit"), u.searchParams.get("domain")]).toEqual([
-      "reseller",
-      "5",
-      "marketplace_seller,resale_secondhand",
-    ]);
+    expect([
+      u.searchParams.get("q"),
+      u.searchParams.get("limit"),
+      u.searchParams.get("domain"),
+    ]).toEqual(["reseller", "5", "marketplace_seller,resale_secondhand"]);
   });
 
   it("search_aspects needs q", async () => {
@@ -70,7 +70,9 @@ describe("aspect search and filters (PF-51, PF-55, PF-Q13)", () => {
       relations: "1",
       sort: "-label",
     });
-    expect(q.fields?.split(",")).toEqual(expect.arrayContaining(["key", "type", "values", "sources"]));
+    expect(q.fields?.split(",")).toEqual(
+      expect.arrayContaining(["key", "type", "values", "sources"]),
+    );
   });
 
   it("an explicit fields list wins over compact", async () => {

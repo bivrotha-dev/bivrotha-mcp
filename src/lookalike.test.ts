@@ -251,7 +251,10 @@ describe("RC-108, RC-111: explain on score, the audience of an item", () => {
     });
     expect(sent(f).body).toMatchObject({ seed: "s", explain: true });
     const g = ok({ status: "ok", score: 0.7, percentile: 91 });
-    await rpc("lookalike_score", { seed: "s", accountId: "u1" }, g, { apiKey: "bvk_x", propertyId: "p" });
+    await rpc("lookalike_score", { seed: "s", accountId: "u1" }, g, {
+      apiKey: "bvk_x",
+      propertyId: "p",
+    });
     expect(sent(g).body).not.toHaveProperty("explain");
   });
 

@@ -36,15 +36,31 @@ export const tool: Tool = {
         maxItems: 5,
         items: {
           type: "string",
-          enum: ["trending", "popular", "newest", "popular_in_segment", "back_in_stock", "price_dropped"],
+          enum: [
+            "trending",
+            "popular",
+            "newest",
+            "popular_in_segment",
+            "back_in_stock",
+            "price_dropped",
+          ],
         },
         description:
           "Default fallback chain when the strategy finds nothing; [] means none. A request's own fallbacks win.",
       },
-      minItems: { type: "integer", minimum: 0, maximum: 100, description: "Default minimum; at most limit" },
+      minItems: {
+        type: "integer",
+        minimum: 0,
+        maximum: 100,
+        description: "Default minimum; at most limit",
+      },
       topUp: { type: "boolean", description: "Default: fill a short list from the fallbacks" },
       timeoutMs: { type: ["integer", "null"], minimum: 20, maximum: 5000 },
-      paging: { type: "boolean", description: "Default: store every first call's ranked list (up to 1000 items) so nextCursor pages through it" },
+      paging: {
+        type: "boolean",
+        description:
+          "Default: store every first call's ranked list (up to 1000 items) so nextCursor pages through it",
+      },
       mix: {
         type: "array",
         minItems: 2,
@@ -60,7 +76,8 @@ export const tool: Tool = {
             segmentId: { type: "string" },
           },
         },
-        description: "Default blend of 2 to 5 strategies by share, used instead of strategy; a request's own strategy or mix wins",
+        description:
+          "Default blend of 2 to 5 strategies by share, used instead of strategy; a request's own strategy or mix wins",
       },
       flagKey: { type: ["string", "null"] },
       variants: { type: "object", additionalProperties: { type: "object" } },

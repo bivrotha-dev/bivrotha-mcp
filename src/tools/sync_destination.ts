@@ -19,7 +19,10 @@ export const tool: Tool = {
     {
       orgId: S.org,
       id: S.uuid,
-      bindingId: { type: "string", description: "The audience binding (omit for every binding of the destination)" },
+      bindingId: {
+        type: "string",
+        description: "The audience binding (omit for every binding of the destination)",
+      },
       confirm: S.confirm,
     },
     ["id"],

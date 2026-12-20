@@ -18,7 +18,16 @@ export const tool: Tool = {
       type: "array",
       items: {
         type: "string",
-        enum: ["day", "catalog", "owner", "category", "fallback", "personalized", "device", "position"],
+        enum: [
+          "day",
+          "catalog",
+          "owner",
+          "category",
+          "fallback",
+          "personalized",
+          "device",
+          "position",
+        ],
       },
       maxItems: 3,
     },

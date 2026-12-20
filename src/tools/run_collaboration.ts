@@ -14,7 +14,10 @@ export const tool: Tool = {
       orgId: S.org,
       collaborationId: S.uuid,
       dryRun: { type: "boolean", description: "Estimate the run; write nothing, spend nothing" },
-      sandbox: { type: "boolean", description: "Run over synthetic parties (any plan with collaborations)" },
+      sandbox: {
+        type: "boolean",
+        description: "Run over synthetic parties (any plan with collaborations)",
+      },
     },
     ["collaborationId"],
   ),

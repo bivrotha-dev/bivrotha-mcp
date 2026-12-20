@@ -20,11 +20,11 @@ describe("aspects mapping mode and usage (PF-38)", () => {
     await call("aspect_usage", { event: "page_view", outcome: "type_rejected", days: 7 }, f);
     const u = new URL(String(f.mock.calls[0]?.[0]));
     expect(u.pathname).toBe("/api/v1/aspects/usage");
-    expect([u.searchParams.get("event"), u.searchParams.get("outcome"), u.searchParams.get("days")]).toEqual([
-      "page_view",
-      "type_rejected",
-      "7",
-    ]);
+    expect([
+      u.searchParams.get("event"),
+      u.searchParams.get("outcome"),
+      u.searchParams.get("days"),
+    ]).toEqual(["page_view", "type_rejected", "7"]);
     expect(u.searchParams.has("key")).toBe(false);
   });
 

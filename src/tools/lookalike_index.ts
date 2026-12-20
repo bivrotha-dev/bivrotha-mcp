@@ -12,7 +12,10 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       orgId: S.org,
-      history: { type: "boolean", description: "false leaves the status history out (default true)" },
+      history: {
+        type: "boolean",
+        description: "false leaves the status history out (default true)",
+      },
     },
     [],
   ),

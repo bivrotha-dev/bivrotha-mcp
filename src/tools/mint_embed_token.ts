@@ -13,9 +13,17 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       origin: { ...S.str, description: "The page's origin, https://host[:port], no path" },
-      group: { ...S.str, description: "The owner group whose items the embed may show (at most 128 characters)" },
+      group: {
+        ...S.str,
+        description: "The owner group whose items the embed may show (at most 128 characters)",
+      },
       slots: { ...strs, description: "One to 20 recommendation slot ids the embed may ask for" },
-      ttlSeconds: { type: "integer", minimum: 60, maximum: 2592000, description: "Lifetime; default 86400" },
+      ttlSeconds: {
+        type: "integer",
+        minimum: 60,
+        maximum: 2592000,
+        description: "Lifetime; default 86400",
+      },
     },
     ["origin", "group", "slots"],
   ),

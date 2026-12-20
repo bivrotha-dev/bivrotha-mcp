@@ -21,7 +21,10 @@ describe("get_size_conversions (PF-59, PF-60)", () => {
     await call("get_size_conversions", { domain: "footwear", scale: "mens" }, f);
     const u = new URL(String(f.mock.calls[0]?.[0]));
     expect(u.pathname).toBe("/api/v1/aspects/size-conversions");
-    expect([u.searchParams.get("domain"), u.searchParams.get("scale")]).toEqual(["footwear", "mens"]);
+    expect([u.searchParams.get("domain"), u.searchParams.get("scale")]).toEqual([
+      "footwear",
+      "mens",
+    ]);
     await call("get_size_conversions", { domain: "vintage_offsets" }, f);
     const v = new URL(String(f.mock.calls[1]?.[0]));
     expect(v.searchParams.get("domain")).toBe("vintage_offsets");

@@ -34,7 +34,10 @@ export const tool: Tool = {
         description:
           "IANA time zone (for example America/Los_Angeles) that defines the property's day: daily event budgets reset at its local midnight and analytics days start there. Default UTC.",
       },
-      testMode: { type: "boolean", description: "true: every call to this property is a test call" },
+      testMode: {
+        type: "boolean",
+        description: "true: every call to this property is a test call",
+      },
       guestRetentionDays: {
         type: ["integer", "null"],
         minimum: 1,

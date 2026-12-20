@@ -17,7 +17,10 @@ export const tool: Tool = {
       propertyId: S.property,
       domain: { ...strs, description: "Only aspects of these domains, e.g. apparel" },
       set: { ...S.str, description: "Only aspects of this completeness set" },
-      exclude: { ...strs, description: "Aspect keys to leave out: the ones just asked (at most 100)" },
+      exclude: {
+        ...strs,
+        description: "Aspect keys to leave out: the ones just asked (at most 100)",
+      },
       limit: { type: "integer", minimum: 1, maximum: 20, description: "How many (default 3)" },
       purposes: {
         ...strs,

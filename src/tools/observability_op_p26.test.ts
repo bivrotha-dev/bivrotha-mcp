@@ -51,10 +51,17 @@ describe("request log, drain and metrics tools (OP-84, OP-83)", () => {
       JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
       { apiUrl: "http://a", edgeUrl: "http://e", readOnly: true },
     );
-    const names = (JSON.parse(out ?? "{}") as { result: { tools: { name: string }[] } }).result.tools.map(
-      (t) => t.name,
+    const names = (
+      JSON.parse(out ?? "{}") as { result: { tools: { name: string }[] } }
+    ).result.tools.map((t) => t.name);
+    expect(names).toEqual(
+      expect.arrayContaining([
+        "requests_search",
+        "requests_stats",
+        "log_drains_list",
+        "metrics_get",
+      ]),
     );
-    expect(names).toEqual(expect.arrayContaining(["requests_search", "requests_stats", "log_drains_list", "metrics_get"]));
     expect(names).not.toContain("log_drain_create");
     expect(names).not.toContain("log_drain_delete");
   });

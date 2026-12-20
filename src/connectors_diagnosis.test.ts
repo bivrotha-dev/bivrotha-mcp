@@ -14,7 +14,12 @@ async function call(name: string, args: Record<string, unknown>, answer: unknown
     return new Response(JSON.stringify(answer), { status: 200 });
   }) as unknown as typeof globalThis.fetch;
   const out = await handleLine(
-    JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/call",
+      params: { name, arguments: args },
+    }),
     { apiUrl: "http://a", edgeUrl: "http://e", token: "t", fetch },
   );
   expect(JSON.parse(out ?? "{}").result.isError).not.toBe(true);

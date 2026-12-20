@@ -14,8 +14,15 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       orgId: S.org,
-      source: { type: "string", description: "JavaScript defining function request(event, config)" },
-      allowedHosts: { type: "array", items: { type: "string" }, description: "Hosts the request may go to" },
+      source: {
+        type: "string",
+        description: "JavaScript defining function request(event, config)",
+      },
+      allowedHosts: {
+        type: "array",
+        items: { type: "string" },
+        description: "Hosts the request may go to",
+      },
       event: {
         type: "object",
         description: "Sample event: name, and optionally attributes, context and subject",
@@ -27,7 +34,11 @@ export const tool: Tool = {
         },
         required: ["name"],
       },
-      config: { type: "object", additionalProperties: { type: "string" }, description: "Secrets and public_* settings" },
+      config: {
+        type: "object",
+        additionalProperties: { type: "string" },
+        description: "Secrets and public_* settings",
+      },
       consentPurpose: { type: "string" },
     },
     ["source", "allowedHosts"],

@@ -29,6 +29,9 @@ export const tool: Tool = {
   ),
   run: (a, c) => {
     const { orgId: _o, ...body } = a;
-    return mgmt(c, `/group-tokens/policy?${orgQuery(orgOf(a, c))}`, { method: "PUT", ...json(body) });
+    return mgmt(c, `/group-tokens/policy?${orgQuery(orgOf(a, c))}`, {
+      method: "PUT",
+      ...json(body),
+    });
   },
 };

@@ -19,8 +19,12 @@ describe("score reads and change rules (AJ-64, AJ-65)", () => {
   it("prediction_scores sends the filters and follows nextCursor with all", async () => {
     const f = vi
       .fn<typeof fetch>()
-      .mockResolvedValueOnce(Response.json({ items: [{ subject: "a" }], total: 2, nextCursor: "c1" }))
-      .mockResolvedValueOnce(Response.json({ items: [{ subject: "b" }], total: 2, nextCursor: null }));
+      .mockResolvedValueOnce(
+        Response.json({ items: [{ subject: "a" }], total: 2, nextCursor: "c1" }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({ items: [{ subject: "b" }], total: 2, nextCursor: null }),
+      );
     await call(
       "prediction_scores",
       { name: "churn", limit: 1, sort: "-score", minScore: 0.5, minPercentile: 70, all: true },
@@ -35,7 +39,9 @@ describe("score reads and change rules (AJ-64, AJ-65)", () => {
   });
 
   it("prediction_score_history reads one subject's history", async () => {
-    const f = vi.fn<typeof fetch>(async () => Response.json({ items: [], total: 0, nextCursor: null }));
+    const f = vi.fn<typeof fetch>(async () =>
+      Response.json({ items: [], total: 0, nextCursor: null }),
+    );
     await call("prediction_score_history", { name: "churn", subject: "u1", after: "x" }, f);
     const u = new URL(String(f.mock.calls[0]?.[0]));
     expect(u.pathname).toBe("/api/v1/predictions/churn/scores/history");
@@ -52,6 +58,8 @@ describe("score reads and change rules (AJ-64, AJ-65)", () => {
       models: { churn: { bands: [0.3, 0.7] } },
     });
     await call("profile_change_settings", {}, f);
-    expect(new URL(String(f.mock.calls[1]?.[0])).pathname).toBe("/api/v1/profiles/changes/settings");
+    expect(new URL(String(f.mock.calls[1]?.[0])).pathname).toBe(
+      "/api/v1/profiles/changes/settings",
+    );
   });
 });

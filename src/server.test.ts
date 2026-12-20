@@ -795,7 +795,13 @@ describe("explain and doctor", () => {
           total: 2,
           steps: [
             { id: "api_reachable", ok: true, manual: false, detail: "ok", fixUrl: "http://a/x" },
-            { id: "dpa_signed", ok: false, manual: false, detail: "Sign it.", fixUrl: "http://a/y" },
+            {
+              id: "dpa_signed",
+              ok: false,
+              manual: false,
+              detail: "Sign it.",
+              fixUrl: "http://a/y",
+            },
           ],
         });
       return new Response("?", { status: 404 });

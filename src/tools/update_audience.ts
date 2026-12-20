@@ -26,7 +26,10 @@ export const tool: Tool = {
           "What the audience_entered / audience_exited webhooks carry: features ('all', 'none' or an array of feature keys), traits (up to 50 trait paths put in profile.traits; only values the audience's purpose may read are sent) and event (whether the event that caused the change is included, default true).",
         properties: {
           features: {
-            anyOf: [{ enum: ["all", "none"] }, { type: "array", items: { type: "string" }, maxItems: 50 }],
+            anyOf: [
+              { enum: ["all", "none"] },
+              { type: "array", items: { type: "string" }, maxItems: 50 },
+            ],
           },
           traits: { type: "array", items: { type: "string" }, maxItems: 50 },
           event: { type: "boolean" },
@@ -70,6 +73,9 @@ export const tool: Tool = {
   ),
   run: (a, c) => {
     const { orgId: _o, id: _i, ...body } = a;
-    return mgmt(c, `/audiences/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c))}`, { method: "PATCH", ...json(body) });
+    return mgmt(c, `/audiences/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c))}`, {
+      method: "PATCH",
+      ...json(body),
+    });
   },
 };

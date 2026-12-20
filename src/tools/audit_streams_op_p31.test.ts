@@ -23,7 +23,9 @@ describe("audit stream tools (OP-99)", () => {
     );
     const res = await call("list_audit_streams", {}, f);
     expect(new URL(String(f.mock.calls[0]?.[0])).pathname).toBe("/api/v1/log-drains");
-    expect(JSON.parse(res.result.content[0].text)).toEqual([{ id: "d2", stream: "audit", lastSeq: 41 }]);
+    expect(JSON.parse(res.result.content[0].text)).toEqual([
+      { id: "d2", stream: "audit", lastSeq: 41 },
+    ]);
   });
 
   it("replay_audit_stream is sensitive: confirmation first, then POST /replay with afterSeq", async () => {
@@ -43,9 +45,9 @@ describe("audit stream tools (OP-99)", () => {
       JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
       { apiUrl: "http://a", edgeUrl: "http://e", readOnly: true },
     );
-    const names = (JSON.parse(out ?? "{}") as { result: { tools: { name: string }[] } }).result.tools.map(
-      (t) => t.name,
-    );
+    const names = (
+      JSON.parse(out ?? "{}") as { result: { tools: { name: string }[] } }
+    ).result.tools.map((t) => t.name);
     expect(names).toContain("list_audit_streams");
     expect(names).not.toContain("replay_audit_stream");
   });

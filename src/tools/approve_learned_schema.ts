@@ -19,7 +19,10 @@ export const tool: Tool = {
       eventName: S.str,
       version: { type: "integer", minimum: 1, description: "The draft's major (default 1)" },
       propertyId: S.property,
-      keepOnProperty: { type: "boolean", description: "Keep the schema on the property it was learned on" },
+      keepOnProperty: {
+        type: "boolean",
+        description: "Keep the schema on the property it was learned on",
+      },
       reject: { type: "boolean", description: "Discard the draft instead of approving it" },
     },
     ["eventName"],

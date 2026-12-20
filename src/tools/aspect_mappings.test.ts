@@ -17,7 +17,11 @@ const reply = (body: unknown = {}, status = 200) =>
   );
 const sent = (f: ReturnType<typeof reply>) => {
   const [u, init] = f.mock.calls[0] as [string, RequestInit];
-  return { url: String(u), method: init.method, body: init.body ? JSON.parse(String(init.body)) : undefined };
+  return {
+    url: String(u),
+    method: init.method,
+    body: init.body ? JSON.parse(String(init.body)) : undefined,
+  };
 };
 
 describe("aspect mapping tools (PF-52)", () => {

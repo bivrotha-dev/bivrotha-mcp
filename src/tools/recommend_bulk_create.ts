@@ -25,13 +25,17 @@ export const tool: Tool = {
         maxItems: 100000,
         description: "Up to 100,000 subjects (or use audienceId)",
       },
-      skipNonPersonal: { type: "boolean", description: "Leave out recipients with a non-personal answer; default false" },
+      skipNonPersonal: {
+        type: "boolean",
+        description: "Leave out recipients with a non-personal answer; default false",
+      },
       destination: {
         type: "object",
         properties: { connectionId: S.uuid, prefix: S.str },
         required: ["connectionId"],
         additionalProperties: false,
-        description: "Also write <prefix>/recommend-bulk/<id>/part-<n>.ndjson.gz to this object-store connection",
+        description:
+          "Also write <prefix>/recommend-bulk/<id>/part-<n>.ndjson.gz to this object-store connection",
       },
       idempotencyKey: S.str,
     },

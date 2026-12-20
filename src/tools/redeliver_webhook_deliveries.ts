@@ -18,7 +18,8 @@ export const tool: Tool = {
       status: {
         type: "string",
         enum: ["dead", "held", "done"],
-        description: "dead (default): ran out of attempts; held: queued while disabled; done: delivered",
+        description:
+          "dead (default): ran out of attempts; held: queued while disabled; done: delivered",
       },
     },
     ["webhookId", "since"],

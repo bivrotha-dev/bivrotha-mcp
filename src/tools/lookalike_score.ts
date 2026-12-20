@@ -31,6 +31,10 @@ export const tool: Tool = {
   run: (a, c) => {
     const { subject, context } = lookalikeQuery(a);
     const explain = a.explain === true ? { explain: true } : {};
-    return edge(c, "/v1/lookalike/score", post({ seed: str(a, "seed"), subject, context, ...explain }));
+    return edge(
+      c,
+      "/v1/lookalike/score",
+      post({ seed: str(a, "seed"), subject, context, ...explain }),
+    );
   },
 };

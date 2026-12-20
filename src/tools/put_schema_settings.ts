@@ -47,11 +47,17 @@ export const tool: Tool = {
       },
       deprecated: {
         type: ["object", "null"],
-        description: "The event is on its way out: { since, sunset?, replacement? } (ISO date-times); null clears",
+        description:
+          "The event is on its way out: { since, sunset?, replacement? } (ISO date-times); null clears",
         properties: { since: S.str, sunset: S.str, replacement: S.str },
         required: ["since"],
       },
-      aliases: { type: "array", maxItems: 20, items: S.str, description: "Old event names that now mean this event" },
+      aliases: {
+        type: "array",
+        maxItems: 20,
+        items: S.str,
+        description: "Old event names that now mean this event",
+      },
       fieldAliases: {
         type: "object",
         description: "Old top-level attribute -> new attribute (at most 50)",
@@ -60,7 +66,11 @@ export const tool: Tool = {
       deprecatedFields: {
         type: "object",
         description: "Attribute -> { since, sunset?, replacement? } (at most 50)",
-        additionalProperties: { type: "object", properties: { since: S.str, sunset: S.str, replacement: S.str }, required: ["since"] },
+        additionalProperties: {
+          type: "object",
+          properties: { since: S.str, sunset: S.str, replacement: S.str },
+          required: ["since"],
+        },
       },
       aspects: { enum: ["auto", "explicit", "off", null] },
     },

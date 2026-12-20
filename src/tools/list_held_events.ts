@@ -23,7 +23,16 @@ export const tool: Tool = {
   }),
   run: (a, c) => {
     const extra: Record<string, string | undefined> = {};
-    for (const k of ["propertyId", "state", "eventName", "reason", "source", "from", "to", "cursor"])
+    for (const k of [
+      "propertyId",
+      "state",
+      "eventName",
+      "reason",
+      "source",
+      "from",
+      "to",
+      "cursor",
+    ])
       extra[k] = opt(a, k);
     // any list parameter selects the typed list; limit is always sent
     extra.limit = String(a.limit ?? 100);

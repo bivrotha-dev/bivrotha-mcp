@@ -62,11 +62,15 @@ describe("destination OAuth tools (IN-18)", () => {
     const [url, init] = f.mock.calls[0] ?? [];
     expect(new URL(String(url)).pathname).toBe("/api/v1/destinations/d1/oauth/start");
     expect((init as RequestInit).method).toBe("POST");
-    expect(JSON.parse(String((init as RequestInit).body))).toEqual({ redirectAfter: "/integrations" });
+    expect(JSON.parse(String((init as RequestInit).body))).toEqual({
+      redirectAfter: "/integrations",
+    });
   });
 
   it("disconnect_destination_oauth asks for confirmation, then deletes /oauth", async () => {
-    const f = vi.fn<typeof fetch>(async () => Response.json({ disconnected: true, revoked: false }));
+    const f = vi.fn<typeof fetch>(async () =>
+      Response.json({ disconnected: true, revoked: false }),
+    );
     const first = await call("disconnect_destination_oauth", { orgId: "o", id: "d1" }, f);
     expect(f).not.toHaveBeenCalled();
     const { confirmationToken } = JSON.parse(first.result.content[0].text);

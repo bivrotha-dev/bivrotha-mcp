@@ -17,7 +17,10 @@ export const tool: Tool = {
       dryRun: { type: "boolean", description: "Default true: report only" },
       accept: { type: "boolean", description: "Accept at once; needs owner rights in both orgs" },
       history: { type: "string", enum: ["none", "replay"] },
-      deleteSource: { type: "boolean", description: "With history replay: erase the events from the source org afterwards" },
+      deleteSource: {
+        type: "boolean",
+        description: "With history replay: erase the events from the source org afterwards",
+      },
     },
     ["propertyId", "toOrgId"],
   ),

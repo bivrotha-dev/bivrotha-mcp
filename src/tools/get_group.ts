@@ -24,8 +24,17 @@ export const tool: Tool = {
       },
       after: { type: "string", description: "Member paging cursor from the last page" },
       limit: { type: "integer", minimum: 1, maximum: 1000 },
-      include: { type: "string", description: "Sections to read: traits, aspects, members, rollup, attributed, profile (comma list; default all)" },
-      rollup: { type: "string", enum: ["wait"], description: "Compute a stale or missing roll-up inside the call (groups of up to 2,000 members)" },
+      include: {
+        type: "string",
+        description:
+          "Sections to read: traits, aspects, members, rollup, attributed, profile (comma list; default all)",
+      },
+      rollup: {
+        type: "string",
+        enum: ["wait"],
+        description:
+          "Compute a stale or missing roll-up inside the call (groups of up to 2,000 members)",
+      },
       cursor: { type: "string", description: "nextCursor of the last members page" },
       sort: S.str,
       search: S.str,

@@ -22,7 +22,10 @@ export const tool: Tool = {
       orgId: S.org,
       property: S.property,
       subject: { type: "string" },
-      all: { type: "boolean", description: "Remove every test profile of the property (instead of `subject`)." },
+      all: {
+        type: "boolean",
+        description: "Remove every test profile of the property (instead of `subject`).",
+      },
     },
     ["property"],
   ),

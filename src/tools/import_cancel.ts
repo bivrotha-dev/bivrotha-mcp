@@ -13,6 +13,5 @@ export const tool: Tool = {
   description:
     "Stop a queued or running import run. Rows already stored stay stored; the run cannot be resumed afterwards (start a new one: rows already stored count as duplicate). Needs the user's confirmation (confirmationToken).",
   inputSchema: obj({ orgId: S.org, id: S.uuid, confirm: S.confirm }, ["id"]),
-  run: (a, c) =>
-    mgmt(c, `/imports/${enc(str(a, "id"))}/cancel?${orgQuery(orgOf(a, c))}`, post({})),
+  run: (a, c) => mgmt(c, `/imports/${enc(str(a, "id"))}/cancel?${orgQuery(orgOf(a, c))}`, post({})),
 };

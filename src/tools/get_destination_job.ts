@@ -15,5 +15,8 @@ export const tool: Tool = {
     ["id", "jobId"],
   ),
   run: (a, c) =>
-    mgmt(c, `/destinations/${enc(str(a, "id"))}/jobs/${enc(str(a, "jobId"))}?${orgQuery(orgOf(a, c))}`),
+    mgmt(
+      c,
+      `/destinations/${enc(str(a, "id"))}/jobs/${enc(str(a, "jobId"))}?${orgQuery(orgOf(a, c))}`,
+    ),
 };

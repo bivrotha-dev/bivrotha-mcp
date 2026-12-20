@@ -16,10 +16,17 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       orgId: S.org,
-      id: { type: "string", description: "Lower-case id, 2 to 32 characters, for example acme_forms" },
+      id: {
+        type: "string",
+        description: "Lower-case id, 2 to 32 characters, for example acme_forms",
+      },
       name: { type: "string" },
       category: { type: "string" },
-      inbound: { type: "object", additionalProperties: true, description: "Rules by '<object>.<verb>'" },
+      inbound: {
+        type: "object",
+        additionalProperties: true,
+        description: "Rules by '<object>.<verb>'",
+      },
     },
     ["id", "name", "category", "inbound"],
   ),

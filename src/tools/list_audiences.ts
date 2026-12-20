@@ -18,6 +18,5 @@ export const tool: Tool = {
       description: "Only the audiences owned by this group.",
     },
   }),
-  run: (a, c) =>
-    mgmt(c, `/audiences?${orgQuery(orgOf(a, c), { groupId: opt(a, "groupId") })}`),
+  run: (a, c) => mgmt(c, `/audiences?${orgQuery(orgOf(a, c), { groupId: opt(a, "groupId") })}`),
 };

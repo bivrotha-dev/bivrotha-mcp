@@ -17,7 +17,11 @@ export const tool: Tool = {
     {
       orgId: S.org,
       id: S.uuid,
-      afterSeq: { type: "integer", minimum: 0, description: "Re-send entries with a seq above this; 0 = from the start" },
+      afterSeq: {
+        type: "integer",
+        minimum: 0,
+        description: "Re-send entries with a seq above this; 0 = from the start",
+      },
       confirm: S.confirm,
     },
     ["id", "afterSeq"],

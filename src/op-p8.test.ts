@@ -30,7 +30,11 @@ describe("billing limit tools", () => {
 
   it("set_billing_limits with onCap alert sends the PUT as it is", async () => {
     const f = ok({ monthlySpendCapUsd: 0, onCap: "alert" });
-    const r = await call("set_billing_limits", { orgId: org, monthlySpendCapUsd: 0, onCap: "alert" }, f);
+    const r = await call(
+      "set_billing_limits",
+      { orgId: org, monthlySpendCapUsd: 0, onCap: "alert" },
+      f,
+    );
     expect(r.isError).toBe(false);
     expect(f.mock.calls[0]?.[1]?.method).toBe("PUT");
     expect(JSON.parse(String(f.mock.calls[0]?.[1]?.body))).toEqual({

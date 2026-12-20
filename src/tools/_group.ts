@@ -19,4 +19,5 @@ export const groupEdge = (c: Config, path: string, init: RequestInit = {}) => {
   });
 };
 
-export const groupPath = (group: string, rest = "") => `/v1/groups/${encodeURIComponent(group)}${rest}`;
+export const groupPath = (group: string, rest = "") =>
+  `/v1/groups/${encodeURIComponent(group)}${rest}`;

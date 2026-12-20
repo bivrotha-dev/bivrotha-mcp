@@ -9,7 +9,13 @@ export const tool: Tool = {
   op: "GET /audiences/{id}/members/{subject}",
   description:
     "Why one person is in or out of an audience: whether they are a member, whether the rules match them now, a dwell time or exit grace pending, and every rule with the person's own value and whether it passed. Works for a non-member. Each call is audited.",
-  inputSchema: obj({ orgId: S.org, id: { type: "string", format: "uuid" }, subject: S.str }, ["id", "subject"]),
+  inputSchema: obj({ orgId: S.org, id: { type: "string", format: "uuid" }, subject: S.str }, [
+    "id",
+    "subject",
+  ]),
   run: (a, c) =>
-    mgmt(c, `/audiences/${enc(str(a, "id"))}/members/${enc(str(a, "subject"))}?${orgQuery(orgOf(a, c), { explain: "1" })}`),
+    mgmt(
+      c,
+      `/audiences/${enc(str(a, "id"))}/members/${enc(str(a, "subject"))}?${orgQuery(orgOf(a, c), { explain: "1" })}`,
+    ),
 };

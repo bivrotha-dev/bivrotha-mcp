@@ -24,7 +24,11 @@ export const tool: Tool = {
     {
       orgId: S.org,
       name: S.str,
-      source: { type: "string", description: "JavaScript defining function request(event, config)", maxLength: 65536 },
+      source: {
+        type: "string",
+        description: "JavaScript defining function request(event, config)",
+        maxLength: 65536,
+      },
       allowedHosts: {
         type: "array",
         items: { type: "string" },
@@ -32,14 +36,24 @@ export const tool: Tool = {
         maxItems: 5,
         description: "Exact lower-case host names the function may send to",
       },
-      consentPurpose: { type: "string", description: "Purpose a subject must have granted (for example analytics)" },
+      consentPurpose: {
+        type: "string",
+        description: "Purpose a subject must have granted (for example analytics)",
+      },
       config: {
         type: "object",
         additionalProperties: { type: "string" },
         description: "Secrets by name (letters, digits, _) and public_* settings",
       },
-      transformation: { type: "string", description: "Name of a destination-scoped transformation to run first" },
-      events: { type: "array", items: { type: "string" }, description: "Only these event names; omit for every event" },
+      transformation: {
+        type: "string",
+        description: "Name of a destination-scoped transformation to run first",
+      },
+      events: {
+        type: "array",
+        items: { type: "string" },
+        description: "Only these event names; omit for every event",
+      },
       confirm: S.confirm,
     },
     ["name", "source", "allowedHosts", "consentPurpose"],

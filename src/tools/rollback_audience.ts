@@ -20,8 +20,15 @@ export const tool: Tool = {
     ["id", "version"],
   ),
   run: (a, c) =>
-    mgmt(c, `/audiences/${enc(str(a, "id"))}/versions/${enc(String(a.version))}/activate?${orgQuery(orgOf(a, c))}`, {
-      method: "POST",
-      ...json({ ...(opt(a, "emit") ? { emit: opt(a, "emit") } : {}), ...(opt(a, "note") ? { note: opt(a, "note") } : {}) }),
-    }),
+    mgmt(
+      c,
+      `/audiences/${enc(str(a, "id"))}/versions/${enc(String(a.version))}/activate?${orgQuery(orgOf(a, c))}`,
+      {
+        method: "POST",
+        ...json({
+          ...(opt(a, "emit") ? { emit: opt(a, "emit") } : {}),
+          ...(opt(a, "note") ? { note: opt(a, "note") } : {}),
+        }),
+      },
+    ),
 };

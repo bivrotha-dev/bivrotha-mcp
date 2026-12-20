@@ -16,7 +16,12 @@ export const tool: Tool = {
     {
       orgId: S.org,
       webhookId: S.uuid,
-      overlapHours: { type: "integer", minimum: 0, maximum: 168, description: "Hours the old secret keeps signing (default 24)" },
+      overlapHours: {
+        type: "integer",
+        minimum: 0,
+        maximum: 168,
+        description: "Hours the old secret keeps signing (default 24)",
+      },
     },
     ["webhookId"],
   ),

@@ -21,7 +21,10 @@ export const tool: Tool = {
   ),
   run: async (a, c) => {
     const hd = a.historyDays === undefined ? undefined : String(a.historyDays);
-    const out = (await mgmt(c, `/audiences/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c), { historyDays: hd, from: opt(a, "from"), to: opt(a, "to") })}`)) as {
+    const out = (await mgmt(
+      c,
+      `/audiences/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c), { historyDays: hd, from: opt(a, "from"), to: opt(a, "to") })}`,
+    )) as {
       history?: unknown;
     };
     return out?.history ?? [];

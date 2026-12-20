@@ -22,6 +22,10 @@ export const tool: Tool = {
   ),
   run: (a, c) => {
     const { orgId: _o, templateId: _t, ...body } = a;
-    return mgmt(c, `/audiences/templates/${enc(str(a, "templateId"))}?${orgQuery(orgOf(a, c))}`, post(body));
+    return mgmt(
+      c,
+      `/audiences/templates/${enc(str(a, "templateId"))}?${orgQuery(orgOf(a, c))}`,
+      post(body),
+    );
   },
 };

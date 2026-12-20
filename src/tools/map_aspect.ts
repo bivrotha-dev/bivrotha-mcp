@@ -26,7 +26,11 @@ export const tool: Tool = {
     {
       orgId: S.org,
       event: { type: "string", minLength: 1, maxLength: 200 },
-      sourcePath: { type: "string", pattern: "^(/[^/]+)+$", description: "JSON pointer, /shipMode" },
+      sourcePath: {
+        type: "string",
+        pattern: "^(/[^/]+)+$",
+        description: "JSON pointer, /shipMode",
+      },
       aspect: S.str,
       valueMap: { type: "object", additionalProperties: { type: "string" } },
       unit: S.str,

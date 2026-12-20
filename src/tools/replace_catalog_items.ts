@@ -33,7 +33,11 @@ export const tool: Tool = {
     if (c.dryRun) {
       // The begin call alone is dry-run (it checks permission, plan and approval); nothing is
       // uploaded. The counts come from comparing the ids sent with the ids stored.
-      const begin = (await mgmt(c, "/catalogs/items/replace", post({ catalog, ...scope }))) as object;
+      const begin = (await mgmt(
+        c,
+        "/catalogs/items/replace",
+        post({ catalog, ...scope }),
+      )) as object;
       const stored = new Set<string>();
       for (let cursor = ""; ; ) {
         const q = new URLSearchParams({ catalog, limit: "1000", ...(cursor ? { cursor } : {}) });

@@ -18,5 +18,7 @@ export const tool: Tool = {
     "To remove the data at once, use purge_property.",
   inputSchema: obj({ orgId: S.org, propertyId: S.property, confirm: S.confirm }, ["propertyId"]),
   run: (a, c) =>
-    mgmt(c, `/properties/${enc(str(a, "propertyId"))}?${orgQuery(orgOf(a, c))}`, { method: "DELETE" }),
+    mgmt(c, `/properties/${enc(str(a, "propertyId"))}?${orgQuery(orgOf(a, c))}`, {
+      method: "DELETE",
+    }),
 };

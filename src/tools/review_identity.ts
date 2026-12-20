@@ -18,7 +18,10 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       orgId: S.org,
-      subject: { type: "string", description: "A subject id of the frozen profile (from list_frozen_profiles)" },
+      subject: {
+        type: "string",
+        description: "A subject id of the frozen profile (from list_frozen_profiles)",
+      },
       action: { type: "string", enum: ["unfreeze", "split", "keep"] },
       cap: { type: "integer", minimum: 2, maximum: 1000, description: "Only with unfreeze" },
       mergeId: { type: "integer", minimum: 0, description: "Only with split" },

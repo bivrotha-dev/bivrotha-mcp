@@ -5,7 +5,12 @@ const base: Config = { apiUrl: "http://a", edgeUrl: "http://e", token: "t", orgI
 const rpc = async (name: string, args: unknown, f: typeof fetch) =>
   JSON.parse(
     (await handleLine(
-      JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
+      JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "tools/call",
+        params: { name, arguments: args },
+      }),
       { ...base, fetch: f },
     )) ?? "null",
   );
@@ -25,23 +30,37 @@ describe("recommend bulk tools", () => {
     const f = ok({ id: ID, status: "queued", total: 2 });
     await rpc(
       "recommend_bulk_create",
-      { request: { slot: "digest", limit: 5, purpose: "marketing" }, subjects: ["a1", "a2"], skipNonPersonal: true },
+      {
+        request: { slot: "digest", limit: 5, purpose: "marketing" },
+        subjects: ["a1", "a2"],
+        skipNonPersonal: true,
+      },
       f,
     );
     expect(sent(f)).toEqual({
       url: "http://a/api/v1/recommend/bulk?orgId=o&org=o",
       method: "POST",
-      body: { request: { slot: "digest", limit: 5, purpose: "marketing" }, subjects: ["a1", "a2"], skipNonPersonal: true },
+      body: {
+        request: { slot: "digest", limit: 5, purpose: "marketing" },
+        subjects: ["a1", "a2"],
+        skipNonPersonal: true,
+      },
     });
   });
 
   it("create needs a request and exactly one of audienceId and subjects", async () => {
     const f = ok();
     const request = { slot: "digest" };
-    expect(JSON.stringify(await rpc("recommend_bulk_create", { subjects: ["a"] }, f))).toContain("request");
-    expect(JSON.stringify(await rpc("recommend_bulk_create", { request }, f))).toContain("exactly one");
+    expect(JSON.stringify(await rpc("recommend_bulk_create", { subjects: ["a"] }, f))).toContain(
+      "request",
+    );
+    expect(JSON.stringify(await rpc("recommend_bulk_create", { request }, f))).toContain(
+      "exactly one",
+    );
     expect(
-      JSON.stringify(await rpc("recommend_bulk_create", { request, subjects: ["a"], audienceId: ID }, f)),
+      JSON.stringify(
+        await rpc("recommend_bulk_create", { request, subjects: ["a"], audienceId: ID }, f),
+      ),
     ).toContain("exactly one");
     expect(f).not.toHaveBeenCalled();
   });

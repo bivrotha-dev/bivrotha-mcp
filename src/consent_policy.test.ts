@@ -17,7 +17,11 @@ const call = async (name: string, args: unknown, f: typeof fetch) =>
 const ok = () => vi.fn<typeof fetch>(async () => Response.json({}));
 const sent = (f: ReturnType<typeof ok>, i = 0) => {
   const [url, init] = f.mock.calls[i] ?? [];
-  return { url: String(url), method: init?.method, body: init?.body ? JSON.parse(String(init.body)) : undefined };
+  return {
+    url: String(url),
+    method: init?.method,
+    body: init?.body ? JSON.parse(String(init.body)) : undefined,
+  };
 };
 
 describe("consent region policy tools (CS-7, CS-8, CS-9)", () => {
@@ -55,7 +59,13 @@ describe("consent region policy tools (CS-7, CS-8, CS-9)", () => {
     const f = ok();
     await call(
       "patch_consent_settings",
-      { propertyId: "p1", upsert: [{ region: "CA-QC", mode: "opt_in" }], remove: ["DE"], ifVersion: 3, dryRun: true },
+      {
+        propertyId: "p1",
+        upsert: [{ region: "CA-QC", mode: "opt_in" }],
+        remove: ["DE"],
+        ifVersion: 3,
+        dryRun: true,
+      },
       f,
     );
     expect(sent(f)).toEqual({

@@ -21,12 +21,20 @@ export const tool: Tool = {
     {
       orgId: S.org,
       property: S.property,
-      subject: { type: "string", minLength: 1, maxLength: 256, description: "e.g. account:test_buyer_1" },
+      subject: {
+        type: "string",
+        minLength: 1,
+        maxLength: 256,
+        description: "e.g. account:test_buyer_1",
+      },
       profile: {
         type: "object",
         description: "The profile document; `preset` names the starting point.",
         properties: {
-          preset: { type: "string", enum: ["cold", "buyer", "seller", "buyer_and_seller", "heavy"] },
+          preset: {
+            type: "string",
+            enum: ["cold", "buyer", "seller", "buyer_and_seller", "heavy"],
+          },
         },
         additionalProperties: true,
       },

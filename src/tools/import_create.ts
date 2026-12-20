@@ -19,8 +19,15 @@ export const tool: Tool = {
       propertyId: S.property,
       url: { type: "string", description: "https URL of the file; the service fetches it" },
       sourceUrl: { type: "string", description: "alias of url" },
-      upload: { type: "boolean", description: "true: open a run you send chunks to (the default when there is no url)" },
-      mode: { type: "string", enum: ["url", "upload"], description: "inferred from url / upload when left out" },
+      upload: {
+        type: "boolean",
+        description: "true: open a run you send chunks to (the default when there is no url)",
+      },
+      mode: {
+        type: "string",
+        enum: ["url", "upload"],
+        description: "inferred from url / upload when left out",
+      },
       format: { type: "string", enum: ["csv", "ndjson"] },
       mapping: {
         type: "object",
@@ -32,7 +39,11 @@ export const tool: Tool = {
           accountColumn: S.str,
           timeColumn: S.str,
           purposes: { type: "array", items: { type: "string" } },
-          attributes: { type: "object", description: "source column -> attribute name", additionalProperties: { type: "string" } },
+          attributes: {
+            type: "object",
+            description: "source column -> attribute name",
+            additionalProperties: { type: "string" },
+          },
         },
       },
       label: S.str,

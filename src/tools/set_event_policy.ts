@@ -27,6 +27,7 @@ export const tool: Tool = {
     "lanes (max 50, one per source) keep the events of a named server source for analytics, measurement and security without a consent receipt, on the basis the controller declares: " +
     "[{source, basis contract|legitimate_interest, purposes (analytics, measurement, security only), events (1..50 exact names), subjects external|any, scope property|group, retentionDays 1..395 (default 180), fields (attribute names the lane keeps)}]; " +
     "never personalization, recommendations, advertising or sharing. securityLane (default false) adds security to every event of the property so a visitor with no answer is kept for fraud checks. Both change what is collected without consent and need the consent permission; read docs/consent/lawful-basis.md first. Omitting them removes them. " +
+    "externalSubjects ({crossScopeMerge: boolean, default false}) lets the verified email or phone of an external subject (a person known only by an id of another system) merge its profiles across scopes, so the same buyer at two stores becomes one profile; it needs the consent permission and omitting it turns it off. " +
     "Events over budget or sampled out are dropped, so this needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
@@ -102,6 +103,7 @@ export const tool: Tool = {
         ),
       },
       securityLane: { type: "boolean" },
+      externalSubjects: obj({ crossScopeMerge: { type: "boolean" } }),
       rules: {
         type: "object",
         additionalProperties: obj({

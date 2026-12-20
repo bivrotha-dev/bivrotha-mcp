@@ -13,6 +13,8 @@ const AGGS = [
   "last_at",
   "most_frequent",
   "completeness",
+  "top_k",
+  "ratio",
 ];
 
 /** Group: profiles (PF-118). */
@@ -23,8 +25,10 @@ export const tool: Tool = {
   op: "PUT /computed-traits",
   idempotent: true,
   description:
-    "Define or change a computed trait (PUT /computed-traits): an aggregate (agg) of an event (event, filtered by where) over a window of 1 to 366 days. " +
+    "Define or change a computed trait (PUT /computed-traits): an aggregate (agg) of an event (event, filtered by where) over a window of 1 to 366 days (windowDays 0 is the lifetime total). " +
     "Every aggregate but count and last_at needs property, the attribute path to aggregate (e.g. price.amount). agg completeness scores the share of `aspects` a person has an answer for and takes no event. " +
+    "groupBy makes count, sum, avg, min or max per value of an event field (read as `<name>.<key>`, at most maxKeys, default 20); agg top_k lists the k most frequent values of property; agg ratio takes ratio {numerator, denominator}, two other traits, and no event. " +
+    "A sum, avg, min, max, first or last over a money amount never adds two currencies: with several in the window it has no value unless currency pins one (convert: true also converts the others, approximately). " +
     "A new definition is backfilled from the events already stored: profiles show its value once the engine has loaded the definition on its next sync and the backfill has run, not at the moment of the call. " +
     "Changing a definition recounts it the same way. Audiences read it with a `computed` leaf.",
   inputSchema: obj(
@@ -40,7 +44,18 @@ export const tool: Tool = {
       },
       property: { type: "string", description: "Attribute path to aggregate (not for count or last_at)" },
       agg: { type: "string", enum: AGGS },
-      windowDays: { type: "integer", minimum: 1, maximum: 366 },
+      windowDays: { type: "integer", minimum: 0, maximum: 366, description: "0 = lifetime total" },
+      groupBy: { type: "string", description: "Event field whose value is the key (count, sum, avg, min, max)" },
+      maxKeys: { type: "integer", minimum: 1, maximum: 50, description: "Keys kept with groupBy, default 20" },
+      k: { type: "integer", minimum: 1, maximum: 20, description: "top_k: values reported, default 5" },
+      ratio: {
+        type: "object",
+        properties: { numerator: { type: "string" }, denominator: { type: "string" } },
+        required: ["numerator", "denominator"],
+        description: "agg ratio only: the two traits to divide",
+      },
+      currency: { type: "string", pattern: "^[A-Z]{3}$", description: "Keep only amounts in this currency" },
+      convert: { type: "boolean", description: "With currency: convert other currencies at the stored rates" },
       aspects: {
         type: "array",
         minItems: 1,

@@ -5,6 +5,7 @@ import type { Tool } from "./_types.ts";
 /** Group mode: rank this store's own items for a customer. */
 export const tool: Tool = {
   name: "recommend_in_store",
+  op: "POST /v1/recommend",
   access: "read",
   toolset: "audiences",
   group: true,

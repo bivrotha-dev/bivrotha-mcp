@@ -8,6 +8,7 @@ import { tool as get } from "./get_analytics_dimensions.ts";
 export const tool: Tool = {
   ...get,
   name: "list_analytics_dimensions",
+  op: "GET /analytics/dimensions",
   toolset: "analytics",
   description: `Alias of get_analytics_dimensions. ${get.description}`,
 };

@@ -11,7 +11,7 @@ export const tool: Tool = {
     "The addresses of a person (GET /profiles/{id}/addresses): where a destination that messages the " +
     "person directly reaches them, for each its kind (chat_handle), network and the last 4 characters " +
     "of the id (never the id). A destination gets an address only when its driver declares the need. " +
-    "A person with no handle on a network is skipped by chat.telegram and chat.discord_dm with the " +
+    "A person with no handle on a network is skipped by the chat destinations with the " +
     "reason no_chat_handle. `profileId` is the profile id (a UUID).",
   inputSchema: obj({ orgId: S.org, profileId: S.uuid }, ["profileId"]),
   run: (a, c) =>

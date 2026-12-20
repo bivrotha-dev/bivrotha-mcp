@@ -21,9 +21,9 @@ const MAX = 220;
 export function firstSentence(description) {
   const t = String(description).replace(/\s+/g, " ").trim();
   // "e.g." and "i.e." do not end a sentence
-  const masked = t.replace(/\b(e\.g|i\.e|vs|etc)\./gi, (m) => m.replace(/\./g, "\u0000"));
+  const masked = t.replace(/\b(e\.g|i\.e|vs|etc)\./gi, (m) => m.replace(/\./g, "\uE000"));
   const m = /^(.*?[.!?])(?=\s|$)/.exec(masked);
-  let s = (m ? m[1] : masked).replace(/\u0000/g, ".");
+  let s = (m ? m[1] : masked).replace(/\uE000/g, ".");
   if (s.length > MAX) s = `${s.slice(0, s.lastIndexOf(" ", MAX - 3))}...`;
   return s;
 }

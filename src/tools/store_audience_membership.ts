@@ -5,6 +5,7 @@ import type { Tool } from "./_types.ts";
 /** Group mode: whether one customer is in one of the store's audiences. */
 export const tool: Tool = {
   name: "store_audience_membership",
+  op: "GET /v1/groups/{group}/audiences/{id}/membership/{subject}",
   access: "read",
   toolset: "audiences",
   group: true,

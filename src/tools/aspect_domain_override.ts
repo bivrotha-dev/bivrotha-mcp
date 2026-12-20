@@ -8,6 +8,7 @@ import { tool as setAspectDomain } from "./set_aspect_domain.ts";
 export const tool: Tool = {
   ...setAspectDomain,
   name: "aspect_domain_override",
+  op: "PUT /aspects/domains/{domain}/override",
   // written out (as in set_aspect_domain) so docs-facts reads them from the file
   access: "write",
   toolset: "events",

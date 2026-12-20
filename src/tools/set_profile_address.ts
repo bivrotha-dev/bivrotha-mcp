@@ -10,9 +10,9 @@ export const tool: Tool = {
   idempotent: true,
   description:
     "Set a person's handle on one chat network (PUT /profiles/{id}/addresses), replacing the one they " +
-    "had there: kind chat_handle, network (telegram, discord or your own name) and id (the person's " +
+    "had there: kind chat_handle, network (telegram or your own name) and id (the person's " +
     "user id, chat id or @username on it). The id is sealed and released only to a destination whose " +
-    "driver declares it needs a chat handle (chat.telegram, chat.discord_dm, webhook.notify). 404 when " +
+    "driver declares it needs a chat handle (chat.telegram, the other chat destinations, webhook.notify). 404 when " +
     "the profile does not exist.",
   inputSchema: obj(
     {

@@ -5,6 +5,7 @@ import type { Tool } from "./_types.ts";
 /** Group mode: the store the token is bound to. */
 export const tool: Tool = {
   name: "get_store",
+  op: "GET /v1/groups/{group}",
   access: "read",
   toolset: "people",
   group: true,

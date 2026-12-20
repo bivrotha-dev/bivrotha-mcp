@@ -5,6 +5,7 @@ import type { Tool } from "./_types.ts";
 /** Group mode: retention of the store's events. */
 export const tool: Tool = {
   name: "store_analytics_retention",
+  op: "GET /v1/groups/{group}/analytics/{kind}",
   access: "read",
   toolset: "analytics",
   group: true,

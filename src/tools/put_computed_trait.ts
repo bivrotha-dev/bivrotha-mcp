@@ -145,7 +145,7 @@ export const tool: Tool = {
       aspect: {
         type: "string",
         description:
-          "Standard aspect key to fill with the result as a derived value; its type must fit the aggregate",
+          "Standard aspect key to fill with the result as a derived value; its type must fit the aggregate (agg expr: a number, ratio or score aspect)",
       },
       aspects: {
         type: "array",

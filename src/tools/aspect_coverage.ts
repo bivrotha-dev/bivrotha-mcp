@@ -4,6 +4,7 @@ import type { Tool } from "./_types.ts";
 /** Group: orientation. */
 export const tool: Tool = {
   name: "aspect_coverage",
+  op: "GET /aspects/coverage",
   access: "read",
   toolset: "events",
   description:

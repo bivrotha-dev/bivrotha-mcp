@@ -5,6 +5,7 @@ import type { Tool } from "./_types.ts";
 /** Group mode: one person's relationship with the store. */
 export const tool: Tool = {
   name: "get_customer_relationship",
+  op: "GET /v1/groups/{group}/subjects/{subject}",
   access: "read",
   toolset: "people",
   group: true,

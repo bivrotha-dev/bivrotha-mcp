@@ -47,6 +47,8 @@ import { tool as catalog_offer_put } from "./catalog_offer_put.ts";
 import { tool as catalog_owner_list } from "./catalog_owner_list.ts";
 import { tool as catalog_owner_put } from "./catalog_owner_put.ts";
 import { tool as catalog_slots } from "./catalog_slots.ts";
+import { tool as catalog_triggers_get } from "./catalog_triggers_get.ts";
+import { tool as catalog_triggers_set } from "./catalog_triggers_set.ts";
 import { tool as changelog } from "./changelog.ts";
 import { tool as check_audience_members } from "./check_audience_members.ts";
 import { tool as check_sensitivity } from "./check_sensitivity.ts";
@@ -654,6 +656,8 @@ export const TOOLS: Tool[] = [
   catalog_owner_list,
   catalog_owner_put,
   catalog_slots,
+  catalog_triggers_get,
+  catalog_triggers_set,
   changelog,
   check_audience_members,
   check_sensitivity,

@@ -1,0 +1,46 @@
+import { describe, expect, it, vi } from "vitest";
+import { type Config, handleLine } from "./server.ts";
+
+const base: Config = { apiUrl: "http://a", edgeUrl: "http://e", token: "t", orgId: "o" };
+const rpc = async (name: string, args: unknown, f: typeof fetch) =>
+  JSON.parse(
+    (await handleLine(
+      JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "tools/call",
+        params: { name, arguments: args },
+      }),
+      { ...base, fetch: f },
+    )) ?? "null",
+  );
+const ok = (body: unknown = {}) => vi.fn<typeof fetch>(async () => Response.json(body));
+
+describe("rekey_identity (EV-81)", () => {
+  const args = { from: "account:A", to: "account:B", merge: true };
+
+  it("a dry run goes straight to the management API", async () => {
+    const f = ok({ dryRun: true, merged: true });
+    await rpc("rekey_identity", { ...args, dryRun: true }, f);
+    const [url, init] = f.mock.calls[0] ?? [];
+    expect(new URL(String(url)).pathname).toBe("/api/v1/identity/rekey");
+    expect(JSON.parse(String((init as RequestInit).body))).toEqual({ ...args, dryRun: true });
+  });
+
+  it("a real run waits for the user's confirmation, then sends the body", async () => {
+    const f = ok({ merged: true, mergeId: 7 });
+    const first = await rpc("rekey_identity", args, f);
+    expect(f).not.toHaveBeenCalled();
+    const held = JSON.parse(first.result.content[0].text);
+    expect(held.confirmationRequired).toBe(true);
+    await rpc("rekey_identity", { ...args, confirmationToken: held.confirmationToken }, f);
+    expect(JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit).body))).toEqual(args);
+  });
+
+  it("needs both account ids", async () => {
+    const f = ok();
+    const r = await rpc("rekey_identity", { from: "account:A" }, f);
+    expect(r.result?.isError ?? r.error).toBeTruthy();
+    expect(f).not.toHaveBeenCalled();
+  });
+});

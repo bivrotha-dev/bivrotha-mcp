@@ -5,7 +5,7 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "report_problem",
   access: "write",
-  toolset: "core",
+  toolset: "billing",
   op: "POST /support/tickets",
   description:
     "Report a problem to Bivrotha support (POST /support/tickets). The ticket carries the org, its plan, " +

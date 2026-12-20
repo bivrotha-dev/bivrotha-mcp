@@ -64,13 +64,17 @@ export const OUT = {
     ["status"],
   ),
   event_fate: {
+    type: "object",
     anyOf: [
       shape({ event: open("The fate: status, reason, purposes, warnings and timestamps") }),
       shape({ events: array(open()), nextCursor: nullable(string) }),
     ],
   },
   list_all: paged,
-  list_versions: { anyOf: [paged, shape({ version: number, value: open(), diff: open() })] },
+  list_versions: {
+    type: "object",
+    anyOf: [paged, shape({ version: number, value: open(), diff: open() })],
+  },
   config_plan: shape(
     {
       managed: array(shape({ kind: string, name: string, digest: string, locked: boolean })),

@@ -41,10 +41,13 @@ export function newConfirmationToken(): string {
   return `${TOKEN_PREFIX}${Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("")}`;
 }
 
-/** The arguments a confirmation is bound to: everything except the two confirmation fields. */
+/**
+ * The arguments a confirmation is bound to: everything except the two confirmation fields. A string
+ * `confirm` is data, not the flag (reset_property takes the property's name), so it stays.
+ */
 export function boundArgs(a: Args): Args {
-  const { confirm: _c, confirmationToken: _t, ...rest } = a;
-  return rest;
+  const { confirm, confirmationToken: _t, ...rest } = a;
+  return typeof confirm === "string" ? { ...rest, confirm } : rest;
 }
 export const argsHash = (a: Args) => canonicalHash(boundArgs(a));
 

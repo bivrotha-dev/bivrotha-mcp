@@ -2,7 +2,14 @@ import { describe, expect, it, vi } from "vitest";
 import type { Config } from "./server.ts";
 import { tool } from "./tools/import_status.ts";
 
-const base: Config = { apiUrl: "http://a", edgeUrl: "http://e", token: "t", orgId: "o" };
+const base: Config = {
+  apiUrl: "http://a",
+  edgeUrl: "http://e",
+  token: "t",
+  orgId: "o",
+  apiKey: "k",
+  propertyId: "p",
+};
 
 describe("import_status (EV-Q3)", () => {
   it("reads GET /v1/import/status from the edge", async () => {

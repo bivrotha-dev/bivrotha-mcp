@@ -122,6 +122,16 @@ export function errorHint(status: number, body: string): string | undefined {
   return undefined;
 }
 
+/** The `error` code of a JSON error body, when it has one. */
+function bodyCode(body: string): string | undefined {
+  try {
+    const e = (JSON.parse(body) as { error?: unknown } | null)?.error;
+    return typeof e === "string" ? e : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export class HttpError extends Error {
   /** API error code (body.error), or invalid_cursor for that field rule. */
   readonly code: string | undefined;
@@ -136,9 +146,10 @@ export class HttpError extends Error {
     readonly body: string,
     retryAfterHeader?: string | null,
   ) {
-    const hint = errorHint(status, body);
+    // the code leads the message, as the shared management conformance suite expects: `HTTP 409: not_exportable`
+    const hint = errorHint(status, body) ?? bodyCode(body);
     super(`HTTP ${status}: ${hint ? `${hint} ` : ""}${body.slice(0, 500)}`);
-    this.code = hint?.split(":")[0];
+    this.code = hint?.split(":")[0]?.split(" ")[0];
     let j: { retryable?: unknown; retryAfter?: unknown; fix?: unknown } = {};
     try {
       const parsed: unknown = JSON.parse(body);

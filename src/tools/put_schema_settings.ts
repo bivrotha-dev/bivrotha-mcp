@@ -44,14 +44,21 @@ export const tool: Tool = {
     mgmt(
       c,
       `/schemas/settings?${orgQuery(orgOf(a, c))}`,
+      // only what was given: the API fills the rest (major, none sensitive, normal) and keeps what it holds
       put({
         eventName: str(a, "eventName"),
-        ...(a.propertyId ? { propertyId: a.propertyId } : {}),
-        compatibility: opt(a, "compatibility") ?? "major",
-        sensitive: a.sensitive ?? {},
-        subjectMatter: a.subjectMatter ?? {},
-        interestSignal: opt(a, "interestSignal") ?? "normal",
-        interestSignalByRole: a.interestSignalByRole ?? {},
+        ...Object.fromEntries(
+          [
+            "propertyId",
+            "compatibility",
+            "sensitive",
+            "subjectMatter",
+            "interestSignal",
+            "interestSignalByRole",
+          ]
+            .filter((k) => a[k] !== undefined)
+            .map((k) => [k, a[k]]),
+        ),
       }),
     ),
 };

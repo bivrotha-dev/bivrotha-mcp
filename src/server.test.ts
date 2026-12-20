@@ -199,7 +199,8 @@ describe("tools and modes", () => {
   it("every non-read tool that mentions confirm is sensitive or conditionally so", () => {
     for (const t of TOOLS) {
       const props = (t.inputSchema as { properties: Record<string, unknown> }).properties;
-      if (t.access === "sensitive") expect(props.confirm).toBeDefined();
+      // a tool with a `preview` is confirmed by token (DX-P30), the rest by `confirm`
+      if (t.access === "sensitive") expect(props.confirm ?? t.preview, t.name).toBeDefined();
     }
   });
 });
@@ -748,7 +749,10 @@ describe("calls", () => {
     );
     expect(f.mock.calls[0]?.[0]).toBe("http://a/api/v1/assistant/drafts");
     const all = names(await rpc("tools/list", {}));
-    expect(all.some((n: string) => /approve/.test(n))).toBe(false);
+    // operator_access_approve approves an operator's grant, not an audience
+    expect(all.some((n: string) => /approve/.test(n) && !n.startsWith("operator_access_"))).toBe(
+      false,
+    );
   });
 });
 

@@ -35,7 +35,7 @@ describe("get_sensitive_terms", () => {
 });
 
 describe("put_schema_settings", () => {
-  it("sends the fields that describe an item, and an empty map when none are given", async () => {
+  it("sends the fields that describe an item, and nothing it was not given", async () => {
     const f = ok();
     const cfg = { token: "t", orgId: "o" };
     await rpc(
@@ -48,14 +48,10 @@ describe("put_schema_settings", () => {
     expect(init?.method).toBe("PUT");
     expect(JSON.parse(String(init?.body))).toEqual({
       eventName: "listing_view",
-      compatibility: "major",
-      sensitive: {},
-      // the interest-signal defaults the tool sends when none are given (PF-P10)
-      interestSignal: "normal",
-      interestSignalByRole: {},
+      // only what was given: the API supplies the defaults (shared conformance: schema settings put)
       subjectMatter: { title: "item", "items.brand": "item" },
     });
     await rpc("put_schema_settings", { eventName: "search" }, f, cfg);
-    expect(JSON.parse(String(f.mock.calls[1]?.[1]?.body)).subjectMatter).toEqual({});
+    expect(JSON.parse(String(f.mock.calls[1]?.[1]?.body))).toEqual({ eventName: "search" });
   });
 });

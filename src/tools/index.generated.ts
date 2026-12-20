@@ -109,6 +109,7 @@ import { tool as list_groups } from "./list_groups.ts";
 import { tool as list_held_events } from "./list_held_events.ts";
 import { tool as list_identity_contacts } from "./list_identity_contacts.ts";
 import { tool as list_identity_kinds } from "./list_identity_kinds.ts";
+import { tool as list_identity_merges } from "./list_identity_merges.ts";
 import { tool as list_interest_aliases } from "./list_interest_aliases.ts";
 import { tool as list_invoices } from "./list_invoices.ts";
 import { tool as list_jobs } from "./list_jobs.ts";
@@ -222,6 +223,7 @@ import { tool as trait_history } from "./trait_history.ts";
 import { tool as transformation_failures } from "./transformation_failures.ts";
 import { tool as transformation_shadow } from "./transformation_shadow.ts";
 import { tool as transformation_stats } from "./transformation_stats.ts";
+import { tool as unmerge_identities } from "./unmerge_identities.ts";
 import { tool as update_audience } from "./update_audience.ts";
 import { tool as update_destination } from "./update_destination.ts";
 import { tool as update_key } from "./update_key.ts";
@@ -343,6 +345,7 @@ export const TOOLS: Tool[] = [
   list_held_events,
   list_identity_contacts,
   list_identity_kinds,
+  list_identity_merges,
   list_interest_aliases,
   list_invoices,
   list_jobs,
@@ -456,6 +459,7 @@ export const TOOLS: Tool[] = [
   transformation_failures,
   transformation_shadow,
   transformation_stats,
+  unmerge_identities,
   update_audience,
   update_destination,
   update_key,

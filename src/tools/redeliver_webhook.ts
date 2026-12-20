@@ -8,7 +8,7 @@ export const tool: Tool = {
   toolset: "config",
   op: "POST /webhooks/{id}/deliveries/{deliveryId}/redeliver",
   description:
-    "Send one webhook delivery again: same event and same x-bivrotha-delivery id (receivers de-duplicate on it), with a fresh run of attempts. Fails with conflict while the webhook is disabled.",
+    "Send one webhook delivery again as a new delivery: same event and same x-bivrotha-delivery id (receivers de-duplicate on it), x-bivrotha-redelivery: true, a fresh run of attempts; the original stays as it was. Returns the new delivery (201). Fails with conflict while the webhook is disabled. redeliver_webhook_deliveries sends many after an outage.",
   inputSchema: obj(
     {
       orgId: S.org,

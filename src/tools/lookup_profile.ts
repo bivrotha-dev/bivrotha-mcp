@@ -94,6 +94,12 @@ export const tool: Tool = {
         description:
           "RFC 3339 time: read the profile as it was then (not in the future, inside the retention window). Cannot be combined with explain.",
       },
+      class: {
+        ...strs,
+        items: { type: "string", enum: ["A", "B", "C"] },
+        description:
+          "Only the traits of these signal classes: A intrinsic (seen on the request), B contributed (sent by the org or the person), C derived (computed by the platform). Every trait names its class and basis.",
+      },
       interestsLimit: {
         type: "integer",
         minimum: 1,
@@ -147,6 +153,7 @@ export const tool: Tool = {
         traitProperty: opt(a, "traitProperty"),
         scopeProperty: opt(a, "scopeProperty"),
         interestContext: opt(a, "interestContext"),
+        class: list(a, "class"),
         "interests.limit": num(a, "interestsLimit"),
         "interests.minScore": num(a, "interestsMinScore"),
         "interests.prefix": list(a, "interestsPrefix"),

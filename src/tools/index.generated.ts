@@ -7,6 +7,7 @@ import { tool as account_export_schema } from "./account_export_schema.ts";
 import { tool as activate_consent_settings_version } from "./activate_consent_settings_version.ts";
 import { tool as add_audience_members } from "./add_audience_members.ts";
 import { tool as add_preference_entries } from "./add_preference_entries.ts";
+import { tool as add_suppression } from "./add_suppression.ts";
 import { tool as alert_ack } from "./alert_ack.ts";
 import { tool as alert_channel_test } from "./alert_channel_test.ts";
 import { tool as alert_channel_update } from "./alert_channel_update.ts";
@@ -35,6 +36,7 @@ import { tool as catalog_feeds } from "./catalog_feeds.ts";
 import { tool as catalog_slots } from "./catalog_slots.ts";
 import { tool as changelog } from "./changelog.ts";
 import { tool as check_sensitivity } from "./check_sensitivity.ts";
+import { tool as check_suppression } from "./check_suppression.ts";
 import { tool as claim_sla } from "./claim_sla.ts";
 import { tool as clear_aspect_domain } from "./clear_aspect_domain.ts";
 import { tool as clear_aspect_override } from "./clear_aspect_override.ts";
@@ -218,6 +220,7 @@ import { tool as list_sdk_versions } from "./list_sdk_versions.ts";
 import { tool as list_sensitive_terms } from "./list_sensitive_terms.ts";
 import { tool as list_sources } from "./list_sources.ts";
 import { tool as list_support_tickets } from "./list_support_tickets.ts";
+import { tool as list_suppressions } from "./list_suppressions.ts";
 import { tool as list_taxonomy } from "./list_taxonomy.ts";
 import { tool as list_taxonomy_proposals } from "./list_taxonomy_proposals.ts";
 import { tool as list_teams } from "./list_teams.ts";
@@ -315,6 +318,7 @@ import { tool as release_quarantined_events } from "./release_quarantined_events
 import { tool as remove_audience_members } from "./remove_audience_members.ts";
 import { tool as remove_identity_contact } from "./remove_identity_contact.ts";
 import { tool as remove_preference_entries } from "./remove_preference_entries.ts";
+import { tool as remove_suppression } from "./remove_suppression.ts";
 import { tool as remove_trait } from "./remove_trait.ts";
 import { tool as replace_catalog_items } from "./replace_catalog_items.ts";
 import { tool as replace_event } from "./replace_event.ts";
@@ -421,6 +425,7 @@ export const TOOLS: Tool[] = [
   activate_consent_settings_version,
   add_audience_members,
   add_preference_entries,
+  add_suppression,
   alert_ack,
   alert_channel_test,
   alert_channel_update,
@@ -449,6 +454,7 @@ export const TOOLS: Tool[] = [
   catalog_slots,
   changelog,
   check_sensitivity,
+  check_suppression,
   claim_sla,
   clear_aspect_domain,
   clear_aspect_override,
@@ -632,6 +638,7 @@ export const TOOLS: Tool[] = [
   list_sensitive_terms,
   list_sources,
   list_support_tickets,
+  list_suppressions,
   list_taxonomy,
   list_taxonomy_proposals,
   list_teams,
@@ -729,6 +736,7 @@ export const TOOLS: Tool[] = [
   remove_audience_members,
   remove_identity_contact,
   remove_preference_entries,
+  remove_suppression,
   remove_trait,
   replace_catalog_items,
   replace_event,

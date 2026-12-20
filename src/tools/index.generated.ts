@@ -154,9 +154,11 @@ import { tool as list_events } from "./list_events.ts";
 import { tool as list_export_contracts } from "./list_export_contracts.ts";
 import { tool as list_export_schemas } from "./list_export_schemas.ts";
 import { tool as list_flags } from "./list_flags.ts";
+import { tool as list_frozen_profiles } from "./list_frozen_profiles.ts";
 import { tool as list_group_proposals } from "./list_group_proposals.ts";
 import { tool as list_groups } from "./list_groups.ts";
 import { tool as list_held_events } from "./list_held_events.ts";
+import { tool as list_identity_conflicts } from "./list_identity_conflicts.ts";
 import { tool as list_identity_contacts } from "./list_identity_contacts.ts";
 import { tool as list_identity_kinds } from "./list_identity_kinds.ts";
 import { tool as list_identity_merges } from "./list_identity_merges.ts";
@@ -267,6 +269,7 @@ import { tool as retention_stores_get } from "./retention_stores_get.ts";
 import { tool as retention_stores_set } from "./retention_stores_set.ts";
 import { tool as revenue_report } from "./revenue_report.ts";
 import { tool as revert_version } from "./revert_version.ts";
+import { tool as review_identity } from "./review_identity.ts";
 import { tool as revoke_key } from "./revoke_key.ts";
 import { tool as rotate_destination_secret } from "./rotate_destination_secret.ts";
 import { tool as rotate_key } from "./rotate_key.ts";
@@ -488,9 +491,11 @@ export const TOOLS: Tool[] = [
   list_export_contracts,
   list_export_schemas,
   list_flags,
+  list_frozen_profiles,
   list_group_proposals,
   list_groups,
   list_held_events,
+  list_identity_conflicts,
   list_identity_contacts,
   list_identity_kinds,
   list_identity_merges,
@@ -601,6 +606,7 @@ export const TOOLS: Tool[] = [
   retention_stores_set,
   revenue_report,
   revert_version,
+  review_identity,
   revoke_key,
   rotate_destination_secret,
   rotate_key,

@@ -9,7 +9,7 @@ export const tool: Tool = {
   toolset: "people",
   op: "GET /profiles",
   description:
-    "Everything known about one subject (account id or anonymous id) in an org: traits, interests, segments, scores, groups; ask for include aspects (each value with source, confidence and expiry) or affinities (aspects the person probably has, with via and relation) when you need them. Every active model is under predictions with a status (scored, or not_scored and why). " +
+    "Everything known about one subject (account id, anonymous id, or `ext:<namespace>:<id>` / `ext:<namespace>:<group>:<id>` for a person known only by an id of another system, answered with kind external) in an org: traits, interests, segments, scores, groups; ask for include aspects (each value with source, confidence and expiry) or affinities (aspects the person probably has, with via and relation) when you need them. Every active model is under predictions with a status (scored, or not_scored and why). " +
     "Narrow it with include (sections) and keys (globs); interests are the 50 strongest unless interestsLimit says more, " +
     "and `truncated` says when a list was cut. With at (an RFC 3339 time) it is the profile as it was then: traits, audiences, scores, " +
     "preferences, consent, interests and activity as of that time, inside the org's event retention window; flags, identities and " +

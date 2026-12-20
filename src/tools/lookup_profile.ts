@@ -47,6 +47,7 @@ export const tool: Tool = {
             "follows",
             "risk_flags",
             "relations",
+            "value",
           ],
         },
         description:

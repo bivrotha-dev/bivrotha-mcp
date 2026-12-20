@@ -4,6 +4,7 @@
 import type { Tool } from "./_types.ts";
 import { tool as account_export_schema } from "./account_export_schema.ts";
 import { tool as activate_consent_settings_version } from "./activate_consent_settings_version.ts";
+import { tool as add_preference_entries } from "./add_preference_entries.ts";
 import { tool as alias_identities_batch } from "./alias_identities_batch.ts";
 import { tool as alias_identity } from "./alias_identity.ts";
 import { tool as batch } from "./batch.ts";
@@ -20,6 +21,7 @@ import { tool as claim_sla } from "./claim_sla.ts";
 import { tool as clear_aspect_override } from "./clear_aspect_override.ts";
 import { tool as clear_catalog_vectors } from "./clear_catalog_vectors.ts";
 import { tool as clear_preferences } from "./clear_preferences.ts";
+import { tool as clear_profile_state_rules } from "./clear_profile_state_rules.ts";
 import { tool as clear_test_data } from "./clear_test_data.ts";
 import { tool as connect_destination_session } from "./connect_destination_session.ts";
 import { tool as connectors_backfill } from "./connectors_backfill.ts";
@@ -30,12 +32,15 @@ import { tool as create_account_export } from "./create_account_export.ts";
 import { tool as create_account_import } from "./create_account_import.ts";
 import { tool as create_audience } from "./create_audience.ts";
 import { tool as create_destination } from "./create_destination.ts";
+import { tool as create_function_destination } from "./create_function_destination.ts";
 import { tool as create_key } from "./create_key.ts";
 import { tool as create_source } from "./create_source.ts";
 import { tool as create_template_destination } from "./create_template_destination.ts";
+import { tool as delete_custom_aspect } from "./delete_custom_aspect.ts";
 import { tool as delete_events } from "./delete_events.ts";
 import { tool as delete_group } from "./delete_group.ts";
 import { tool as delete_source } from "./delete_source.ts";
+import { tool as delete_wearer } from "./delete_wearer.ts";
 import { tool as destination_data_flow } from "./destination_data_flow.ts";
 import { tool as destination_health } from "./destination_health.ts";
 import { tool as destination_stats } from "./destination_stats.ts";
@@ -74,6 +79,7 @@ import { tool as get_preferences } from "./get_preferences.ts";
 import { tool as get_probe_windows } from "./get_probe_windows.ts";
 import { tool as get_profile_panel } from "./get_profile_panel.ts";
 import { tool as get_profile_panel_layout } from "./get_profile_panel_layout.ts";
+import { tool as get_profile_state_rules } from "./get_profile_state_rules.ts";
 import { tool as get_readiness } from "./get_readiness.ts";
 import { tool as get_recommend_settings } from "./get_recommend_settings.ts";
 import { tool as get_sensitive_terms } from "./get_sensitive_terms.ts";
@@ -127,6 +133,7 @@ import { tool as list_support_tickets } from "./list_support_tickets.ts";
 import { tool as list_taxonomy } from "./list_taxonomy.ts";
 import { tool as list_taxonomy_proposals } from "./list_taxonomy_proposals.ts";
 import { tool as list_versions } from "./list_versions.ts";
+import { tool as list_wearers } from "./list_wearers.ts";
 import { tool as list_webhook_event_types } from "./list_webhook_event_types.ts";
 import { tool as list_webhook_events } from "./list_webhook_events.ts";
 import { tool as lookalike_backtest } from "./lookalike_backtest.ts";
@@ -144,6 +151,7 @@ import { tool as patch_consent_settings } from "./patch_consent_settings.ts";
 import { tool as preference_definitions } from "./preference_definitions.ts";
 import { tool as preview_audience } from "./preview_audience.ts";
 import { tool as preview_destination } from "./preview_destination.ts";
+import { tool as preview_function } from "./preview_function.ts";
 import { tool as preview_plan_change } from "./preview_plan_change.ts";
 import { tool as preview_warehouse_model } from "./preview_warehouse_model.ts";
 import { tool as profile_changes } from "./profile_changes.ts";
@@ -151,10 +159,13 @@ import { tool as property_app_clients_set } from "./property_app_clients_set.ts"
 import { tool as propose_taxonomy_nodes } from "./propose_taxonomy_nodes.ts";
 import { tool as put_catalog } from "./put_catalog.ts";
 import { tool as put_consent_keys } from "./put_consent_keys.ts";
+import { tool as put_custom_aspect } from "./put_custom_aspect.ts";
 import { tool as put_group } from "./put_group.ts";
 import { tool as put_identity_kind } from "./put_identity_kind.ts";
+import { tool as put_profile_state_rules } from "./put_profile_state_rules.ts";
 import { tool as put_schema } from "./put_schema.ts";
 import { tool as put_schema_settings } from "./put_schema_settings.ts";
+import { tool as put_wearer } from "./put_wearer.ts";
 import { tool as query_analytics } from "./query_analytics.ts";
 import { tool as recent_events } from "./recent_events.ts";
 import { tool as recommend } from "./recommend.ts";
@@ -170,6 +181,7 @@ import { tool as refund_event } from "./refund_event.ts";
 import { tool as register_property } from "./register_property.ts";
 import { tool as release_quarantined_events } from "./release_quarantined_events.ts";
 import { tool as remove_identity_contact } from "./remove_identity_contact.ts";
+import { tool as remove_preference_entries } from "./remove_preference_entries.ts";
 import { tool as remove_trait } from "./remove_trait.ts";
 import { tool as replace_catalog_items } from "./replace_catalog_items.ts";
 import { tool as replace_event } from "./replace_event.ts";
@@ -197,12 +209,14 @@ import { tool as schema_impact } from "./schema_impact.ts";
 import { tool as schema_violations } from "./schema_violations.ts";
 import { tool as score_catalog_items } from "./score_catalog_items.ts";
 import { tool as sdk_status } from "./sdk_status.ts";
+import { tool as search_aspects } from "./search_aspects.ts";
 import { tool as send_test_event } from "./send_test_event.ts";
 import { tool as set_consent_category_map } from "./set_consent_category_map.ts";
 import { tool as set_consent_region_group } from "./set_consent_region_group.ts";
 import { tool as set_consent_settings } from "./set_consent_settings.ts";
 import { tool as set_event_policy } from "./set_event_policy.ts";
 import { tool as set_group_preferences } from "./set_group_preferences.ts";
+import { tool as set_identity_rules } from "./set_identity_rules.ts";
 import { tool as set_interest_alias } from "./set_interest_alias.ts";
 import { tool as set_labels } from "./set_labels.ts";
 import { tool as set_milestones } from "./set_milestones.ts";
@@ -238,6 +252,7 @@ import { tool as whoami } from "./whoami.ts";
 export const TOOLS: Tool[] = [
   account_export_schema,
   activate_consent_settings_version,
+  add_preference_entries,
   alias_identities_batch,
   alias_identity,
   batch,
@@ -254,6 +269,7 @@ export const TOOLS: Tool[] = [
   clear_aspect_override,
   clear_catalog_vectors,
   clear_preferences,
+  clear_profile_state_rules,
   clear_test_data,
   connect_destination_session,
   connectors_backfill,
@@ -264,12 +280,15 @@ export const TOOLS: Tool[] = [
   create_account_import,
   create_audience,
   create_destination,
+  create_function_destination,
   create_key,
   create_source,
   create_template_destination,
+  delete_custom_aspect,
   delete_events,
   delete_group,
   delete_source,
+  delete_wearer,
   destination_data_flow,
   destination_health,
   destination_stats,
@@ -308,6 +327,7 @@ export const TOOLS: Tool[] = [
   get_probe_windows,
   get_profile_panel,
   get_profile_panel_layout,
+  get_profile_state_rules,
   get_readiness,
   get_recommend_settings,
   get_sensitive_terms,
@@ -361,6 +381,7 @@ export const TOOLS: Tool[] = [
   list_taxonomy,
   list_taxonomy_proposals,
   list_versions,
+  list_wearers,
   list_webhook_event_types,
   list_webhook_events,
   lookalike_backtest,
@@ -378,6 +399,7 @@ export const TOOLS: Tool[] = [
   preference_definitions,
   preview_audience,
   preview_destination,
+  preview_function,
   preview_plan_change,
   preview_warehouse_model,
   profile_changes,
@@ -385,10 +407,13 @@ export const TOOLS: Tool[] = [
   propose_taxonomy_nodes,
   put_catalog,
   put_consent_keys,
+  put_custom_aspect,
   put_group,
   put_identity_kind,
+  put_profile_state_rules,
   put_schema,
   put_schema_settings,
+  put_wearer,
   query_analytics,
   recent_events,
   recommend,
@@ -404,6 +429,7 @@ export const TOOLS: Tool[] = [
   register_property,
   release_quarantined_events,
   remove_identity_contact,
+  remove_preference_entries,
   remove_trait,
   replace_catalog_items,
   replace_event,
@@ -431,12 +457,14 @@ export const TOOLS: Tool[] = [
   schema_violations,
   score_catalog_items,
   sdk_status,
+  search_aspects,
   send_test_event,
   set_consent_category_map,
   set_consent_region_group,
   set_consent_settings,
   set_event_policy,
   set_group_preferences,
+  set_identity_rules,
   set_interest_alias,
   set_labels,
   set_milestones,

@@ -19,7 +19,7 @@ export const tool: Tool = {
   toolset: "catalog",
   output: OUT.catalog_slots,
   description:
-    "Recommendation slots: named placements with a catalog, default strategy, filters, rules and an experiment binding. list shows each slot with its preference rules; put creates or replaces one (name, catalog, strategy, filters, rules, limit, fallbacks / minItems / topUp (slot defaults for the fallback chain, RC-51), flagKey + variantStrategies, preferences: {<key>: {mode off|lift|filter, weight}} for stated preference keys: brand and size lift 0.5 by default, category, condition, price_band and locale are off, a custom key needs `match` on its definition; 422 preference_key_unbound otherwise; attribution: {clickWindowDays 1-30 default 7, viewWindowDays 0-30 default 1}, how long after a click or a view a purchase still counts for the slot without a recommendation_converted event; goals: up to 10 {event, match item|owner} events that count as a conversion besides a purchase, each reported as its own rate; primaryGoal: click (default), purchase or one goal's event, the goal the report's lift is computed on, 400 naming primaryGoal otherwise); delete removes by name.",
+    "Recommendation slots: named placements with a catalog, default strategy, filters, rules and an experiment binding. list shows each slot with its preference rules; put creates or replaces one (name, catalog, strategy, filters, rules, limit, timeoutMs (default deadline in ms, 20-5000, null for none), fallbacks / minItems / topUp (slot defaults for the fallback chain, RC-51), flagKey + variantStrategies, preferences: {<key>: {mode off|lift|filter, weight}} for stated preference keys: brand and size lift 0.5 by default, category, condition, price_band and locale are off, a custom key needs `match` on its definition; 422 preference_key_unbound otherwise; attribution: {clickWindowDays 1-30 default 7, viewWindowDays 0-30 default 1}, how long after a click or a view a purchase still counts for the slot without a recommendation_converted event; goals: up to 10 {event, match item|owner} events that count as a conversion besides a purchase, each reported as its own rate; primaryGoal: click (default), purchase or one goal's event, the goal the report's lift is computed on, 400 naming primaryGoal otherwise); delete removes by name.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -43,6 +43,7 @@ export const tool: Tool = {
       },
       minItems: { type: "integer", minimum: 0, maximum: 100, description: "Default minimum; at most limit" },
       topUp: { type: "boolean", description: "Default: fill a short list from the fallbacks" },
+      timeoutMs: { type: ["integer", "null"], minimum: 20, maximum: 5000 },
       flagKey: { type: ["string", "null"] },
       variantStrategies: { type: "object", additionalProperties: { type: "string" } },
       attribution: {

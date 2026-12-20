@@ -375,4 +375,7 @@ export const TOOL_SINCE: Record<string, string> = {
   webhook_rotate: "unreleased",
   webhook_rotate_secret: "unreleased",
   whoami: "0.5.0",
+  consent_lookup: "unreleased",
+  consent_proof: "unreleased",
+  set_consent_batch: "unreleased",
 };

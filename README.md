@@ -107,7 +107,7 @@ Every tool is in one toolset: `core`, `people`, `events`, `debug`, `config`, `an
 
 A platform can hand its seller's agent an MCP server that sees one store and nothing else. Mint a store token with `POST /v1/group-tokens` (`mint_group_token`; scopes `group:read`, `group:relationship`, `group:audiences`, `group:analytics`, `group:recommend`; 60 s up to the organisation's ceiling, default 900 s) and give the agent `BIVROTHA_GROUP_TOKEN=g1....` (hosted: `Authorization: Bearer g1....` on the `/mcp` URL).
 
-Group mode is exclusive. `BIVROTHA_TOKEN`, `BIVROTHA_API_KEY`, `BIVROTHA_PROPERTY_ID` and `BIVROTHA_ORG` are ignored and never sent, so a misconfigured server cannot fall back to organisation-wide tools. Only tools marked `group` are listed, and only the ones whose scope the token holds; calling any other tool by name answers `unknown tool`. The store is read once from `GET /v1/group-tokens/me` and filled into every path: a `group` argument is ignored.
+Group mode is exclusive. `BIVROTHA_TOKEN`, `BIVROTHA_API_KEY`, `BIVROTHA_PROPERTY_ID` and `BIVROTHA_ORG` are ignored and never sent, so a misconfigured server cannot fall back to organisation-wide tools. Only tools marked `group` are listed, and only the ones whose scope the token holds; calling any other tool by name answers `unknown tool`. The store is read once from `GET /v1/group-tokens/me` and filled into every path: a `group` argument is ignored. The group routes are not feature-detected from `GET /v1/limits`: the edge that accepts the token at `GET /v1/group-tokens/me` is the release that serves them, and until it does the connection lists no tools.
 
 | Tool | Route | Scope |
 | --- | --- | --- |

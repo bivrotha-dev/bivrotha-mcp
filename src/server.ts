@@ -117,6 +117,10 @@ export const groupLive = (c: Config, now = Date.now()): boolean =>
 /**
  * Group mode (MK-97): a tool is served when it is marked `group` and the token holds the scope it
  * needs; outside group mode a `groupOnly` tool is not served (it has no group to act for).
+ *
+ * There is no separate capability probe of GET /v1/limits: the group analytics routes are served by
+ * the same edge release as GET /v1/group-tokens/me, and a group connection serves nothing until that
+ * route has accepted the token (`inGroupMode`), so a tool is never listed against an edge without them.
  */
 const groupServes = (t: Tool, c: Config): boolean =>
   c.groupToken

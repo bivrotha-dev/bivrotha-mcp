@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import whole from "../../conformance.json" with { type: "json" };
 import { OUTPUTS, PARTIAL } from "./outputs.generated.ts";
-import { type Config, handleLine, outputSchemaOf, TOOLS, TOOLSETS } from "./server.ts";
+import { type Config, handleLine, outputSchemaOf, TOOLS, TOOLSETS, visibleTools } from "./server.ts";
 
 type Ex = { request: Record<string, unknown>; status: number; response: unknown };
 type Case = {
@@ -187,6 +187,15 @@ describe("shared conformance suite: tool inputs", () => {
 // DX-75, DX-76: every tool is in a toolset and has a result schema, from its OpenAPI operation
 // (generated, outputs.generated.ts) or written by hand (tools/_outputs.ts).
 describe("shared conformance suite: tool metadata", () => {
+  // MK-97: the tool-count snapshot. A store tool is served to a group token only, so the count of
+  // an organisation connection is the registry less the group-only tools, and every group tool names its scope.
+  it("group-only tools are never listed outside group mode, and each names its scope", () => {
+    const own = visibleTools({ apiUrl: "http://a", edgeUrl: "http://e", token: "t", orgId: "o1" } satisfies Config);
+    expect(own).toHaveLength(TOOLS.filter((t) => !t.groupOnly).length);
+    expect(own.filter((t) => t.groupOnly).map((t) => t.name)).toEqual([]);
+    expect(TOOLS.filter((t) => t.groupOnly && !t.group).map((t) => t.name)).toEqual([]);
+    expect(TOOLS.filter((t) => t.groupOnly && !t.groupScope).map((t) => t.name)).toEqual([]);
+  });
   it("every tool has a toolset", () => {
     expect(
       TOOLS.filter((t) => !t.toolset || !TOOLSETS.includes(t.toolset)).map((t) => t.name),

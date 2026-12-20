@@ -6,7 +6,7 @@ export const tool: Tool = {
   name: "update_audience",
   access: "write",
   description:
-    "Replace an audience's name, definition, purpose and k floor. Windows are in days or exact seconds (window_secs, within_secs); see create_audience (it lists the valid preference keys; an unknown one is a 422).",
+    "Replace an audience's name, definition, purpose, k floor, dwell time (enterAfterSecs) and exit grace (exitGraceSecs). Windows are in days or exact seconds (window_secs, within_secs); see create_audience (it lists the valid preference keys; an unknown one is a 422). A changed definition is applied to everyone within seconds and announces the people it moves unless emit is none (a person whose own live event arrives just before the new definition loads can still be announced). Call with dryRun: true first: the answer carries wouldEnter, wouldExit, size and sizeAfter (null under the k floor).",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -18,6 +18,26 @@ export const tool: Tool = {
       unit: { enum: ["person", "group"] },
       groupKind: { type: "string", pattern: "^[a-z][a-z0-9_]{0,31}$" },
       activationRole: { type: "string", pattern: "^[a-z][a-z0-9_]{0,31}$" },
+      enterAfterSecs: {
+        type: "integer",
+        minimum: 0,
+        maximum: 604800,
+        description:
+          "Seconds a person must match before entering (0 = at once). Someone who stops matching sooner never enters and no audience_entered is sent. Delivery is within about 15 s of the time.",
+      },
+      exitGraceSecs: {
+        type: "integer",
+        minimum: 0,
+        maximum: 604800,
+        description:
+          "Seconds a person must stop matching before leaving (0 = at once). Someone who matches again sooner never leaves and no audience_exited is sent.",
+      },
+      emit: {
+        type: "string",
+        enum: ["all", "none"],
+        description:
+          "Whether the people a new or changed definition moves are announced (audience_entered / audience_exited, destinations, journeys). Default all; none applies the change to everyone silently.",
+      },
     },
     ["id", "name", "definition"],
   ),

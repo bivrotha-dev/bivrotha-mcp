@@ -23,6 +23,18 @@ export const tool: Tool = {
           "Your sequence number for this event within one subject (a non-negative whole number; a decimal string beyond 2^53). When two writes of one trait carry one, the higher wins whatever their occurredAt. Omit it to order by occurredAt.",
       },
       dedupeKey: S.str,
+      eventId: {
+        ...S.uuid,
+        description:
+          "Send under this id instead of a fresh one (needed to send a revision of an earlier event)",
+      },
+      revision: {
+        type: "integer",
+        minimum: 1,
+        maximum: 4294967295,
+        description:
+          "Your version number of this event (MK-67). Send the same eventId again with a higher revision to correct the stored event (the receipt says revised); a revision at or below the stored one is dropped as stale_revision. Needs eventId.",
+      },
       groupId: {
         type: "string",
         description: "The group (store, team, account) the event is about",
@@ -71,6 +83,14 @@ export const tool: Tool = {
   // A test event is sent by an agent (this server), not by a person, so it never counts as one.
   run: async (a, c) => {
     const env = testEnvelope(str(a, "event"), a.props, `mcp-test-${crypto.randomUUID()}`);
+    if (a.revision !== undefined) {
+      if (!opt(a, "eventId")) throw new Error("revision needs the eventId of the event it revises");
+      const rev = a.revision as number;
+      if (!Number.isInteger(rev) || rev < 1 || rev > 4294967295)
+        throw new Error("revision is a whole number from 1 to 4294967295");
+      (env as Record<string, unknown>).revision = a.revision;
+    }
+    if (opt(a, "eventId")) (env as Record<string, unknown>).eventId = opt(a, "eventId");
     if (a.groupSubject !== undefined) {
       if (a.accountId || a.groupId)
         throw new Error("groupSubject is the whole subject: leave out accountId and groupId");

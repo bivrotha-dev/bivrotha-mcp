@@ -409,6 +409,7 @@ export const TOOL_SINCE: Record<string, string> = {
   retention_preview: "0.5.0",
   retention_stores_get: "0.5.0",
   retention_stores_set: "0.5.0",
+  retract_event: "unreleased",
   revenue_report: "0.5.0",
   revert_version: "0.5.0",
   review_identity: "unreleased",

@@ -8,7 +8,7 @@ export const tool: Tool = {
   toolset: "analytics",
   op: "GET /lookalike/index",
   description:
-    "The organization's site lookalike index: status (none, queued, building, ready, storage_capped, failed), engineStatus, statusSince, rows against rowCap (the capacity the plan commits: Free 10,000, Growth/Network/Business 500,000, Enterprise 2,000,000), lastError of a failed build, coverage, recall@10, weak, and `history`, the last 50 status changes newest first (set history false to leave it out).",
+    "The organization's site lookalike index: status (none, queued, building, waiting_for_data, ready, failed; treat an unknown status as no numbers), why it is not ready (eligibleProfiles, neededProfiles 50, blockedBy too_few_profiles|no_consent|no_outcome_events, estimatedReadyAt, nextBuildAt), capacity {rows, rowCap, ratio, limitedBy none|plan_row_cap|operator_storage, notIndexed}, freshness {builtAt, ageSeconds, targetSeconds 86400, withinTarget}, engineStatus, statusSince, rows against rowCap (the capacity the plan commits: Free 10,000, Growth/Network/Business 500,000, Enterprise 2,000,000), lastError of a failed build, coverage, recall@10, weak, and `history`, the last 50 status changes newest first (set history false to leave it out).",
   inputSchema: obj(
     {
       orgId: S.org,

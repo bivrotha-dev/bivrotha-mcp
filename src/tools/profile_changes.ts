@@ -9,7 +9,7 @@ export const tool: Tool = {
   op: "GET /v1/profiles/changes",
   edge: true,
   description:
-    'Profile change feed from the edge (PRO-10): audiences entered or left, interests crossed, scores moved, preferences changed, and a person\'s consent changes (consent_changed: what was granted and withdrawn, from where), after a cursor. Pass the returned next as after to page. kinds keeps only those kinds, e.g. ["consent_changed"]; An audience_entered / audience_exited carries detail.cause (event, sweep, scores, preferences, manual, definition_change, merge, consent_withdrawn, events_deleted, expired, backfill, audience_deleted) and, for cause event, detail.eventId. names=legacy returns segment_* kinds.',
+    'Profile change feed from the edge (PRO-10): audiences entered or left, interests crossed, scores moved, preferences changed, and a person\'s consent changes (consent_changed: what was granted and withdrawn, from where), after a cursor. Pass the returned next as after to page. kinds keeps only those kinds, e.g. ["consent_changed"] or ["state_changed", "computed_crossed"] (a name that is no change kind is a 400 naming kinds). Also written: trait_changed {key, from, to, method}, state_changed {field intent|lifecycle, from, to}, computed_crossed {trait, value, previous, op, threshold, direction}, profile_created {profileId}. An audience_entered / audience_exited carries detail.cause (event, sweep, scores, preferences, manual, definition_change, merge, consent_withdrawn, events_deleted, expired, backfill, audience_deleted) and, for cause event, detail.eventId. names=legacy returns segment_* kinds.',
   inputSchema: obj({
     after: S.str,
     subject: S.str,

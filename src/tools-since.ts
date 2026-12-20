@@ -369,6 +369,7 @@ export const TOOL_SINCE: Record<string, string> = {
   update_property: "0.5.0",
   update_source: "0.5.0",
   upsert_catalog_items: "0.5.0",
+  usage_by_group: "unreleased",
   verify_integration: "0.5.0",
   visitor_token_revoke: "unreleased",
   webhook_deliveries: "unreleased",

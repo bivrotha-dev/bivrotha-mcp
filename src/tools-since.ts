@@ -79,6 +79,7 @@ export const TOOL_SINCE: Record<string, string> = {
   create_account_export: "0.5.0",
   create_account_import: "unreleased",
   create_audience: "0.5.0",
+  create_audience_from_report: "unreleased",
   create_catalog_entry: "unreleased",
   create_destination: "0.5.0",
   create_dsr: "unreleased",

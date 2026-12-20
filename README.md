@@ -71,8 +71,8 @@ Start with `whoami`; run `doctor` when something does not work.
 - **Sensitive terms**: `get_sensitive_terms` (the list the scanner uses, with its version, languages and strengths; public)
 - **Dry runs**: every write and sensitive tool takes `dryRun: true` and returns the diff, what the write needs and the audit events without changing anything or asking for confirmation (the API must report `capabilities.dryRun`; the answer must carry `Preference-Applied: dry-run`); `delete_events` and `event_exclude` keep their own `dryRun`, which counts
 - **Stored events**: `delete_events` (a real deletion needs confirmation; `dryRun` counts), `refund_event`, `list_refunds`, `revenue_report`
-- **Audiences**: `list_audiences`, `preview_audience`, `create_audience`, `update_audience`, `draft_audience`, `list_audience_drafts`
-- **Analytics**: `query_analytics` (`series`, `funnel`, `usage`), `explain_change` (why a number changed), `draft_report` (a report from a plain-language description)
+- **Audiences**: `list_audiences`, `preview_audience`, `create_audience`, `create_audience_from_report` (the people in one cell of a report), `update_audience`, `draft_audience`, `list_audience_drafts`
+- **Analytics**: `query_analytics` (`series`, `funnel`, `usage`, `subscriptions`; `unit` counts groups), `explain_change` (why a number changed), `draft_report` (a report from a plain-language description)
 - **Flags**: `list_flags`, `save_flag`
 - **Catalog items**: `list_catalog_items`, `upsert_catalog_items`, `patch_catalog_items` (change fields in place), `import_catalog_items` (file import, confirmation for replace) and `get_catalog_import`, `replace_catalog_items` (whole-catalog swap, needs confirmation), `put_catalog` (declare the item vector space)
 - **Destinations**: `list_destinations`, `create_destination`, `update_destination`, `test_destination`
@@ -238,6 +238,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `create_account_export` | 0.5.0 |
 | `create_account_import` | next release |
 | `create_audience` | 0.5.0 |
+| `create_audience_from_report` | next release |
 | `create_campaign_link` | ? |
 | `create_catalog_entry` | next release |
 | `create_destination` | 0.5.0 |
@@ -316,6 +317,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_account_import` | next release |
 | `get_analytics_dimensions` | next release |
 | `get_aspect` | 0.5.0 |
+| `get_attribution_settings` | ? |
 | `get_billing_identity` | 0.5.0 |
 | `get_billing_limits` | next release |
 | `get_billing_portal` | next release |
@@ -574,6 +576,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `purge_property` | next release |
 | `put_analytics_dimensions` | next release |
 | `put_attribution_codes` | ? |
+| `put_attribution_settings` | ? |
 | `put_catalog` | 0.5.0 |
 | `put_computed_trait` | next release |
 | `put_consent_keys` | 0.5.0 |

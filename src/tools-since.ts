@@ -124,6 +124,7 @@ export const TOOL_SINCE: Record<string, string> = {
   schema_violations: "0.5.0",
   sdk_status: "0.5.0",
   send_test_event: "0.5.0",
+  set_consent: "unreleased",
   set_consent_category_map: "0.5.0",
   set_consent_settings: "0.5.0",
   set_event_policy: "0.5.0",

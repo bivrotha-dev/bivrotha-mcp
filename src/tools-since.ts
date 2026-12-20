@@ -42,6 +42,8 @@ export const TOOL_SINCE: Record<string, string> = {
   cancel_account_import: "unreleased",
   catalog_feeds: "unreleased",
   catalog_owner_list: "unreleased",
+  catalog_offer_list: "unreleased",
+  catalog_offer_put: "unreleased",
   catalog_owner_put: "unreleased",
   catalog_slots: "unreleased",
   changelog: "0.5.0",

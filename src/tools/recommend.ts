@@ -24,6 +24,11 @@ export const tool: Tool = {
     candidateIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
     seenIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
     limit: { type: "integer", minimum: 1, maximum: 1000 },
+    locale: {
+      type: "string",
+      description:
+        "The language of reason.text (en, es, fr, de, it, pt, nl, ja; a tag such as pt-BR reads as pt); the org's own explanation texts apply. Default: the English reason texts. Not filters.locale.",
+    },
     purpose: { type: "string", description: "e.g. recommendations or personalization" },
     context: {
       type: "object",

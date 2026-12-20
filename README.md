@@ -181,6 +181,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `approve_learned_schema` | next release |
 | `archive_experiment` | next release |
 | `aspect_coverage` | next release |
+| `aspect_domain_override` | next release |
 | `aspect_question` | next release |
 | `aspect_usage` | next release |
 | `attach_audience_destination` | next release |

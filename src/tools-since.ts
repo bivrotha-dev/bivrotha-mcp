@@ -247,6 +247,7 @@ export const TOOL_SINCE: Record<string, string> = {
   property_group_delete: "unreleased",
   property_group_update: "unreleased",
   property_groups_list: "unreleased",
+  profile_why_not: "unreleased",
   propose_taxonomy_nodes: "unreleased",
   purge_property: "unreleased",
   put_catalog: "0.5.0",

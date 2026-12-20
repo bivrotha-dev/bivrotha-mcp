@@ -227,6 +227,7 @@ import { tool as preview_function } from "./preview_function.ts";
 import { tool as preview_plan_change } from "./preview_plan_change.ts";
 import { tool as preview_warehouse_model } from "./preview_warehouse_model.ts";
 import { tool as profile_changes } from "./profile_changes.ts";
+import { tool as profile_why_not } from "./profile_why_not.ts";
 import { tool as property_app_clients_set } from "./property_app_clients_set.ts";
 import { tool as property_group_create } from "./property_group_create.ts";
 import { tool as property_group_delete } from "./property_group_delete.ts";
@@ -582,6 +583,7 @@ export const TOOLS: Tool[] = [
   preview_plan_change,
   preview_warehouse_model,
   profile_changes,
+  profile_why_not,
   property_app_clients_set,
   property_group_create,
   property_group_delete,

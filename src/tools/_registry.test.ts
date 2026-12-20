@@ -245,6 +245,7 @@ const NAMES = [
   "preview_warehouse_model",
   "profile_change_settings",
   "profile_changes",
+  "profile_why_not",
   "property_app_clients_set",
   "propose_aspect_change",
   "property_group_create",

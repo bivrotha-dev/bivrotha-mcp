@@ -1,6 +1,6 @@
-import { mgmt, obj, opt, orgOf, orgQuery, put, S } from "./_lib.js";
+import { mgmt, obj, opt, orgOf, orgQuery, put, S } from "./_lib.ts";
 import { OUT } from "./_outputs.ts";
-import type { Tool } from "./_types.js";
+import type { Tool } from "./_types.ts";
 
 /** Group: privacy (docs/consent/dsr-retention-audit.md). */
 export const tool: Tool = {

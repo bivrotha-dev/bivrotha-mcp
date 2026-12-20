@@ -1,5 +1,5 @@
-import { call, obj, opt } from "./_lib.js";
-import type { Tool } from "./_types.js";
+import { call, obj, opt } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
 
 interface Row {
   id: string;

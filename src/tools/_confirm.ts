@@ -4,8 +4,8 @@
  * Not a tool (the "_" prefix); server.ts re-exports the helpers. Web Crypto only, so the same file
  * runs in Node, the hosted endpoint and the browser.
  */
-import { enc, HttpError, mgmt, orgOf, orgQuery, post } from "./_lib.js";
-import type { Args, Config, ConfirmationRecord, ConfirmationStore, Tool } from "./_types.js";
+import { enc, HttpError, mgmt, orgOf, orgQuery, post } from "./_lib.ts";
+import type { Args, Config, ConfirmationRecord, ConfirmationStore, Tool } from "./_types.ts";
 
 /** Seconds a confirmation token stays valid. */
 export const CONFIRMATION_TTL_S = 300;

@@ -1,5 +1,5 @@
-import { enc, mgmt, obj, opt, orgOf, orgQuery, S, str, strs } from "./_lib.js";
-import type { Tool } from "./_types.js";
+import { enc, mgmt, obj, opt, orgOf, orgQuery, S, str, strs } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
 
 /** Group: webhooks. */
 export const tool: Tool = {

@@ -1,6 +1,6 @@
-import { mgmt, obj, opt } from "./_lib.js";
+import { mgmt, obj, opt } from "./_lib.ts";
 import { OUT } from "./_outputs.ts";
-import type { Tool } from "./_types.js";
+import type { Tool } from "./_types.ts";
 
 interface EventType {
   type: string;

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { explainFate } from "./_fate.js";
-import { tool as explain } from "./explain_event.js";
-import { tool as fates } from "./get_event_fates.js";
-import { tool as list } from "./list_events.js";
+import { explainFate } from "./_fate.ts";
+import { tool as explain } from "./explain_event.ts";
+import { tool as fates } from "./get_event_fates.ts";
+import { tool as list } from "./list_events.ts";
 
 const cfg = (f: typeof fetch) => ({
   apiUrl: "http://a",

@@ -149,6 +149,12 @@ export const tool: Tool = {
         description:
           "Leave out every trait, aspect, preference, interest and affinity held below this confidence now, after decay (PF-121). A stated value is 1 and never decays; an observed one halves every half-life. The answer echoes minConfidence.",
       },
+      set: {
+        type: "string",
+        pattern: "^[a-z][a-z0-9_]{0,63}$",
+        description:
+          "Read one installed set of computed traits (MK-92), for example listing_priors or conversation_signals: the computed section with only the traits named <set>_*, one cheap read. The set must be installed (install_computed_trait_set).",
+      },
       afterEvent: {
         type: "string",
         description:
@@ -188,6 +194,7 @@ export const tool: Tool = {
         "interests.prefix": list(a, "interestsPrefix"),
         "lastEvents.limit": num(a, "lastEventsLimit"),
         minConfidence: num(a, "minConfidence"),
+        set: opt(a, "set"),
         afterEvent: opt(a, "afterEvent"),
         waitMs: opt(a, "afterEvent") ? num(a, "waitMs") : undefined,
       })}`,

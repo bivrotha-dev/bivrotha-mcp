@@ -38,6 +38,14 @@ describe("computed-trait sets and suggestion feedback tools (MK-92, MK-93)", () 
     expect(v.searchParams.has("merge")).toBe(false);
   });
 
+  it("lookup_profile passes set to read one installed set", async () => {
+    const f = vi.fn<typeof fetch>(async () => Response.json({ computed: {} }));
+    await call("lookup_profile", { orgId: "o1", subject: "u1", set: "listing_priors" }, f);
+    const u = new URL(String(f.mock.calls[0]?.[0]));
+    expect(u.pathname).toBe("/api/v1/profiles");
+    expect(u.searchParams.get("set")).toBe("listing_priors");
+  });
+
   it("suggestions_report passes the feature, model and window", async () => {
     const f = vi.fn<typeof fetch>(async () => Response.json({ lines: [] }));
     await call("suggestions_report", { orgId: "o1", feature: "listing_draft", model: "m", from: "2026-12-01" }, f);

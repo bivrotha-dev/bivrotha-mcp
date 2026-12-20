@@ -79,7 +79,32 @@ export const tool: Tool = {
         description: "agg ratio only: the two traits to divide",
       },
       currency: { type: "string", pattern: "^[A-Z]{3}$", description: "Keep only amounts in this currency" },
-      convert: { type: "boolean", description: "With currency: convert other currencies at the stored rates" },
+      convert: {
+        type: "boolean",
+        description: "With currency: convert other currencies at the rate of the day of each event",
+      },
+      net: {
+        type: "boolean",
+        description: "Net of refunds: refunds are taken off the amount of their purchase (sum, avg, min, max, first, last over a property)",
+      },
+      propertyIds: {
+        type: "array",
+        minItems: 1,
+        maxItems: 20,
+        items: S.property,
+        description: "Count only the events of these properties (not with propertyId)",
+      },
+      sourceNames: {
+        type: "array",
+        minItems: 1,
+        maxItems: 20,
+        items: { type: "string" },
+        description: "Count only the events these sources sent (the source name of the credential)",
+      },
+      aspect: {
+        type: "string",
+        description: "Standard aspect key to fill with the result as a derived value; its type must fit the aggregate",
+      },
       aspects: {
         type: "array",
         minItems: 1,

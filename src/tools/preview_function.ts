@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "preview_function",
   access: "read",
+  toolset: "config",
+  op: "POST /destinations/functions/preview",
   description:
     "Run destination function code on a sample event (POST /destinations/functions/preview) and show the request " +
     "it builds, with secrets masked, or why nothing would be sent. Nothing is saved, sent or logged and no destination " +

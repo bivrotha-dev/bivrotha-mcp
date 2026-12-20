@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_export_contracts",
   access: "read",
+  toolset: "config",
+  op: "GET /warehouse/exports/contracts",
   description:
     "The versioned column contract of every warehouse export dataset (GET /warehouse/exports/contracts): for each version its columns with types and nullability, whether it is current, supported or deprecated, and the sunset of a deprecated one. " +
     "An export keeps its version until it is moved with a PATCH of contractVersion; every run writes _contract.json next to its files. Pass `dataset` for one.",

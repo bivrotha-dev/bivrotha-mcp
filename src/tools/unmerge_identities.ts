@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "unmerge_identities",
   access: "write",
+  toolset: "people",
+  op: "POST /identity/unmerge",
   // A dry run changes nothing; a real run splits profiles and needs the user's confirmation.
   sensitiveWhen: (a) => a.dryRun === false,
   preview: (a) =>

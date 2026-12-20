@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "start_destination_oauth",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /destinations/{id}/oauth/start",
   preview: (a) =>
     `Start connecting the vendor account of destination ${String(a.id)}: a consent link is returned for the user to open.`,
   description:

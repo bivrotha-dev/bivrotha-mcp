@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "status_incident_impact",
   access: "read",
+  toolset: "config",
+  op: "GET /status/incidents/{id}/impact",
   description:
     "Did a status page incident touch this org (GET /status/incidents/{id}/impact): the org's " +
     "failed requests against a baseline, delayed and dead-lettered events, failed and delayed " +

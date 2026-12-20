@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "disconnect_destination_oauth",
   access: "sensitive",
+  toolset: "config",
+  op: "DELETE /destinations/{id}/oauth",
   preview: (a) =>
     `Disconnect the vendor account of destination ${String(a.id)}: its tokens are removed and its events are held.`,
   description:

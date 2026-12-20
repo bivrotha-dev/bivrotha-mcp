@@ -77,6 +77,14 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
         "operator_access_decide",
         { id: a.id, decision: op.split(".")[1], confirm: true },
       ];
+    case "properties.reset":
+      return ["reset_property", { propertyId: a.id, confirm: a.confirm }];
+    case "properties.seed":
+      return ["seed_property", { propertyId: a.id, profiles: a.profiles, days: a.days }];
+    case "properties.seedStatus":
+      return ["get_property_job", { propertyId: a.id, kind: "seed" }];
+    case "properties.restore":
+      return ["restore_property", { propertyId: a.id }];
     case "tombstone.get":
       return ["get_tombstone", a];
     case "tombstone.lift":
@@ -130,7 +138,7 @@ describe("shared conformance suite: management (MCP)", () => {
           )) ?? "null",
         );
       let res = await send(args);
-      if (name === "lift_tombstone") {
+      if (name === "lift_tombstone" || name === "reset_property") {
         // a sensitive tool answers with a single-use token first; nothing is sent until it comes back
         expect(seen).toEqual([]);
         const confirmationToken = JSON.parse(res.result.content[0].text).confirmationToken;

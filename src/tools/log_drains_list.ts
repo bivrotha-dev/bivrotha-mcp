@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "log_drains_list",
   access: "read",
+  toolset: "config",
+  op: "GET /log-drains",
   description:
     "List the org's log drains (GET /log-drains): each ships one stream (requests, deliveries, alerts or audit) " +
     "to an HTTPS intake or an S3-compatible bucket. Shows the kind, stream, config, whether it is enabled, the " +

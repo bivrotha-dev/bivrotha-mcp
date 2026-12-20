@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "requests_search",
   access: "read",
+  toolset: "config",
+  op: "GET /requests",
   description:
     "Search the org's request log (GET /requests): management API and edge calls, newest first, kept 30 days. " +
     "Filter by requestId (an x-request-id header or the requestId of an error), status (error or ok), source " +

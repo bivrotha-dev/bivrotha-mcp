@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "preview_explain_template",
   access: "read",
+  toolset: "people",
+  op: "POST /explain-templates/preview",
   description:
     "Render one explanation code with sample values: the org's texts, or `template` (not saved) in " +
     "place of the code's text. params: verb (an event name such as item_saved), count, label, " +

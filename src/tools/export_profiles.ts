@@ -6,6 +6,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "export_profiles",
   access: "read",
+  toolset: "config",
+  op: "GET /profiles/export",
   description:
     "One page of the profile export (GET /profiles/export): up to 200 consent-gated profile documents, with `next` (pass it back as cursor, with the same filters) and `asOf`. " +
     "By default every profile is listed once, by subject. With updatedAfter (RFC 3339) only profiles that changed since then are listed, oldest change first; a profile that changes during the walk is listed again, never skipped, and an erased one is {profileId, deleted: true, deletedAt}. " +

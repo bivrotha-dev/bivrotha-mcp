@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "log_drain_delete",
   access: "sensitive",
+  toolset: "config",
+  op: "DELETE /log-drains/{id}",
   preview: (a) =>
     `Delete log drain ${String(a.id)}: it stops shipping; what it sent stays where it went.`,
   description:

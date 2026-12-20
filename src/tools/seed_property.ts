@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "seed_property",
   access: "write",
+  toolset: "config",
+  op: "POST /properties/{id}/seed",
   description:
     "Fill a NON-PRODUCTION property with synthetic people (`synthetic:<n>`), consent and history from the v1 vocabulary, so dashboards, audiences and lookalikes have data. profiles 1 to 20000 (default 5000), days 1 to 365 (default 30). Deterministic: the same property, seed and sizes add nothing the second time. Seed events are not metered. Queues a job: {jobId, kind}; read progress with get_property_job. A production property answers 409 reset_refused_prod.",
   inputSchema: obj(

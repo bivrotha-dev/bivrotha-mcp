@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "aspect_question",
   access: "read",
+  toolset: "events",
+  op: "GET /aspects/questions",
   description:
     "The questions that ask for up to 50 aspects (GET /aspects/questions, public): for each key the " +
     "question text, help, input (checkbox, select, multiselect, number, date, datetime, text), " +

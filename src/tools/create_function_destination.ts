@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "create_function_destination",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /destinations",
   preview: (a) =>
     `Create the function destination "${String(a.name)}": your code builds each request, sent only to ${
       Array.isArray(a.allowedHosts) ? a.allowedHosts.join(", ") : "its allowed hosts"

@@ -5,6 +5,7 @@
  * server.ts and the files here import each other with ".ts": the app's bundler imports server.ts
  * from source and does not map ".js" to a .ts file.
  */
+import { quotaLine } from "./_quota.ts";
 import { hintFor } from "./_rules.ts";
 import { apiVersionHeader } from "../version.ts";
 import type { Args, Config } from "./_types.ts";
@@ -109,6 +110,8 @@ export function errorHint(status: number, body: string): string | undefined {
     return "redacted_token_no_export: this token hides personal data, so file exports (account, warehouse, audience, audit) are refused. Tell the user; use a token created without redact for exports.";
   if (status === 403 && j.error === "redacted_token_no_secrets")
     return "redacted_token_no_secrets: this token hides personal data, so it cannot create or change keys, destinations, webhooks or other routes that hold secrets. Tell the user; use a token created without redact.";
+  const quota = status === 429 ? quotaLine(j) : undefined;
+  if (quota) return `quota_exceeded: ${quota}. Not a rate limit: do not retry before the reset.`;
   if (status === 429)
     return "rate_limited: this token's per-minute limit is used up (see whoami requestsPerMinute). Wait the Retry-After seconds, then retry; do not loop.";
   if (status === 403 && typeof j.error === "string")

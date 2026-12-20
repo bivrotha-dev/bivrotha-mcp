@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "decide_group_proposal",
   access: "sensitive",
+  toolset: "people",
+  op: "POST /profiles/groups/proposals/{id}",
   preview: (a) =>
     a.action === "accept"
       ? `Accept group proposal ${String(a.proposal)}: make a group${a.groupId ? ` "${String(a.groupId)}"` : ""} of the people who share the address or payment method.`

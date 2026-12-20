@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "log_drain_create",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /log-drains",
   preview: (a) =>
     `Ship the ${String(a.stream)} stream of the org to a ${String(a.kind)} drain "${String(a.name)}": its records will leave the platform.`,
   description:

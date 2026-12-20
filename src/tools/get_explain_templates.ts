@@ -11,6 +11,8 @@ const LOCALE = {
 export const tool: Tool = {
   name: "get_explain_templates",
   access: "read",
+  toolset: "people",
+  op: "GET /explain-templates",
   description:
     "The sentences shown to a person for explain=display profile reads and for the reason text of " +
     "recommendations, in one locale: per code the placeholders it allows, the shipped text, the " +

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "delete_explain_templates",
   access: "write",
+  toolset: "people",
+  op: "DELETE /explain-templates",
   preview: (a) =>
     `remove the org's own explanation texts of ${String(a.locale ?? "en")}${a.code ? ` for ${String(a.code)}` : ""}; the shipped texts apply again`,
   description:

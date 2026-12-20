@@ -12,6 +12,8 @@ const BY_KIND: Record<string, string[]> = {
 export const tool: Tool = {
   name: "propose_aspect_change",
   access: "write",
+  toolset: "events",
+  op: "POST /aspects/proposals",
   preview: (a) =>
     `propose a ${String(a.kind)} change to the standard aspect map for review by the platform owner: ${String(a.reason)}`,
   description:

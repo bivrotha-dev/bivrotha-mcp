@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "status_maintenance",
   access: "read",
+  toolset: "config",
+  op: "GET /status/maintenance",
   description:
     "Scheduled maintenance windows that overlap a time range (GET /status/maintenance, public): " +
     "title, components, regions, scheduledFor / scheduledUntil, state (scheduled, in_progress, " +

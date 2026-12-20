@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "set_explain_templates",
   access: "write",
+  toolset: "people",
+  op: "PUT /explain-templates",
   preview: (a) =>
     `set the org's explanation text for ${Object.keys((a.templates as object) ?? {}).join(", ")} in ${String(a.locale ?? "en")}`,
   description:

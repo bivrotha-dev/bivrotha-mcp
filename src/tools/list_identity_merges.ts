@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_identity_merges",
   access: "read",
+  toolset: "people",
+  op: "GET /identity/merges",
   description:
     "Merges of the org's identity graph, newest first (GET /identity/merges, EV-79, EV-84): mergeId, when, method, source, rule, the kept profile (into), the retired one (from), the ids moved (only your own), events moved and whether it was reversed. Filter by from and to (RFC 3339 or a date; since is the older name of from), method (property_id, account_id, contact_token, tenant_contact, network_handoff, external_id), source (a property id, alias, api or network), propertyId and reverted (false = active, true = reversed, all). limit is 100 by default, at most 1000; pass nextCursor as cursor for the next page. This is the history to reconcile a table keyed by profile id with, past the seven days of the change feed.",
   inputSchema: obj({

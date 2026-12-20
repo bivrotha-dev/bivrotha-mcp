@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "requests_stats",
   access: "read",
+  toolset: "config",
+  op: "GET /requests/stats",
   description:
     "Request counts, errors and p50/p95 latency per hour or 5 minutes (GET /requests/stats), from 5-minute " +
     "aggregates kept 400 days, so a long range is cheap. groupBy is any subset of route, status, key, " +

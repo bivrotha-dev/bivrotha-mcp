@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "metrics_get",
   access: "read",
+  toolset: "config",
+  op: "GET /observability/metrics",
   description:
     "The org's metrics as JSON (GET /observability/metrics?format=json): requests and their durations by route " +
     "and status, events by fate, event-to-profile delay, destination and webhook deliveries, destination queue, " +

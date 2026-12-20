@@ -6,6 +6,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_group_proposals",
   access: "read",
+  toolset: "people",
+  op: "GET /profiles/groups/proposals",
   description:
     "List groups proposed from people who share a postal address or a payment fingerprint (households), " +
     "oldest first. Each proposal has id, kind, basis (postal_address or payment_instrument), the members' " +

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_property_job",
   access: "read",
+  toolset: "config",
+  op: "GET /properties/{id}/seed",
   description:
     "State of the latest reset or seed of a property: state (none, queued, running, done, failed, cancelled), profilesDone, eventsDone, profiles, days, phase, error, startedAt and finishedAt. kind is reset (reset_property) or seed (seed_property).",
   inputSchema: obj(

@@ -498,4 +498,6 @@ export const TOOL_SINCE: Record<string, string> = {
   webhook_rotate: "unreleased",
   webhook_rotate_secret: "unreleased",
   whoami: "0.5.0",
+  consent_timeline: "unreleased",
+  legal_processing_record: "unreleased",
 };

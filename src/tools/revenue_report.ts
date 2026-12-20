@@ -17,7 +17,10 @@ export const tool: Tool = {
     "as rows of {key, currency, orders, gross, refunded, net}. stream reports one revenue stream " +
     "(revenue by default: purchases and subscription starts; gmv, fees, tax, ... from " +
     "revenue_streams); by stream lists every stream side by side as rows of {stream, currency, " +
-    "orders, gross, refunded, net}. Streams are never added together.",
+    "orders, gross, refunded, net}. Streams are never added together. When the org has a " +
+    "reporting currency the answer also has `total` {currency, orders, gross, refunded, net, " +
+    "unconverted}, the same events in that currency; `units` lists values that are not money " +
+    "(points, credits, tokens; set_unit) on lines of their own, never converted and never in the total.",
   inputSchema: obj(
     {
       orgId: S.org,

@@ -9,7 +9,7 @@ export const tool: Tool = {
   toolset: "analytics",
   output: OUT.query_analytics,
   description:
-    "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-5 steps, windowSeconds), usage (events per day by outcome; days), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>: the variant the person was exposed to before the event, at most 3 different flag dimensions per query...) or query (the POST /analytics/query body in `query`; its own kind is events (groupBy, filters, measure), funnel, retention, paths, time_to_convert or ltv, with per-step where filters; see docs/analytics.md). propertyId (one id or a comma-separated list), groupId (only events that name that group; `by` and groupBy accept `group` too) and audienceId narrow every kind; `by` also splits a series or funnel into groups. from/to are RFC 3339 times. Answers { rows, meta }: meta says how fresh the data is (asOf, rolledUpTo, partial) and whether a limit cut the rows (rowsTruncated).",
+    "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-5 steps, windowSeconds), usage (events per day by outcome; days), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>: the variant the person was exposed to before the event, at most 3 different flag dimensions per query...) or query (the POST /analytics/query body in `query`; its own kind is events (groupBy, filters, measure), funnel, retention, paths, time_to_convert or ltv, with per-step where filters; see docs/analytics.md). propertyId (one id or a comma-separated list), groupId (only events that name that group; `by` and groupBy accept `group` too) and audienceId narrow every kind; `by` also splits a series or funnel into groups. from/to are RFC 3339 times. Answers { rows, meta, nextCursor? }: meta says how fresh the data is (asOf, rolledUpTo, partial) and whether a limit cut the rows (rowsTruncated). When more rows exist, nextCursor is set: send it back as `cursor` with the same arguments for the next page (breakdown, and query of kind events; up to 100,000 rows deep). Larger results are asynchronous (`bivrotha query json --async` or POST /analytics/query?async=1) and are not run by this tool.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -19,6 +19,11 @@ export const tool: Tool = {
         type: "object",
         description:
           "POST /analytics/query body: kind (default events) plus that kind's fields, filters, by, audienceId, propertyId",
+      },
+      cursor: {
+        type: "string",
+        description:
+          "nextCursor of the previous page (breakdown or query of kind events); the other arguments must be the same",
       },
       event: S.str,
       steps: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 5 },
@@ -77,7 +82,7 @@ export const tool: Tool = {
     if (kind === "breakdown")
       return mgmt(
         c,
-        `/analytics/breakdown?${orgQuery(org, { event: opt(a, "event"), by: str(a, "by"), ...range, ...scope })}`,
+        `/analytics/breakdown?${orgQuery(org, { event: opt(a, "event"), by: str(a, "by"), cursor: opt(a, "cursor"), ...range, ...scope })}`,
       );
     if (kind === "query") {
       const q = a.query && typeof a.query === "object" ? (a.query as Record<string, unknown>) : {};
@@ -88,6 +93,7 @@ export const tool: Tool = {
           ...(propertyId ? { propertyId: propertyId.split(",") } : {}),
           ...(scope.audienceId ? { audienceId: scope.audienceId } : {}),
           ...(groupId ? { groupId } : {}),
+          ...(opt(a, "cursor") ? { cursor: opt(a, "cursor") } : {}),
           ...q,
         }),
       });

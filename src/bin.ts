@@ -41,6 +41,10 @@ if (flag === "--postman") {
     apiKey: cli.apiKey,
     propertyId: cli.propertyId,
     orgId: cli.orgId,
+    // OP-12: the environment data space (prod, staging or dev) calls read and write by default
+    environment: ["prod", "staging", "dev"].includes(env.BIVROTHA_ENV_SPACE ?? "")
+      ? (env.BIVROTHA_ENV_SPACE as "prod" | "staging" | "dev")
+      : undefined,
     readOnly: /^(1|true|yes)$/i.test(env.BIVROTHA_MCP_READ_ONLY ?? ""),
     tools: env.BIVROTHA_MCP_TOOLS?.split(",")
       .map((t) => t.trim())

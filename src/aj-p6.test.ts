@@ -37,6 +37,22 @@ describe("audience waits and emit (AJ-16, AJ-17)", () => {
     }
   });
 
+  it("both write tools take kind and webhook, and a list needs no definition (AJ-26, AJ-30)", () => {
+    for (const n of ["create_audience", "update_audience"]) {
+      const t = TOOLS.find((x) => x.name === n);
+      const sc = t?.inputSchema as {
+        properties: Record<string, Record<string, unknown>>;
+        required: string[];
+      };
+      expect(sc.properties.kind?.enum, n).toEqual(["dynamic", "static"]);
+      expect(sc.properties.webhook, n).toMatchObject({ type: "object" });
+      expect(sc.required, n).not.toContain("definition");
+    }
+    for (const n of ["add_audience_members", "remove_audience_members"]) {
+      expect(TOOLS.find((x) => x.name === n)?.toolset).toBe("audiences");
+    }
+  });
+
   it("update_audience dry-runs a change and sends the waits and emit in the body", async () => {
     const f = vi.fn<typeof fetch>(async (url) =>
       String(url).includes("/agents/me")

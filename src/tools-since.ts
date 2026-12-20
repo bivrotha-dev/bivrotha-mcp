@@ -8,6 +8,7 @@ export const TOOL_SINCE: Record<string, string> = {
   alert_ack: "unreleased",
   alert_channel_test: "unreleased",
   alert_channel_update: "unreleased",
+  alert_kinds_list: "unreleased",
   alert_rules_get: "unreleased",
   alert_rules_set: "unreleased",
   alert_snooze: "unreleased",

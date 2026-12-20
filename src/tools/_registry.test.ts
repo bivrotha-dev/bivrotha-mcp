@@ -11,6 +11,7 @@ const NAMES = [
   "alert_ack",
   "alert_channel_test",
   "alert_channel_update",
+  "alert_kinds_list",
   "alert_rules_get",
   "alert_rules_set",
   "alert_snooze",

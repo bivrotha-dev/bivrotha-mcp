@@ -150,6 +150,7 @@ export const TOOL_SINCE: Record<string, string> = {
   recommend_evaluation_get: "unreleased",
   recommend_evaluation_start: "unreleased",
   recommend_strategies: "unreleased",
+  record_fixture: "unreleased",
   redeliver_webhook: "0.5.0",
   refund_event: "0.5.0",
   register_property: "0.5.0",

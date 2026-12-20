@@ -9,7 +9,7 @@ export const tool: Tool = {
   toolset: "analytics",
   output: OUT.query_analytics,
   description:
-    "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-5 steps, windowSeconds), usage (events per day by outcome; days), attribution (conversions credited to touches: UTM, click-id, referrer and declared touch types such as a partner or a code; model, windowDays, days or from/to, touch, conversion, groupBy touch_id for one row per partner or code; 422 not_a_conversion_event when conversion is not in the property's list), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>: the variant the person was exposed to before the event, at most 3 different flag dimensions per query...) or query (the POST /analytics/query body in `query`; its own kind is events (groupBy, filters, measure), funnel, retention, paths, time_to_convert or ltv, with per-step where filters; see docs/analytics.md). propertyId (one id or a comma-separated list), groupId (only events that name that group; `by` and groupBy accept `group` too) and audienceId narrow every kind; `by` also splits a series or funnel into groups. from/to are RFC 3339 times. Answers { rows, meta, nextCursor? }: meta says how fresh the data is (asOf, rolledUpTo, partial) and whether a limit cut the rows (rowsTruncated). When more rows exist, nextCursor is set: send it back as `cursor` with the same arguments for the next page (breakdown, and query of kind events; up to 100,000 rows deep). tz (an IANA zone; default the org's analytics zone) cuts days and weeks and makes a date-only from/to that zone's midnight; countBy person|subject says what a people figure counts (default person: one per profile); traitAt and segmentAt (event|latest) read trait and segment dimensions as they were at each event; attribution takes currency (an ISO 4217 code) and otherwise answers one block per currency. Query measures also include min, max, median, p99, distinct, p90, per_person and {ratio:[a,b]}, with compareTo and cumulative. Larger results are asynchronous (`bivrotha query json --async` or POST /analytics/query?async=1) and are not run by this tool.",
+    "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-5 steps, windowSeconds), usage (events per day by outcome; days), attribution (conversions credited to touches: UTM, click-id, referrer and declared touch types such as a partner or a code; model, windowDays, days or from/to, touch, conversion, groupBy touch_id for one row per partner or code, link or meta.<key> for campaign links, link, touchSource, includeExposure for views (the answer then has an exposure block); 422 not_a_conversion_event when conversion is not in the property's list), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>: the variant the person was exposed to before the event, at most 3 different flag dimensions per query...) or query (the POST /analytics/query body in `query`; its own kind is events (groupBy, filters, measure), funnel, retention, paths, time_to_convert or ltv, with per-step where filters; see docs/analytics.md). propertyId (one id or a comma-separated list), groupId (only events that name that group; `by` and groupBy accept `group` too) and audienceId narrow every kind; `by` also splits a series or funnel into groups. from/to are RFC 3339 times. Answers { rows, meta, nextCursor? }: meta says how fresh the data is (asOf, rolledUpTo, partial) and whether a limit cut the rows (rowsTruncated). When more rows exist, nextCursor is set: send it back as `cursor` with the same arguments for the next page (breakdown, and query of kind events; up to 100,000 rows deep). tz (an IANA zone; default the org's analytics zone) cuts days and weeks and makes a date-only from/to that zone's midnight; countBy person|subject says what a people figure counts (default person: one per profile); traitAt and segmentAt (event|latest) read trait and segment dimensions as they were at each event; attribution takes currency (an ISO 4217 code) and otherwise answers one block per currency. Query measures also include min, max, median, p99, distinct, p90, per_person and {ratio:[a,b]}, with compareTo and cumulative. Larger results are asynchronous (`bivrotha query json --async` or POST /analytics/query?async=1) and are not run by this tool.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -42,8 +42,25 @@ export const tool: Tool = {
         description: "attribution: only conversions of this event of the property's conversion list",
       },
       groupBy: {
-        enum: ["channel", "touch_type", "touch_id", "campaign"],
-        description: "attribution: how rows group (default channel)",
+        anyOf: [
+          { enum: ["channel", "touch_type", "touch_id", "campaign", "link"] },
+          { type: "string", pattern: "^meta\\.[A-Za-z0-9_.-]{1,64}$" },
+        ],
+        description:
+          "attribution: how rows group (default channel); link is one row per campaign link ref, meta.<key> one per value of a key of the link's meta",
+      },
+      link: {
+        type: "string",
+        description: "attribution: only conversions credited to touches of this campaign link ref",
+      },
+      touchSource: {
+        enum: ["url", "attribute", "event", "code", "link"],
+        description: "attribution: only touches read from this source (code: coupon codes, link: campaign links)",
+      },
+      includeExposure: {
+        type: "boolean",
+        description:
+          "attribution: exposure touches (views with no click) share the credit by their weight; the answer's exposure block is always there",
       },
       days: { type: "integer", minimum: 1, maximum: 366 },
       propertyId: {
@@ -133,6 +150,9 @@ export const tool: Tool = {
           conversion: opt(a, "conversion"),
           groupBy: opt(a, "groupBy"),
           currency: opt(a, "currency"),
+          link: opt(a, "link"),
+          source: opt(a, "touchSource"),
+          includeExposure: a.includeExposure === true ? "true" : undefined,
           propertyId,
           envelope: "1",
           tz: zoned.tz,

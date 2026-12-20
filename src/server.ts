@@ -130,6 +130,37 @@ const withToken = (t: Tool) => {
   return { ...t.inputSchema, properties: { ...props, confirmationToken: CONFIRMATION_TOKEN } };
 };
 
+/** OP-12: the environment data space a call reads and writes. */
+const ENV_SPACE = {
+  type: "string",
+  enum: ["prod", "staging", "dev"],
+  description:
+    "Environment data space of the call: prod (default), staging or dev. An org with environment isolation keeps the profiles, audiences, schemas, models and analytics of its staging and dev properties apart from production; defaults to BIVROTHA_ENV_SPACE.",
+};
+/** A tool that takes an org and has no `environment` of its own (a property's environment is not a space). */
+const takesSpace = (t: Tool) => {
+  const props = (t.inputSchema as { properties?: Record<string, unknown> }).properties;
+  return Boolean(props && "orgId" in props && !("environment" in props));
+};
+/** Every org-scoped tool takes `environment`, in one place. */
+const withSpace = (t: Tool, schema: Record<string, unknown>) =>
+  takesSpace(t)
+    ? {
+        ...schema,
+        properties: { ...(schema.properties as Record<string, unknown>), environment: ENV_SPACE },
+      }
+    : schema;
+/** The config of one call: the tool's `environment` argument picks the data space for it. */
+const spaceOf = (t: Tool, a: Record<string, unknown>, c: Config): Config => {
+  const v = a.environment;
+  // a tool without an org (whoami, doctor, docs) never reads a space
+  if (!takesSpace(t)) return { ...c, environment: undefined };
+  if (v === undefined) return c;
+  if (v !== "prod" && v !== "staging" && v !== "dev")
+    throw new Error("environment is prod, staging or dev");
+  return { ...c, environment: v };
+};
+
 const DRY_RUN = {
   type: "boolean",
   description:
@@ -349,7 +380,7 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
           tools: visibleTools(c).map((t) => ({
             name: t.name,
             description: t.description,
-            inputSchema: withDryRun(t, withToken(t)),
+            inputSchema: withSpace(t, withDryRun(t, withToken(t))),
             outputSchema: outputSchemaOf(t),
             annotations: annotations(t),
           })),
@@ -421,12 +452,18 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
         });
       }
       const args = p.arguments ?? {};
+      let cc: Config;
+      try {
+        cc = spaceOf(tool, args, c);
+      } catch (e) {
+        return reply(req.id, { result: failure(e) });
+      }
       if (isDryRun(tool, args)) {
         try {
           const refusal = await dryRunRefusal(c);
           if (refusal) return reply(req.id, { result: text(refusal, true) });
           // Not through runWithApproval: a dry run must not file an approval request.
-          const out = await tool.run(boundArgs(args), { ...c, dryRun: true });
+          const out = await tool.run(boundArgs(args), { ...cc, dryRun: true });
           return reply(req.id, {
             result: {
               content: [
@@ -468,7 +505,7 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
         runArgs = { ...boundArgs(args), confirm: true };
       } else if ("confirmationToken" in args) runArgs = boundArgs(args);
       try {
-        const out = await runWithApproval(tool, runArgs, c);
+        const out = await runWithApproval(tool, runArgs, cc);
         return reply(req.id, { result: answer(out) });
       } catch (e) {
         return reply(req.id, { result: failure(e) });

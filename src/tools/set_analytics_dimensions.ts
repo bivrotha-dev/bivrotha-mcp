@@ -1,0 +1,12 @@
+import { tool as put } from "./put_analytics_dimensions.ts";
+import type { Tool } from "./_types.ts";
+
+/**
+ * Group: analytics (AJ-92). The plan's name for `put_analytics_dimensions`: the same call
+ * (PUT /analytics/dimensions), so an agent written to either name finds it.
+ */
+export const tool: Tool = {
+  ...put,
+  name: "set_analytics_dimensions",
+  description: `Alias of put_analytics_dimensions. ${put.description}`,
+};

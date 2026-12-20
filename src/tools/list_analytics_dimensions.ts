@@ -1,0 +1,12 @@
+import { tool as get } from "./get_analytics_dimensions.ts";
+import type { Tool } from "./_types.ts";
+
+/**
+ * Group: analytics (AJ-92). The plan's name for `get_analytics_dimensions`: the same call
+ * (GET /analytics/dimensions), so an agent written to either name finds it.
+ */
+export const tool: Tool = {
+  ...get,
+  name: "list_analytics_dimensions",
+  description: `Alias of get_analytics_dimensions. ${get.description}`,
+};

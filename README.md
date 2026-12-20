@@ -275,8 +275,11 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `import_events` | next release |
 | `import_status` | next release |
 | `install_vocabulary` | 0.5.0 |
+| `journey_activate` | next release |
 | `journey_dry_run` | next release |
 | `journey_stats` | next release |
+| `journey_version` | next release |
+| `journey_versions` | next release |
 | `known_issues` | 0.5.0 |
 | `lift_tombstone` | 0.5.0 |
 | `list_account_exports` | 0.5.0 |

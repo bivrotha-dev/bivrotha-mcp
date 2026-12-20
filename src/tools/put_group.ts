@@ -22,7 +22,18 @@ export const tool: Tool = {
     {
       orgId: S.org,
       group: S.str,
-      kind: { type: "string", description: "e.g. account, team, household" },
+      kind: {
+        type: "string",
+        description:
+          "e.g. account, team, household. Omit it to keep the group's kind; an id written kind:id gives its prefix, and a different kind is refused (kind_mismatch).",
+      },
+      parent: {
+        type: ["string", "null"],
+        minLength: 1,
+        maxLength: 256,
+        description:
+          "The group this one sits under (a group id; it need not exist yet), or null to remove it; omit to keep it. A loop is refused (parent_cycle) and so is a chain of more than 5 ancestors (parent_depth).",
+      },
       traits: { type: "object" },
       members: {
         type: "array",

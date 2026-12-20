@@ -24,6 +24,13 @@ export const tool: Tool = {
       },
       dedupeKey: S.str,
       groupId: { type: "string", description: "The group (store, team, account) the event is about" },
+      groupSubject: {
+        type: "string",
+        minLength: 1,
+        maxLength: 256,
+        description:
+          "Send the event about a group and no person: the group is the whole subject (subject.groupId, for example store:981). Server credentials only; it builds no profile and never counts as a person. Only the analytics and security purposes apply. Leave out accountId and groupId.",
+      },
       groups: {
         type: "object",
         description:
@@ -61,6 +68,11 @@ export const tool: Tool = {
   // A test event is sent by an agent (this server), not by a person, so it never counts as one.
   run: async (a, c) => {
     const env = testEnvelope(str(a, "event"), a.props, `mcp-test-${crypto.randomUUID()}`);
+    if (a.groupSubject !== undefined) {
+      if (a.accountId || a.groupId)
+        throw new Error("groupSubject is the whole subject: leave out accountId and groupId");
+      (env as Record<string, unknown>).subject = { groupId: str(a, "groupSubject") };
+    }
     if (a.accountId) (env.subject as Record<string, unknown>).accountId = a.accountId;
     if (a.seq !== undefined) {
       if (!/^\d{1,19}$/.test(String(a.seq)) || typeof a.seq === "boolean")

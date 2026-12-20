@@ -120,7 +120,7 @@ describe("identity review tools (EV-80, EV-83)", () => {
     const first = await rpc("set_identity_rules", args, f);
     const held = JSON.parse(first.result.content[0].text);
     await rpc("set_identity_rules", { ...args, confirmationToken: held.confirmationToken }, f);
-    const body = JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit).body));
+    const body = JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit)?.body));
     expect(body).toEqual({
       priority: ["account_id"],
       limits: {},

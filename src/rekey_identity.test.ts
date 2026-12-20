@@ -34,7 +34,7 @@ describe("rekey_identity (EV-81)", () => {
     const held = JSON.parse(first.result.content[0].text);
     expect(held.confirmationRequired).toBe(true);
     await rpc("rekey_identity", { ...args, confirmationToken: held.confirmationToken }, f);
-    expect(JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit).body))).toEqual(args);
+    expect(JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit)?.body))).toEqual(args);
   });
 
   it("needs both account ids", async () => {

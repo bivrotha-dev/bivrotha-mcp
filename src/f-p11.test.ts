@@ -24,7 +24,7 @@ describe("send_test_event parties (MK-63)", () => {
     ];
     await call("send_test_event", { event: "order_completed", parties }, f);
     const sent = (f.mock.calls as unknown[][]).find((c) => String(c[0]).includes("/v1/events"));
-    const body = JSON.parse(String((sent?.[1] as RequestInit).body));
+    const body = JSON.parse(String((sent?.[1] as RequestInit)?.body));
     expect(body.parties).toEqual(parties);
     expect(body.subject).toEqual({});
   });

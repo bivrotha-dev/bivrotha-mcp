@@ -208,6 +208,9 @@ export const mgmt = (
   extra: Record<string, string> = {},
 ) => {
   if (!c.token) throw new Error("BIVROTHA_TOKEN is not set (or run: bivrotha login)");
+  // OP-12: the environment data space of the call (a path that names its own `environment` keeps it)
+  if (c.environment && c.environment !== "prod" && !/[?&]environment=/.test(path))
+    path += `${path.includes("?") ? "&" : "?"}environment=${c.environment}`;
   return call(c, `${c.apiUrl}/api/v1${path}`, {
     ...init,
     headers: {

@@ -13,6 +13,12 @@ export interface Config {
   propertyId?: string | undefined;
   /** Default org for tools that take one (BIVROTHA_ORG); an explicit `orgId` argument wins. */
   orgId?: string | undefined;
+  /**
+   * The environment data space management calls read and write (OP-12): `staging` or `dev`, sent as
+   * `?environment=`; unset or `prod` = production. Default BIVROTHA_ENV_SPACE; a tool call's own
+   * `environment` argument wins for that call.
+   */
+  environment?: "prod" | "staging" | "dev" | undefined;
   /** Only read tools are listed and callable (BIVROTHA_MCP_READ_ONLY=1, or a read-only token). */
   readOnly?: boolean | undefined;
   /** Allowlist of tool names (BIVROTHA_MCP_TOOLS=a,b,c); unset = all. */

@@ -168,6 +168,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `alert_ack`                         | next release |
 | `alert_channel_test`                | next release |
 | `alert_channel_update`              | next release |
+| `alert_kinds_list`                  | next release |
 | `alert_rules_get`                   | next release |
 | `alert_rules_set`                   | next release |
 | `alert_snooze`                      | next release |
@@ -322,6 +323,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_account_exports`              | 0.5.0        |
 | `list_account_imports`              | next release |
 | `list_all`                          | 0.5.0        |
+| `list_approvals`                    | next release |
 | `list_aspect_changes`               | 0.5.0        |
 | `list_aspect_collisions`            | next release |
 | `list_aspect_mappings`              | ?            |

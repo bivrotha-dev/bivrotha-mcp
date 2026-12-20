@@ -53,7 +53,9 @@ import { tool as connector_source_stats } from "./connector_source_stats.ts";
 import { tool as connectors_backfill } from "./connectors_backfill.ts";
 import { tool as consent_change_status } from "./consent_change_status.ts";
 import { tool as consent_coverage } from "./consent_coverage.ts";
+import { tool as consent_lookup } from "./consent_lookup.ts";
 import { tool as consent_notice_impact } from "./consent_notice_impact.ts";
+import { tool as consent_proof } from "./consent_proof.ts";
 import { tool as consent_status } from "./consent_status.ts";
 import { tool as copy_flag } from "./copy_flag.ts";
 import { tool as create_account_export } from "./create_account_export.ts";
@@ -365,6 +367,7 @@ import { tool as send_test_event } from "./send_test_event.ts";
 import { tool as set_aspect_domain } from "./set_aspect_domain.ts";
 import { tool as set_billing_limits } from "./set_billing_limits.ts";
 import { tool as set_consent } from "./set_consent.ts";
+import { tool as set_consent_batch } from "./set_consent_batch.ts";
 import { tool as set_consent_category_map } from "./set_consent_category_map.ts";
 import { tool as set_consent_region_group } from "./set_consent_region_group.ts";
 import { tool as set_consent_settings } from "./set_consent_settings.ts";
@@ -475,7 +478,9 @@ export const TOOLS: Tool[] = [
   connectors_backfill,
   consent_change_status,
   consent_coverage,
+  consent_lookup,
   consent_notice_impact,
+  consent_proof,
   consent_status,
   copy_flag,
   create_account_export,
@@ -787,6 +792,7 @@ export const TOOLS: Tool[] = [
   set_aspect_domain,
   set_billing_limits,
   set_consent,
+  set_consent_batch,
   set_consent_category_map,
   set_consent_region_group,
   set_consent_settings,

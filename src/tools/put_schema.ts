@@ -16,6 +16,8 @@ export const tool: Tool = {
     "property only (its schema then replaces the org's for it). A top-level money field feeds a named " +
     "revenue stream (gmv, fees, ...; see revenue_streams) when it carries `x-bv-revenue: {stream}` " +
     "(`revenue: {stream}` in a fields list); a wrong tag answers invalid_revenue_tag. " +
+    "The reserved eventName traits (or $traits) registers the trait plan: the types, enums and " +
+    "constraints of the traits on identify and traits, free-form without one. " +
     "defaultSharing network needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {

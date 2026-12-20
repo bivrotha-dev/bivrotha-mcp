@@ -8,5 +8,6 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   ...put,
   name: "set_analytics_dimensions",
+  toolset: "analytics",
   description: `Alias of put_analytics_dimensions. ${put.description}`,
 };

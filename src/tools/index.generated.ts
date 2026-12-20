@@ -264,6 +264,7 @@ import { tool as lift_tombstone } from "./lift_tombstone.ts";
 import { tool as list_account_exports } from "./list_account_exports.ts";
 import { tool as list_account_imports } from "./list_account_imports.ts";
 import { tool as list_all } from "./list_all.ts";
+import { tool as list_analytics_dimensions } from "./list_analytics_dimensions.ts";
 import { tool as list_approvals } from "./list_approvals.ts";
 import { tool as list_aspect_changes } from "./list_aspect_changes.ts";
 import { tool as list_aspect_collisions } from "./list_aspect_collisions.ts";
@@ -545,6 +546,7 @@ import { tool as seasonality } from "./seasonality.ts";
 import { tool as seed_property } from "./seed_property.ts";
 import { tool as seed_sandbox } from "./seed_sandbox.ts";
 import { tool as send_test_event } from "./send_test_event.ts";
+import { tool as set_analytics_dimensions } from "./set_analytics_dimensions.ts";
 import { tool as set_aspect_domain } from "./set_aspect_domain.ts";
 import { tool as set_audience_destination_enabled } from "./set_audience_destination_enabled.ts";
 import { tool as set_billing_limits } from "./set_billing_limits.ts";
@@ -892,6 +894,7 @@ export const TOOLS: Tool[] = [
   list_account_exports,
   list_account_imports,
   list_all,
+  list_analytics_dimensions,
   list_approvals,
   list_aspect_changes,
   list_aspect_collisions,
@@ -1173,6 +1176,7 @@ export const TOOLS: Tool[] = [
   seed_property,
   seed_sandbox,
   send_test_event,
+  set_analytics_dimensions,
   set_aspect_domain,
   set_audience_destination_enabled,
   set_billing_limits,

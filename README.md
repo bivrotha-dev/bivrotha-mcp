@@ -423,6 +423,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_account_exports` | 0.5.0 |
 | `list_account_imports` | next release |
 | `list_all` | 0.5.0 |
+| `list_analytics_dimensions` | next release |
 | `list_approvals` | next release |
 | `list_aspect_changes` | 0.5.0 |
 | `list_aspect_collisions` | next release |
@@ -704,6 +705,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `seed_property` | next release |
 | `seed_sandbox` | next release |
 | `send_test_event` | 0.5.0 |
+| `set_analytics_dimensions` | next release |
 | `set_aspect_domain` | next release |
 | `set_audience_destination_enabled` | next release |
 | `set_billing_limits` | next release |

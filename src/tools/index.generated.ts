@@ -151,6 +151,7 @@ import { tool as get_billing_limits } from "./get_billing_limits.ts";
 import { tool as get_catalog_import } from "./get_catalog_import.ts";
 import { tool as get_catalog_sensitivity } from "./get_catalog_sensitivity.ts";
 import { tool as get_catalog_stats } from "./get_catalog_stats.ts";
+import { tool as get_computed_trait } from "./get_computed_trait.ts";
 import { tool as get_consent_keys } from "./get_consent_keys.ts";
 import { tool as get_consent_settings } from "./get_consent_settings.ts";
 import { tool as get_conversions } from "./get_conversions.ts";
@@ -368,6 +369,7 @@ import { tool as prediction_scores } from "./prediction_scores.ts";
 import { tool as preference_definitions } from "./preference_definitions.ts";
 import { tool as preview_audience } from "./preview_audience.ts";
 import { tool as preview_catalog_mapping } from "./preview_catalog_mapping.ts";
+import { tool as preview_computed_trait } from "./preview_computed_trait.ts";
 import { tool as preview_destination } from "./preview_destination.ts";
 import { tool as preview_explain_template } from "./preview_explain_template.ts";
 import { tool as preview_function } from "./preview_function.ts";
@@ -719,6 +721,7 @@ export const TOOLS: Tool[] = [
   get_catalog_import,
   get_catalog_sensitivity,
   get_catalog_stats,
+  get_computed_trait,
   get_consent_keys,
   get_consent_settings,
   get_conversions,
@@ -936,6 +939,7 @@ export const TOOLS: Tool[] = [
   preference_definitions,
   preview_audience,
   preview_catalog_mapping,
+  preview_computed_trait,
   preview_destination,
   preview_explain_template,
   preview_function,

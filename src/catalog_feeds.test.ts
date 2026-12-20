@@ -84,4 +84,39 @@ describe("catalog_feeds tool", () => {
     await rpc({ ...del, confirmationToken: await token(del) }, f);
     expect(sent(f, 2).method).toBe("DELETE");
   });
+
+  it("sends headers, layout and the guard settings, and lists runs and rejects (RC-43, RC-46)", async () => {
+    const f = ok({});
+    await rpc(
+      {
+        action: "create",
+        catalog: "shop",
+        url: "https://h.test/index.json",
+        format: "json",
+        headers: { Authorization: "Bearer t" },
+        layout: "index",
+        alertAfterFailures: 1,
+        maxDeleteShare: 0.3,
+      },
+      f,
+    );
+    await rpc({ action: "update", feedId: ID, paused: false, maxDeleteShare: null }, f);
+    await rpc({ action: "run", feedId: ID, force: true }, f);
+    await rpc({ action: "runs", feedId: ID }, f);
+    await rpc({ action: "rejects", runId: ID, csv: true }, f);
+    expect(sent(f, 0).body).toMatchObject({
+      headers: { Authorization: "Bearer t" },
+      layout: "index",
+      alertAfterFailures: 1,
+      maxDeleteShare: 0.3,
+    });
+    expect(sent(f, 1).body).toEqual({ paused: false, maxDeleteShare: null });
+    expect(sent(f, 2).url).toBe(
+      `http://a/api/v1/catalogs/feeds/run?orgId=o&org=o&id=${ID}&force=true`,
+    );
+    expect(sent(f, 3).url).toBe(`http://a/api/v1/catalogs/feeds/runs?orgId=o&org=o&id=${ID}`);
+    expect(sent(f, 4).url).toBe(
+      `http://a/api/v1/catalogs/feeds/runs/rejects?orgId=o&org=o&runId=${ID}&format=csv`,
+    );
+  });
 });

@@ -197,6 +197,8 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `cancel_account_export` | 0.5.0 |
 | `cancel_account_import` | next release |
 | `catalog_feeds` | next release |
+| `catalog_offer_list` | next release |
+| `catalog_offer_put` | next release |
 | `catalog_owner_list` | next release |
 | `catalog_owner_put` | next release |
 | `catalog_slots` | next release |

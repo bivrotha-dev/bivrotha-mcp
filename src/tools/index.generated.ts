@@ -39,6 +39,8 @@ import { tool as bind_audience_destination } from "./bind_audience_destination.t
 import { tool as cancel_account_export } from "./cancel_account_export.ts";
 import { tool as cancel_account_import } from "./cancel_account_import.ts";
 import { tool as catalog_feeds } from "./catalog_feeds.ts";
+import { tool as catalog_offer_list } from "./catalog_offer_list.ts";
+import { tool as catalog_offer_put } from "./catalog_offer_put.ts";
 import { tool as catalog_owner_list } from "./catalog_owner_list.ts";
 import { tool as catalog_owner_put } from "./catalog_owner_put.ts";
 import { tool as catalog_slots } from "./catalog_slots.ts";
@@ -614,6 +616,8 @@ export const TOOLS: Tool[] = [
   cancel_account_export,
   cancel_account_import,
   catalog_feeds,
+  catalog_offer_list,
+  catalog_offer_put,
   catalog_owner_list,
   catalog_owner_put,
   catalog_slots,

@@ -62,6 +62,14 @@ export const tool: Tool = {
         description:
           "attribution: exposure touches (views with no click) share the credit by their weight; the answer's exposure block is always there",
       },
+      channel: {
+        type: "string",
+        description: "attribution: only conversions whose event happened in this sales channel (a lower-case slug)",
+      },
+      split: {
+        enum: ["channel"],
+        description: "attribution: `channel` adds salesChannels, the credited conversions split by the sales channel of their event",
+      },
       days: { type: "integer", minimum: 1, maximum: 366 },
       propertyId: {
         type: "string",
@@ -153,6 +161,8 @@ export const tool: Tool = {
           link: opt(a, "link"),
           source: opt(a, "touchSource"),
           includeExposure: a.includeExposure === true ? "true" : undefined,
+          channel: opt(a, "channel"),
+          by: opt(a, "split"),
           propertyId,
           envelope: "1",
           tz: zoned.tz,

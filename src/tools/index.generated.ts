@@ -211,6 +211,7 @@ import { tool as get_unknown_items } from "./get_unknown_items.ts";
 import { tool as get_unmapped_categories } from "./get_unmapped_categories.ts";
 import { tool as get_vault_key } from "./get_vault_key.ts";
 import { tool as get_webhook_delivery } from "./get_webhook_delivery.ts";
+import { tool as gmv_report } from "./gmv_report.ts";
 import { tool as group_trait_history } from "./group_trait_history.ts";
 import { tool as identity_debug } from "./identity_debug.ts";
 import { tool as import_cancel } from "./import_cancel.ts";
@@ -797,6 +798,7 @@ export const TOOLS: Tool[] = [
   get_unmapped_categories,
   get_vault_key,
   get_webhook_delivery,
+  gmv_report,
   group_trait_history,
   identity_debug,
   import_cancel,

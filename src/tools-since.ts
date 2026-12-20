@@ -207,6 +207,7 @@ export const TOOL_SINCE: Record<string, string> = {
   get_unmapped_categories: "unreleased",
   get_vault_key: "unreleased",
   get_webhook_delivery: "unreleased",
+  gmv_report: "unreleased",
   group_trait_history: "unreleased",
   identity_debug: "unreleased",
   import_cancel: "unreleased",

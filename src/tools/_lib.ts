@@ -45,11 +45,12 @@ export function eventSelector(a: Args): Record<string, string | undefined> {
     propertyId: opt(a, "propertyId"),
     eventName: opt(a, "eventName"),
     source: opt(a, "source"),
+    importId: opt(a, "importId"),
   };
   if (sel.source && !sel.subject && !(sel.from && sel.to))
     throw new Error("source needs from and to, or subject");
-  if (!sel.eventId && !sel.subject && !(sel.from && sel.to))
-    throw new Error("give eventId, subject, or from and to");
+  if (!sel.eventId && !sel.subject && !sel.importId && !(sel.from && sel.to))
+    throw new Error("give eventId, subject, importId, or from and to");
   return sel;
 }
 

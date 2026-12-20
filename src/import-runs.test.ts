@@ -48,4 +48,27 @@ describe("import-run tools", () => {
     await call("import_resume", { orgId: org, id: run }, f);
     expect(new URL(String(f.mock.calls[0]?.[0])).pathname).toBe(`/api/v1/imports/${run}/resume`);
   });
+
+  it("import_delete (EV-97): a dry run counts, the real undo names the count and refuses a changed one", async () => {
+    const f = vi.fn<typeof fetch>(async () => Response.json({ matched: 7, dryRun: true }));
+    await call("import_delete", { orgId: org, id: run, dryRun: true }, f);
+    const u = new URL(String(f.mock.calls[0]?.[0]));
+    expect([u.pathname, u.searchParams.get("dryRun"), f.mock.calls[0]?.[1]?.method]).toEqual([`/api/v1/imports/${run}`, "1", "DELETE"]);
+    const ask = await call("import_delete", { orgId: org, id: run, matched: 7 }, f);
+    expect(ask.text).toContain("confirmationRequired");
+    expect(ask.text).toContain("the 7 events it stored");
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+
+  it("delete_events takes importId alone as a selector", async () => {
+    const f = ok({ matched: 3 });
+    await call("delete_events", { orgId: org, importId: run, dryRun: true }, f);
+    expect(new URL(String(f.mock.calls[0]?.[0])).searchParams.get("importId")).toBe(run);
+  });
+
+  it("the analytics tool passes source to the series route", async () => {
+    const f = ok({ rows: [] });
+    await call("query_analytics", { orgId: org, kind: "series", event: "buy", source: "live" }, f);
+    expect(new URL(String(f.mock.calls[0]?.[0])).searchParams.get("source")).toBe("live");
+  });
 });

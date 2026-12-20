@@ -142,8 +142,10 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 <!-- since:tools:start -->
 | Tool | Since |
 |---|---|
+| `accept_property_move` | ? |
 | `account_export_schema` | 0.5.0 |
 | `activate_consent_settings_version` | next release |
+| `add_audience_members` | next release |
 | `add_preference_entries` | next release |
 | `alert_ack` | next release |
 | `alert_channel_test` | next release |
@@ -155,7 +157,13 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `alias_identities_batch` | next release |
 | `alias_identity` | 0.5.0 |
 | `apply_mapping_suggestions` | next release |
+| `approve_learned_schema` | next release |
 | `aspect_question` | next release |
+| `aspect_usage` | ? |
+| `audience_from_template` | next release |
+| `audience_history` | next release |
+| `audience_overlap` | next release |
+| `audience_similar_interests` | next release |
 | `batch` | next release |
 | `billing_entitlements` | next release |
 | `billing_summary` | 0.5.0 |
@@ -189,6 +197,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `create_account_export` | 0.5.0 |
 | `create_account_import` | next release |
 | `create_audience` | 0.5.0 |
+| `create_catalog_entry` | ? |
 | `create_destination` | 0.5.0 |
 | `create_dsr` | next release |
 | `create_function_destination` | next release |
@@ -198,12 +207,14 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `data_health` | next release |
 | `debug_traces` | next release |
 | `decide_group_proposal` | next release |
+| `delete_audience` | next release |
+| `delete_catalog_items` | next release |
 | `delete_custom_aspect` | next release |
 | `delete_events` | 0.5.0 |
 | `delete_explain_templates` | 0.5.0 |
 | `delete_group` | 0.5.0 |
-| `delete_property` | next release |
 | `delete_profile_fixture` | next release |
+| `delete_property` | next release |
 | `delete_source` | 0.5.0 |
 | `delete_wearer` | next release |
 | `delivery_log` | next release |
@@ -225,6 +236,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `events_counts` | next release |
 | `events_restore` | next release |
 | `experiment_results` | next release |
+| `explain_audience_membership` | next release |
 | `explain_code` | next release |
 | `explain_event` | 0.5.0 |
 | `export_profiles` | next release |
@@ -235,8 +247,9 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_account_import` | next release |
 | `get_aspect` | 0.5.0 |
 | `get_billing_identity` | 0.5.0 |
-| `get_billing_limits` | next release |
+| `get_billing_limits` | ? |
 | `get_catalog_import` | next release |
+| `get_catalog_stats` | next release |
 | `get_consent_keys` | 0.5.0 |
 | `get_consent_settings` | 0.5.0 |
 | `get_destination_delivery` | 0.5.0 |
@@ -248,9 +261,12 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_features` | 0.5.0 |
 | `get_group` | 0.5.0 |
 | `get_group_preferences` | 0.5.0 |
+| `get_group_subject` | ? |
+| `get_group_token_policy` | ? |
 | `get_job` | 0.5.0 |
 | `get_labels` | 0.5.0 |
 | `get_limits` | next release |
+| `get_org_policy` | ? |
 | `get_outbound_addresses` | next release |
 | `get_prediction_score` | next release |
 | `get_preferences` | 0.5.0 |
@@ -259,6 +275,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_profile_panel_layout` | next release |
 | `get_profile_state_rules` | next release |
 | `get_property_job` | next release |
+| `get_property_region_move` | ? |
 | `get_property_reset_job` | next release |
 | `get_readiness` | next release |
 | `get_recommend_settings` | 0.5.0 |
@@ -271,8 +288,14 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_tombstone` | 0.5.0 |
 | `get_vault_key` | next release |
 | `get_webhook_delivery` | next release |
+| `import_cancel` | ? |
 | `import_catalog_items` | next release |
+| `import_create` | ? |
+| `import_delete` | ? |
 | `import_events` | next release |
+| `import_get` | ? |
+| `import_list` | ? |
+| `import_resume` | ? |
 | `import_status` | next release |
 | `install_vocabulary` | 0.5.0 |
 | `journey_dry_run` | next release |
@@ -284,9 +307,13 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_all` | 0.5.0 |
 | `list_aspect_changes` | 0.5.0 |
 | `list_aspect_collisions` | next release |
+| `list_aspect_mappings` | ? |
 | `list_aspect_types` | next release |
 | `list_aspects` | 0.5.0 |
 | `list_audience_drafts` | 0.5.0 |
+| `list_audience_members` | ? |
+| `list_audience_templates` | next release |
+| `list_audience_versions` | next release |
 | `list_audiences` | 0.5.0 |
 | `list_audit` | next release |
 | `list_audit_actions` | next release |
@@ -304,9 +331,11 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_export_contracts` | next release |
 | `list_export_schemas` | 0.5.0 |
 | `list_flags` | 0.5.0 |
+| `list_frozen_profiles` | ? |
 | `list_group_proposals` | next release |
 | `list_groups` | 0.5.0 |
 | `list_held_events` | next release |
+| `list_identity_conflicts` | ? |
 | `list_identity_contacts` | 0.5.0 |
 | `list_identity_kinds` | 0.5.0 |
 | `list_identity_merges` | next release |
@@ -314,6 +343,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_invoices` | 0.5.0 |
 | `list_jobs` | 0.5.0 |
 | `list_keys` | 0.5.0 |
+| `list_learned_schemas` | next release |
 | `list_limit_increase_requests` | next release |
 | `list_member_tokens` | next release |
 | `list_milestones` | next release |
@@ -343,13 +373,22 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `lookalike_backtest` | 0.5.0 |
 | `lookalike_budget` | next release |
 | `lookalike_index` | next release |
+| `lookalike_item_audience` | next release |
 | `lookalike_query` | 0.5.0 |
 | `lookalike_score` | 0.5.0 |
 | `lookalike_seeds` | 0.5.0 |
+| `lookup_group_subjects` | ? |
 | `lookup_profile` | 0.5.0 |
+| `map_aspect` | ? |
 | `mapping_coverage` | next release |
+| `mapping_values_put` | ? |
+| `mappings_unmapped` | ? |
 | `metrics_get` | next release |
+| `mint_embed_token` | ? |
+| `mint_group_token` | ? |
 | `monitor_create` | next release |
+| `move_property` | ? |
+| `move_property_region` | ? |
 | `mrr_report` | next release |
 | `network_status` | 0.5.0 |
 | `normalize_interest_values` | 0.5.0 |
@@ -360,6 +399,8 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `override_aspect` | 0.5.0 |
 | `patch_catalog_items` | next release |
 | `patch_consent_settings` | next release |
+| `prediction_score_history` | next release |
+| `prediction_scores` | next release |
 | `preference_definitions` | next release |
 | `preview_audience` | 0.5.0 |
 | `preview_destination` | next release |
@@ -367,7 +408,9 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `preview_function` | next release |
 | `preview_plan_change` | next release |
 | `preview_warehouse_model` | 0.5.0 |
+| `profile_change_settings` | next release |
 | `profile_changes` | 0.5.0 |
+| `profile_why_not` | next release |
 | `property_app_clients_set` | next release |
 | `property_group_create` | next release |
 | `property_group_delete` | next release |
@@ -380,10 +423,11 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `put_consent_keys` | 0.5.0 |
 | `put_custom_aspect` | next release |
 | `put_group` | 0.5.0 |
+| `put_group_subject_traits` | ? |
+| `put_group_token_policy` | ? |
 | `put_identity_kind` | 0.5.0 |
-| `put_profile_state_rules` | next release |
 | `put_profile_fixture` | next release |
-| `put_profile_state_rules` | ? |
+| `put_profile_state_rules` | next release |
 | `put_schema` | 0.5.0 |
 | `put_schema_settings` | 0.5.0 |
 | `put_wearer` | next release |
@@ -391,6 +435,8 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `recent_events` | 0.5.0 |
 | `recommend` | 0.5.0 |
 | `recommend_batch` | next release |
+| `recommend_bulk_create` | ? |
+| `recommend_bulk_status` | ? |
 | `recommend_catalog` | next release |
 | `recommend_evaluation_get` | next release |
 | `recommend_evaluation_start` | next release |
@@ -402,9 +448,11 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `redeliver_webhook` | 0.5.0 |
 | `redeliver_webhook_deliveries` | next release |
 | `refund_event` | 0.5.0 |
+| `region_migration_report` | ? |
 | `register_property` | 0.5.0 |
 | `rekey_identity` | next release |
 | `release_quarantined_events` | next release |
+| `remove_audience_members` | next release |
 | `remove_identity_contact` | 0.5.0 |
 | `remove_preference_entries` | next release |
 | `remove_trait` | next release |
@@ -430,7 +478,9 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `retention_stores_set` | 0.5.0 |
 | `revenue_report` | 0.5.0 |
 | `revert_version` | 0.5.0 |
+| `review_identity` | ? |
 | `revoke_key` | 0.5.0 |
+| `rollback_audience` | next release |
 | `rotate_destination_secret` | next release |
 | `rotate_key` | 0.5.0 |
 | `rotate_source` | 0.5.0 |
@@ -446,7 +496,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `seed_property` | next release |
 | `send_test_event` | 0.5.0 |
 | `set_aspect_domain` | next release |
-| `set_billing_limits` | next release |
+| `set_billing_limits` | ? |
 | `set_consent` | next release |
 | `set_consent_category_map` | 0.5.0 |
 | `set_consent_region_group` | next release |
@@ -461,6 +511,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `set_preference_topics` | 0.5.0 |
 | `set_preferences` | 0.5.0 |
 | `set_preferences_batch` | 0.5.0 |
+| `set_profile_change_settings` | next release |
 | `set_profile_panel_layout` | next release |
 | `set_property_write_proof` | next release |
 | `set_recommend_settings` | 0.5.0 |
@@ -472,6 +523,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `status_incident_impact` | next release |
 | `status_maintenance` | next release |
 | `stop_experiment` | next release |
+| `suggest_aspects` | ? |
 | `suggest_mappings` | next release |
 | `sync_destination` | next release |
 | `test_connector_source` | next release |
@@ -485,8 +537,10 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `transformation_shadow` | next release |
 | `transformation_stats` | next release |
 | `trash_list` | next release |
+| `unmap_aspect` | ? |
 | `unmerge_identities` | next release |
 | `update_audience` | 0.5.0 |
+| `update_connector_source` | ? |
 | `update_destination` | 0.5.0 |
 | `update_key` | 0.5.0 |
 | `update_org` | next release |

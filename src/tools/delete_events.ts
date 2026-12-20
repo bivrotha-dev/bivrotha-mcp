@@ -31,6 +31,7 @@ export const tool: Tool = {
     propertyId: S.property,
     eventName: S.str,
     source: S.str,
+    importId: { type: "string", format: "uuid", description: "Only the events one import run stored (its id); stands alone" },
     dryRun: { type: "boolean" },
     confirm: S.confirm,
   }),
@@ -39,7 +40,7 @@ export const tool: Tool = {
     const sel = eventSelector(a);
     const del = (extra: Record<string, string | undefined>) =>
       mgmt(c, `/events?${orgQuery(org, { ...sel, ...extra })}`, { method: "DELETE" });
-    if (a.dryRun || sel.eventId || sel.subject) return del({ dryRun: a.dryRun ? "1" : undefined });
+    if (a.dryRun || sel.eventId || sel.subject || sel.importId) return del({ dryRun: a.dryRun ? "1" : undefined });
     // CS-73: a delete by range carries the count of a dry run over the same selector (`confirm`).
     const { matched } = (await del({ dryRun: "1" })) as { matched?: number };
     return del({ confirm: String(matched ?? 0) });

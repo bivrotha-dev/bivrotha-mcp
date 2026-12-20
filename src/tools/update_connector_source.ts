@@ -10,10 +10,12 @@ export const tool: Tool = {
   description:
     "Change a connector source's purposes, mapping and, for a signed-envelope source, its envelope settings " +
     "(PATCH /connectors/{connector}/{sourceKey}): inbound (type '<object>.<verb>' to {event, identify?, traits?, " +
-    "interests?}; a null value removes a rule), unmapped ('drop' acknowledges and counts a type no rule takes, 'keep' " +
+    "interests?, preferences?}; a null value removes a rule; preferences:true with traits stores the answers whose keys name a " +
+    "preference definition as stated preferences), unmapped ('drop' acknowledges and counts a type no rule takes, 'keep' " +
     "stores it as '<object>_<verb>'), trustPersonId (whether person.id is the shared person key and the account id; " +
     "changing it on a live source splits or joins profiles from the next event and answers a warning, history is not " +
-    "rewritten) and consentBasis ('stored' or 'source_attested', approval-gated). Envelope settings on any other " +
+    "rewritten) and consentBasis ('stored' or 'source_attested', approval-gated) and, for a support chat integration, reads (['panel'] " +
+    "lets the source read a person's panel with its own secret; [] turns it off). Envelope settings on any other " +
     "connector answer 400 not_an_envelope_source.",
   inputSchema: obj(
     {
@@ -29,12 +31,18 @@ export const tool: Tool = {
       unmapped: { type: "string", enum: ["drop", "keep"] },
       trustPersonId: { type: "boolean" },
       consentBasis: { type: "string", enum: ["stored", "source_attested"] },
+      reads: {
+        type: "array",
+        maxItems: 1,
+        items: { type: "string", enum: ["panel"] },
+        description: "Support chat integrations only: ['panel'] lets the source read the panel; [] turns it off",
+      },
     },
     ["connector", "sourceKey"],
   ),
   run: (a, c) => {
     const body: Record<string, unknown> = {};
-    for (const k of ["purposes", "inbound", "unmapped", "trustPersonId", "consentBasis"])
+    for (const k of ["purposes", "inbound", "unmapped", "trustPersonId", "consentBasis", "reads"])
       if (a[k] !== undefined) body[k] = a[k];
     return mgmt(
       c,

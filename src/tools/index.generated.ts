@@ -262,6 +262,7 @@ import { tool as record_fixture } from "./record_fixture.ts";
 import { tool as redeliver_webhook } from "./redeliver_webhook.ts";
 import { tool as refund_event } from "./refund_event.ts";
 import { tool as register_property } from "./register_property.ts";
+import { tool as rekey_identity } from "./rekey_identity.ts";
 import { tool as release_quarantined_events } from "./release_quarantined_events.ts";
 import { tool as remove_identity_contact } from "./remove_identity_contact.ts";
 import { tool as remove_preference_entries } from "./remove_preference_entries.ts";
@@ -621,6 +622,7 @@ export const TOOLS: Tool[] = [
   redeliver_webhook,
   refund_event,
   register_property,
+  rekey_identity,
   release_quarantined_events,
   remove_identity_contact,
   remove_preference_entries,

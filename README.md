@@ -403,6 +403,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `redeliver_webhook_deliveries` | next release |
 | `refund_event` | 0.5.0 |
 | `register_property` | 0.5.0 |
+| `rekey_identity` | next release |
 | `release_quarantined_events` | next release |
 | `remove_identity_contact` | 0.5.0 |
 | `remove_preference_entries` | next release |

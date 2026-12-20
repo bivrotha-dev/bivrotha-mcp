@@ -279,6 +279,7 @@ export const TOOL_SINCE: Record<string, string> = {
   register_property: "0.5.0",
   release_quarantined_events: "unreleased",
   remove_audience_members: "unreleased",
+  rekey_identity: "unreleased",
   remove_identity_contact: "0.5.0",
   remove_preference_entries: "unreleased",
   remove_trait: "unreleased",

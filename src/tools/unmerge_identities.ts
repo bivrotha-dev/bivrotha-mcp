@@ -28,6 +28,7 @@ export const tool: Tool = {
           "tenant_contact",
           "network_handoff",
           "external_id",
+          "manual",
         ],
       },
       source: { type: "string", description: "A property id, alias, api or network" },

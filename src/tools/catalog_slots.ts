@@ -19,7 +19,7 @@ export const tool: Tool = {
   toolset: "catalog",
   output: OUT.catalog_slots,
   description:
-    "Recommendation slots: named placements with a catalog, default strategy, filters, rules and an experiment binding. list shows each slot with its preference rules; put creates or replaces one (name, catalog, strategy, filters, rules, limit, timeoutMs (default deadline in ms, 20-5000, null for none), fallbacks / minItems / topUp (slot defaults for the fallback chain, RC-51), flagKey + variants (per flag variant: {strategy, filters, rules, preferences, weights, limit}, a variant sets only what it changes; strategy none shows nothing, a holdout; variantStrategies {variant: strategy} is the deprecated form), preferences: {<key>: {mode off|lift|filter, weight}} for stated preference keys: brand and size lift 0.5 by default, category, condition, price_band and locale are off, a custom key needs `match` on its definition; 422 preference_key_unbound otherwise; attribution: {clickWindowDays 1-30 default 7, viewWindowDays 0-30 default 1}, how long after a click or a view a purchase still counts for the slot without a recommendation_converted event; goals: up to 10 {event, match item|owner} events that count as a conversion besides a purchase, each reported as its own rate; primaryGoal: click (default), purchase or one goal's event, the goal the report's lift is computed on, 400 naming primaryGoal otherwise); delete removes by name.",
+    "Recommendation slots: named placements with a catalog, default strategy, filters, rules and an experiment binding. list shows each slot with its preference rules; put creates or replaces one (name, catalog, strategy, filters, rules, limit, timeoutMs (default deadline in ms, 20-5000, null for none), fallbacks / minItems / topUp (slot defaults for the fallback chain, RC-51), paging (store the ranked list so nextCursor pages past 100, RC-50), mix (2 to 5 {strategy, share} entries blended into one list instead of strategy, RC-58; a flag variant that names a strategy replaces it), flagKey + variants (per flag variant: {strategy, filters, rules, preferences, weights, limit}, a variant sets only what it changes; strategy none shows nothing, a holdout; variantStrategies {variant: strategy} is the deprecated form), preferences: {<key>: {mode off|lift|filter, weight}} for stated preference keys: brand and size lift 0.5 by default, category, condition, price_band and locale are off, a custom key needs `match` on its definition; 422 preference_key_unbound otherwise; attribution: {clickWindowDays 1-30 default 7, viewWindowDays 0-30 default 1}, how long after a click or a view a purchase still counts for the slot without a recommendation_converted event; goals: up to 10 {event, match item|owner} events that count as a conversion besides a purchase, each reported as its own rate; primaryGoal: click (default), purchase or one goal's event, the goal the report's lift is computed on, 400 naming primaryGoal otherwise); delete removes by name.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -44,6 +44,24 @@ export const tool: Tool = {
       minItems: { type: "integer", minimum: 0, maximum: 100, description: "Default minimum; at most limit" },
       topUp: { type: "boolean", description: "Default: fill a short list from the fallbacks" },
       timeoutMs: { type: ["integer", "null"], minimum: 20, maximum: 5000 },
+      paging: { type: "boolean", description: "Default: store every first call's ranked list (up to 1000 items) so nextCursor pages through it" },
+      mix: {
+        type: "array",
+        minItems: 2,
+        maxItems: 5,
+        items: {
+          type: "object",
+          required: ["strategy", "share"],
+          properties: {
+            strategy: { type: "string" },
+            share: { type: "number", exclusiveMinimum: 0 },
+            itemId: { type: "string" },
+            itemIds: { type: "array", items: { type: "string" }, maxItems: 50 },
+            segmentId: { type: "string" },
+          },
+        },
+        description: "Default blend of 2 to 5 strategies by share, used instead of strategy; a request's own strategy or mix wins",
+      },
       flagKey: { type: ["string", "null"] },
       variants: { type: "object", additionalProperties: { type: "object" } },
       variantStrategies: { type: "object", additionalProperties: { type: "string" } },

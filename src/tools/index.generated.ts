@@ -250,6 +250,7 @@ import { tool as move_property } from "./move_property.ts";
 import { tool as move_property_region } from "./move_property_region.ts";
 import { tool as mrr_report } from "./mrr_report.ts";
 import { tool as network_status } from "./network_status.ts";
+import { tool as next_questions } from "./next_questions.ts";
 import { tool as normalize_interest_values } from "./normalize_interest_values.ts";
 import { tool as operator_access_approve } from "./operator_access_approve.ts";
 import { tool as operator_access_deny } from "./operator_access_deny.ts";
@@ -663,6 +664,7 @@ export const TOOLS: Tool[] = [
   move_property_region,
   mrr_report,
   network_status,
+  next_questions,
   normalize_interest_values,
   operator_access_approve,
   operator_access_deny,

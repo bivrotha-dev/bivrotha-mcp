@@ -223,6 +223,7 @@ export const TOOL_SINCE: Record<string, string> = {
   monitor_create: "unreleased",
   mrr_report: "unreleased",
   network_status: "0.5.0",
+  next_questions: "unreleased",
   normalize_interest_values: "0.5.0",
   operator_access_approve: "unreleased",
   operator_access_deny: "unreleased",

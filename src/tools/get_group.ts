@@ -9,22 +9,24 @@ export const tool: Tool = {
   op: "GET /profiles/groups",
   description:
     "Account or group profile (a company, team or household): its traits, aspect traits and members, with member profiles rolled up. " +
-    "include picks the sections (comma list of traits, aspects, members, rollup, attributed, profile; traits alone is the cheap read of a group of any size). " +
+    "include picks the sections (comma list of traits, aspects, members, rollup, attributed, profile, and the group's own computed, interests, audiences, predictions, activity; traits alone is the cheap read of a group of any size). " +
     "The roll-up is kept for 15 minutes: rollupStatus is fresh, stale or pending and rollupAsOf says when it was read; rollup: wait computes it inside the call (up to 2,000 members). Page members with cursor.",
   inputSchema: obj(
     {
       orgId: S.org,
       group: S.str,
       purpose: { type: "string", description: "Roll up only data allowed for this purpose" },
-      include: {
-        type: "string",
-        description:
-          "Sections to read: traits, aspects, members, rollup, attributed, profile (comma list; default all)",
-      },
       rollup: {
         type: "string",
         description:
           "Comma list. self (default) rolls up the group's own members; descendants also those of every group below it, each person once; wait computes a stale or missing roll-up inside the call (groups of up to 2,000 members)",
+      },
+      after: { type: "string", description: "Member paging cursor from the last page" },
+      limit: { type: "integer", minimum: 1, maximum: 1000 },
+      include: {
+        type: "string",
+        description:
+          "Sections to read: traits, aspects, members, rollup, attributed, profile, and parts of the group's own profile: computed, interests, audiences, predictions, activity (comma list; default all but those five)",
       },
       cursor: { type: "string", description: "nextCursor of the last members page" },
       sort: S.str,

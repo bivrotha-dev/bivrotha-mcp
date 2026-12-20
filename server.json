@@ -20,7 +20,8 @@
         { "name": "BIVROTHA_PROPERTY_ID", "description": "Property the bvk_ key belongs to", "isRequired": false },
         { "name": "BIVROTHA_MCP_READ_ONLY", "description": "1 = read tools only", "isRequired": false },
         { "name": "BIVROTHA_MCP_TOOLS", "description": "Comma-separated tool allowlist", "isRequired": false },
-        { "name": "BIVROTHA_MCP_TOOLSETS", "description": "Comma-separated toolsets to serve (core is always served): core, people, events, debug, config, analytics, audiences, catalog, keys, billing", "isRequired": false }
+        { "name": "BIVROTHA_MCP_TOOLSETS", "description": "Comma-separated toolsets to serve (core is always served): core, people, events, debug, config, analytics, audiences, catalog, keys, billing", "isRequired": false },
+        { "name": "BIVROTHA_GROUP_TOKEN", "description": "A store token (g1.... from POST /v1/group-tokens): group mode. Only the store tools are served, the token is the only credential sent and BIVROTHA_TOKEN, BIVROTHA_API_KEY and BIVROTHA_PROPERTY_ID are ignored", "isRequired": false, "isSecret": true }
       ]
     }
   ]

@@ -8,7 +8,7 @@ export const tool: Tool = {
   toolset: "audiences",
   op: "POST /audiences/recommend",
   description:
-    "Rank catalog items for a subject: POST /recommend, the one recommend body (docs/recommendations.md). Name a slot, or a catalog and a strategy; candidateIds re-ranks ids you already have. Strategies: for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, recently_updated, lookalike, from_followed (new items from the owners the subject follows), ending_soon (items whose availableUntil is within 72 hours, soonest end first), more_from_owner (the other items of the anchor's owner). One member per variation group (items sharing groupId) is returned unless rules.collapse is none; `locale` also picks the item translations. itemIds (up to 50 anchors, each an id or {id, weight}) replaces itemId; rules.explore {share 0..0.5} mixes in catalog items the strategy did not rank (reason exploration). filters take `conditions`, `sizes` (with `sizeSystem`), `colors`, `materials`, `departments` and `genders` (any-of), and rules and `fields` name the item fields (condition, size, sizeSystem, color, material, department, gender). Any other field of the body (filters, rules, weights, personalWeight, seenIds, candidates, fields, ...) is passed through. An agent caller (actor.kind agent, staff, system or automation) is answered without the subject's recently viewed items. `simulate` ranks for a made-up person (no consent check, no stored profile, nothing logged) on a dev or test-mode property, to build and test before there is traffic; a live property answers 403 simulate_not_allowed. Returns items with reason codes, a recId and the strategy used (strategy none: the subject is in a holdout variant and items is empty).",
+    "Rank catalog items for a subject: POST /recommend, the one recommend body (docs/recommendations.md). Name a slot, or a catalog and a strategy; candidateIds re-ranks ids you already have. Strategies: for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, recently_updated, lookalike, from_followed (new items from the owners the subject follows), ending_soon (items whose availableUntil is within 72 hours, soonest end first), more_from_owner (the other items of the anchor's owner), bundle_with (more from the one owner of itemId or of most of cartItemIds; no subject needed). One member per variation group (items sharing groupId) is returned unless rules.collapse is none; `locale` also picks the item translations. itemIds (up to 50 anchors, each an id or {id, weight}) replaces itemId; rules.explore {share 0..0.5} mixes in catalog items the strategy did not rank (reason exploration). filters take `conditions`, `sizes` (with `sizeSystem`), `colors`, `materials`, `departments` and `genders` (any-of), and rules and `fields` name the item fields (condition, size, sizeSystem, color, material, department, gender). Any other field of the body (filters, rules, weights, personalWeight, seenIds, candidates, fields, ...) is passed through. An agent caller (actor.kind agent, staff, system or automation) is answered without the subject's recently viewed items. `simulate` ranks for a made-up person (no consent check, no stored profile, nothing logged) on a dev or test-mode property, to build and test before there is traffic; a live property answers 403 simulate_not_allowed. Returns items with reason codes, a recId and the strategy used (strategy none: the subject is in a holdout variant and items is empty).",
   inputSchema: obj({
     orgId: S.org,
     subject: {
@@ -20,9 +20,9 @@ export const tool: Tool = {
     strategy: {
       type: "string",
       description:
-        "for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, recently_updated, lookalike, from_followed, ending_soon or more_from_owner",
+        "for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, recently_updated, lookalike, from_followed, ending_soon, more_from_owner or bundle_with",
     },
-    itemId: { type: "string", description: "Anchor for similar, viewed_together, bought_together, more_from_owner" },
+    itemId: { type: "string", description: "Anchor for similar, viewed_together, bought_together, more_from_owner, bundle_with" },
     itemIds: {
       type: "array",
       maxItems: 50,
@@ -33,6 +33,12 @@ export const tool: Tool = {
           { type: "object", required: ["id"], properties: { id: { type: "string" }, weight: { type: "number", exclusiveMinimum: 0 } } },
         ],
       },
+    },
+    cartItemIds: {
+      type: "array",
+      items: { type: "string" },
+      maxItems: 100,
+      description: "bundle_with: the items in the cart; the bundle is of the owner of itemId, else the owner most of them share",
     },
     candidateIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
     seenIds: { type: "array", items: { type: "string" }, maxItems: 1000 },

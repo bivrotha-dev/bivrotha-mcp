@@ -294,6 +294,9 @@ import { tool as put_profile_state_rules } from "./put_profile_state_rules.ts";
 import { tool as put_schema } from "./put_schema.ts";
 import { tool as put_schema_settings } from "./put_schema_settings.ts";
 import { tool as put_wearer } from "./put_wearer.ts";
+import { tool as get_group_benchmark } from "./get_group_benchmark.ts";
+import { tool as put_group_benchmark } from "./put_group_benchmark.ts";
+import { tool as seasonality } from "./seasonality.ts";
 import { tool as query_analytics } from "./query_analytics.ts";
 import { tool as recent_events } from "./recent_events.ts";
 import { tool as recommend } from "./recommend.ts";
@@ -411,6 +414,7 @@ import { tool as update_org } from "./update_org.ts";
 import { tool as update_property } from "./update_property.ts";
 import { tool as update_source } from "./update_source.ts";
 import { tool as upsert_catalog_items } from "./upsert_catalog_items.ts";
+import { tool as usage_by_group } from "./usage_by_group.ts";
 import { tool as verify_integration } from "./verify_integration.ts";
 import { tool as visitor_token_revoke } from "./visitor_token_revoke.ts";
 import { tool as webhook_deliveries } from "./webhook_deliveries.ts";
@@ -713,6 +717,9 @@ export const TOOLS: Tool[] = [
   put_schema_settings,
   put_wearer,
   query_analytics,
+  get_group_benchmark,
+  put_group_benchmark,
+  seasonality,
   recent_events,
   recommend,
   recommend_batch,
@@ -829,6 +836,7 @@ export const TOOLS: Tool[] = [
   update_property,
   update_source,
   upsert_catalog_items,
+  usage_by_group,
   verify_integration,
   visitor_token_revoke,
   webhook_deliveries,

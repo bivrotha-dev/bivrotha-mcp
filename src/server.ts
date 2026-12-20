@@ -17,8 +17,16 @@ import {
   redeemToken,
   runWithApproval,
 } from "./tools/_confirm.ts";
+import { EXPIRED, introspectGroup } from "./tools/_group.ts";
 import { type HttpError, mgmt } from "./tools/_lib.ts";
-import { type Args, type Config, TOOLSETS, type Tool, type Toolset } from "./tools/_types.ts";
+import {
+  type Args,
+  type Config,
+  type GroupInfo,
+  TOOLSETS,
+  type Tool,
+  type Toolset,
+} from "./tools/_types.ts";
 import { TOOLS } from "./tools/index.generated.ts";
 import { TOOL_SINCE } from "./tools-since.ts";
 import { VERSION } from "./version.ts";
@@ -100,10 +108,32 @@ export const parseToolsets = (v: string | null | undefined): string[] =>
     .map((t) => t.trim())
     .filter(Boolean);
 
-/** Tools this configuration exposes: read-only mode, allowlist, toolsets (core always), and edge credentials. */
+export { introspectGroup };
+
+/** Whether the group token's identity is known and has not ended (MK-97). */
+export const groupLive = (c: Config, now = Date.now()): boolean =>
+  !!c.groupInfo && Date.parse(c.groupInfo.expiresAt) > now;
+
+/**
+ * Group mode (MK-97): a tool is served when it is marked `group` and the token holds the scope it
+ * needs; outside group mode a `groupOnly` tool is not served (it has no group to act for).
+ *
+ * There is no separate capability probe of GET /v1/limits: the group analytics routes are served by
+ * the same edge release as GET /v1/group-tokens/me, and a group connection serves nothing until that
+ * route has accepted the token (`inGroupMode`), so a tool is never listed against an edge without them.
+ */
+const groupServes = (t: Tool, c: Config): boolean =>
+  c.groupToken
+    ? t.group === true &&
+      groupLive(c) &&
+      (t.groupScope === undefined || (c.groupInfo?.scopes ?? []).includes(t.groupScope))
+    : t.groupOnly !== true;
+
+/** Tools this configuration exposes: group mode, read-only mode, allowlist, toolsets (core always), and edge credentials. */
 export function visibleTools(c: Config): Tool[] {
   return TOOLS.filter(
     (t) =>
+      groupServes(t, c) &&
       (!c.readOnly || t.access === "read") &&
       (!c.tools?.length || c.tools.includes(t.name)) &&
       (!c.toolsets?.length || toolsetOf(t) === "core" || c.toolsets.includes(toolsetOf(t))) &&
@@ -284,11 +314,24 @@ const failure = (e: unknown) => {
   };
 };
 
+/** What `whoami` answers in group mode (MK-97). */
+const GROUP_WHOAMI = {
+  type: "object",
+  properties: {
+    group: { type: "string" },
+    scopes: { type: "array", items: { type: "string" } },
+    expiresAt: { type: "string" },
+  },
+  required: ["group", "scopes", "expiresAt"],
+};
+
 const INSTRUCTIONS =
   "Bivrotha is a consent-first customer data platform. Start with whoami (and doctor when something does not work). Most tools take orgId; it defaults to BIVROTHA_ORG. Tools that change sharing, consent, destinations or keys return confirmationRequired first: describe the change to the user and only call again with the confirmationToken from the answer after they agree (a bare confirm: true is refused). Never print bvk_ secrets or tokens back to the user unless they asked for them. Results come as text and as structuredContent that matches the tool's outputSchema. Docs: search_docs, the resources bivrotha://docs/<slug> (resources/list), or https://bivrotha.com/llms.txt. Prompts (prompts/list) walk through integrating, debugging a missing event, building an audience, reviewing consent and rotating a key.";
 
 /** The instructions of a connection: the fixed text, and which toolsets it serves and which it can add. */
 function instructions(c: Config): string {
+  if (c.groupToken)
+    return "Bivrotha, connected for one store with a read-only store token. Every tool reads only that store; the store is named by the token, never by an argument. Start with whoami (the store, the scopes the token holds and when it ends). Small counts are shown as bands (under the minimum, a count is hidden), and an answer about too few people is insufficientData. When the token has expired, ask the platform that gave it to you for a new one.";
   const served = servedToolsets(c);
   const more = TOOLSETS.filter((n) => !served.includes(n));
   return `${INSTRUCTIONS} Toolsets served: ${served.join(", ")}.${
@@ -318,8 +361,38 @@ async function ask(tool: Tool, a: Args, c: Config): Promise<"accepted" | "declin
   }
 }
 
+/** What each group token was last said to be, so one connection asks the edge once (until it expires). */
+const groupInfos = new Map<string, GroupInfo>();
+
+/**
+ * Group mode (MK-97) is exclusive: the configuration loses `token`, `apiKey`, `propertyId` and
+ * `orgId`, so a misconfigured server cannot fall back to org-wide tools, and gains the identity of
+ * the token (`GET /v1/group-tokens/me`, once). A token the edge does not accept leaves no identity,
+ * and nothing is served.
+ */
+async function inGroupMode(c: Config): Promise<Config> {
+  if (!c.groupToken) return c;
+  const { token: _t, apiKey: _k, propertyId: _p, orgId: _o, ...rest } = c;
+  let info = c.groupInfo ?? groupInfos.get(c.groupToken);
+  if (!info || !groupLive({ ...rest, groupInfo: info })) {
+    info = undefined;
+    groupInfos.delete(c.groupToken);
+    try {
+      info = (await introspectGroup(c)) ?? undefined;
+    } catch {
+      // the edge did not answer: no identity, so nothing is served until it does
+    }
+    if (info) {
+      if (groupInfos.size > 1_000) groupInfos.clear(); // shortcut: a process sees few tokens; clear instead of an LRU
+      groupInfos.set(c.groupToken, info);
+    }
+  }
+  return { ...rest, groupInfo: info };
+}
+
 /** Handles one parsed JSON-RPC message; undefined for notifications. */
-export async function handleMessage(req: Req, c: Config): Promise<Res | undefined> {
+export async function handleMessage(req: Req, c0: Config): Promise<Res | undefined> {
+  const c = await inGroupMode(c0);
   if (!req || typeof req !== "object" || Array.isArray(req))
     return reply(null, { error: { code: -32600, message: "Invalid Request" } });
   if (req.id === undefined) return undefined; // notification
@@ -350,7 +423,7 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
             name: t.name,
             description: t.description,
             inputSchema: withDryRun(t, withToken(t)),
-            outputSchema: outputSchemaOf(t),
+            outputSchema: c.groupToken && t.name === "whoami" ? GROUP_WHOAMI : outputSchemaOf(t),
             annotations: annotations(t),
           })),
         },
@@ -408,9 +481,11 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
       );
     }
     case "tools/call": {
+      if (c.groupToken && !groupLive(c)) return reply(req.id, { result: text(EXPIRED, true) });
       const tool = visibleTools(c).find((t) => t.name === p.name);
       if (!tool) {
-        const hidden = TOOLS.some((t) => t.name === p.name);
+        // in group mode a tool that is not a store tool is simply unknown: nothing says it exists
+        const hidden = !c.groupToken && TOOLS.some((t) => t.name === p.name);
         return reply(req.id, {
           error: {
             code: -32602,

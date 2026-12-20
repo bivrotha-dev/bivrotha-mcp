@@ -18,13 +18,32 @@ export const tool: Tool = {
     "bands?}}`: bands are 1 to 4 ascending cut values in 0..1, and a score_moved change is then also " +
     "recorded whenever the score crosses a cut (detail.fromBand / toBand: low, medium, high for two " +
     "cuts). Sending models replaces the whole map ({} clears it). A model name that is not an active " +
-    "model is 422 unknown_model. Audited as profile_changes.settings.",
+    "model is 422 unknown_model. `interestRules` is `[{prefix, threshold}]` (up to 100; the longest " +
+    "prefix wins, threshold null = never record the node, no match = interestThreshold) and replaces " +
+    "the stored rules; `scoreDeltas` is `{<model>: delta}` and keeps the models' bands; " +
+    "`kindsDisabled` lists change kinds not to record at all (for example interest_dropped). " +
+    "Audited as profile_changes.settings.",
   inputSchema: obj({
     orgId: S.org,
     interestThreshold: unit,
     scoreDelta: unit,
     scoreMoveMode: { type: "string", enum: ["delta", "band", "percentile"] },
     scorePercentileDelta: { type: "number", exclusiveMinimum: 0, maximum: 100 },
+    interestRules: {
+      type: "array",
+      maxItems: 100,
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["prefix", "threshold"],
+        properties: {
+          prefix: { type: "string", pattern: "^[a-z0-9_./> -]{1,128}$" },
+          threshold: { type: ["number", "null"], exclusiveMinimum: 0, maximum: 1 },
+        },
+      },
+    },
+    scoreDeltas: { type: "object", additionalProperties: unit },
+    kindsDisabled: { type: "array", items: { type: "string" }, uniqueItems: true },
     models: {
       type: "object",
       additionalProperties: {

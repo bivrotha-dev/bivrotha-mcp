@@ -30,6 +30,16 @@ export const tool: Tool = {
         'Limit the answer, e.g. ["conversion","categories"]. Also next_attributes, price_band, condition, owners, engagement and attribute:attributes.<key> (at most 8 attribute: paths); these are site scope only. incentive_responsiveness is the use of each incentive type (coupon, cashback, free_shipping, ...) among the visitors that converted, over your base rate',
     },
     explain: { type: "boolean", description: "Top contributing dimensions" },
+    group: {
+      type: "object",
+      description:
+        'Only neighbours that are members of one group, {"id":"srv_1"}, or of the 5 other groups of a kind most like one, {"kind":"community","like":"srv_1"} ("servers like this one"). 422 group_too_small when the members are fewer than the neighbour count k (at least 50); 422 group_centroid_unavailable until the nightly job has written the centroid of `like`',
+    },
   }),
-  run: (a, c) => mgmt(c, `/lookalike/query?${orgQuery(orgOf(a, c))}`, post(lookalikeQuery(a))),
+  run: (a, c) =>
+    mgmt(
+      c,
+      `/lookalike/query?${orgQuery(orgOf(a, c))}`,
+      post({ ...lookalikeQuery(a), ...(a.group && typeof a.group === "object" ? { group: a.group } : {}) }),
+    ),
 };

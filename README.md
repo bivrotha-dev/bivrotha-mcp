@@ -72,7 +72,7 @@ Start with `whoami`; run `doctor` when something does not work.
 - **Dry runs**: every write and sensitive tool takes `dryRun: true` and returns the diff, what the write needs and the audit events without changing anything or asking for confirmation (the API must report `capabilities.dryRun`; the answer must carry `Preference-Applied: dry-run`); `delete_events` and `event_exclude` keep their own `dryRun`, which counts
 - **Stored events**: `delete_events` (a real deletion needs confirmation; `dryRun` counts), `refund_event`, `list_refunds`, `revenue_report`
 - **Audiences**: `list_audiences`, `preview_audience`, `create_audience`, `create_audience_from_report` (the people in one cell of a report), `update_audience`, `draft_audience`, `list_audience_drafts`
-- **Analytics**: `query_analytics` (`series`, `funnel`, `usage`, `subscriptions`; `unit` counts groups), `explain_change` (why a number changed), `draft_report` (a report from a plain-language description)
+- **Analytics**: `query_analytics` (`series`, `funnel`, `time_to_convert`, `usage`, `subscriptions`; `unit` counts groups or items), `search_gaps` (unmet demand), `compare_groups` (two groups side by side), `explain_change` (why a number changed), `draft_report` (a report from a plain-language description)
 - **Flags**: `list_flags`, `save_flag`
 - **Catalog items**: `list_catalog_items`, `upsert_catalog_items`, `patch_catalog_items` (change fields in place), `import_catalog_items` (file import, confirmation for replace) and `get_catalog_import`, `replace_catalog_items` (whole-catalog swap, needs confirmation), `put_catalog` (declare the item vector space)
 - **Destinations**: `list_destinations`, `create_destination`, `update_destination`, `test_destination`
@@ -111,6 +111,7 @@ Group mode is exclusive. `BIVROTHA_TOKEN`, `BIVROTHA_API_KEY`, `BIVROTHA_PROPERT
 
 | Tool | Route | Scope |
 | --- | --- | --- |
+| `search_gaps` | next release |
 | `whoami` | the token itself: store, scopes, expiry | any |
 | `get_store` | `GET /v1/groups/{group}` | `group:read` |
 | `get_customer_relationship`, `lookup_customer_relationships` | `GET .../subjects/{subject}`, `POST .../subjects/lookup` | `group:relationship` |
@@ -227,6 +228,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `connector_source_stats` | next release |
 | `connectors_backfill` | next release |
 | `connectors_backfill_status` | next release |
+| `compare_groups` | next release |
 | `consent_change_status` | next release |
 | `consent_coverage` | 0.5.0 |
 | `consent_lookup` | next release |

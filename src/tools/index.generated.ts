@@ -60,6 +60,7 @@ import { tool as clear_sandbox } from "./clear_sandbox.ts";
 import { tool as clear_test_data } from "./clear_test_data.ts";
 import { tool as clone_experiment } from "./clone_experiment.ts";
 import { tool as clone_property } from "./clone_property.ts";
+import { tool as compare_groups } from "./compare_groups.ts";
 import { tool as config_drift } from "./config_drift.ts";
 import { tool as config_plan } from "./config_plan.ts";
 import { tool as config_state } from "./config_state.ts";
@@ -517,6 +518,7 @@ import { tool as score_catalog_items } from "./score_catalog_items.ts";
 import { tool as sdk_status } from "./sdk_status.ts";
 import { tool as search_aspects } from "./search_aspects.ts";
 import { tool as search_docs } from "./search_docs.ts";
+import { tool as search_gaps } from "./search_gaps.ts";
 import { tool as seasonality } from "./seasonality.ts";
 import { tool as seed_property } from "./seed_property.ts";
 import { tool as seed_sandbox } from "./seed_sandbox.ts";
@@ -662,6 +664,7 @@ export const TOOLS: Tool[] = [
   clear_test_data,
   clone_experiment,
   clone_property,
+  compare_groups,
   config_drift,
   config_plan,
   config_state,
@@ -1119,6 +1122,7 @@ export const TOOLS: Tool[] = [
   sdk_status,
   search_aspects,
   search_docs,
+  search_gaps,
   seasonality,
   seed_property,
   seed_sandbox,

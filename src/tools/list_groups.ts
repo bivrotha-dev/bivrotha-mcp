@@ -10,7 +10,7 @@ export const tool: Tool = {
   op: "GET /profiles/groups/list",
   description:
     "List the org's group profiles (accounts, teams, households, stores) by id with kind and member count. " +
-    "Groups come from put_group or from `group` events. Filter by kind, by a trait value " +
+    "Groups come from put_group or from `group` events. Filter by kind, by parent group, by a trait value " +
     '(traits: {plan: "pro"}, at most 3), or by member (a person\'s id in any form): each row then carries that ' +
     "person's role and since. Page with cursor = nextCursor.",
   inputSchema: obj({
@@ -26,6 +26,10 @@ export const tool: Tool = {
     kind: {
       type: "string",
       description: "Only groups of this kind; a comma list means any of them",
+    },
+    parent: {
+      type: "string",
+      description: "Only the groups directly under this group (its exact group id)",
     },
     member: {
       type: "string",
@@ -55,6 +59,7 @@ export const tool: Tool = {
         sort: opt(a, "sort"),
         search: opt(a, "search"),
         kind: opt(a, "kind"),
+        parent: opt(a, "parent"),
         member: opt(a, "member"),
         role: opt(a, "role"),
         ...Object.fromEntries(traits.map(([k, v]) => [`filter[trait.${k}]`, String(v)])),

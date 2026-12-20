@@ -13,7 +13,12 @@ export const tool: Tool = {
     "nothing. Needs data.export.",
   inputSchema: obj({
     orgId: S.org,
-    dashboardId: { type: "string", format: "uuid", description: "Only the embeds of this dashboard" },
+    dashboardId: {
+      type: "string",
+      format: "uuid",
+      description: "Only the embeds of this dashboard",
+    },
   }),
-  run: (a, c) => mgmt(c, `/analytics/embeds?${orgQuery(orgOf(a, c), { dashboardId: opt(a, "dashboardId") })}`),
+  run: (a, c) =>
+    mgmt(c, `/analytics/embeds?${orgQuery(orgOf(a, c), { dashboardId: opt(a, "dashboardId") })}`),
 };

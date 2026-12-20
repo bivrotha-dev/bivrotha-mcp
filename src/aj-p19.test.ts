@@ -58,7 +58,15 @@ describe("journey versions and goal stats tools (AJ-42, AJ-55)", () => {
     const f = ok({});
     await call(
       "journey_stats",
-      { id: J, goal: "purchase", windowSecs: 3600, from: "2026-12-01", to: "2026-12-19", grain: "day", version: 2 },
+      {
+        id: J,
+        goal: "purchase",
+        windowSecs: 3600,
+        from: "2026-12-01",
+        to: "2026-12-19",
+        grain: "day",
+        version: 2,
+      },
       f,
     );
     const q = urlOf(f).searchParams;

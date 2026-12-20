@@ -15,11 +15,18 @@ export const tool: Tool = {
       reportId: { ...S.uuid, description: "A saved report" },
       definition: {
         type: "object",
-        description: "A report definition to explain without saving it: {kind, params} or {kind: query, query}",
+        description:
+          "A report definition to explain without saving it: {kind, params} or {kind: query, query}",
       },
-      from: { type: "string", description: "Start of the period: YYYY-MM-DD, an ISO date-time, -7d or today" },
+      from: {
+        type: "string",
+        description: "Start of the period: YYYY-MM-DD, an ISO date-time, -7d or today",
+      },
       to: { type: "string", description: "End of the period" },
-      compareFrom: { type: "string", description: "Start of the compared period (default: the same length before from)" },
+      compareFrom: {
+        type: "string",
+        description: "Start of the compared period (default: the same length before from)",
+      },
       compareTo: { type: "string" },
       dimensions: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 8 },
       top: { type: "integer", minimum: 1, maximum: 20, default: 5 },

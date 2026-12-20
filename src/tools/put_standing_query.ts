@@ -16,7 +16,11 @@ export const tool: Tool = {
       subject: S.str,
       id: { type: "string", description: "The query's id (1 to 128 characters)" },
       catalog: { type: "string", description: "Default `default`" },
-      query: { type: "string", maxLength: 256, description: "Words the item's title, brand and category contain" },
+      query: {
+        type: "string",
+        maxLength: 256,
+        description: "Words the item's title, brand and category contain",
+      },
       filters: {
         type: "object",
         description:

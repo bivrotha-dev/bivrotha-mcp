@@ -35,9 +35,9 @@ describe("environment data space (OP-12)", () => {
       (t) => "environment" in ((t.inputSchema as { properties?: object }).properties ?? {}),
     );
     for (const t of own)
-      expect(JSON.stringify(byName.get(t.name)?.inputSchema.properties.environment ?? null)).not.toContain(
-        "Environment data space",
-      );
+      expect(
+        JSON.stringify(byName.get(t.name)?.inputSchema.properties.environment ?? null),
+      ).not.toContain("Environment data space");
   });
 
   it("sends ?environment= for the call's argument, and the config default without one", async () => {
@@ -45,7 +45,9 @@ describe("environment data space (OP-12)", () => {
     await rpc("tools/call", { name: "list_properties", arguments: { environment: "dev" } }, a.f);
     expect(new URL(a.urls[0] as string).searchParams.get("environment")).toBe("dev");
     const b = seen();
-    await rpc("tools/call", { name: "list_properties", arguments: {} }, b.f, { environment: "staging" });
+    await rpc("tools/call", { name: "list_properties", arguments: {} }, b.f, {
+      environment: "staging",
+    });
     expect(new URL(b.urls[0] as string).searchParams.get("environment")).toBe("staging");
     // the argument beats the default, and production adds nothing
     const c = seen();
@@ -60,7 +62,11 @@ describe("environment data space (OP-12)", () => {
 
   it("refuses a value that is not prod, staging or dev", async () => {
     const a = seen();
-    const r = await rpc("tools/call", { name: "list_properties", arguments: { environment: "qa" } }, a.f);
+    const r = await rpc(
+      "tools/call",
+      { name: "list_properties", arguments: { environment: "qa" } },
+      a.f,
+    );
     expect(r.result.isError).toBe(true);
     expect(a.urls).toEqual([]);
   });

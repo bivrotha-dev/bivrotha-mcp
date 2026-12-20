@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { handleLine, type Config, TOOLS, visibleTools } from "./server.ts";
+import { type Config, handleLine, TOOLS, visibleTools } from "./server.ts";
 
 // MK-97: group mode. A g1. token is the only credential; only store tools are served.
 const TOKEN = "g1.payload.mac";
@@ -22,7 +22,9 @@ const cfg = (f: typeof fetch, extra: Partial<Config> = {}): Config => ({
 });
 const me = (over = {}) => Response.json(info(over));
 const rpc = async (m: string, params: unknown, c: Config) =>
-  JSON.parse((await handleLine(JSON.stringify({ jsonrpc: "2.0", id: 1, method: m, params }), c)) ?? "null");
+  JSON.parse(
+    (await handleLine(JSON.stringify({ jsonrpc: "2.0", id: 1, method: m, params }), c)) ?? "null",
+  );
 
 describe("group mode (MK-97)", () => {
   it("lists only store tools whose scope the token holds", async () => {
@@ -30,7 +32,12 @@ describe("group mode (MK-97)", () => {
     const r = await rpc("tools/list", {}, cfg(f));
     const names = r.result.tools.map((t: { name: string }) => t.name);
     expect(names).toEqual(
-      expect.arrayContaining(["whoami", "get_store", "query_store_analytics", "store_analytics_series"]),
+      expect.arrayContaining([
+        "whoami",
+        "get_store",
+        "query_store_analytics",
+        "store_analytics_series",
+      ]),
     );
     expect(names).not.toContain("get_customer_relationship"); // group:relationship not held
     expect(names).not.toContain("put_group");
@@ -69,7 +76,10 @@ describe("group mode (MK-97)", () => {
   it("whoami answers the store, scopes and expiry", async () => {
     const f = vi.fn<typeof fetch>(async () => me());
     const r = await rpc("tools/call", { name: "whoami", arguments: {} }, cfg(f));
-    expect(r.result.structuredContent).toMatchObject({ group: "store-1", scopes: ["group:read", "group:analytics"] });
+    expect(r.result.structuredContent).toMatchObject({
+      group: "store-1",
+      scopes: ["group:read", "group:analytics"],
+    });
   });
 
   it("an expired token is one clear line and calls nothing", async () => {
@@ -85,10 +95,14 @@ describe("group mode (MK-97)", () => {
     );
     await rpc(
       "tools/call",
-      { name: "store_analytics_series", arguments: { event: "view", filters: ["country:eq:DE", "device:eq:ios"] } },
+      {
+        name: "store_analytics_series",
+        arguments: { event: "view", filters: ["country:eq:DE", "device:eq:ios"] },
+      },
       cfg(f),
     );
-    const url = f.mock.calls.map((c) => String(c[0])).find((u) => u.includes("/analytics/series")) ?? "";
+    const url =
+      f.mock.calls.map((c) => String(c[0])).find((u) => u.includes("/analytics/series")) ?? "";
     expect(new URL(url).searchParams.getAll("filter")).toEqual(["country:eq:DE", "device:eq:ios"]);
   });
 });

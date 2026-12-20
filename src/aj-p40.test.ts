@@ -33,7 +33,9 @@ describe("attribution beyond shop conversions (AJ-98)", () => {
     expect(u.pathname).toBe("/api/v1/analytics/attribution");
     expect(u.searchParams.getAll("where")).toEqual(["attr.plan:eq:pro", "country:in:DE,FR"]);
     expect(
-      ["conversion", "valueAttr", "model", "halfLifeDays", "groupBy"].map((k) => u.searchParams.get(k)),
+      ["conversion", "valueAttr", "model", "halfLifeDays", "groupBy"].map((k) =>
+        u.searchParams.get(k),
+      ),
     ).toEqual(["signup_completed", "attr.seats", "time_decay", "14", "code"]);
   });
 
@@ -46,18 +48,27 @@ describe("attribution beyond shop conversions (AJ-98)", () => {
     );
     const u = new URL(String(f.mock.calls[0]?.[0]));
     expect(u.pathname).toBe("/api/v1/analytics/attribution/paths");
-    expect([u.searchParams.get("channel"), u.searchParams.get("limit")]).toEqual(["referral", "10"]);
+    expect([u.searchParams.get("channel"), u.searchParams.get("limit")]).toEqual([
+      "referral",
+      "10",
+    ]);
   });
 
   it("get and put the attribution settings", async () => {
     const { tools } = (await rpc("tools/list", {})).result as {
       tools: { name: string; annotations?: { readOnlyHint?: boolean } }[];
     };
-    expect(tools.find((t) => t.name === "get_attribution_settings")?.annotations?.readOnlyHint).toBe(true);
-    expect(tools.find((t) => t.name === "put_attribution_settings")?.annotations?.readOnlyHint).toBeFalsy();
+    expect(
+      tools.find((t) => t.name === "get_attribution_settings")?.annotations?.readOnlyHint,
+    ).toBe(true);
+    expect(
+      tools.find((t) => t.name === "put_attribution_settings")?.annotations?.readOnlyHint,
+    ).toBeFalsy();
     const g = ok({ channelRules: [], codeParams: ["ref"] });
     await call("get_attribution_settings", {}, g);
-    expect(new URL(String(g.mock.calls[0]?.[0])).pathname).toBe("/api/v1/analytics/attribution/settings");
+    expect(new URL(String(g.mock.calls[0]?.[0])).pathname).toBe(
+      "/api/v1/analytics/attribution/settings",
+    );
     const f = ok({});
     const rules = [{ channel: "Community", when: { referrerHost: ["example-chat.com"] } }];
     await call("put_attribution_settings", { channelRules: rules, codeParams: ["ref"] }, f);

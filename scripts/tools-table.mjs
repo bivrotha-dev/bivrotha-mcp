@@ -46,9 +46,16 @@ export function accessCell(t) {
 export function renderTable(tools) {
   const rows = [...tools]
     .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
-    .map((t) => [`\`${t.name}\``, accessCell(t), `\`${t.toolset ?? "core"}\``, firstSentence(t.description)]);
+    .map((t) => [
+      `\`${t.name}\``,
+      accessCell(t),
+      `\`${t.toolset ?? "core"}\``,
+      firstSentence(t.description),
+    ]);
   const head = ["Tool", "Access", "Toolset", "What it does"];
-  return [head, head.map(() => "---"), ...rows].map((r) => `| ${r.map(cell).join(" | ")} |`).join("\n");
+  return [head, head.map(() => "---"), ...rows]
+    .map((r) => `| ${r.map(cell).join(" | ")} |`)
+    .join("\n");
 }
 
 /**
@@ -136,7 +143,9 @@ function main() {
   const next = splice(cur, table);
   if (process.argv.includes("--check")) {
     if (cur !== next) {
-      console.error(`tools-table: ${PART} is stale: run node sdk/mcp/scripts/tools-table.mjs --write`);
+      console.error(
+        `tools-table: ${PART} is stale: run node sdk/mcp/scripts/tools-table.mjs --write`,
+      );
       process.exit(1);
     }
     return;

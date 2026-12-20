@@ -12,7 +12,12 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       orgId: S.org,
-      days: { type: "integer", minimum: 1, maximum: 90, description: "Window in days (default 30)" },
+      days: {
+        type: "integer",
+        minimum: 1,
+        maximum: 90,
+        description: "Window in days (default 30)",
+      },
       propertyId: S.property,
     },
     [],

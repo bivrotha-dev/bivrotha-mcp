@@ -10,7 +10,7 @@ export const tool: Tool = {
   preview: (a) =>
     `set the attribution settings${Array.isArray(a.channelRules) ? `: ${a.channelRules.length} channel rule(s)` : ""}${Array.isArray(a.codeParams) ? `, code parameters ${a.codeParams.join(", ")}` : ""}: reports regroup past touches at once; code parameters apply to events from the next 30 seconds`,
   description:
-    "Set the channel rules and/or the referral-code parameters (PUT /analytics/attribution/settings; property.manage). A part you leave out is kept. channelRules is the whole ordered list (up to 50, first match wins; an empty list removes them): [{channel, when: {source?, medium?, referrerHost?, code?}}], where each list holds values any of which matches, referrerHost also matches sub-domains, and code is \"any\" or a list of codes. codeParams (1-10 names of letters, digits, _ . -) are where a referral code is read from in the page URL or the event attributes.",
+    'Set the channel rules and/or the referral-code parameters (PUT /analytics/attribution/settings; property.manage). A part you leave out is kept. channelRules is the whole ordered list (up to 50, first match wins; an empty list removes them): [{channel, when: {source?, medium?, referrerHost?, code?}}], where each list holds values any of which matches, referrerHost also matches sub-domains, and code is "any" or a list of codes. codeParams (1-10 names of letters, digits, _ . -) are where a referral code is read from in the page URL or the event attributes.',
   inputSchema: obj({
     orgId: S.org,
     channelRules: {

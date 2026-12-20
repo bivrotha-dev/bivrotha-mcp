@@ -17,7 +17,8 @@ export const tool: Tool = {
       map: {
         type: "object",
         maxProperties: 500,
-        description: "category path -> the category paths that go with it (null deletes it in merge mode)",
+        description:
+          "category path -> the category paths that go with it (null deletes it in merge mode)",
         additionalProperties: {
           anyOf: [
             { type: "null" },

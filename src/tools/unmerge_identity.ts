@@ -18,7 +18,11 @@ export const tool: Tool = {
     {
       orgId: S.org,
       subject: { ...S.str, description: "Any id of the kept person" },
-      mergeId: { type: "integer", minimum: 0, description: "The merge to reverse, from identity_debug" },
+      mergeId: {
+        type: "integer",
+        minimum: 0,
+        description: "The merge to reverse, from identity_debug",
+      },
       dryRun: { type: "boolean", description: "Report what would move and change nothing" },
       confirm: S.confirm,
     },

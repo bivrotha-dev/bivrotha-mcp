@@ -13,7 +13,11 @@ export const tool: Tool = {
   description:
     "Remove a custom preference key (DELETE /preferences/definitions?key). A standard key cannot be removed. Needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
-    { orgId: S.org, key: { type: "string", pattern: "^[a-z][a-z0-9_]{0,63}$" }, confirm: S.confirm },
+    {
+      orgId: S.org,
+      key: { type: "string", pattern: "^[a-z][a-z0-9_]{0,63}$" },
+      confirm: S.confirm,
+    },
     ["key"],
   ),
   run: (a, c) =>

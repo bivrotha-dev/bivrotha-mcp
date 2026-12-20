@@ -41,7 +41,14 @@ describe("get_profile_context (MK-90)", () => {
   it("accepts the security purpose and the options", async () => {
     const f = reply();
     await tool.run(
-      { subject: "u1", purpose: "security", maxTokens: 120, topics: ["risk"], locale: "pt-BR", format: "json" },
+      {
+        subject: "u1",
+        purpose: "security",
+        maxTokens: 120,
+        topics: ["risk"],
+        locale: "pt-BR",
+        format: "json",
+      },
       cfg(f),
     );
     const url = new URL(String(f.mock.calls[0]?.[0]));

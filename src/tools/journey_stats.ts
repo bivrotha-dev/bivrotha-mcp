@@ -19,7 +19,12 @@ export const tool: Tool = {
       orgId: S.org,
       id: S.uuid,
       goal: { ...S.str, description: "An event name: adds treatment vs holdout conversion" },
-      windowSecs: { type: "integer", minimum: 60, maximum: 31536000, description: "With goal: seconds after entering within which it counts (default 604800)" },
+      windowSecs: {
+        type: "integer",
+        minimum: 60,
+        maximum: 31536000,
+        description: "With goal: seconds after entering within which it counts (default 604800)",
+      },
       from: { ...S.str, description: "Only enrolments that entered at or after this ISO time" },
       to: { ...S.str, description: "Only enrolments that entered at or before this ISO time" },
       grain: { type: "string", enum: ["hour", "day", "week"] },

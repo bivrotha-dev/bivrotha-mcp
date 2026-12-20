@@ -13,9 +13,7 @@ export const tool: Tool = {
     "running or paused experiment cannot be archived (409).",
   inputSchema: obj({ orgId: S.org, id: S.uuid }, ["id"]),
   run: (a, c) =>
-    mgmt(
-      c,
-      `/experiments/${enc(str(a, "id"))}/archive?${orgQuery(orgOf(a, c))}`,
-      { method: "POST" },
-    ),
+    mgmt(c, `/experiments/${enc(str(a, "id"))}/archive?${orgQuery(orgOf(a, c))}`, {
+      method: "POST",
+    }),
 };

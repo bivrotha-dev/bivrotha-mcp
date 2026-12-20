@@ -35,7 +35,8 @@ export const tool: Tool = {
         type: "array",
         maxItems: 1,
         items: { type: "string", enum: ["panel"] },
-        description: "Support chat integrations only: ['panel'] lets the source read the panel; [] turns it off",
+        description:
+          "Support chat integrations only: ['panel'] lets the source read the panel; [] turns it off",
       },
     },
     ["connector", "sourceKey"],

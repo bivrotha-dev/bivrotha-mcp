@@ -30,5 +30,6 @@ export const tool: Tool = {
     },
     ["owners"],
   ),
-  run: (a, c) => mgmt(c, "/catalogs/owners", put({ catalog: a.catalog ?? "default", owners: a.owners })),
+  run: (a, c) =>
+    mgmt(c, "/catalogs/owners", put({ catalog: a.catalog ?? "default", owners: a.owners })),
 };

@@ -15,11 +15,24 @@ export const tool: Tool = {
     {
       orgId: S.org,
       touchType: { type: "string", description: "A declared touch type" },
-      touchId: { type: "string", minLength: 1, maxLength: 256, description: "The partner, giveaway, creator or placement; never a person" },
+      touchId: {
+        type: "string",
+        minLength: 1,
+        maxLength: 256,
+        description: "The partner, giveaway, creator or placement; never a person",
+      },
       campaign: { type: "string", maxLength: 256 },
-      meta: { type: "object", additionalProperties: { type: "string", maxLength: 256 }, description: "Up to 20 string keys" },
+      meta: {
+        type: "object",
+        additionalProperties: { type: "string", maxLength: 256 },
+        description: "Up to 20 string keys",
+      },
       propertyId: S.property,
-      destinationUrl: { type: "string", format: "uri", description: "http(s) URL the link lands on" },
+      destinationUrl: {
+        type: "string",
+        format: "uri",
+        description: "http(s) URL the link lands on",
+      },
       expiresAt: { type: "string", format: "date-time" },
       ref: { type: "string", pattern: "^[A-Za-z0-9_.~-]{6,64}$" },
     },

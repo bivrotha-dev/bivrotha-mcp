@@ -15,10 +15,10 @@ export const tool: Tool = {
     "enrolment of theirs ends with exit reason removed. Sends already queued are not recalled. " +
     "404 when the person was never in the journey; removed: false when every enrolment had ended. " +
     "Needs confirm: true.",
-  inputSchema: obj(
-    { orgId: S.org, id: S.uuid, subject: S.str, confirm: S.confirm },
-    ["id", "subject"],
-  ),
+  inputSchema: obj({ orgId: S.org, id: S.uuid, subject: S.str, confirm: S.confirm }, [
+    "id",
+    "subject",
+  ]),
   run: (a, c) =>
     mgmt(
       c,

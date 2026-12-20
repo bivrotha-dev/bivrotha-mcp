@@ -23,6 +23,9 @@ export const tool: Tool = {
     groupEdge(
       c,
       storePath(c, "/subjects/lookup"),
-      post({ subjects: a.subjects, ...(typeof a.purpose === "string" ? { purpose: a.purpose } : {}) }),
+      post({
+        subjects: a.subjects,
+        ...(typeof a.purpose === "string" ? { purpose: a.purpose } : {}),
+      }),
     ),
 };

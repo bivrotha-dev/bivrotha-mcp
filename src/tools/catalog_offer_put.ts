@@ -34,5 +34,9 @@ export const tool: Tool = {
     ["id", "offers"],
   ),
   run: (a, c) =>
-    mgmt(c, "/catalogs/offers", put({ catalog: a.catalog ?? "default", id: a.id, offers: a.offers })),
+    mgmt(
+      c,
+      "/catalogs/offers",
+      put({ catalog: a.catalog ?? "default", id: a.id, offers: a.offers }),
+    ),
 };

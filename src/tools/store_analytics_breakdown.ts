@@ -14,15 +14,29 @@ export const tool: Tool = {
     "One measure of this store's events split by a dimension (GET /v1/groups/{group}/analytics/breakdown). The store is fixed by the token and small counts arrive banded. `filters` are `<dimension>:<op>:<value>` strings, e.g. country:eq:DE. Needs the scope group:analytics.",
   inputSchema: obj(
     {
-      by: { type: "string", description: "A dimension: country, device, source, utm_*, referrer, currency, event, or an attribute the organisation allowed" },
+      by: {
+        type: "string",
+        description:
+          "A dimension: country, device, source, utm_*, referrer, currency, event, or an attribute the organisation allowed",
+      },
       event: { type: "string" },
       measure: { type: "string", enum: ["count", "uniques", "sessions"] },
       from: { type: "string" },
       to: { type: "string" },
       limit: { type: "integer", minimum: 1, maximum: 1000 },
-      filters: { type: "array", maxItems: 10, items: { type: "string" }, description: "e.g. country:eq:DE, device:in:ios,android" },
+      filters: {
+        type: "array",
+        maxItems: 10,
+        items: { type: "string" },
+        description: "e.g. country:eq:DE, device:in:ios,android",
+      },
     },
     ["by"],
   ),
-  run: (a, c) => groupEdge(c, storePath(c, "/analytics/breakdown") + storeQuery(a, ["by", "event", "measure", "from", "to", "limit"])),
+  run: (a, c) =>
+    groupEdge(
+      c,
+      storePath(c, "/analytics/breakdown") +
+        storeQuery(a, ["by", "event", "measure", "from", "to", "limit"]),
+    ),
 };

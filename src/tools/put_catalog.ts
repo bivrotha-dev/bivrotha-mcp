@@ -33,23 +33,37 @@ export const tool: Tool = {
         description:
           "MK-73: a live server event named in soldEvents (effects all, never a test, import or browser event) lowers the stock of the items it names; at stock 0 the item becomes sold and leaves recommend at once. Default false.",
       },
-      soldEvents: { type: "array", items: S.str, minItems: 1, maxItems: 20, description: "Event names that count as a sale (default [\"purchase\"])" },
+      soldEvents: {
+        type: "array",
+        items: S.str,
+        minItems: 1,
+        maxItems: 20,
+        description: 'Event names that count as a sale (default ["purchase"])',
+      },
       retainUnavailableDays: {
         type: "integer",
         minimum: 0,
         maximum: 365,
-        description: "MK-73: days a row a replace would delete stays as an unavailable item (default 90; 0 deletes at once)",
+        description:
+          "MK-73: days a row a replace would delete stays as an unavailable item (default 90; 0 deletes at once)",
       },
       externalSignalWeight: {
         type: "number",
         minimum: 0,
         maximum: 5,
-        description: "MK-76: how much reported views and saves (put_catalog_signals) count in popular and trending (default 0.25; 0 off)",
+        description:
+          "MK-76: how much reported views and saves (put_catalog_signals) count in popular and trending (default 0.25; 0 off)",
       },
-      externalSaveWeight: { type: "number", minimum: 0, maximum: 100, description: "MK-76: views one reported save is worth (default 3)" },
+      externalSaveWeight: {
+        type: "number",
+        minimum: 0,
+        maximum: 100,
+        description: "MK-76: views one reported save is worth (default 3)",
+      },
       derivedFrom: {
         type: ["string", "null"],
-        description: "Source catalog name: makes this catalog one item per group of its items. Needs groupBy.",
+        description:
+          "Source catalog name: makes this catalog one item per group of its items. Needs groupBy.",
       },
       groupBy: {
         type: ["string", "null"],
@@ -114,8 +128,12 @@ export const tool: Tool = {
         // MK-73, MK-76
         ...(a.soldOnPurchase === undefined ? {} : { soldOnPurchase: a.soldOnPurchase }),
         ...(a.soldEvents === undefined ? {} : { soldEvents: a.soldEvents }),
-        ...(a.retainUnavailableDays === undefined ? {} : { retainUnavailableDays: a.retainUnavailableDays }),
-        ...(a.externalSignalWeight === undefined ? {} : { externalSignalWeight: a.externalSignalWeight }),
+        ...(a.retainUnavailableDays === undefined
+          ? {}
+          : { retainUnavailableDays: a.retainUnavailableDays }),
+        ...(a.externalSignalWeight === undefined
+          ? {}
+          : { externalSignalWeight: a.externalSignalWeight }),
         ...(a.externalSaveWeight === undefined ? {} : { externalSaveWeight: a.externalSaveWeight }),
         // RC-113: both or neither; null clears
         ...(a.derivedFrom === undefined ? {} : { derivedFrom: a.derivedFrom }),

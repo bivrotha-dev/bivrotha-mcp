@@ -21,16 +21,31 @@ const cap = (what: string) => ({
 const trigger = {
   type: "object",
   properties: {
-    enabled: { type: "boolean", description: "Switch the trigger on or off; on starts at the newest catalog change" },
-    catalogs: { type: "array", items: { type: "string" }, description: "Catalogs whose changes count; default all" },
+    enabled: {
+      type: "boolean",
+      description: "Switch the trigger on or off; on starts at the newest catalog change",
+    },
+    catalogs: {
+      type: "array",
+      items: { type: "string" },
+      description: "Catalogs whose changes count; default all",
+    },
     interactions: {
       type: "array",
       items: { type: "string", enum: ["item_saved", "offer_made", "item_added", "item_viewed"] },
       description: "Interactions that make a person concerned; default per trigger",
     },
     windowDays: { type: "integer", minimum: 1, maximum: 365, description: "Default 60" },
-    minDropPct: { type: "number", minimum: 0, maximum: 100, description: "item_price_dropped only; default 5" },
-    purpose: { type: "string", description: "The purpose the consent check uses; default marketing" },
+    minDropPct: {
+      type: "number",
+      minimum: 0,
+      maximum: 100,
+      description: "item_price_dropped only; default 5",
+    },
+    purpose: {
+      type: "string",
+      description: "The purpose the consent check uses; default marketing",
+    },
     cap: cap("Most events of this trigger per person; default 3 a day"),
   },
   required: ["enabled"],

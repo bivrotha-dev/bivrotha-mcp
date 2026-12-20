@@ -40,6 +40,9 @@ export const tool: Tool = {
     mgmt(
       c,
       `/lookalike/query?${orgQuery(orgOf(a, c))}`,
-      post({ ...lookalikeQuery(a), ...(a.group && typeof a.group === "object" ? { group: a.group } : {}) }),
+      post({
+        ...lookalikeQuery(a),
+        ...(a.group && typeof a.group === "object" ? { group: a.group } : {}),
+      }),
     ),
 };

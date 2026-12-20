@@ -13,9 +13,5 @@ export const tool: Tool = {
     "started again. The planned end is not copied.",
   inputSchema: obj({ orgId: S.org, id: S.uuid }, ["id"]),
   run: (a, c) =>
-    mgmt(
-      c,
-      `/experiments/${enc(str(a, "id"))}/clone?${orgQuery(orgOf(a, c))}`,
-      { method: "POST" },
-    ),
+    mgmt(c, `/experiments/${enc(str(a, "id"))}/clone?${orgQuery(orgOf(a, c))}`, { method: "POST" }),
 };

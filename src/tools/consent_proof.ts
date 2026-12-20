@@ -13,7 +13,12 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       orgId: S.org,
-      subject: { type: "string", minLength: 1, maxLength: 256, description: "The id events carry; account:<id> for an account id" },
+      subject: {
+        type: "string",
+        minLength: 1,
+        maxLength: 256,
+        description: "The id events carry; account:<id> for an account id",
+      },
       propertyId: { ...S.property, description: "Only the changes of this property" },
     },
     ["subject"],

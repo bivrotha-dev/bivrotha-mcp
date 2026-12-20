@@ -35,8 +35,7 @@ export const tool: Tool = {
       },
       keys: {
         ...strs,
-        description:
-          "<section>[.<pattern>] globs, e.g. interest.private/brand/*, trait.apparel.*",
+        description: "<section>[.<pattern>] globs, e.g. interest.private/brand/*, trait.apparel.*",
       },
       explain: { type: "boolean", description: "Add why each value is there; 25 subjects at most" },
       property: S.property,

@@ -21,10 +21,20 @@ export const tool: Tool = {
       },
       query: { type: "object", description: "kind query: the POST /analytics/query body" },
       cell: { type: "object", description: "The cell of the report (see the description)" },
-      purpose: { type: "string", description: "The purpose the people must have granted (default analytics)" },
+      purpose: {
+        type: "string",
+        description: "The purpose the people must have granted (default analytics)",
+      },
       usage: { enum: ["first_party", "export", "advertising", "network"] },
-      kMin: { type: "integer", minimum: 50, description: "Fewest consenting people the cell may hold (default 50)" },
-      mode: { enum: ["snapshot", "live"], description: "snapshot (default) or live (a funnel step as a rule)" },
+      kMin: {
+        type: "integer",
+        minimum: 50,
+        description: "Fewest consenting people the cell may hold (default 50)",
+      },
+      mode: {
+        enum: ["snapshot", "live"],
+        description: "snapshot (default) or live (a funnel step as a rule)",
+      },
     },
     ["name", "kind", "cell"],
   ),

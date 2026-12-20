@@ -19,7 +19,10 @@ export const tool: Tool = {
       id: S.uuid,
       status: { type: "string", enum: ["active", "done"] },
       step: { ...S.str, description: "Only enrolments at this step" },
-      holdout: { type: "boolean", description: "Only the holdout group (true) or only the treated (false)" },
+      holdout: {
+        type: "boolean",
+        description: "Only the holdout group (true) or only the treated (false)",
+      },
       subject: { ...S.str, description: "Only this person (any identifier of theirs)" },
       limit: { type: "integer", minimum: 1, maximum: 200 },
       cursor: S.str,

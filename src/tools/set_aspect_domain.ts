@@ -30,7 +30,8 @@ export const tool: Tool = {
       },
       personalization: {
         type: "boolean",
-        description: "true lets a restricted domain enter personalisation, affinities and lookalikes",
+        description:
+          "true lets a restricted domain enter personalisation, affinities and lookalikes",
       },
     },
     ["domain"],

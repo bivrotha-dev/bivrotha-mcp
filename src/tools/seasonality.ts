@@ -12,7 +12,10 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       orgId: S.org,
-      node: { type: "string", description: "A public taxonomy node id, e.g. commerce.fashion.outerwear" },
+      node: {
+        type: "string",
+        description: "A public taxonomy node id, e.g. commerce.fashion.outerwear",
+      },
       kind: { type: "string", enum: ["all", "view", "save", "search", "sale"], default: "all" },
       source: { type: "string", enum: ["auto", "own", "network"], default: "auto" },
     },

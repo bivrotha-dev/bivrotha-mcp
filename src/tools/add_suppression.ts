@@ -21,7 +21,14 @@ export const tool: Tool = {
       subjects: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 1000 },
       reason: {
         type: "string",
-        enum: ["manual", "hard_bounce", "spam_complaint", "unsubscribed", "invalid_address", "legal"],
+        enum: [
+          "manual",
+          "hard_bounce",
+          "spam_complaint",
+          "unsubscribed",
+          "invalid_address",
+          "legal",
+        ],
         description: "Default manual",
       },
       note: { type: "string", maxLength: 500 },

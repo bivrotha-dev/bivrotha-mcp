@@ -10,5 +10,6 @@ export const tool: Tool = {
   description:
     "Preview. How a marketplace license is delivered (audience_sync, export, insight), its status (active, held, ended, removed) and the units sent.",
   inputSchema: obj({ orgId: S.org, licenseId: S.uuid }, ["licenseId"]),
-  run: (a, c) => mgmt(c, `/licenses/${enc(str(a, "licenseId"))}/deliveries?${orgQuery(orgOf(a, c))}`),
+  run: (a, c) =>
+    mgmt(c, `/licenses/${enc(str(a, "licenseId"))}/deliveries?${orgQuery(orgOf(a, c))}`),
 };

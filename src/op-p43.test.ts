@@ -13,7 +13,12 @@ const call = async (name: string, args: Record<string, unknown>) => {
     return Response.json({});
   });
   await handleLine(
-    JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/call",
+      params: { name, arguments: args },
+    }),
     { ...base, fetch: f },
   );
   return seen;
@@ -30,7 +35,10 @@ describe("clone_property, promote_property (OP-16)", () => {
     });
     expect(new URL(r?.url ?? "").pathname).toBe(`/api/v1/properties/${P}/clone`);
     expect(r?.init.method).toBe("POST");
-    expect(JSON.parse(String(r?.init.body))).toEqual({ environment: "staging", include: ["flags"] });
+    expect(JSON.parse(String(r?.init.body))).toEqual({
+      environment: "staging",
+      include: ["flags"],
+    });
   });
 
   it("promote is a dry run unless dryRun is false, and sends the headers it is given", async () => {
@@ -44,7 +52,10 @@ describe("clone_property, promote_property (OP-16)", () => {
       approval: "0197e0a0-0000-7000-8000-0000000000aa",
       confirmEnvironment: "prod",
     });
-    expect(JSON.parse(String(real?.init.body))).toMatchObject({ dryRun: false, planDigest: "a".repeat(64) });
+    expect(JSON.parse(String(real?.init.body))).toMatchObject({
+      dryRun: false,
+      planDigest: "a".repeat(64),
+    });
     expect(header(real, "x-config-approval")).toBe("0197e0a0-0000-7000-8000-0000000000aa");
     expect(header(real, "x-confirm-environment")).toBe("prod");
   });

@@ -38,9 +38,15 @@ export const tool: Tool = {
       observedAt: {
         type: "string",
         format: "date-time",
-        description: "When the traits were true (default now): a trait whose stored time is newer is not written and is named in skipped.",
+        description:
+          "When the traits were true (default now): a trait whose stored time is newer is not written and is named in skipped.",
       },
-      source: { type: "string", minLength: 1, maxLength: 64, description: "Who wrote the traits (default api); kept in group_trait_history." },
+      source: {
+        type: "string",
+        minLength: 1,
+        maxLength: 64,
+        description: "Who wrote the traits (default api); kept in group_trait_history.",
+      },
       members: {
         type: "array",
         items: obj({ subject: S.str, role: S.str }, ["subject"]),

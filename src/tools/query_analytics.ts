@@ -14,7 +14,22 @@ export const tool: Tool = {
     {
       orgId: S.org,
       kind: {
-        enum: ["series", "funnel", "retention", "paths", "active", "usage", "breakdown", "attribution", "attribution_paths", "query", "events", "attributes", "subscriptions", "time_to_convert"],
+        enum: [
+          "series",
+          "funnel",
+          "retention",
+          "paths",
+          "active",
+          "usage",
+          "breakdown",
+          "attribution",
+          "attribution_paths",
+          "query",
+          "events",
+          "attributes",
+          "subscriptions",
+          "time_to_convert",
+        ],
       },
       by: S.str,
       query: {
@@ -29,42 +44,109 @@ export const tool: Tool = {
       },
       event: S.str,
       start: { type: "string", description: "time_to_convert: the start event" },
-      goal: { type: "string", description: "time_to_convert: the goal event (default: the property's primary conversion)" },
+      goal: {
+        type: "string",
+        description: "time_to_convert: the goal event (default: the property's primary conversion)",
+      },
       key: {
         type: "string",
-        description: "unit item: the attributes that name an item, comma-separated, up to 3 (default item_id)",
+        description:
+          "unit item: the attributes that name an item, comma-separated, up to 3 (default item_id)",
       },
       priceBands: {
         type: "string",
-        description: "unit item: edges of the price_band dimension, comma-separated and rising (default 10,25,50,100,250)",
+        description:
+          "unit item: edges of the price_band dimension, comma-separated and rising (default 10,25,50,100,250)",
       },
-      cohort: { enum: ["day", "week", "month"], description: "time_to_convert: group the starts by the day, week or month of the start event" },
-      within: { type: "string", description: "time_to_convert: the share converted within each of these days, comma-separated, up to 5 (the window grows to the longest)" },
+      cohort: {
+        enum: ["day", "week", "month"],
+        description:
+          "time_to_convert: group the starts by the day, week or month of the start event",
+      },
+      within: {
+        type: "string",
+        description:
+          "time_to_convert: the share converted within each of these days, comma-separated, up to 5 (the window grows to the longest)",
+      },
       steps: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 10 },
       stepWindows: {
         type: "string",
-        description: "funnel: seconds each step may follow the one before, comma-separated, one per step after the first (empty to skip one)",
+        description:
+          "funnel: seconds each step may follow the one before, comma-separated, one per step after the first (empty to skip one)",
       },
-      order: { enum: ["sequence", "strict", "any"], description: "funnel: how the steps follow each other (default sequence)" },
+      order: {
+        enum: ["sequence", "strict", "any"],
+        description: "funnel: how the steps follow each other (default sequence)",
+      },
       exclude: {
         type: "string",
-        description: "funnel (up to 3 events that drop a start) and paths (up to 20 events left out): comma-separated event names",
+        description:
+          "funnel (up to 3 events that drop a start) and paths (up to 20 events left out): comma-separated event names",
       },
       matchOn: { type: "string", description: "funnel: attr.<key> every step must share" },
-      interval: { enum: ["day", "week", "month"], description: "funnel: also answer one funnel per bucket of the first step" },
-      periods: { type: "integer", minimum: 1, maximum: 52, description: "retention: periods after the cohort's (default 7)" },
-      cohorts: { type: "integer", minimum: 1, maximum: 53, description: "retention: number of cohorts (default 7)" },
-      startEvent: { type: "string", description: "retention: the event that puts a person in a cohort (default any)" },
-      returnEvent: { type: "string", description: "retention: the event that counts as coming back (default any)" },
-      mode: { enum: ["on", "on_or_after"], description: "retention: active in period k, or in period k or later" },
-      cohortBy: { enum: ["first_seen", "first_start_event"], description: "retention: how a person joins a cohort" },
-      direction: { enum: ["next", "prev"], description: "paths: after (default) or before the event" },
-      pathSteps: { type: "integer", minimum: 1, maximum: 10, description: "paths: how many steps to follow (default 1)" },
-      limit: { type: "integer", minimum: 1, maximum: 1000, description: "paths and attribution_paths: most rows returned (default 25, at most 200); events: most event names (at most 1000)" },
-      label: { type: "string", description: "paths: attr.<key> or a dimension a step is labelled with" },
-      withinSeconds: { type: "integer", minimum: 1, description: "paths: a step further than this from the anchor is null" },
+      interval: {
+        enum: ["day", "week", "month"],
+        description: "funnel: also answer one funnel per bucket of the first step",
+      },
+      periods: {
+        type: "integer",
+        minimum: 1,
+        maximum: 52,
+        description: "retention: periods after the cohort's (default 7)",
+      },
+      cohorts: {
+        type: "integer",
+        minimum: 1,
+        maximum: 53,
+        description: "retention: number of cohorts (default 7)",
+      },
+      startEvent: {
+        type: "string",
+        description: "retention: the event that puts a person in a cohort (default any)",
+      },
+      returnEvent: {
+        type: "string",
+        description: "retention: the event that counts as coming back (default any)",
+      },
+      mode: {
+        enum: ["on", "on_or_after"],
+        description: "retention: active in period k, or in period k or later",
+      },
+      cohortBy: {
+        enum: ["first_seen", "first_start_event"],
+        description: "retention: how a person joins a cohort",
+      },
+      direction: {
+        enum: ["next", "prev"],
+        description: "paths: after (default) or before the event",
+      },
+      pathSteps: {
+        type: "integer",
+        minimum: 1,
+        maximum: 10,
+        description: "paths: how many steps to follow (default 1)",
+      },
+      limit: {
+        type: "integer",
+        minimum: 1,
+        maximum: 1000,
+        description:
+          "paths and attribution_paths: most rows returned (default 25, at most 200); events: most event names (at most 1000)",
+      },
+      label: {
+        type: "string",
+        description: "paths: attr.<key> or a dimension a step is labelled with",
+      },
+      withinSeconds: {
+        type: "integer",
+        minimum: 1,
+        description: "paths: a step further than this from the anchor is null",
+      },
       graph: { type: "boolean", description: "paths: answer { nodes, edges } for a flow diagram" },
-      events: { type: "string", description: "active: only these events, comma-separated, up to 20" },
+      events: {
+        type: "string",
+        description: "active: only these events, comma-separated, up to 20",
+      },
       from: { type: "string", format: "date-time" },
       to: { type: "string", format: "date-time" },
       grain: {
@@ -83,10 +165,17 @@ export const tool: Tool = {
         maximum: 90,
         description: "attribution: half-life of the time_decay model, in days (default 7)",
       },
-      windowDays: { type: "integer", minimum: 1, maximum: 90, description: "attribution: lookback for touches (default 30); active: the monthly window, 28 or 30 (default 28)" },
+      windowDays: {
+        type: "integer",
+        minimum: 1,
+        maximum: 90,
+        description:
+          "attribution: lookback for touches (default 30); active: the monthly window, 28 or 30 (default 28)",
+      },
       touch: {
         type: "string",
-        description: "attribution: comma-separated touch types to credit (marketing and declared types)",
+        description:
+          "attribution: comma-separated touch types to credit (marketing and declared types)",
       },
       conversion: {
         type: "string",
@@ -110,14 +199,18 @@ export const tool: Tool = {
         description:
           "attribution: only conversions whose event happened in this sales channel (a lower-case slug); attribution_paths: only paths with a touch of this channel",
       },
-      campaign: { type: "string", description: "attribution_paths: only paths with a touch of this campaign" },
+      campaign: {
+        type: "string",
+        description: "attribution_paths: only paths with a touch of this campaign",
+      },
       link: {
         type: "string",
         description: "attribution: only conversions credited to touches of this campaign link ref",
       },
       touchSource: {
         enum: ["url", "attribute", "event", "code", "link"],
-        description: "attribution: only touches read from this source (code: coupon codes, link: campaign links)",
+        description:
+          "attribution: only touches read from this source (code: coupon codes, link: campaign links)",
       },
       includeExposure: {
         type: "boolean",
@@ -134,7 +227,8 @@ export const tool: Tool = {
       },
       split: {
         enum: ["channel"],
-        description: "attribution: `channel` adds salesChannels, the credited conversions split by the sales channel of their event",
+        description:
+          "attribution: `channel` adds salesChannels, the credited conversions split by the sales channel of their event",
       },
       days: { type: "integer", minimum: 1, maximum: 366 },
       propertyId: {
@@ -146,19 +240,33 @@ export const tool: Tool = {
         type: "string",
         description: "Only events that name this group (the event's groupId)",
       },
-      tz: { type: "string", description: "IANA time zone of days, weeks and the range, e.g. America/New_York" },
+      tz: {
+        type: "string",
+        description: "IANA time zone of days, weeks and the range, e.g. America/New_York",
+      },
       unit: {
         type: "string",
         pattern: "^(subject|item|group:[a-z][a-z0-9_]{0,31})$",
-        description: "funnel, retention, breakdown, query: count people (subject, default) or groups of a kind (group:store); funnel and time_to_convert: items (item)",
+        description:
+          "funnel, retention, breakdown, query: count people (subject, default) or groups of a kind (group:store); funnel and time_to_convert: items (item)",
       },
-      currency: { type: "string", description: "attribution and subscriptions: only this ISO 4217 currency" },
+      currency: {
+        type: "string",
+        description: "attribution and subscriptions: only this ISO 4217 currency",
+      },
       countBy: {
         enum: ["person", "subject", "session", "group"],
-        description: "What people figures count (default person); session and group only for a funnel",
+        description:
+          "What people figures count (default person); session and group only for a funnel",
       },
-      traitAt: { enum: ["event", "latest"], description: "trait dimensions as at each event, or now (default latest)" },
-      segmentAt: { enum: ["event", "latest"], description: "segment dimensions as at each event, or now (default latest)" },
+      traitAt: {
+        enum: ["event", "latest"],
+        description: "trait dimensions as at each event, or now (default latest)",
+      },
+      segmentAt: {
+        enum: ["event", "latest"],
+        description: "segment dimensions as at each event, or now (default latest)",
+      },
       includeAnonymous: {
         type: "boolean",
         description:
@@ -166,9 +274,15 @@ export const tool: Tool = {
       },
       weighted: {
         type: "boolean",
-        description: "false returns the raw counts of the kept events instead of counts weighted by the sample rate",
+        description:
+          "false returns the raw counts of the kept events instead of counts weighted by the sample rate",
       },
-      top: { type: "integer", minimum: 1, maximum: 25, description: "attributes: top values per attribute" },
+      top: {
+        type: "integer",
+        minimum: 1,
+        maximum: 25,
+        description: "attributes: top values per attribute",
+      },
       source: {
         enum: ["any", "live", "backfill"],
         description:

@@ -27,7 +27,10 @@ export const tool: Tool = {
           type: "object",
           properties: {
             event: { type: "string", minLength: 1, maxLength: 120 },
-            valueAttr: { type: ["string", "null"], description: "Where the conversion's value is read from" },
+            valueAttr: {
+              type: ["string", "null"],
+              description: "Where the conversion's value is read from",
+            },
             primary: { type: "boolean" },
           },
           required: ["event"],
@@ -39,6 +42,9 @@ export const tool: Tool = {
   ),
   run: (a, c) => {
     const { orgId: _o, ...body } = a;
-    return mgmt(c, `/analytics/conversions?${orgQuery(orgOf(a, c))}`, { method: "PUT", ...json(body) });
+    return mgmt(c, `/analytics/conversions?${orgQuery(orgOf(a, c))}`, {
+      method: "PUT",
+      ...json(body),
+    });
   },
 };

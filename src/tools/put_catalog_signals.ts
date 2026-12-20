@@ -25,7 +25,10 @@ export const tool: Tool = {
             saves: { type: "integer", minimum: 0 },
             asOf: { type: "string", description: "RFC 3339, within the last 35 days" },
             semantics: { enum: ["lifetime", "rolling_7d", "rolling_30d", "daily"] },
-            clicks: { type: "boolean", description: "The counts are click-throughs, weighted twice a view" },
+            clicks: {
+              type: "boolean",
+              description: "The counts are click-throughs, weighted twice a view",
+            },
           },
           required: ["id", "asOf", "semantics"],
         },
@@ -34,5 +37,9 @@ export const tool: Tool = {
     ["signals"],
   ),
   run: (a, c) =>
-    mgmt(c, "/catalogs/items/signals", put({ catalog: a.catalog ?? "default", signals: a.signals })),
+    mgmt(
+      c,
+      "/catalogs/items/signals",
+      put({ catalog: a.catalog ?? "default", signals: a.signals }),
+    ),
 };

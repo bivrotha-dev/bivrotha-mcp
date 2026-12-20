@@ -17,7 +17,14 @@ export const tool: Tool = {
       channel: { type: "string", enum: ["email", "sms", "push", "chat", "in_app", "ads", "all"] },
       reason: {
         type: "string",
-        enum: ["manual", "hard_bounce", "spam_complaint", "unsubscribed", "invalid_address", "legal"],
+        enum: [
+          "manual",
+          "hard_bounce",
+          "spam_complaint",
+          "unsubscribed",
+          "invalid_address",
+          "legal",
+        ],
       },
       q: { type: "string", description: "An address, number or key prefix" },
       cursor: { type: "string" },

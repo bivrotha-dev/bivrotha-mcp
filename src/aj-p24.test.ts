@@ -72,13 +72,21 @@ describe("journey enrolment, history and test-send tools (AJ-57, AJ-59)", () => 
 
     const rm = { id: J, subject: "account:a" };
     const g = ok({ removed: true });
-    await rpc("remove_from_journey", { ...rm, confirmationToken: await held("remove_from_journey", rm) }, g);
+    await rpc(
+      "remove_from_journey",
+      { ...rm, confirmationToken: await held("remove_from_journey", rm) },
+      g,
+    );
     expect(hit(g).init.method).toBe("DELETE");
     expect(hit(g).url.searchParams.get("subject")).toBe("account:a");
 
     const ts = { id: J, step: "remind", subject: "account:qa-1" };
     const h = ok({ sendId: "9", test: true, status: "pending" });
-    await rpc("journey_test_send", { ...ts, confirmationToken: await held("journey_test_send", ts) }, h);
+    await rpc(
+      "journey_test_send",
+      { ...ts, confirmationToken: await held("journey_test_send", ts) },
+      h,
+    );
     expect(hit(h).url.pathname).toBe(`/api/v1/journeys/${J}/test-send`);
     expect(JSON.parse(String(hit(h).init.body))).toEqual({ ...ts, orgId: "o" });
   });

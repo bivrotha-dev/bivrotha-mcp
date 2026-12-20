@@ -9,7 +9,16 @@ const BODY_ONLY = ["eventIds", "attr", "async"] as const;
 /** The selector as the POST /events/delete body: the DELETE /events fields plus EV-102's. */
 function bodySelector(a: Record<string, unknown>): Record<string, unknown> {
   const pick = (k: string) => (typeof a[k] === "string" && a[k] ? { [k]: a[k] } : {});
-  const keys = ["eventId", "subject", "from", "to", "propertyId", "eventName", "source", "sourceId"];
+  const keys = [
+    "eventId",
+    "subject",
+    "from",
+    "to",
+    "propertyId",
+    "eventName",
+    "source",
+    "sourceId",
+  ];
   const sel = {
     ...keys.reduce((o, k) => Object.assign(o, pick(k)), {}),
     ...pick("importId"),

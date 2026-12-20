@@ -27,9 +27,15 @@ export const tool: Tool = {
     "Audited as interests.settings.",
   inputSchema: obj({
     orgId: S.org,
-    eventWeights: { type: ["object", "null"], additionalProperties: { type: ["number", "null"], minimum: 0, maximum: 20 } },
+    eventWeights: {
+      type: ["object", "null"],
+      additionalProperties: { type: ["number", "null"], minimum: 0, maximum: 20 },
+    },
     defaultEventWeight: weight,
-    halfLifeDays: { type: ["object", "null"], additionalProperties: { type: ["integer", "null"], minimum: 1, maximum: 3650 } },
+    halfLifeDays: {
+      type: ["object", "null"],
+      additionalProperties: { type: ["integer", "null"], minimum: 1, maximum: 3650 },
+    },
     defaultPrivateHalfLifeDays: days,
     purchaseEvents: { type: "array", minItems: 1, maxItems: 20, items: { type: "string" } },
     afterPurchase: {

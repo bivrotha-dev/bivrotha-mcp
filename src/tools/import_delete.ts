@@ -19,8 +19,16 @@ export const tool: Tool = {
     {
       orgId: S.org,
       id: S.uuid,
-      dryRun: { type: "boolean", description: "Count the events the undo would delete; deletes nothing" },
-      matched: { type: "integer", minimum: 0, description: "The count from the dry run; the undo is refused when the run holds another number now" },
+      dryRun: {
+        type: "boolean",
+        description: "Count the events the undo would delete; deletes nothing",
+      },
+      matched: {
+        type: "integer",
+        minimum: 0,
+        description:
+          "The count from the dry run; the undo is refused when the run holds another number now",
+      },
       confirm: S.confirm,
     },
     ["id"],
@@ -29,12 +37,16 @@ export const tool: Tool = {
     const id = enc(str(a, "id"));
     const org = orgOf(a, c);
     const del = (dry: boolean) =>
-      mgmt(c, `/imports/${id}?${orgQuery(org, { dryRun: dry ? "1" : undefined })}`, { method: "DELETE" });
+      mgmt(c, `/imports/${id}?${orgQuery(org, { dryRun: dry ? "1" : undefined })}`, {
+        method: "DELETE",
+      });
     if (a.dryRun) return del(true);
     if (typeof a.matched === "number") {
       const now = ((await del(true)) as { matched?: number }).matched ?? 0;
       if (now !== a.matched)
-        throw new Error(`confirm_mismatch: ${now} events match now, not ${a.matched}; run it with dryRun: true again and confirm the new count`);
+        throw new Error(
+          `confirm_mismatch: ${now} events match now, not ${a.matched}; run it with dryRun: true again and confirm the new count`,
+        );
     }
     return del(false);
   },

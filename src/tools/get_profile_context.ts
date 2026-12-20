@@ -50,7 +50,8 @@ export const tool: Tool = {
     const q = new URLSearchParams();
     for (const k of ["purpose", "locale", "format"]) if (opt(a, k)) q.set(k, opt(a, k)!);
     if (a.maxTokens !== undefined) q.set("maxTokens", String(a.maxTokens));
-    if (Array.isArray(a.topics) && a.topics.length) q.set("topics", (a.topics as string[]).join(","));
+    if (Array.isArray(a.topics) && a.topics.length)
+      q.set("topics", (a.topics as string[]).join(","));
     return edge(c, `/v1/profiles/${encodeURIComponent(String(a.subject))}/context?${q}`);
   },
 };

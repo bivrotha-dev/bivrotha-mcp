@@ -29,7 +29,17 @@ export const tool: Tool = {
       kind: { type: "string", enum: ["refund", "cancellation", "return", "chargeback"] },
       method: {
         type: "string",
-        enum: ["original", "card", "bank", "wallet", "points", "store_credit", "gift_card", "crypto", "other"],
+        enum: [
+          "original",
+          "card",
+          "bank",
+          "wallet",
+          "points",
+          "store_credit",
+          "gift_card",
+          "crypto",
+          "other",
+        ],
       },
       occurredAt: { type: "string", format: "date-time" },
       items: {

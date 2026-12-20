@@ -16,12 +16,23 @@ export const tool: Tool = {
     "drop. get_aspect carries the same numbers as coverage.",
   inputSchema: obj({
     orgId: S.org,
-    domain: { type: "string", description: "Comma-separated domains to keep, such as demographics,account" },
-    held: { type: "boolean", description: "Only aspects some profile holds or some event was dropped for" },
-    minProfiles: { type: "integer", minimum: 0, description: "Only aspects shown with at least this many profiles" },
+    domain: {
+      type: "string",
+      description: "Comma-separated domains to keep, such as demographics,account",
+    },
+    held: {
+      type: "boolean",
+      description: "Only aspects some profile holds or some event was dropped for",
+    },
+    minProfiles: {
+      type: "integer",
+      minimum: 0,
+      description: "Only aspects shown with at least this many profiles",
+    },
     sort: {
       type: "string",
-      description: "Comma-separated, - for descending: aspect, domain, profiles, medianConfidence, dropped. Default -profiles",
+      description:
+        "Comma-separated, - for descending: aspect, domain, profiles, medianConfidence, dropped. Default -profiles",
     },
     limit: { type: "integer", minimum: 1 },
     cursor: S.str,

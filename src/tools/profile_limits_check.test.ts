@@ -29,7 +29,9 @@ describe("doctor: profile limits check (PF-112)", () => {
           profileLimits: {
             subjects: 2,
             byLimit: [{ limit: "traits_per_profile", subjects: 2 }],
-            recent: [{ subject: "acc_1", limits: ["traits_per_profile"], since: "2026-12-19T10:00:00Z" }],
+            recent: [
+              { subject: "acc_1", limits: ["traits_per_profile"], since: "2026-12-19T10:00:00Z" },
+            ],
           },
         }),
       ),

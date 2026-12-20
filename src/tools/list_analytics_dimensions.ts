@@ -1,5 +1,5 @@
-import { tool as get } from "./get_analytics_dimensions.ts";
 import type { Tool } from "./_types.ts";
+import { tool as get } from "./get_analytics_dimensions.ts";
 
 /**
  * Group: analytics (AJ-92). The plan's name for `get_analytics_dimensions`: the same call

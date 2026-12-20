@@ -21,14 +21,19 @@ describe("network_ledger and network_contributions (IN-84)", () => {
     await call("network_ledger", { from: "2026-12-01", to: "today", propertyId: "p1" }, f);
     const u = new URL(String(f.mock.calls[0]?.[0]));
     expect(u.pathname).toBe("/api/v1/network/ledger");
-    expect([u.searchParams.get("from"), u.searchParams.get("to"), u.searchParams.get("propertyId")]).toEqual(
-      ["2026-12-01", "today", "p1"],
-    );
+    expect([
+      u.searchParams.get("from"),
+      u.searchParams.get("to"),
+      u.searchParams.get("propertyId"),
+    ]).toEqual(["2026-12-01", "today", "p1"]);
   });
   it("network_contributions reads GET /network/contributions for one person", async () => {
     const f = vi.fn<typeof fetch>(async () => Response.json({ contributions: [] }));
     await call("network_contributions", { subject: "u_1" }, f);
     const u = new URL(String(f.mock.calls[0]?.[0]));
-    expect([u.pathname, u.searchParams.get("subject")]).toEqual(["/api/v1/network/contributions", "u_1"]);
+    expect([u.pathname, u.searchParams.get("subject")]).toEqual([
+      "/api/v1/network/contributions",
+      "u_1",
+    ]);
   });
 });

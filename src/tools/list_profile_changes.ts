@@ -21,7 +21,8 @@ export const tool: Tool = {
       type: "array",
       items: { type: "string" },
       maxItems: 20,
-      description: 'Only these change kinds, e.g. ["consent_changed"] or ["state_changed", "computed_crossed"]',
+      description:
+        'Only these change kinds, e.g. ["consent_changed"] or ["state_changed", "computed_crossed"]',
     },
     limit: { type: "integer", minimum: 1, maximum: 1000 },
     names: { type: "string", enum: ["legacy"] },

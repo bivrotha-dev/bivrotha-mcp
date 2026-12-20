@@ -19,7 +19,10 @@ export const tool: Tool = {
         additionalProperties: {
           anyOf: [
             { type: "null" },
-            { type: "object", additionalProperties: { type: "number", exclusiveMinimum: 0, maximum: 1 } },
+            {
+              type: "object",
+              additionalProperties: { type: "number", exclusiveMinimum: 0, maximum: 1 },
+            },
           ],
         },
       },

@@ -16,7 +16,11 @@ export const tool: Tool = {
     {
       orgId: S.org,
       id: { ...S.uuid, description: "The warehouse export's id" },
-      to: { type: "string", format: "date-time", description: "Rows after this time are exported again" },
+      to: {
+        type: "string",
+        format: "date-time",
+        description: "Rows after this time are exported again",
+      },
     },
     ["id"],
   ),

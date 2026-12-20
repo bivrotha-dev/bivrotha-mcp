@@ -30,7 +30,8 @@ export const tool: Tool = {
   run: (a, c) => {
     const subjects = a.subjects;
     if (!Array.isArray(subjects) || !subjects.length) throw new Error("subjects is required");
-    if (subjects.length > MAX_SUBJECTS) throw new Error(`subjects takes at most ${MAX_SUBJECTS} entries`);
+    if (subjects.length > MAX_SUBJECTS)
+      throw new Error(`subjects takes at most ${MAX_SUBJECTS} entries`);
     return edge(
       c,
       "/v1/consent/lookup",

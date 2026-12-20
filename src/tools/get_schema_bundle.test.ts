@@ -16,7 +16,9 @@ describe("get_schema_bundle (EV-64)", () => {
     const doc = { title: "Bivrotha tracking plan", $defs: { purchase: { type: "object" } } };
     const f = vi.fn<typeof fetch>(
       async () =>
-        new Response(JSON.stringify(doc), { headers: { "content-type": "application/schema+json" } }),
+        new Response(JSON.stringify(doc), {
+          headers: { "content-type": "application/schema+json" },
+        }),
     );
     const r = await tool.run({ propertyId: "pr_1", format: "registry" }, cfg(f));
     const [url] = f.mock.calls[0] ?? [];

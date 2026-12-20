@@ -43,5 +43,6 @@ export const tool: Tool = {
     },
     ["groups"],
   ),
-  run: (a, c) => mgmt(c, `/profiles/groups/batch?${orgQuery(orgOf(a, c))}`, post({ groups: a.groups })),
+  run: (a, c) =>
+    mgmt(c, `/profiles/groups/batch?${orgQuery(orgOf(a, c))}`, post({ groups: a.groups })),
 };

@@ -23,7 +23,11 @@ export const tool: Tool = {
       id: S.uuid,
       step: { ...S.str, description: "A send step of the journey" },
       subject: S.str,
-      version: { type: "integer", minimum: 1, description: "A published version; default the latest" },
+      version: {
+        type: "integer",
+        minimum: 1,
+        description: "A published version; default the latest",
+      },
       data: { type: "object", description: "Replaces the step's data" },
       confirm: S.confirm,
     },

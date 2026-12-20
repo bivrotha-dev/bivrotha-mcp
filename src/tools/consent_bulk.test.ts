@@ -37,14 +37,22 @@ describe("set_consent_batch (CS-20)", () => {
   });
   it("caps a call at 100 rows and checks each row before sending", async () => {
     const f = vi.fn<typeof fetch>();
-    await expect(setBatch.run({ rows: Array(MAX_ROWS + 1).fill({ subject: "a" }) }, cfg(f))).rejects.toThrow(/at most 100/);
-    await expect(setBatch.run({ rows: [{ grant: ["analytics"] }] }, cfg(f))).rejects.toThrow(/rows\[0\]\.subject/);
+    await expect(
+      setBatch.run({ rows: Array(MAX_ROWS + 1).fill({ subject: "a" }) }, cfg(f)),
+    ).rejects.toThrow(/at most 100/);
+    await expect(setBatch.run({ rows: [{ grant: ["analytics"] }] }, cfg(f))).rejects.toThrow(
+      /rows\[0\]\.subject/,
+    );
     await expect(setBatch.run({ rows: [] }, cfg(f))).rejects.toThrow(/rows is required/);
     expect(f).not.toHaveBeenCalled();
   });
   it("posts the rows, and a dry run asks the edge to store nothing", async () => {
-    const f = vi.fn<typeof fetch>(async () => Response.json({ accepted: 1, rejected: 0, rows: [] }, { status: 202 }));
-    const rows = [{ subject: "a", grant: ["analytics"], collectedAt: "2025-03-01T10:00:00Z", id: "r1" }];
+    const f = vi.fn<typeof fetch>(async () =>
+      Response.json({ accepted: 1, rejected: 0, rows: [] }, { status: 202 }),
+    );
+    const rows = [
+      { subject: "a", grant: ["analytics"], collectedAt: "2025-03-01T10:00:00Z", id: "r1" },
+    ];
     await setBatch.run({ rows }, cfg(f));
     await setBatch.run({ rows, dryRun: true }, cfg(f));
     expect(String(f.mock.calls[0]?.[0])).toBe("http://e/v1/consent/batch");
@@ -55,7 +63,9 @@ describe("set_consent_batch (CS-20)", () => {
 
 describe("consent_proof (CS-17)", () => {
   it("reads the proof of one person on the management API", async () => {
-    const f = vi.fn<typeof fetch>(async () => Response.json({ format: "bivrotha.consent-proof.v1" }));
+    const f = vi.fn<typeof fetch>(async () =>
+      Response.json({ format: "bivrotha.consent-proof.v1" }),
+    );
     await proof.run({ subject: "s17", propertyId: "22222222-2222-4222-8222-222222222222" }, cfg(f));
     const u = new URL(String(f.mock.calls[0]?.[0]));
     expect(u.pathname).toBe("/api/v1/consent/subject/proof");

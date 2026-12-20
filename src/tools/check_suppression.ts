@@ -19,5 +19,8 @@ export const tool: Tool = {
     ["channel", "subject"],
   ),
   run: (a, c) =>
-    mgmt(c, `/suppressions/${enc(str(a, "channel"))}/${enc(str(a, "subject"))}?${orgQuery(orgOf(a, c))}`),
+    mgmt(
+      c,
+      `/suppressions/${enc(str(a, "channel"))}/${enc(str(a, "subject"))}?${orgQuery(orgOf(a, c))}`,
+    ),
 };

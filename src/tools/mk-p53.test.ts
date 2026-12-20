@@ -26,7 +26,11 @@ describe("computed-trait sets and suggestion feedback tools (MK-92, MK-93)", () 
 
   it("install_computed_trait_set posts the name with version and merge", async () => {
     const f = vi.fn<typeof fetch>(async () => Response.json({ installed: [] }));
-    await call("install_computed_trait_set", { orgId: "o1", name: "listing_priors", version: 1, merge: true }, f);
+    await call(
+      "install_computed_trait_set",
+      { orgId: "o1", name: "listing_priors", version: 1, merge: true },
+      f,
+    );
     const u = new URL(String(f.mock.calls[0]?.[0]));
     expect(u.pathname).toBe("/api/v1/computed-traits/sets/listing_priors");
     expect(u.searchParams.get("version")).toBe("1");
@@ -48,7 +52,11 @@ describe("computed-trait sets and suggestion feedback tools (MK-92, MK-93)", () 
 
   it("suggestions_report passes the feature, model and window", async () => {
     const f = vi.fn<typeof fetch>(async () => Response.json({ lines: [] }));
-    await call("suggestions_report", { orgId: "o1", feature: "listing_draft", model: "m", from: "2026-12-01" }, f);
+    await call(
+      "suggestions_report",
+      { orgId: "o1", feature: "listing_draft", model: "m", from: "2026-12-01" },
+      f,
+    );
     const u = new URL(String(f.mock.calls[0]?.[0]));
     expect(u.pathname).toBe("/api/v1/suggestions/report");
     expect(u.searchParams.get("feature")).toBe("listing_draft");

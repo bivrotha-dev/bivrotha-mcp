@@ -21,6 +21,10 @@ describe("network_received (IN-82)", () => {
     await call("network_received", { days: 7, propertyId: "p1" }, f);
     const u = new URL(String(f.mock.calls[0]?.[0]));
     expect(u.pathname).toBe("/api/v1/network/received");
-    expect([u.searchParams.get("orgId"), u.searchParams.get("days"), u.searchParams.get("propertyId")]).toEqual(["o", "7", "p1"]);
+    expect([
+      u.searchParams.get("orgId"),
+      u.searchParams.get("days"),
+      u.searchParams.get("propertyId"),
+    ]).toEqual(["o", "7", "p1"]);
   });
 });

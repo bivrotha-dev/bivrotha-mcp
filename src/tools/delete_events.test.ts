@@ -10,8 +10,7 @@ const cfg = (f: typeof fetch) => ({
 });
 const id = "0190f2b4-7a5c-7f3e-8d21-5c1b2a3d4e5f";
 
-const fake = (answer: unknown) =>
-  vi.fn<typeof fetch>(async () => Response.json(answer));
+const fake = (answer: unknown) => vi.fn<typeof fetch>(async () => Response.json(answer));
 const sent = (f: ReturnType<typeof fake>, n = 0) => {
   const [u, init] = f.mock.calls[n] ?? [];
   return {

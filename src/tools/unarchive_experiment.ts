@@ -7,13 +7,10 @@ export const tool: Tool = {
   access: "write",
   toolset: "analytics",
   op: "POST /experiments/{id}/unarchive",
-  description:
-    "List an archived experiment again (POST /experiments/{id}/unarchive).",
+  description: "List an archived experiment again (POST /experiments/{id}/unarchive).",
   inputSchema: obj({ orgId: S.org, id: S.uuid }, ["id"]),
   run: (a, c) =>
-    mgmt(
-      c,
-      `/experiments/${enc(str(a, "id"))}/unarchive?${orgQuery(orgOf(a, c))}`,
-      { method: "POST" },
-    ),
+    mgmt(c, `/experiments/${enc(str(a, "id"))}/unarchive?${orgQuery(orgOf(a, c))}`, {
+      method: "POST",
+    }),
 };

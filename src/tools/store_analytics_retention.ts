@@ -17,9 +17,18 @@ export const tool: Tool = {
       from: { type: "string", description: "YYYY-MM-DD, the first cohort day" },
       cohorts: { type: "integer", minimum: 1 },
       offsets: { type: "integer", minimum: 1 },
-      filters: { type: "array", maxItems: 10, items: { type: "string" }, description: "e.g. country:eq:DE, device:in:ios,android" },
+      filters: {
+        type: "array",
+        maxItems: 10,
+        items: { type: "string" },
+        description: "e.g. country:eq:DE, device:in:ios,android",
+      },
     },
     ["from"],
   ),
-  run: (a, c) => groupEdge(c, storePath(c, "/analytics/retention") + storeQuery(a, ["from", "cohorts", "offsets"])),
+  run: (a, c) =>
+    groupEdge(
+      c,
+      storePath(c, "/analytics/retention") + storeQuery(a, ["from", "cohorts", "offsets"]),
+    ),
 };

@@ -23,7 +23,11 @@ export const tool: Tool = {
     {
       orgId: S.org,
       audienceId: S.uuid,
-      type: { type: "string", enum: ["destination", "webhook"], description: "Default destination" },
+      type: {
+        type: "string",
+        enum: ["destination", "webhook"],
+        description: "Default destination",
+      },
       destinationId: { ...S.uuid, description: "type destination: the destination to attach" },
       url: { type: "string", description: "type webhook: the https endpoint" },
       config: {
@@ -47,7 +51,11 @@ export const tool: Tool = {
       `/audiences/${enc(str(a, "audienceId"))}/destinations?${orgQuery(orgOf(a, c))}`,
       post(
         a.type === "webhook"
-          ? { type: "webhook", url: a.url, events: a.events ?? ["audience_entered", "audience_exited"] }
+          ? {
+              type: "webhook",
+              url: a.url,
+              events: a.events ?? ["audience_entered", "audience_exited"],
+            }
           : {
               type: "destination",
               destinationId: a.destinationId,

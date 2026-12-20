@@ -15,7 +15,11 @@ export const tool: Tool = {
     {
       orgId: S.org,
       name: { ...S.str, description: "The model's name" },
-      spec: { type: "object", description: "The full model spec (camelCase or snake_case); `name` may be left out. `anchor: {event, observe_hours}` scores each person once, observe_hours after their first `event`" },
+      spec: {
+        type: "object",
+        description:
+          "The full model spec (camelCase or snake_case); `name` may be left out. `anchor: {event, observe_hours}` scores each person once, observe_hours after their first `event`",
+      },
       ifMatch: { type: "string", description: "ETag of the read this edit is based on" },
     },
     ["name", "spec"],

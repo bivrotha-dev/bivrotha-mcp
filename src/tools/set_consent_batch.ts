@@ -39,7 +39,10 @@ export const tool: Tool = {
             collectedAt: { type: "string", format: "date-time" },
             source: { type: "string", enum: ["import", "api"] },
             id: { type: "string", maxLength: 128 },
-            method: { type: "string", enum: ["banner", "settings", "signup_form", "import", "api"] },
+            method: {
+              type: "string",
+              enum: ["banner", "settings", "signup_form", "import", "api"],
+            },
             locale: { type: "string" },
             noticeHash: { type: "string" },
             noticeText: { type: "string" },
@@ -55,10 +58,16 @@ export const tool: Tool = {
     const rows = a.rows;
     if (!Array.isArray(rows) || !rows.length) throw new Error("rows is required");
     if (rows.length > MAX_ROWS)
-      throw new Error(`rows takes at most ${MAX_ROWS} entries here; use bivrotha consent import for a file`);
+      throw new Error(
+        `rows takes at most ${MAX_ROWS} entries here; use bivrotha consent import for a file`,
+      );
     rows.forEach((r, i) => {
-      if (!r || typeof r !== "object" || Array.isArray(r)) throw new Error(`rows[${i}] is not an object`);
-      if (typeof (r as { subject?: unknown }).subject !== "string" || !(r as { subject: string }).subject)
+      if (!r || typeof r !== "object" || Array.isArray(r))
+        throw new Error(`rows[${i}] is not an object`);
+      if (
+        typeof (r as { subject?: unknown }).subject !== "string" ||
+        !(r as { subject: string }).subject
+      )
         throw new Error(`rows[${i}].subject is required`);
     });
     const dry = a.dryRun === true || c.dryRun === true;

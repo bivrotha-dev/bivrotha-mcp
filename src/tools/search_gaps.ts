@@ -14,7 +14,10 @@ export const tool: Tool = {
     from: { type: "string", format: "date-time" },
     to: { type: "string", format: "date-time" },
     threshold: { type: "integer", minimum: 0, maximum: 1000 },
-    by: { type: "string", description: "category, brand and size, comma-separated (default category)" },
+    by: {
+      type: "string",
+      description: "category, brand and size, comma-separated (default category)",
+    },
     k: { type: "integer", minimum: 5, maximum: 1000 },
     limit: { type: "integer", minimum: 1, maximum: 200 },
     includeQueries: { type: "boolean" },

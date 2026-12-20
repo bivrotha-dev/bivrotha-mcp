@@ -11,5 +11,8 @@ export const tool: Tool = {
     "Refunds recorded against purchases with their status (applied, pending, ...), kind, date, lines and fullyRefunded; eventId or orderId narrows them.",
   inputSchema: obj({ orgId: S.org, eventId: S.uuid, orderId: S.str }),
   run: (a, c) =>
-    mgmt(c, `/events/refunds?${orgQuery(orgOf(a, c), { eventId: opt(a, "eventId"), orderId: opt(a, "orderId") })}`),
+    mgmt(
+      c,
+      `/events/refunds?${orgQuery(orgOf(a, c), { eventId: opt(a, "eventId"), orderId: opt(a, "orderId") })}`,
+    ),
 };

@@ -124,9 +124,13 @@ export const tool: Tool = {
       },
       similarity: {
         type: "object",
-        description: "Tunes the similar strategy (RC-61): weights {field: -1..5} (taxonomy, category, brand, owner, price, attributes, department, gender, size, condition, color, material, attributes.<key>; negative is a penalty; unnamed fields keep their defaults), mustMatch [fields a candidate must share with the anchor; size compares through the size conversion table], priceScale (default 2). A request's own similarity wins. {} clears it.",
+        description:
+          "Tunes the similar strategy (RC-61): weights {field: -1..5} (taxonomy, category, brand, owner, price, attributes, department, gender, size, condition, color, material, attributes.<key>; negative is a penalty; unnamed fields keep their defaults), mustMatch [fields a candidate must share with the anchor; size compares through the size conversion table], priceScale (default 2). A request's own similarity wins. {} clears it.",
         properties: {
-          weights: { type: "object", additionalProperties: { type: "number", minimum: -1, maximum: 5 } },
+          weights: {
+            type: "object",
+            additionalProperties: { type: "number", minimum: -1, maximum: 5 },
+          },
           mustMatch: { type: "array", maxItems: 10, items: { type: "string" } },
           priceScale: { type: "number", exclusiveMinimum: 1, maximum: 1000 },
         },
@@ -136,7 +140,12 @@ export const tool: Tool = {
         description:
           "Where the sponsored candidates a recommend request sends are placed in this slot (RC-69): positions (1-based, at most 10), minRelevance (0 to 1, default 0.3), max. {} clears it. The request brings the candidates.",
         properties: {
-          positions: { type: "array", minItems: 1, maxItems: 10, items: { type: "integer", minimum: 1 } },
+          positions: {
+            type: "array",
+            minItems: 1,
+            maxItems: 10,
+            items: { type: "integer", minimum: 1 },
+          },
           minRelevance: { type: "number", minimum: 0, maximum: 1 },
           max: { type: "integer", minimum: 1, maximum: 10 },
         },

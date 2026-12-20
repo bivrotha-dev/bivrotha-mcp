@@ -17,7 +17,12 @@ export const tool: Tool = {
     orgId: S.org,
     from: { type: "string", format: "date", description: "First day, YYYY-MM-DD (UTC)" },
     to: { type: "string", format: "date", description: "Last day, YYYY-MM-DD (UTC), inclusive" },
-    limit: { type: "integer", minimum: 1, maximum: 1000, description: "Groups returned (default 100)" },
+    limit: {
+      type: "integer",
+      minimum: 1,
+      maximum: 1000,
+      description: "Groups returned (default 100)",
+    },
   }),
   run: (a, c) =>
     mgmt(

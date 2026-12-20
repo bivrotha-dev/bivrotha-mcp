@@ -35,7 +35,8 @@ export const tool: Tool = {
   ),
   run: (a, c) => {
     const q: Record<string, string> = {};
-    for (const k of ["catalog", "kind", "after", "limit"]) if (a[k] !== undefined) q[k] = String(a[k]);
+    for (const k of ["catalog", "kind", "after", "limit"])
+      if (a[k] !== undefined) q[k] = String(a[k]);
     return mgmt(c, `/catalogs/changes?${orgQuery(orgOf(a, c), q)}`);
   },
 };

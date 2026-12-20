@@ -27,11 +27,15 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       orgId: S.org,
-      preset: { type: "string", description: "Catalog id of a webhook preset, for example postmark" },
+      preset: {
+        type: "string",
+        description: "Catalog id of a webhook preset, for example postmark",
+      },
       propertyId: { ...S.property, description: "The property the events land in" },
       sourceKey: {
         type: "string",
-        description: "The platform's workspace, store or org id; it becomes ?source= on the ingest URL",
+        description:
+          "The platform's workspace, store or org id; it becomes ?source= on the ingest URL",
       },
       secret: {
         type: "string",
@@ -41,7 +45,8 @@ export const tool: Tool = {
       overrides: {
         type: "object",
         additionalProperties: { type: "string" },
-        description: "Mapping keys that replace the preset's, for example {\"subject\": \"$.user.id\"}",
+        description:
+          'Mapping keys that replace the preset\'s, for example {"subject": "$.user.id"}',
       },
     },
     ["preset", "propertyId", "sourceKey"],

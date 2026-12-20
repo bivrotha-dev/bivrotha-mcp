@@ -20,18 +20,34 @@ export const tool: Tool = {
       orgId: S.org,
       template: {
         type: "object",
-        description: "An outcome template: {kind, name?, targetEvent?, windowDays?, purpose?, anchorEvent?, observeHours?}",
+        description:
+          "An outcome template: {kind, name?, targetEvent?, windowDays?, purpose?, anchorEvent?, observeHours?}",
         properties: {
           kind: { type: "string" },
           name: { type: "string" },
           targetEvent: { type: "string" },
           windowDays: { type: "integer", minimum: 1, maximum: 90 },
           purpose: { type: "string" },
-          anchorEvent: { type: "string", description: "Score each person observeHours after their first of this event" },
+          anchorEvent: {
+            type: "string",
+            description: "Score each person observeHours after their first of this event",
+          },
           observeHours: { type: "integer", minimum: 1, maximum: 720 },
-          aspect: { type: ["string", "null"], description: "The standard aspect the score fills; absent = the template's own, null = none" },
-          split: { type: "string", enum: ["time", "subject"], description: "How the hold-out numbers are measured (default time)" },
-          propertyIds: { type: "array", items: { type: "string" }, description: "Train and score on these properties' events only (at most 20)" },
+          aspect: {
+            type: ["string", "null"],
+            description:
+              "The standard aspect the score fills; absent = the template's own, null = none",
+          },
+          split: {
+            type: "string",
+            enum: ["time", "subject"],
+            description: "How the hold-out numbers are measured (default time)",
+          },
+          propertyIds: {
+            type: "array",
+            items: { type: "string" },
+            description: "Train and score on these properties' events only (at most 20)",
+          },
         },
         required: ["kind"],
       },

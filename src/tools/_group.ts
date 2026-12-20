@@ -47,7 +47,10 @@ export async function introspectGroup(c: Config): Promise<GroupInfo | null> {
   if (!c.groupToken?.startsWith("g1.")) return null;
   try {
     const me = (await groupEdge(c, "/v1/group-tokens/me")) as Partial<GroupInfo> | null;
-    return me && typeof me.group === "string" && Array.isArray(me.scopes) && typeof me.expiresAt === "string"
+    return me &&
+      typeof me.group === "string" &&
+      Array.isArray(me.scopes) &&
+      typeof me.expiresAt === "string"
       ? { group: me.group, scopes: me.scopes.map(String), expiresAt: me.expiresAt }
       : null;
   } catch (e) {
@@ -63,7 +66,8 @@ export const storeOf = (c: Config): string => {
   return g;
 };
 
-export const groupPath = (group: string, rest = "") => `/v1/groups/${encodeURIComponent(group)}${rest}`;
+export const groupPath = (group: string, rest = "") =>
+  `/v1/groups/${encodeURIComponent(group)}${rest}`;
 /** A path under the connection's own group. */
 export const storePath = (c: Config, rest = "") => groupPath(storeOf(c), rest);
 

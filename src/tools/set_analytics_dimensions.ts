@@ -1,5 +1,5 @@
-import { tool as put } from "./put_analytics_dimensions.ts";
 import type { Tool } from "./_types.ts";
+import { tool as put } from "./put_analytics_dimensions.ts";
 
 /**
  * Group: analytics (AJ-92). The plan's name for `put_analytics_dimensions`: the same call

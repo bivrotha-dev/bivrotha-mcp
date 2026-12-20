@@ -12,7 +12,10 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       orgId: S.org,
-      all: { type: "boolean", description: "List every catalog entry, not only the connected ones." },
+      all: {
+        type: "boolean",
+        description: "List every catalog entry, not only the connected ones.",
+      },
     },
     [],
   ),

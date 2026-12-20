@@ -32,7 +32,7 @@ export const tool: Tool = {
   description:
     "Define or change a computed trait (PUT /computed-traits): an aggregate (agg) of an event (event, filtered by where) over a window of 1 to 366 days (windowDays null, or 0, is the lifetime: every event since the trait was defined, history included; unique_count, most_frequent and top_k work over it too). " +
     "events (1 to 10 names) counts several events together in place of event. first_at, days_since_last (whole days since the last event) and distinct_days (days with an event) take no property. " +
-    "agg formula takes only formula: + - * / and parentheses over the names of other number traits (e.g. \"sales_30d / listings_30d\"), no event, window or other setting; it has no value while a trait it reads has none, and a trait a formula reads cannot be deleted. " +
+    'agg formula takes only formula: + - * / and parentheses over the names of other number traits (e.g. "sales_30d / listings_30d"), no event, window or other setting; it has no value while a trait it reads has none, and a trait a formula reads cannot be deleted. ' +
     "A most_frequent trait is text: audiences compare it with eq, ne, in, contains and exists. " +
     "Every other aggregate but count and last_at needs property, the attribute path to aggregate (e.g. price.amount). agg completeness scores the share of `aspects` a person has an answer for and takes no event. " +
     "groupBy makes count, sum, avg, min or max per value of an event field (read as `<name>.<key>`, at most maxKeys, default 20); agg top_k lists the k most frequent values of property; agg ratio takes ratio {numerator, denominator}, two other traits, and no event. " +
@@ -45,18 +45,23 @@ export const tool: Tool = {
     {
       orgId: S.org,
       name: { type: "string", pattern: "^[a-z][a-z0-9_]{0,63}$" },
-      event: { type: "string", description: "The event name counted (not for completeness, ratio or formula)" },
+      event: {
+        type: "string",
+        description: "The event name counted (not for completeness, ratio or formula)",
+      },
       events: {
         type: "array",
         minItems: 1,
         maxItems: 10,
         items: { type: "string" },
-        description: "Count the events of these names together, instead of event ('*' stands alone)",
+        description:
+          "Count the events of these names together, instead of event ('*' stands alone)",
       },
       formula: {
         type: "string",
         maxLength: 256,
-        description: "agg formula only: + - * / and parentheses over trait names, at most 10 traits",
+        description:
+          "agg formula only: + - * / and parentheses over trait names, at most 10 traits",
       },
       where: {
         type: "array",
@@ -64,7 +69,10 @@ export const tool: Tool = {
         items: { type: "object" },
         description: 'Event conditions, e.g. [{"path":"plan","op":"eq","value":"pro"}]',
       },
-      property: { type: "string", description: "Attribute path to aggregate (not for count or last_at)" },
+      property: {
+        type: "string",
+        description: "Attribute path to aggregate (not for count or last_at)",
+      },
       agg: { type: "string", enum: AGGS, description: "Omit for a formula trait (give formula)" },
       windowDays: {
         type: ["integer", "null"],
@@ -84,24 +92,45 @@ export const tool: Tool = {
         description: "Instead of windowDays: the month so far, since a date trait, or rolling days",
       },
       expr: { type: "string", maxLength: 512, description: "agg expr only: the formula" },
-      aspect: { type: "string", description: "Also write the value to this number, ratio or score aspect" },
-      groupBy: { type: "string", description: "Event field whose value is the key (count, sum, avg, min, max)" },
-      maxKeys: { type: "integer", minimum: 1, maximum: 50, description: "Keys kept with groupBy, default 20" },
-      k: { type: "integer", minimum: 1, maximum: 20, description: "top_k: values reported, default 5" },
+      aspect: {
+        type: "string",
+        description: "Also write the value to this number, ratio or score aspect",
+      },
+      groupBy: {
+        type: "string",
+        description: "Event field whose value is the key (count, sum, avg, min, max)",
+      },
+      maxKeys: {
+        type: "integer",
+        minimum: 1,
+        maximum: 50,
+        description: "Keys kept with groupBy, default 20",
+      },
+      k: {
+        type: "integer",
+        minimum: 1,
+        maximum: 20,
+        description: "top_k: values reported, default 5",
+      },
       ratio: {
         type: "object",
         properties: { numerator: { type: "string" }, denominator: { type: "string" } },
         required: ["numerator", "denominator"],
         description: "agg ratio only: the two traits to divide",
       },
-      currency: { type: "string", pattern: "^[A-Z]{3}$", description: "Keep only amounts in this currency" },
+      currency: {
+        type: "string",
+        pattern: "^[A-Z]{3}$",
+        description: "Keep only amounts in this currency",
+      },
       convert: {
         type: "boolean",
         description: "With currency: convert other currencies at the rate of the day of each event",
       },
       net: {
         type: "boolean",
-        description: "Net of refunds: refunds are taken off the amount of their purchase (sum, avg, min, max, first, last over a property)",
+        description:
+          "Net of refunds: refunds are taken off the amount of their purchase (sum, avg, min, max, first, last over a property)",
       },
       propertyIds: {
         type: "array",
@@ -119,7 +148,8 @@ export const tool: Tool = {
       },
       aspect: {
         type: "string",
-        description: "Standard aspect key to fill with the result as a derived value; its type must fit the aggregate",
+        description:
+          "Standard aspect key to fill with the result as a derived value; its type must fit the aggregate",
       },
       aspects: {
         type: "array",
@@ -136,7 +166,8 @@ export const tool: Tool = {
         type: "array",
         maxItems: 8,
         items: { type: "object" },
-        description: "[{op: gte|lte, value}]: write a computed_crossed change when the value crosses",
+        description:
+          "[{op: gte|lte, value}]: write a computed_crossed change when the value crosses",
       },
     },
     ["name"],

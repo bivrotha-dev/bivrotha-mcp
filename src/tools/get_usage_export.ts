@@ -20,7 +20,8 @@ export const tool: Tool = {
       description: "property (default), propertyGroup, org or label:<key>",
     },
   }),
-  run: (a, c) => mgmt(
+  run: (a, c) =>
+    mgmt(
       c,
       `/billing/usage-export?${orgQuery(orgOf(a, c), {
         period: opt(a, "period"),

@@ -14,12 +14,28 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       orgId: S.org,
-      name: { type: "string", pattern: "^[a-z][a-z0-9_]{0,31}$", description: "Not marketing or exposure" },
-      urlParam: { type: ["string", "null"], description: "A query parameter of the page URL that names the id" },
-      attribute: { type: ["string", "null"], description: "An event attribute (dotted path) that names the id" },
-      eventName: { type: ["string", "null"], description: "An event whose every occurrence is a touch of this type" },
+      name: {
+        type: "string",
+        pattern: "^[a-z][a-z0-9_]{0,31}$",
+        description: "Not marketing or exposure",
+      },
+      urlParam: {
+        type: ["string", "null"],
+        description: "A query parameter of the page URL that names the id",
+      },
+      attribute: {
+        type: ["string", "null"],
+        description: "An event attribute (dotted path) that names the id",
+      },
+      eventName: {
+        type: ["string", "null"],
+        description: "An event whose every occurrence is a touch of this type",
+      },
       idAttr: { type: "string", description: "Where eventName events carry the id (default id)" },
-      campaignAttr: { type: "string", description: "Where a touch's campaign is read from (default campaign)" },
+      campaignAttr: {
+        type: "string",
+        description: "Where a touch's campaign is read from (default campaign)",
+      },
       lookbackDays: { type: "integer", minimum: 1, maximum: 365 },
       weight: { type: "number", exclusiveMinimum: 0, maximum: 1 },
       exposure: { type: "boolean" },

@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import whole from "../../conformance.json" with { type: "json" };
 import { OUTPUTS, PARTIAL } from "./outputs.generated.ts";
-import { type Config, handleLine, outputSchemaOf, TOOLS, TOOLSETS, visibleTools } from "./server.ts";
+import {
+  type Config,
+  handleLine,
+  outputSchemaOf,
+  TOOLS,
+  TOOLSETS,
+  visibleTools,
+} from "./server.ts";
 
 type Ex = {
   request: { query?: Record<string, unknown> } & Record<string, unknown>;
@@ -314,7 +321,12 @@ describe("shared conformance suite: tool metadata", () => {
   // MK-97: the tool-count snapshot. A store tool is served to a group token only, so the count of
   // an organisation connection is the registry less the group-only tools, and every group tool names its scope.
   it("group-only tools are never listed outside group mode, and each names its scope", () => {
-    const own = visibleTools({ apiUrl: "http://a", edgeUrl: "http://e", token: "t", orgId: "o1" } satisfies Config);
+    const own = visibleTools({
+      apiUrl: "http://a",
+      edgeUrl: "http://e",
+      token: "t",
+      orgId: "o1",
+    } satisfies Config);
     expect(own).toHaveLength(TOOLS.filter((t) => !t.groupOnly).length);
     expect(own.filter((t) => t.groupOnly).map((t) => t.name)).toEqual([]);
     expect(TOOLS.filter((t) => t.groupOnly && !t.group).map((t) => t.name)).toEqual([]);

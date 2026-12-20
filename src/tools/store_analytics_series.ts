@@ -18,9 +18,18 @@ export const tool: Tool = {
       grain: { type: "string", enum: ["hour", "day"] },
       from: { type: "string", description: "YYYY-MM-DD or an ISO date-time; default 7 days ago" },
       to: { type: "string" },
-      filters: { type: "array", maxItems: 10, items: { type: "string" }, description: "e.g. country:eq:DE, device:in:ios,android" },
+      filters: {
+        type: "array",
+        maxItems: 10,
+        items: { type: "string" },
+        description: "e.g. country:eq:DE, device:in:ios,android",
+      },
     },
     ["event"],
   ),
-  run: (a, c) => groupEdge(c, storePath(c, "/analytics/series") + storeQuery(a, ["event", "grain", "from", "to"])),
+  run: (a, c) =>
+    groupEdge(
+      c,
+      storePath(c, "/analytics/series") + storeQuery(a, ["event", "grain", "from", "to"]),
+    ),
 };

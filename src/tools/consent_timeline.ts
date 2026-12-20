@@ -13,10 +13,20 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       orgId: S.org,
-      subject: { type: "string", minLength: 1, maxLength: 256, description: "The id events carry; account:<id> for an account id" },
+      subject: {
+        type: "string",
+        minLength: 1,
+        maxLength: 256,
+        description: "The id events carry; account:<id> for an account id",
+      },
       since: { type: "string", description: "Only entries at or after this time (ISO 8601)" },
       until: { type: "string", description: "Only entries at or before this time (ISO 8601)" },
-      limit: { type: "integer", minimum: 1, maximum: 500, description: "Entries per page (default 100)" },
+      limit: {
+        type: "integer",
+        minimum: 1,
+        maximum: 500,
+        description: "Entries per page (default 100)",
+      },
       cursor: { type: "string", description: "nextCursor of the page before" },
     },
     ["subject"],

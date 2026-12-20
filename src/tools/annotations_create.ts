@@ -17,13 +17,20 @@ export const tool: Tool = {
       kind: { type: "string", enum: KINDS },
       label: { type: "string", minLength: 1, maxLength: 200, description: "e.g. v1.2.3" },
       at: { type: "string", format: "date-time", description: "ISO 8601; default now" },
-      url: { type: "string", description: "A link to the release, incident or campaign (http or https)" },
+      url: {
+        type: "string",
+        description: "A link to the release, incident or campaign (http or https)",
+      },
       ref: {
         type: "string",
         maxLength: 200,
         description: "Your own id of the mark (a deploy id); makes the call idempotent",
       },
-      propertyId: { type: "string", format: "uuid", description: "Omit for a mark about the whole org" },
+      propertyId: {
+        type: "string",
+        format: "uuid",
+        description: "Omit for a mark about the whole org",
+      },
     },
     ["kind", "label"],
   ),

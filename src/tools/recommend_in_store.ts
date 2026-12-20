@@ -13,7 +13,10 @@ export const tool: Tool = {
   description:
     "Rank this store's own items for a customer (POST /v1/recommend with the store token): the edge limits the candidates to items the store owns, whatever the request says. Name a strategy (for_you, similar, bought_together, trending, newest, popular, ...); `itemId` anchors similar and bought_together. Returns items with reason codes. Needs the scope group:recommend.",
   inputSchema: obj({
-    subject: { type: "string", description: "The id sent as the event subject; omit for non-personal results" },
+    subject: {
+      type: "string",
+      description: "The id sent as the event subject; omit for non-personal results",
+    },
     strategy: S.str,
     itemId: { type: "string" },
     limit: { type: "integer", minimum: 1, maximum: 100 },

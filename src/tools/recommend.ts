@@ -22,7 +22,11 @@ export const tool: Tool = {
       description:
         "for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, recently_updated, lookalike, from_followed, ending_soon, more_from_owner, bundle_with, visually_similar, for_query, complements or saved_search_matches (new items matching the subject's saved searches; see the tool description)",
     },
-    itemId: { type: "string", description: "Anchor for similar, viewed_together, bought_together, more_from_owner, bundle_with" },
+    itemId: {
+      type: "string",
+      description:
+        "Anchor for similar, viewed_together, bought_together, more_from_owner, bundle_with",
+    },
     itemIds: {
       type: "array",
       maxItems: 50,
@@ -30,7 +34,11 @@ export const tool: Tool = {
       items: {
         oneOf: [
           { type: "string" },
-          { type: "object", required: ["id"], properties: { id: { type: "string" }, weight: { type: "number", exclusiveMinimum: 0 } } },
+          {
+            type: "object",
+            required: ["id"],
+            properties: { id: { type: "string" }, weight: { type: "number", exclusiveMinimum: 0 } },
+          },
         ],
       },
     },
@@ -38,7 +46,8 @@ export const tool: Tool = {
       type: "array",
       items: { type: "string" },
       maxItems: 100,
-      description: "bundle_with: the items in the cart; the bundle is of the owner of itemId, else the owner most of them share",
+      description:
+        "bundle_with: the items in the cart; the bundle is of the owner of itemId, else the owner most of them share",
     },
     candidateIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
     seenIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
@@ -73,7 +82,10 @@ export const tool: Tool = {
       description:
         "Tunes the similar strategy (RC-61): weights {field: -1..5} (taxonomy, category, brand, owner, price, attributes, department, gender, size, condition, color, material, attributes.<key>; negative is a penalty; unnamed fields keep their defaults), mustMatch [fields a candidate must share with the anchor; size compares through the size conversion table], priceScale (default 2). A request's own similarity wins. The answer's similarityIgnored lists the mustMatch fields the anchor lacks; reason.matched names the weighted fields that matched.",
       properties: {
-        weights: { type: "object", additionalProperties: { type: "number", minimum: -1, maximum: 5 } },
+        weights: {
+          type: "object",
+          additionalProperties: { type: "number", minimum: -1, maximum: 5 },
+        },
         mustMatch: { type: "array", maxItems: 10, items: { type: "string" } },
         priceScale: { type: "number", exclusiveMinimum: 1, maximum: 1000 },
       },

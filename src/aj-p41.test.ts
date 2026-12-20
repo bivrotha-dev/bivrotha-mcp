@@ -23,7 +23,11 @@ const hit = (f: ReturnType<typeof ok>) => {
 describe("subscription metrics, group units and report audiences (AJ-P41)", () => {
   it("query_analytics reads the subscription metrics", async () => {
     const f = ok({ currencies: [] });
-    await rpc("query_analytics", { kind: "subscriptions", by: "plan", grain: "month", currency: "USD" }, f);
+    await rpc(
+      "query_analytics",
+      { kind: "subscriptions", by: "plan", grain: "month", currency: "USD" },
+      f,
+    );
     const u = hit(f).url;
     expect(u.pathname).toBe("/api/v1/analytics/subscriptions");
     expect(u.searchParams.get("by")).toBe("plan");
@@ -35,7 +39,11 @@ describe("subscription metrics, group units and report audiences (AJ-P41)", () =
     await rpc("query_analytics", { kind: "funnel", steps: ["a", "b"], unit: "group:store" }, f);
     expect(hit(f).url.searchParams.get("unit")).toBe("group:store");
     const g = ok({ rows: [] });
-    await rpc("query_analytics", { kind: "query", query: { kind: "retention", from: "2026-12-01" }, unit: "group:store" }, g);
+    await rpc(
+      "query_analytics",
+      { kind: "query", query: { kind: "retention", from: "2026-12-01" }, unit: "group:store" },
+      g,
+    );
     expect(JSON.parse(String(hit(g).init.body)).unit).toBe("group:store");
   });
 

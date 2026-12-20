@@ -416,6 +416,7 @@ import { tool as propose_taxonomy_nodes } from "./propose_taxonomy_nodes.ts";
 import { tool as purge_property } from "./purge_property.ts";
 import { tool as put_attribution_codes } from "./put_attribution_codes.ts";
 import { tool as put_catalog } from "./put_catalog.ts";
+import { tool as put_catalog_signals } from "./put_catalog_signals.ts";
 import { tool as put_computed_trait } from "./put_computed_trait.ts";
 import { tool as put_consent_keys } from "./put_consent_keys.ts";
 import { tool as put_conversions } from "./put_conversions.ts";
@@ -526,6 +527,7 @@ import { tool as send_test_event } from "./send_test_event.ts";
 import { tool as set_aspect_domain } from "./set_aspect_domain.ts";
 import { tool as set_audience_destination_enabled } from "./set_audience_destination_enabled.ts";
 import { tool as set_billing_limits } from "./set_billing_limits.ts";
+import { tool as set_catalog_availability } from "./set_catalog_availability.ts";
 import { tool as set_catalog_complements } from "./set_catalog_complements.ts";
 import { tool as set_catalog_synonyms } from "./set_catalog_synonyms.ts";
 import { tool as set_catalog_triggers } from "./set_catalog_triggers.ts";
@@ -1020,6 +1022,7 @@ export const TOOLS: Tool[] = [
   purge_property,
   put_attribution_codes,
   put_catalog,
+  put_catalog_signals,
   put_computed_trait,
   put_consent_keys,
   put_conversions,
@@ -1130,6 +1133,7 @@ export const TOOLS: Tool[] = [
   set_aspect_domain,
   set_audience_destination_enabled,
   set_billing_limits,
+  set_catalog_availability,
   set_catalog_complements,
   set_catalog_synonyms,
   set_catalog_triggers,

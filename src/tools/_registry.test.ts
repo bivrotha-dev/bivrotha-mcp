@@ -185,6 +185,8 @@ const NAMES = [
   "recent_events",
   "recommend",
   "recommend_batch",
+  "recommend_bulk_create",
+  "recommend_bulk_status",
   "recommend_catalog",
   "recommend_evaluation_get",
   "recommend_evaluation_start",

@@ -8,7 +8,7 @@ export const tool: Tool = {
   toolset: "people",
   op: "GET /identity/merges",
   description:
-    "Merges of the org's identity graph, newest first (GET /identity/merges, EV-79, EV-84): mergeId, when, method, source, rule, the kept profile (into), the retired one (from), the ids moved (only your own), events moved and whether it was reversed. Filter by from and to (RFC 3339 or a date; since is the older name of from), method (property_id, account_id, contact_token, tenant_contact, network_handoff, external_id, manual), source (a property id, alias, api or network), propertyId and reverted (false = active, true = reversed, all). limit is 100 by default, at most 1000; pass nextCursor as cursor for the next page. This is the history to reconcile a table keyed by profile id with, past the seven days of the change feed.",
+    "Merges of the org's identity graph, newest first (GET /identity/merges): mergeId, when, method, source, rule, the kept profile (into), the retired one (from), the ids moved (only your own), events moved and whether it was reversed. Filter by from and to (RFC 3339 or a date; since is the older name of from), method (property_id, account_id, contact_token, tenant_contact, network_handoff, external_id, manual), source (a property id, alias, api or network), propertyId and reverted (false = active, true = reversed, all). limit is 100 by default, at most 1000; pass nextCursor as cursor for the next page. This is the history to reconcile a table keyed by profile id with, past the seven days of the change feed.",
   inputSchema: obj({
     orgId: S.org,
     from: {

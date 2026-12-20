@@ -13,7 +13,7 @@ export const tool: Tool = {
     `Reverse every active merge from ${String(a.from)} to ${String(a.to)}` +
     `${a.method ? ` by ${String(a.method)}` : ""}: the profiles split again and their events go back.`,
   description:
-    "Reverse every active merge in a time window, newest first (POST /identity/unmerge with a filter, EV-84). from and to are required and at most 31 days apart; method, source and propertyId narrow it; list_identity_merges shows what matches. dryRun defaults to true: it answers matched, eventsMoved and the first merges and changes nothing. With dryRun false it reverses up to limit merges (default 1000, at most 5000; more is true when others match) and needs confirm: true. A later event that carries both ids joins the profiles again unless the cause is fixed.",
+    "Reverse every active merge in a time window, newest first (POST /identity/unmerge with a filter). from and to are required and at most 31 days apart; method, source and propertyId narrow it; list_identity_merges shows what matches. dryRun defaults to true: it answers matched, eventsMoved and the first merges and changes nothing. With dryRun false it reverses up to limit merges (default 1000, at most 5000; more is true when others match) and needs confirm: true. A later event that carries both ids joins the profiles again unless the cause is fixed.",
   inputSchema: obj(
     {
       orgId: S.org,

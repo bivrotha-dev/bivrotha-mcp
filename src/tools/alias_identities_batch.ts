@@ -27,7 +27,7 @@ export const tool: Tool = {
     `Join ${Array.isArray(a.pairs) ? a.pairs.length : 0} anonymous ids to accounts: ` +
     "their profiles and events merge.",
   description:
-    "Join up to 1000 anonymous ids to accounts in one call (POST /v1/alias/batch, EV-89). One bad pair never fails the others: each result has a status (merged, linked, noop, denied, conflict, frozen, invalid) and, when refused, error.details (conflictId, reason, accounts, profiles). observedAt back-fills history in its real order: load aliases first, then import the events. dryRun reports what would happen and changes nothing; a real run merges profiles and needs the user's confirmation (confirmationToken).",
+    "Join up to 1000 anonymous ids to accounts in one call (POST /v1/alias/batch). One bad pair never fails the others: each result has a status (merged, linked, noop, denied, conflict, frozen, invalid) and, when refused, error.details (conflictId, reason, accounts, profiles). observedAt back-fills history in its real order: load aliases first, then import the events. dryRun reports what would happen and changes nothing; a real run merges profiles and needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       pairs: { type: "array", minItems: 1, maxItems: 1000, items: pair },

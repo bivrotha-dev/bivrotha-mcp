@@ -8,7 +8,7 @@ export const tool: Tool = {
   toolset: "events",
   op: "GET /events/policy",
   description:
-    "A property's event policy (EV-3, EV-5, EV-13): schemaMode, piiMode, sessionTimeoutSeconds (how long inactivity ends a session), clockSkew (whether sentAt corrects occurredAt and the largest difference corrected, EV-28) lateEvents (when an event is late and the ages past which it is kept out of journeys and time-sensitive destinations) and per-event rules (sampleRate, sampleBy event|subject|session, dailyBudget, onOverBudget drop|quarantine|sample, overBudgetSampleRate), neverSample (the events no sampling rule applies to; null = the default list, shown in effectiveNeverSample), " +
+    "A property's event policy: schemaMode, piiMode, sessionTimeoutSeconds (how long inactivity ends a session), clockSkew (whether sentAt corrects occurredAt and the largest difference corrected) lateEvents (when an event is late and the ages past which it is kept out of journeys and time-sensitive destinations) and per-event rules (sampleRate, sampleBy event|subject|session, dailyBudget, onOverBudget drop|quarantine|sample, overBudgetSampleRate), neverSample (the events no sampling rule applies to; null = the default list, shown in effectiveNeverSample), " +
     "the PII guard (piiKinds, piiRules, piiAllow, urlStripParams, piiSubjectIds), " +
     "usage (today's use of every daily budget by event name: used, budget, held, resetsAt), " +
     "its `version` (1 for the first save, +1 on every change; 0 = never saved) and `updatedAt`. " +

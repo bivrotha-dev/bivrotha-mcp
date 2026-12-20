@@ -14,7 +14,7 @@ export const tool: Tool = {
         ? `Reverse a merge of the profile of ${String(a.subject)}${a.mergeId !== undefined ? ` (merge ${String(a.mergeId)})` : " (the newest it survived)"}: the profiles split and their events go back.`
         : `Keep the profile of ${String(a.subject)} frozen and mark it reviewed.`,
   description:
-    "Review one frozen profile (POST /identity/review, EV-80). action unfreeze lifts the freeze and gives the profile its own cap (cap, 2 to 1000 and at most what the plan allows; default twice its keys, at least 100; a cap below the keys it holds is refused); split reverses mergeId (default the newest merge the profile survived) and unfreezes it when that brings it to its cap or under; keep leaves it frozen and marks it reviewed. A profile that is not frozen is refused (409). Find them with list_frozen_profiles. Changes the profile, is audited and logged. Needs the user's confirmation (confirmationToken).",
+    "Review one frozen profile (POST /identity/review). action unfreeze lifts the freeze and gives the profile its own cap (cap, 2 to 1000 and at most what the plan allows; default twice its keys, at least 100; a cap below the keys it holds is refused); split reverses mergeId (default the newest merge the profile survived) and unfreezes it when that brings it to its cap or under; keep leaves it frozen and marks it reviewed. A profile that is not frozen is refused (409). Find them with list_frozen_profiles. Changes the profile, is audited and logged. Needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,

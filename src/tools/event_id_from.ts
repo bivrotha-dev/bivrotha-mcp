@@ -10,7 +10,7 @@ export const tool: Tool = {
   toolset: "events",
   output: OUT.event_id_from,
   description:
-    "The deterministic event id every Bivrotha SDK derives from the same facts (a UUIDv5 of the namespace and parts, EV-18). Send it as eventId from every system that reports the fact (an order seen by a webhook, a poller and an email parser) and only the first is stored; the rest come back duplicate. Nothing is sent.",
+    "The deterministic event id every Bivrotha SDK derives from the same facts (a UUIDv5 of the namespace and parts). Send it as eventId from every system that reports the fact (an order seen by a webhook, a poller and an email parser) and only the first is stored; the rest come back duplicate. Nothing is sent.",
   inputSchema: obj(
     { namespace: S.str, parts: { type: "array", items: { type: "string" }, minItems: 1 } },
     ["namespace", "parts"],

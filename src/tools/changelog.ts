@@ -9,7 +9,7 @@ export const tool: Tool = {
   op: "GET /changelog",
   description:
     "Dated changes to the APIs, SDKs, CLI, MCP server and dashboard, newest first, each with " +
-    "id, kind, releasedAt (when it went live; null = merged, not live yet), effective, breaking, " +
+    "id, kind, releasedAt (when it went live; null = merged but not released), effective, breaking, " +
     "area and the package versions it shipped in (GET /changelog; public, needs no token). " +
     "Check it before upgrading a package: breaking: true lists only the changes that need a " +
     'change in the caller\'s code; kind: "gating,pricing,limits" lists the announced changes ' +

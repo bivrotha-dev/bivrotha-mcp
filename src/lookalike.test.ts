@@ -97,6 +97,49 @@ describe("lookalike tools", () => {
     expect(f).toHaveBeenCalledTimes(3);
   });
 
+  it("lookalike_seeds adds with an exclude group, previews and sets best_customers (RC-102)", async () => {
+    const f = ok({});
+    const aud = "11111111-1111-4111-8111-111111111111";
+    await rpc(
+      "lookalike_seeds",
+      {
+        action: "add",
+        name: "Top",
+        source: "top_percentile",
+        definition: { metric: "orders", percentile: 80 },
+        exclude: { source: "audience", ref: aud },
+        blockWeights: { A: 0.5 },
+      },
+      f,
+    );
+    await rpc("lookalike_seeds", { action: "preview", source: "audience", ref: aud }, f);
+    await rpc(
+      "lookalike_seeds",
+      { action: "set_best", definition: { metric: "aov", percentile: 95 } },
+      f,
+    );
+    expect(sent(f, 0)).toMatchObject({
+      method: "POST",
+      body: {
+        name: "Top",
+        source: "top_percentile",
+        definition: { metric: "orders", percentile: 80 },
+        exclude: { source: "audience", ref: aud },
+        blockWeights: { A: 0.5 },
+      },
+    });
+    expect(sent(f, 1)).toMatchObject({
+      url: "http://a/api/v1/lookalike/seeds/preview?orgId=o&org=o",
+      method: "POST",
+      body: { name: "preview", source: "audience", ref: aud },
+    });
+    expect(sent(f, 2)).toMatchObject({
+      url: "http://a/api/v1/lookalike/seeds/best_customers?orgId=o&org=o",
+      method: "PUT",
+      body: { definition: { metric: "aov", percentile: 95 } },
+    });
+  });
+
   it("lookalike_backtest runs and shows", async () => {
     const f = ok({ id: "bt_1" });
     await rpc("lookalike_backtest", { action: "run", params: { horizonDays: 30 } }, f);

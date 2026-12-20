@@ -20,6 +20,10 @@ export interface FlagDoc {
   end_at?: string | null;
   purpose?: "personalization" | "necessary";
   bucket_by?: string;
+  /** AJ-74: flags that must serve the listed variant to the same subject first. */
+  prerequisites?: { flag: string; variant: string }[];
+  /** AJ-74: the slice [lo, hi) of percent of an exclusion group this flag owns. */
+  exclusion?: { group: string; lo: number; hi: number };
 }
 
 export interface FlagCtx {
@@ -100,8 +104,18 @@ export interface FlagDecision {
   exposure: boolean;
 }
 
-/** Evaluates one flag; the default variant whenever the flag is not served to this subject. */
-export function evaluateFlag(flag: FlagDoc, ctx: FlagCtx): FlagDecision {
+/** How many flags deep a chain of prerequisites is followed; a longer chain is not met. */
+const MAX_PREREQUISITE_DEPTH = 5;
+
+/**
+ * Evaluates one flag; the default variant whenever the flag is not served to this subject.
+ * `flags` are the document's flags a prerequisite can name (AJ-74): a missing one is not met.
+ */
+export function evaluateFlag(flag: FlagDoc, ctx: FlagCtx, flags: FlagDoc[] = []): FlagDecision {
+  return evaluateAt(flag, ctx, flags, 0);
+}
+
+function evaluateAt(flag: FlagDoc, ctx: FlagCtx, flags: FlagDoc[], depth: number): FlagDecision {
   const decide = (variant: string, exposure: boolean): FlagDecision => ({
     variant,
     value: flag.variants.find((v) => v.key === variant)?.value ?? variant,
@@ -120,6 +134,15 @@ export function evaluateFlag(flag: FlagDoc, ctx: FlagCtx): FlagDecision {
     const start = flag.start_at ? Date.parse(flag.start_at) : Number.NaN;
     const end = flag.end_at ? Date.parse(flag.end_at) : Number.NaN;
     if (ctx.now < start || ctx.now >= end) return def; // NaN compares false: no bound
+  }
+  const met = (p: { flag: string; variant: string }): boolean => {
+    const other = depth < MAX_PREREQUISITE_DEPTH ? flags.find((f) => f.key === p.flag) : undefined;
+    return !!other && evaluateAt(other, ctx, flags, depth + 1).variant === p.variant;
+  };
+  if (!(flag.prerequisites ?? []).every(met)) return def;
+  if (flag.exclusion) {
+    const at = hashId ? bucket("layer", flag.exclusion.group, hashId) * 100 : Number.NaN;
+    if (!(at >= flag.exclusion.lo && at < flag.exclusion.hi)) return def;
   }
   const split = (pct: number): FlagDecision => {
     if (!hashId || bucket("rollout", flag.key, hashId) * 100 >= Math.min(100, Math.max(0, pct)))

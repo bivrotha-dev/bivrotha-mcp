@@ -22,6 +22,25 @@ export const tool: Tool = {
       },
       audience: { type: ["string", "null"] },
       rolloutPct: { type: "number", minimum: 0, maximum: 100 },
+      prerequisites: {
+        type: "array",
+        maxItems: 5,
+        description:
+          "Flags of the property that must serve the variant to the same person first, else this flag serves its default (no cycles).",
+        items: obj({ flag: S.str, variant: S.str }, ["flag", "variant"]),
+      },
+      exclusionGroup: {
+        type: ["string", "null"],
+        description:
+          "Exclusion group: flags of one group split the population so nobody is in two of them. Needs exclusionShare.",
+      },
+      exclusionShare: {
+        type: ["number", "null"],
+        exclusiveMinimum: 0,
+        maximum: 100,
+        description:
+          "Percent of the exclusion group this flag owns; the server allocates the range.",
+      },
       confirm: S.confirm,
     },
     ["propertyId", "key", "enabled", "defaultVariant", "variants", "rolloutPct"],

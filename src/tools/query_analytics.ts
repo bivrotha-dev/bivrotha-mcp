@@ -53,7 +53,6 @@ export const tool: Tool = {
       withinSeconds: { type: "integer", minimum: 1, description: "paths: a step further than this from the anchor is null" },
       graph: { type: "boolean", description: "paths: answer { nodes, edges } for a flow diagram" },
       events: { type: "string", description: "active: only these events, comma-separated, up to 20" },
-      windowDays: { enum: [28, 30], description: "active: the monthly window in days (default 28)" },
       from: { type: "string", format: "date-time" },
       to: { type: "string", format: "date-time" },
       grain: {
@@ -63,7 +62,7 @@ export const tool: Tool = {
       },
       windowSeconds: { type: "integer", minimum: 1 },
       model: { enum: ["first", "last", "linear", "position_based"], description: "attribution: the credit model (default last)" },
-      windowDays: { type: "integer", minimum: 1, maximum: 90, description: "attribution: lookback for touches (default 30)" },
+      windowDays: { type: "integer", minimum: 1, maximum: 90, description: "attribution: lookback for touches (default 30); active: the monthly window, 28 or 30 (default 28)" },
       touch: {
         type: "string",
         description: "attribution: comma-separated touch types to credit (marketing and declared types)",

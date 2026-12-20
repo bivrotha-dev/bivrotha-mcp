@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "put_group_token_policy",
   access: "write",
+  toolset: "keys",
+  op: "PUT /group-tokens/policy",
   preview: (a) =>
     a.revokedBefore
       ? `revoke every group token issued before ${String(a.revokedBefore)}`

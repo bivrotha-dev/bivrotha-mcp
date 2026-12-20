@@ -6,6 +6,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_group_subject",
   access: "read",
+  toolset: "people",
+  op: "GET /v1/groups/{group}/subjects/{subject}",
+  edge: true,
   description:
     "One person's relationship with one group (GET /v1/groups/{group}/subjects/{subject}), built only from events that name the group: items seen, offers, orders, spend, returns, messages, audiences the group owns that include them, and the traits the group wrote about them. A person without the read's purpose answers known true with access.allowed false; a person with no events at the group answers known false. With BIVROTHA_GROUP_TOKEN set the organisation's policy limits the fields.",
   inputSchema: obj(

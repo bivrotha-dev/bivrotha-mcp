@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "mint_group_token",
   access: "write",
+  toolset: "keys",
+  op: "POST /v1/group-tokens",
+  edge: true,
   preview: (a) =>
     `mint a read token for group ${String(a.group)} with scopes ${JSON.stringify(a.scopes)}`,
   description:

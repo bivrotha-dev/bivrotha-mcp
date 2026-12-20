@@ -18,6 +18,7 @@ export const tool: Tool = {
   name: "aspect_usage",
   access: "read",
   toolset: "events",
+  op: "GET /aspects/usage",
   description:
     "Which fields of this org's events were read as which aspects (GET /aspects/usage): per field its path, the " +
     "aspect key, how it was recognised (via: key, alias, domain_object or annotation), the event, and how many events " +

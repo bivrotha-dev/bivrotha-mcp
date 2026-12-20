@@ -6,6 +6,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "put_group_subject_traits",
   access: "write",
+  toolset: "people",
+  op: "PUT /v1/groups/{group}/subjects/{subject}",
+  edge: true,
   preview: (a) =>
     `write relationship traits (${Object.keys((a.traits as object) ?? {}).join(", ")}) of ${String(a.subject)} at group ${String(a.group)}`,
   description:

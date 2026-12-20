@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "audience_similar_interests",
   access: "read",
+  toolset: "audiences",
+  op: "POST /audiences/{id}/similar-interests",
   description:
     "An interest-similarity rule for people who have the same interests as an audience of 50 or more members. Answers the rule (`definition`), the interests it is built from and `method: interest_affinity`; it changes nothing until you create an audience from the rule. For similarity over the whole profile (purchases, timing, arrival context) use a lookalike seed instead (lookalike_seeds, lookalike_query). `minCosine` (0..1, default 0.8) is how close an interest profile must be, `top` (1..100, default 20) how many interests the rule names, `network` also uses the shared network pool when the organisation takes part. This is the renamed audience lookalike call.",
   inputSchema: obj(

@@ -5,7 +5,7 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "mint_embed_token",
   access: "write",
-  toolset: "recommendations",
+  toolset: "keys",
   op: "POST /v1/embed-tokens",
   edge: true,
   description:

@@ -188,6 +188,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `audience_history` | next release |
 | `audience_overlap` | next release |
 | `audience_similar_interests` | next release |
+| `backfill_analytics_dimension` | next release |
 | `backfill_warehouse_export` | next release |
 | `batch` | next release |
 | `billing_entitlements` | next release |
@@ -303,6 +304,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `flag_stats` | next release |
 | `get_account_export` | 0.5.0 |
 | `get_account_import` | next release |
+| `get_analytics_dimensions` | next release |
 | `get_aspect` | 0.5.0 |
 | `get_billing_identity` | 0.5.0 |
 | `get_billing_limits` | next release |
@@ -545,6 +547,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `propose_aspect_change` | next release |
 | `propose_taxonomy_nodes` | next release |
 | `purge_property` | next release |
+| `put_analytics_dimensions` | next release |
 | `put_catalog` | 0.5.0 |
 | `put_computed_trait` | next release |
 | `put_consent_keys` | 0.5.0 |

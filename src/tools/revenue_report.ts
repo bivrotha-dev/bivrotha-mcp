@@ -20,7 +20,10 @@ export const tool: Tool = {
     "orders, gross, refunded, net}. Streams are never added together. When the org has a " +
     "reporting currency the answer also has `total` {currency, orders, gross, refunded, net, " +
     "unconverted}, the same events in that currency; `units` lists values that are not money " +
-    "(points, credits, tokens; set_unit) on lines of their own, never converted and never in the total.",
+    "(points, credits, tokens; set_unit) on lines of their own, never converted and never in the total. " +
+    "channel keeps the purchases of one sales channel (a refund follows its purchase); groupBy channel " +
+    "answers one report per channel as {channels: [{channel, currencies}]}. Sales volume is not revenue: " +
+    "see gmv_report.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -38,6 +41,8 @@ export const tool: Tool = {
         type: "string",
         description: "a revenue stream (default revenue); not with by",
       },
+      channel: { type: "string", description: "only this sales channel (a lower-case slug)" },
+      groupBy: { type: "string", enum: ["channel"], description: "one report per sales channel" },
     },
     ["from", "to"],
   ),
@@ -53,6 +58,8 @@ export const tool: Tool = {
         kind: opt(a, "kind"),
         by: opt(a, "by"),
         stream: opt(a, "stream"),
+        channel: opt(a, "channel"),
+        groupBy: opt(a, "groupBy"),
       })}`,
     ),
 };

@@ -365,6 +365,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_unmapped_categories` | next release |
 | `get_vault_key` | next release |
 | `get_webhook_delivery` | next release |
+| `gmv_report` | next release |
 | `group_trait_history` | next release |
 | `identity_debug` | next release |
 | `import_cancel` | next release |

@@ -31,7 +31,7 @@ export const tool: Tool = {
       include: {
         ...strs,
         description:
-          "Sections to return, as in lookup_profile (traits, preferences, interests, segments, predictions, flags, consent, activity, identities, computed, groups, behavior, milestones, automation, aspects, affinities, state, freshness, completeness, follows). Default: every default section.",
+          "Sections to return, as in lookup_profile (traits, preferences, interests, segments, predictions, flags, consent, activity, identities, computed, groups, behavior, milestones, automation, aspects, affinities, state, freshness, completeness, follows, risk_flags, relations). Default: every default section.",
       },
       keys: {
         ...strs,

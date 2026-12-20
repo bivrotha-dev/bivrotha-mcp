@@ -257,11 +257,13 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `delete_events` | 0.5.0 |
 | `delete_explain_templates` | 0.5.0 |
 | `delete_group` | 0.5.0 |
+| `delete_identity_relation` | next release |
 | `delete_preference_definition` | next release |
 | `delete_profile_fixture` | next release |
 | `delete_property` | next release |
 | `delete_pull_source` | next release |
 | `delete_refund` | next release |
+| `delete_risk_flag_key` | next release |
 | `delete_sandbox` | next release |
 | `delete_source` | 0.5.0 |
 | `delete_standing_query` | next release |
@@ -440,6 +442,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_identity_contacts` | 0.5.0 |
 | `list_identity_kinds` | 0.5.0 |
 | `list_identity_merges` | next release |
+| `list_identity_relations` | next release |
 | `list_interest_aliases` | 0.5.0 |
 | `list_invoices` | 0.5.0 |
 | `list_jobs` | 0.5.0 |
@@ -463,6 +466,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_push_tokens` | next release |
 | `list_refunds` | 0.5.0 |
 | `list_requests` | next release |
+| `list_risk_flag_keys` | next release |
 | `list_sandboxes` | next release |
 | `list_schema_settings` | 0.5.0 |
 | `list_schemas` | 0.5.0 |
@@ -571,10 +575,12 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `put_group_token_policy` | next release |
 | `put_groups_batch` | next release |
 | `put_identity_kind` | 0.5.0 |
+| `put_identity_relation` | next release |
 | `put_preference_definition` | next release |
 | `put_profile_fixture` | next release |
 | `put_profile_state_rules` | next release |
 | `put_rights_policy` | next release |
+| `put_risk_flag_key` | next release |
 | `put_schema` | 0.5.0 |
 | `put_schema_settings` | 0.5.0 |
 | `put_standing_query` | next release |
@@ -694,6 +700,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `set_profile_panel_layout` | next release |
 | `set_property_write_proof` | next release |
 | `set_recommend_settings` | 0.5.0 |
+| `set_risk_flag` | next release |
 | `set_traits` | next release |
 | `set_traits_bulk` | next release |
 | `set_unit` | next release |

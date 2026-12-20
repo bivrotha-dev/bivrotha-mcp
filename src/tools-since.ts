@@ -197,6 +197,7 @@ export const TOOL_SINCE: Record<string, string> = {
   lookalike_backtest: "0.5.0",
   lookalike_budget: "unreleased",
   lookalike_index: "unreleased",
+  lookalike_item_audience: "unreleased",
   lookalike_query: "0.5.0",
   lookalike_score: "0.5.0",
   lookalike_seeds: "0.5.0",

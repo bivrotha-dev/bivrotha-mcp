@@ -183,6 +183,9 @@ export async function call(c: Config, url: string, init: RequestInit): Promise<u
     return text;
   }
 }
+/** DX-87: the list paths (listPages) ask for the `{items, total, nextCursor}` envelope; other reads keep the shape their tool parses. */
+export const LIST_ACCEPT = "application/vnd.bivrotha.list+json, application/json;q=0.9";
+
 export const mgmt = (
   c: Config,
   path: string,
@@ -232,11 +235,12 @@ export async function listPages(
   all: boolean,
   max = 1000,
 ): Promise<unknown> {
-  if (!all) return mgmt(c, `${path}?${q}`);
+  const asList = { accept: LIST_ACCEPT };
+  if (!all) return mgmt(c, `${path}?${q}`, {}, asList);
   const items: unknown[] = [];
   let total: unknown;
   for (;;) {
-    const j = (await mgmt(c, `${path}?${q}`)) as Record<string, unknown> | unknown[] | null;
+    const j = (await mgmt(c, `${path}?${q}`, {}, asList)) as Record<string, unknown> | unknown[] | null;
     const page = Array.isArray(j)
       ? j
       : ((["items", "rows", "members", "nodes"].map((k) => j?.[k]).find(Array.isArray) ??

@@ -12,8 +12,11 @@ export const tool: Tool = {
     "frequency rules applied (POST /journeys/{id}/dry-run); sends nothing and stores nothing. " +
     "Without definition the latest published version is walked; pass definition to try a draft. " +
     "subject is {ref?, purposes?, segments?, features?, events?: [{name, atSecs, attributes}], " +
-    "withdrawn?}: ref loads the person's current consent, events simulate what they do after " +
-    "entry. horizonSecs bounds the simulated time (up to 366 days). The trace is typed: every row " +
+    "withdrawn?, lookalikeSendHour?: 0-23, recommendations?: {stepName: {items, personalized, " +
+    "fallback?}}}: ref loads the person's current consent, events simulate what they do after " +
+    "entry; lookalikeSendHour is the neighbours' best hour for a send with sendAt " +
+    "{lookalike: best_send_hour}, and recommendations answers a send's recommend block (a step " +
+    "left out is asked of the recommend service when ref is given). horizonSecs bounds the simulated time (up to 366 days). The trace is typed: every row " +
     "has kind and at (ISO time); a wait has a reason code, releaseAt and, for waitEvent, the event; " +
     "a branch has the condition it evaluated; a send has heldSecs (time held by quiet hours), " +
     "releasedAt and its resolved data; a suppressed row has a reason code (consent, holdout, " +

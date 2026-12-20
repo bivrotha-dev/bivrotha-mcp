@@ -37,6 +37,8 @@ import { tool as bind_audience_destination } from "./bind_audience_destination.t
 import { tool as cancel_account_export } from "./cancel_account_export.ts";
 import { tool as cancel_account_import } from "./cancel_account_import.ts";
 import { tool as catalog_feeds } from "./catalog_feeds.ts";
+import { tool as catalog_owner_list } from "./catalog_owner_list.ts";
+import { tool as catalog_owner_put } from "./catalog_owner_put.ts";
 import { tool as catalog_slots } from "./catalog_slots.ts";
 import { tool as changelog } from "./changelog.ts";
 import { tool as check_sensitivity } from "./check_sensitivity.ts";
@@ -63,6 +65,7 @@ import { tool as consent_lookup } from "./consent_lookup.ts";
 import { tool as consent_notice_impact } from "./consent_notice_impact.ts";
 import { tool as consent_proof } from "./consent_proof.ts";
 import { tool as consent_status } from "./consent_status.ts";
+import { tool as consent_timeline } from "./consent_timeline.ts";
 import { tool as copy_flag } from "./copy_flag.ts";
 import { tool as create_account_export } from "./create_account_export.ts";
 import { tool as create_account_import } from "./create_account_import.ts";
@@ -180,6 +183,7 @@ import { tool as get_store } from "./get_store.ts";
 import { tool as get_support_info } from "./get_support_info.ts";
 import { tool as get_support_ticket } from "./get_support_ticket.ts";
 import { tool as get_tombstone } from "./get_tombstone.ts";
+import { tool as get_unknown_items } from "./get_unknown_items.ts";
 import { tool as get_unmapped_categories } from "./get_unmapped_categories.ts";
 import { tool as get_vault_key } from "./get_vault_key.ts";
 import { tool as get_webhook_delivery } from "./get_webhook_delivery.ts";
@@ -203,6 +207,7 @@ import { tool as journey_test_send_state } from "./journey_test_send_state.ts";
 import { tool as journey_version } from "./journey_version.ts";
 import { tool as journey_versions } from "./journey_versions.ts";
 import { tool as known_issues } from "./known_issues.ts";
+import { tool as legal_processing_record } from "./legal_processing_record.ts";
 import { tool as lift_tombstone } from "./lift_tombstone.ts";
 import { tool as list_account_exports } from "./list_account_exports.ts";
 import { tool as list_account_imports } from "./list_account_imports.ts";
@@ -304,7 +309,12 @@ import { tool as monitor_create } from "./monitor_create.ts";
 import { tool as move_property } from "./move_property.ts";
 import { tool as move_property_region } from "./move_property_region.ts";
 import { tool as mrr_report } from "./mrr_report.ts";
+import { tool as network_agreement_status } from "./network_agreement_status.ts";
+import { tool as network_contributions } from "./network_contributions.ts";
+import { tool as network_ledger } from "./network_ledger.ts";
 import { tool as network_received } from "./network_received.ts";
+import { tool as network_report } from "./network_report.ts";
+import { tool as network_reports } from "./network_reports.ts";
 import { tool as network_status } from "./network_status.ts";
 import { tool as next_questions } from "./next_questions.ts";
 import { tool as normalize_interest_values } from "./normalize_interest_values.ts";
@@ -365,6 +375,7 @@ import { tool as recommend_bulk_status } from "./recommend_bulk_status.ts";
 import { tool as recommend_catalog } from "./recommend_catalog.ts";
 import { tool as recommend_evaluation_get } from "./recommend_evaluation_get.ts";
 import { tool as recommend_evaluation_start } from "./recommend_evaluation_start.ts";
+import { tool as recommend_exposure_report } from "./recommend_exposure_report.ts";
 import { tool as recommend_in_store } from "./recommend_in_store.ts";
 import { tool as recommend_monitors } from "./recommend_monitors.ts";
 import { tool as recommend_query } from "./recommend_query.ts";
@@ -539,6 +550,8 @@ export const TOOLS: Tool[] = [
   cancel_account_export,
   cancel_account_import,
   catalog_feeds,
+  catalog_owner_list,
+  catalog_owner_put,
   catalog_slots,
   changelog,
   check_sensitivity,
@@ -565,6 +578,7 @@ export const TOOLS: Tool[] = [
   consent_notice_impact,
   consent_proof,
   consent_status,
+  consent_timeline,
   copy_flag,
   create_account_export,
   create_account_import,
@@ -682,6 +696,7 @@ export const TOOLS: Tool[] = [
   get_support_info,
   get_support_ticket,
   get_tombstone,
+  get_unknown_items,
   get_unmapped_categories,
   get_vault_key,
   get_webhook_delivery,
@@ -705,6 +720,7 @@ export const TOOLS: Tool[] = [
   journey_version,
   journey_versions,
   known_issues,
+  legal_processing_record,
   lift_tombstone,
   list_account_exports,
   list_account_imports,
@@ -806,7 +822,12 @@ export const TOOLS: Tool[] = [
   move_property,
   move_property_region,
   mrr_report,
+  network_agreement_status,
+  network_contributions,
+  network_ledger,
   network_received,
+  network_report,
+  network_reports,
   network_status,
   next_questions,
   normalize_interest_values,
@@ -867,6 +888,7 @@ export const TOOLS: Tool[] = [
   recommend_catalog,
   recommend_evaluation_get,
   recommend_evaluation_start,
+  recommend_exposure_report,
   recommend_in_store,
   recommend_monitors,
   recommend_query,

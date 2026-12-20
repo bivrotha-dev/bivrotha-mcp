@@ -9,7 +9,7 @@ interface Vectors {
   v3: { flags: FlagDoc[]; cases: { name: string; flag: string; ctx: FlagCtx; expect: unknown }[] };
   v5: { flags: FlagDoc[]; cases: { name: string; flag: string; ctx: FlagCtx; expect: unknown }[] };
 }
-const v = JSON.parse(readFileSync("../flags-v2-vectors.json", "utf8")) as Vectors;
+const v = JSON.parse(readFileSync("testdata/flags-v2-vectors.json", "utf8")) as Vectors;
 
 describe("evaluate_flag evaluator (shared vectors)", () => {
   for (const [label, set] of [

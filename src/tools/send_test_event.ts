@@ -19,7 +19,10 @@ export const tool: Tool = {
           "Your sequence number for this event within one subject (a non-negative whole number; a decimal string beyond 2^53). When two writes of one trait carry one, the higher wins whatever their occurredAt. Omit it to order by occurredAt.",
       },
       dedupeKey: S.str,
-      groupId: { type: "string", description: "The group (store, team, account) the event is about" },
+      groupId: {
+        type: "string",
+        description: "The group (store, team, account) the event is about",
+      },
       country: S.str,
       subdivision: S.str,
       gpc: { type: "boolean" },

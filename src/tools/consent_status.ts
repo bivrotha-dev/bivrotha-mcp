@@ -12,7 +12,10 @@ export const tool: Tool = {
       orgId: S.org,
       subject: S.str,
       propertyId: S.property,
-      region: { type: "string", description: "Country (US) or subdivision (CA-QC) to judge defaults in" },
+      region: {
+        type: "string",
+        description: "Country (US) or subdivision (CA-QC) to judge defaults in",
+      },
     },
     ["subject"],
   ),

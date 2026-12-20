@@ -28,5 +28,6 @@ export const tool: Tool = {
     },
     ["topics"],
   ),
-  run: (a, c) => mgmt(c, `/preferences/topics?${orgQuery(orgOf(a, c), {})}`, put({ topics: a.topics })),
+  run: (a, c) =>
+    mgmt(c, `/preferences/topics?${orgQuery(orgOf(a, c), {})}`, put({ topics: a.topics })),
 };

@@ -21,7 +21,8 @@ export const tool: Tool = {
       config: {
         type: "object",
         additionalProperties: { type: "string" },
-        description: "Secrets by name (letters, digits, _), read in the template as {{ secret.<name> }}",
+        description:
+          "Secrets by name (letters, digits, _), read in the template as {{ secret.<name> }}",
       },
       template: {
         type: "object",
@@ -42,7 +43,10 @@ export const tool: Tool = {
             },
             required: ["type"],
           },
-          body: { type: "object", description: "JSON body of every event; string values are templates" },
+          body: {
+            type: "object",
+            description: "JSON body of every event; string values are templates",
+          },
           bodies: {
             type: "object",
             description:

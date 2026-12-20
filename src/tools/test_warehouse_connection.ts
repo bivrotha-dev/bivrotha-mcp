@@ -17,7 +17,10 @@ export const tool: Tool = {
       type: "string",
       description: "Unsaved connection: the driver id, as in the warehouse connection reference",
     },
-    config: { ...strings, description: "Unsaved connection: non-secret settings (bucket, table ...)" },
+    config: {
+      ...strings,
+      description: "Unsaved connection: non-secret settings (bucket, table ...)",
+    },
     secrets: { ...strings, description: "Unsaved connection: dsn, or the sink keys" },
     uses: {
       type: "array",

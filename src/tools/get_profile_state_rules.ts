@@ -12,5 +12,6 @@ export const tool: Tool = {
     "thresholds, with every default filled in. `source` says whose they are: the property's " +
     "own, the org's, or the published defaults. Pass property for one property of the org.",
   inputSchema: obj({ orgId: S.org, property: S.property }),
-  run: (a, c) => mgmt(c, `/profiles/state-rules?${orgQuery(orgOf(a, c), { property: opt(a, "property") })}`),
+  run: (a, c) =>
+    mgmt(c, `/profiles/state-rules?${orgQuery(orgOf(a, c), { property: opt(a, "property") })}`),
 };

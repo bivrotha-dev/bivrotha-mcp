@@ -3,7 +3,10 @@ import type { Tool } from "./_types.ts";
 
 const filter = obj(
   {
-    dim: { type: "string", description: "attr.<key> or an event dimension (country, currency, ...)" },
+    dim: {
+      type: "string",
+      description: "attr.<key> or an event dimension (country, currency, ...)",
+    },
     op: { enum: ["eq", "neq", "in", "contains", "exists", "gt", "lt"] },
     value: {},
   },
@@ -17,7 +20,10 @@ const metric = obj(
     event: S.str,
     where: { type: "array", maxItems: 10, items: filter },
     kind: { enum: ["conversion", "count", "sum", "retention", "funnel"], default: "conversion" },
-    valueAttr: { type: "string", description: "kind sum: revenue (needs a where on currency) or attr.<key>" },
+    valueAttr: {
+      type: "string",
+      description: "kind sum: revenue (needs a where on currency) or attr.<key>",
+    },
     windowSecs: { type: "integer", minimum: 60, maximum: 7776000 },
     retention: obj(
       {
@@ -43,7 +49,12 @@ const guardrail = obj({
     maximum: 10000,
     description: "direction rise: largest tolerated relative growth, in percent",
   },
-  minExposed: { type: "integer", minimum: 50, maximum: 1000000, description: "people per arm before it can trip; default 200" },
+  minExposed: {
+    type: "integer",
+    minimum: 50,
+    maximum: 1000000,
+    description: "people per arm before it can trip; default 200",
+  },
 });
 
 /** Group: flags. */

@@ -6,8 +6,8 @@ export const tool: Tool = {
   name: "list_interest_aliases",
   access: "read",
   description:
-    "Interest aliases of the org (GET /interests/aliases): spellings of one value (\"Nike SB\", " +
-    "\"NIKE inc.\") folded onto one canonical value per kind, grouped as {kind, to, from[]}. " +
+    'Interest aliases of the org (GET /interests/aliases): spellings of one value ("Nike SB", ' +
+    '"NIKE inc.") folded onto one canonical value per kind, grouped as {kind, to, from[]}. ' +
     "kind is brand, category, size or an item attribute name; search matches the canonical value " +
     "or a spelling; page with cursor (or all: true for every page).",
   inputSchema: obj({

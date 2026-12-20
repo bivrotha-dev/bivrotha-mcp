@@ -16,7 +16,8 @@ export const tool: Tool = {
     ifVersion: {
       type: "integer",
       minimum: 0,
-      description: "The version get_consent_settings returned; 409 version_conflict when it moved on",
+      description:
+        "The version get_consent_settings returned; 409 version_conflict when it moved on",
     },
     dryRun: {
       type: "boolean",

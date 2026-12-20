@@ -15,7 +15,5 @@ export const tool: Tool = {
     "A wrong key answers 401, so this also checks a deploy's credentials. It takes nothing from a bucket.",
   inputSchema: obj({}),
   run: (_a, c) =>
-    c.apiKey && c.propertyId
-      ? edge(c, "/v1/limits")
-      : call(c, `${c.edgeUrl}/v1/limits`, {}),
+    c.apiKey && c.propertyId ? edge(c, "/v1/limits") : call(c, `${c.edgeUrl}/v1/limits`, {}),
 };

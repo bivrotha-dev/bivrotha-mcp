@@ -45,8 +45,16 @@ export const tool: Tool = {
       delivery: {
         type: "object",
         properties: {
-          maxBatch: { type: "integer", minimum: 1, description: "Events per request, at most the catalog entry's limits.maxBatch" },
-          maxPerSecond: { type: "number", minimum: 0, description: "Requests per second at most; 0 = no limit" },
+          maxBatch: {
+            type: "integer",
+            minimum: 1,
+            description: "Events per request, at most the catalog entry's limits.maxBatch",
+          },
+          maxPerSecond: {
+            type: "number",
+            minimum: 0,
+            description: "Requests per second at most; 0 = no limit",
+          },
           ordering: { type: "string", enum: ["none", "per_subject"] },
         },
       },
@@ -134,7 +142,8 @@ export const tool: Tool = {
     ["id"],
   ),
   run: (a, c) => {
-    if (a.catalogId !== undefined) throw new Error("catalogId cannot change; create a new destination instead");
+    if (a.catalogId !== undefined)
+      throw new Error("catalogId cannot change; create a new destination instead");
     const path = `/destinations/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c))}`;
     const keep = [
       "name",

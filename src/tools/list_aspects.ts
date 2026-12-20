@@ -2,7 +2,8 @@ import { listPages, obj, opt, orgOf, orgQuery, S } from "./_lib.ts";
 import type { Tool } from "./_types.ts";
 
 /** The fields `compact: true` keeps: what an agent needs to decide and to send a value. */
-const COMPACT = "key,type,values,unit,cardinality,sources,sensitivity,purposes,halfLifeDays,enabled";
+const COMPACT =
+  "key,type,values,unit,cardinality,sources,sensitivity,purposes,halfLifeDays,enabled";
 
 /** Group: orientation. */
 export const tool: Tool = {

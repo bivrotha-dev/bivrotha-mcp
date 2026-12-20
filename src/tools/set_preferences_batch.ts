@@ -18,7 +18,10 @@ export const tool: Tool = {
         items: obj(
           {
             subject: { type: "string", minLength: 1, maxLength: 512 },
-            values: { type: "object", description: "key -> value; null clears the key (1..50 keys)" },
+            values: {
+              type: "object",
+              description: "key -> value; null clears the key (1..50 keys)",
+            },
             source: { type: "string", enum: ["stated", "inferred", "network"] },
             confidence: { type: "number", minimum: 0, maximum: 1 },
             setAt: { type: "string", format: "date-time" },

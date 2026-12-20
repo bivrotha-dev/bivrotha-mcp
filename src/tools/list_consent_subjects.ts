@@ -18,16 +18,26 @@ export const tool: Tool = {
     propertyId: S.property,
     purpose: {
       type: "string",
-      description: "A purpose in any accepted spelling, or a consent scope such as personalization_site",
+      description:
+        "A purpose in any accepted spelling, or a consent scope such as personalization_site",
     },
     state: { type: "string", enum: ["granted", "denied", "not_granted", "any"], default: "any" },
-    noticeVersion: { type: "string", description: "Exactly this notice version on the newest grant" },
+    noticeVersion: {
+      type: "string",
+      description: "Exactly this notice version on the newest grant",
+    },
     noticeVersionNot: {
       type: "string",
       description: "Any notice version but this one on the newest grant (who must be asked again)",
     },
-    verified: { type: "boolean", description: "Only people whose newest grant is / is not verified" },
-    source: { type: "string", description: "Only people whose newest answer came from this source" },
+    verified: {
+      type: "boolean",
+      description: "Only people whose newest grant is / is not verified",
+    },
+    source: {
+      type: "string",
+      description: "Only people whose newest answer came from this source",
+    },
     changedSince: { type: "string", format: "date-time" },
     cursor: { type: "string", description: "nextCursor of the previous page, unchanged" },
     limit: { type: "integer", minimum: 1, maximum: 500 },

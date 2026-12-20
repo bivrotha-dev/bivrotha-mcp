@@ -31,7 +31,8 @@ export const tool: Tool = {
       requirePurposes: {
         type: "array",
         items: { type: "string" },
-        description: "Purposes the person must hold besides the destination's own (for example personalization)",
+        description:
+          "Purposes the person must hold besides the destination's own (for example personalization)",
       },
       regions: {
         type: "array",
@@ -41,8 +42,17 @@ export const tool: Tool = {
       delivery: {
         type: "object",
         properties: {
-          maxBatch: { type: "integer", minimum: 1, description: "Events per request, at most the catalog entry's limits.maxBatch (default 1)" },
-          maxPerSecond: { type: "number", minimum: 0, description: "Requests per second at most; 0 = no limit" },
+          maxBatch: {
+            type: "integer",
+            minimum: 1,
+            description:
+              "Events per request, at most the catalog entry's limits.maxBatch (default 1)",
+          },
+          maxPerSecond: {
+            type: "number",
+            minimum: 0,
+            description: "Requests per second at most; 0 = no limit",
+          },
           ordering: { type: "string", enum: ["none", "per_subject"] },
         },
       },

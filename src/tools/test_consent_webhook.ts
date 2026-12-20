@@ -26,7 +26,11 @@ export const tool: Tool = {
         orgId: orgOf(a, c),
         propertyId: str(a, "propertyId"),
         cmp: str(a, "cmp"),
-        headers: { kid: str(a, "kid"), timestamp: str(a, "timestamp"), signature: str(a, "signature") },
+        headers: {
+          kid: str(a, "kid"),
+          timestamp: str(a, "timestamp"),
+          signature: str(a, "signature"),
+        },
         body: str(a, "body"),
       }),
     }),

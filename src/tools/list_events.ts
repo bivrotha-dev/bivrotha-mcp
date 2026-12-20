@@ -16,7 +16,10 @@ export const tool: Tool = {
     subject: S.str,
     eventName: S.str,
     reason: { type: "string", description: "Prefix of the fate's reason, e.g. schema:" },
-    source: { type: "string", description: "A source name: default, property-key or the name of a named source" },
+    source: {
+      type: "string",
+      description: "A source name: default, property-key or the name of a named source",
+    },
     from: { type: "string", description: "RFC 3339 time, inclusive" },
     to: { type: "string", description: "RFC 3339 time, exclusive" },
     traceId: {

@@ -37,7 +37,10 @@ describe("dry_run_event (EV-24)", () => {
   });
 
   it("says the identity block is missing for a public key's answer", async () => {
-    const receipt = { status: "valid", engineConsent: { decision: "drop", reason: "no_consent_signal" } };
+    const receipt = {
+      status: "valid",
+      engineConsent: { decision: "drop", reason: "no_consent_signal" },
+    };
     const f = vi.fn<typeof fetch>(async () => new Response(JSON.stringify({ events: [receipt] })));
     const r = await call({ event: "page_view", purposes: ["analytics", "advertising"] }, f);
     const out = JSON.parse(r.result.content[0]?.text ?? "{}");

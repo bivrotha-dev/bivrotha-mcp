@@ -28,7 +28,10 @@ export const tool: Tool = {
     const action = a.action ?? "status";
     if (action === "start") {
       if (typeof a.minutes !== "number") throw new Error("minutes is required to start");
-      return mgmt(c, `${path}?${q}`, { method: "POST", body: JSON.stringify({ minutes: a.minutes }) });
+      return mgmt(c, `${path}?${q}`, {
+        method: "POST",
+        body: JSON.stringify({ minutes: a.minutes }),
+      });
     }
     if (action === "stop") return mgmt(c, `${path}?${q}`, { method: "DELETE" });
     if (action !== "status") throw new Error("action is status, start or stop");

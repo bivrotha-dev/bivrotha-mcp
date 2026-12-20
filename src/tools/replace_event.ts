@@ -24,7 +24,10 @@ export const tool: Tool = {
         type: "object",
         description: 'The envelope subject, e.g. { "propertyIdScoped": "user_42" }',
       },
-      attributes: { type: "object", description: "The corrected attributes (replaces the stored ones)" },
+      attributes: {
+        type: "object",
+        description: "The corrected attributes (replaces the stored ones)",
+      },
       occurredAt: { type: "string", format: "date-time" },
       purposes: { type: "array", items: { type: "string" }, description: "e.g. PURPOSE_ANALYTICS" },
     },

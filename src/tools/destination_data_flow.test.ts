@@ -19,7 +19,10 @@ describe("destination data-flow tools (IN-94, IN-95)", () => {
     await flow.run({ id: "d/1", from: "2026-12-01", to: "2026-12-19" }, cfg(f));
     const u = new URL(String(f.mock.calls[0]?.[0]));
     expect(u.pathname).toBe("/api/v1/destinations/d%2F1/data-flow");
-    expect(Object.fromEntries(u.searchParams)).toMatchObject({ from: "2026-12-01", to: "2026-12-19" });
+    expect(Object.fromEntries(u.searchParams)).toMatchObject({
+      from: "2026-12-01",
+      to: "2026-12-19",
+    });
   });
 
   it("without an id reads the org report, narrowed to a group", async () => {

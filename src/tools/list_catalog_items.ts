@@ -18,7 +18,8 @@ export const tool: Tool = {
   }),
   run: (a, c) => {
     const q = new URLSearchParams({ catalog: String(a.catalog ?? "default") });
-    for (const k of ["id", "cursor", "limit", "fields"]) if (a[k] !== undefined) q.set(k, String(a[k]));
+    for (const k of ["id", "cursor", "limit", "fields"])
+      if (a[k] !== undefined) q.set(k, String(a[k]));
     return mgmt(c, `/catalogs/items?${q}`);
   },
 };

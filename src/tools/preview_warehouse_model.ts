@@ -21,10 +21,6 @@ export const tool: Tool = {
     if (typeof a.modelId === "string" && a.modelId) body = { modelId: a.modelId, ...limit };
     else if (a.model && typeof a.model === "object") body = { ...a.model, ...limit };
     else throw new Error("give modelId, or model");
-    return settled(
-      c,
-      org,
-      await mgmt(c, `/warehouse/models/preview?${orgQuery(org)}`, post(body)),
-    );
+    return settled(c, org, await mgmt(c, `/warehouse/models/preview?${orgQuery(org)}`, post(body)));
   },
 };

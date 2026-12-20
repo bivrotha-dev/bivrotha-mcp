@@ -34,7 +34,8 @@ export const tool: Tool = {
       {
         kind: {
           enum: ["person", "staff", "system", "automation", "agent"],
-          description: "Who is asking; any kind but person is answered without the subject's recently viewed items",
+          description:
+            "Who is asking; any kind but person is answered without the subject's recently viewed items",
         },
         id: { type: "string", description: "e.g. the agent's name" },
       },

@@ -54,6 +54,31 @@ export const tool: Tool = {
         propertyNames: { pattern: "^[a-z][a-z0-9_]{0,31}$" },
         additionalProperties: { type: "string", minLength: 1, maxLength: 256 },
       },
+      parties: {
+        type: "array",
+        minItems: 1,
+        maxItems: 4,
+        description:
+          "The other people the event is about (MK-63), each {role, subject}: an order's seller and buyer. The event stays one event; consent is checked per party, and each party's profile, audiences and journeys see it. Money (revenue) is the buyer's copy and gmv the seller's. One party per role. Without accountId the first party is the event's subject. Server credentials only.",
+        items: {
+          type: "object",
+          required: ["role", "subject"],
+          additionalProperties: false,
+          properties: {
+            role: { type: "string", pattern: "^[a-z][a-z0-9_]{0,31}$" },
+            subject: {
+              type: "object",
+              minProperties: 1,
+              additionalProperties: false,
+              properties: {
+                accountId: { type: "string", minLength: 1, maxLength: 256 },
+                propertyIdScoped: { type: "string", minLength: 1, maxLength: 256 },
+              },
+            },
+            groupId: { type: "string", minLength: 1, maxLength: 256 },
+          },
+        },
+      },
       country: S.str,
       subdivision: S.str,
       gpc: { type: "boolean" },
@@ -95,6 +120,19 @@ export const tool: Tool = {
       if (a.accountId || a.groupId)
         throw new Error("groupSubject is the whole subject: leave out accountId and groupId");
       (env as Record<string, unknown>).subject = { groupId: str(a, "groupSubject") };
+    }
+    if (a.parties !== undefined) {
+      if (a.groupSubject !== undefined)
+        throw new Error("parties and groupSubject cannot be sent together");
+      const roles = (a.parties as { role?: unknown }[]).map((p) => p?.role);
+      if (roles.some((r) => typeof r !== "string" || !/^[a-z][a-z0-9_]{0,31}$/.test(r)))
+        throw new Error(
+          "a party role is a lower-case letter followed by up to 31 lower-case letters, digits or _",
+        );
+      if (new Set(roles).size !== roles.length) throw new Error("one party per role");
+      (env as Record<string, unknown>).parties = a.parties;
+      // the edge takes the first party's subject unless the event names its own (one of the parties)
+      (env as Record<string, unknown>).subject = {};
     }
     if (a.accountId) (env.subject as Record<string, unknown>).accountId = a.accountId;
     if (a.seq !== undefined) {

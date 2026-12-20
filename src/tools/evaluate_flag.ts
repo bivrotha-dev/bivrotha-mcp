@@ -1,5 +1,5 @@
-import { edge, enc, obj, opt, S, str } from "./_lib.ts";
 import { evaluateFlag, type FlagDoc } from "./_flag_eval.ts";
+import { edge, enc, obj, opt, S, str } from "./_lib.ts";
 import type { Tool } from "./_types.ts";
 
 interface Doc {

@@ -5,8 +5,9 @@
  * server.ts and the files here import each other with ".ts": the app's bundler imports server.ts
  * from source and does not map ".js" to a .ts file.
  */
-import { hintFor } from "./_rules.ts";
+
 import { apiVersionHeader } from "../version.ts";
+import { hintFor } from "./_rules.ts";
 import type { Args, Config } from "./_types.ts";
 
 export const str = (a: Args, k: string): string => {

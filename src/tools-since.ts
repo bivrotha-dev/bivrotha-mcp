@@ -131,6 +131,7 @@ export const TOOL_SINCE: Record<string, string> = {
   erase_catalog_owner: "unreleased",
   erase_group: "unreleased",
   erase_subject: "unreleased",
+  estimate_cost: "unreleased",
   evaluate_flag: "0.5.0",
   event_exclude: "0.5.0",
   event_fate: "0.5.0",

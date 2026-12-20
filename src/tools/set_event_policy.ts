@@ -24,6 +24,9 @@ export const tool: Tool = {
     "property's fields are read as aspects: auto reads full aspect keys, retired names and objects named after an aspect domain, explicit " +
     "reads only full keys and schema fields annotated x-aspect, off reads nothing (an event's own aspects setting in put_schema_settings wins). " +
     "refundedPurchases (count, the default, or exclude) is what a fully refunded or cancelled purchase counts for: exclude leaves it out of experiments, funnels, attribution, lookalike seeds, prediction labels and recommendation signals (revenue and lifetime value are net either way); revenueRefundsBy (purchase, the default, or refund) is the period the revenue report puts a refund in. Fields left out go back to their defaults. " +
+    "lanes (max 50, one per source) keep the events of a named server source for analytics, measurement and security without a consent receipt, on the basis the controller declares: " +
+    "[{source, basis contract|legitimate_interest, purposes (analytics, measurement, security only), events (1..50 exact names), subjects external|any, scope property|group, retentionDays 1..395 (default 180), fields (attribute names the lane keeps)}]; " +
+    "never personalization, recommendations, advertising or sharing. securityLane (default false) adds security to every event of the property so a visitor with no answer is kept for fraud checks. Both change what is collected without consent and need the consent permission; read docs/consent/lawful-basis.md first. Omitting them removes them. " +
     "Events over budget or sampled out are dropped, so this needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
@@ -77,6 +80,28 @@ export const tool: Tool = {
       refundedPurchases: { type: "string", enum: ["count", "exclude"] },
       revenueRefundsBy: { type: "string", enum: ["purchase", "refund"] },
       neverSample: { type: ["array", "null"], items: { type: "string" }, maxItems: 200 },
+      lanes: {
+        type: "array",
+        maxItems: 50,
+        items: obj(
+          {
+            source: { type: "string", minLength: 1, maxLength: 64 },
+            basis: { type: "string", enum: ["contract", "legitimate_interest"] },
+            purposes: {
+              type: "array",
+              minItems: 1,
+              items: { type: "string", enum: ["analytics", "measurement", "security"] },
+            },
+            events: { type: "array", minItems: 1, maxItems: 50, items: { type: "string" } },
+            subjects: { type: "string", enum: ["external", "any"] },
+            scope: { type: "string", enum: ["property", "group"] },
+            retentionDays: { type: "integer", minimum: 1, maximum: 395 },
+            fields: { type: "array", maxItems: 100, items: { type: "string" } },
+          },
+          ["source", "basis", "purposes", "events"],
+        ),
+      },
+      securityLane: { type: "boolean" },
       rules: {
         type: "object",
         additionalProperties: obj({

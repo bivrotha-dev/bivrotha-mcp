@@ -341,6 +341,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_support_info` | next release |
 | `get_support_ticket` | next release |
 | `get_tombstone` | 0.5.0 |
+| `get_unknown_items` | next release |
 | `get_unmapped_categories` | next release |
 | `get_vault_key` | next release |
 | `get_webhook_delivery` | next release |

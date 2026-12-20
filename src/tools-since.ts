@@ -178,6 +178,7 @@ export const TOOL_SINCE: Record<string, string> = {
   get_support_info: "unreleased",
   get_support_ticket: "unreleased",
   get_tombstone: "0.5.0",
+  get_unknown_items: "unreleased",
   get_unmapped_categories: "unreleased",
   get_vault_key: "unreleased",
   get_webhook_delivery: "unreleased",

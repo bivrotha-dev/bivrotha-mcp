@@ -8,7 +8,8 @@ export const tool: Tool = {
   toolset: "config",
   op: "GET /properties",
   description:
-    "List the properties (sites/apps) of an org, with environment, sharing mode and verified domains.",
-  inputSchema: obj({ orgId: S.org }),
-  run: (a, c) => mgmt(c, `/properties?${orgQuery(orgOf(a, c))}`),
+    "List the properties (sites/apps) of an org, with environment, sharing mode and verified domains. deleted: true lists the ones deleted in the last 30 days (restore_property brings one back).",
+  inputSchema: obj({ orgId: S.org, deleted: { type: "boolean" } }),
+  run: (a, c) =>
+    mgmt(c, `/properties?${orgQuery(orgOf(a, c), a.deleted === true ? { deleted: "1" } : {})}`),
 };

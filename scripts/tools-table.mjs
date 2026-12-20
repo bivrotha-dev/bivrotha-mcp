@@ -82,7 +82,7 @@ export function descriptionOf(src) {
         break;
       }
     }
-    if (stop) return out;
+    if (stop) return out + src.slice(i + 1, j); // the text before the expression is the sentence's start
     try {
       out += Function(`"use strict"; return ${src.slice(i, j + 1)};`)();
     } catch {

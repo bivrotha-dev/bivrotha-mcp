@@ -555,14 +555,6 @@ export async function handleMessage(req: Req, c0: Config): Promise<Res | undefin
       let runArgs = args;
       if (isSensitive(tool, args)) {
         const token = typeof args.confirmationToken === "string" ? args.confirmationToken : "";
-        // A call that cannot run is refused before the user is asked about it (`confirm` is the gate itself).
-        const missing = ((tool.inputSchema as { required?: string[] }).required ?? []).filter(
-          (k) => k !== "confirm" && args[k] === undefined,
-        );
-        if (!token && missing.length)
-          return reply(req.id, {
-            result: failure(new Error(`Missing required argument: ${missing.join(", ")}`)),
-          });
         let confirmed = false;
         if (token) {
           const err = await redeemToken(c, token, tool.name, args);

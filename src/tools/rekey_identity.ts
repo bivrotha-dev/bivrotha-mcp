@@ -8,7 +8,8 @@ export const tool: Tool = {
   toolset: "people",
   op: "POST /identity/rekey",
   // A dry run changes nothing; a real one moves a profile to another account id (or merges two).
-  sensitiveWhen: (a) => a.dryRun !== true,
+  // (a call without both ids is refused by run, not put to the user)
+  sensitiveWhen: (a) => a.dryRun !== true && typeof a.from === "string" && typeof a.to === "string",
   preview: (a) =>
     `${a.merge === true ? "Merge" : "Change"} account ${String(a.from)} ${a.merge === true ? "into" : "to"} ` +
     `${String(a.to)}: the profile, its preferences, groups and consent state follow the new id ` +

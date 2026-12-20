@@ -23,7 +23,7 @@ export const tool: Tool = {
     "piiSubjectIds (warn|block) is what an email-shaped subject id does. aspectsMode (auto, the default; explicit; off) is how the " +
     "property's fields are read as aspects: auto reads full aspect keys, retired names and objects named after an aspect domain, explicit " +
     "reads only full keys and schema fields annotated x-aspect, off reads nothing (an event's own aspects setting in put_schema_settings wins). " +
-    "refundedPurchases (count, the default, or exclude) is what a fully refunded or cancelled purchase counts for: exclude leaves it out of experiments, funnels, attribution, lookalike seeds, prediction labels and recommendation signals (revenue and lifetime value are net either way); revenueRefundsBy (purchase, the default, or refund) is the period the revenue report puts a refund in. Fields left out go back to their defaults. " +
+    "refundedPurchases (count, the default, or exclude) is what a fully refunded or cancelled purchase counts for: exclude leaves it out of experiments, funnels, attribution, lookalike seeds, prediction labels and recommendation signals (revenue and lifetime value are net either way); revenueRefundsBy (purchase, the default, or refund) is the period the revenue report puts a refund in; revenueRules ({giftCards: deferred (the default: the sale of a gift card is not revenue, what is spent on purchases is) or at_sale (the sale is revenue, the spend is not)}; read from stored events, so a change moves past totals). Fields left out go back to their defaults. " +
     "lanes (max 50, one per source) keep the events of a named server source for analytics, measurement and security without a consent receipt, on the basis the controller declares: " +
     "[{source, basis contract|legitimate_interest, purposes (analytics, measurement, security only), events (1..50 exact names), subjects external|any, scope property|group, retentionDays 1..395 (default 180), fields (attribute names the lane keeps)}]; " +
     "never personalization, recommendations, advertising or sharing. securityLane (default false) adds security to every event of the property so a visitor with no answer is kept for fraud checks. Both change what is collected without consent and need the consent permission; read docs/consent/lawful-basis.md first. Omitting them removes them. " +
@@ -79,6 +79,7 @@ export const tool: Tool = {
       aspectsMode: { type: "string", enum: ["auto", "explicit", "off"] },
       refundedPurchases: { type: "string", enum: ["count", "exclude"] },
       revenueRefundsBy: { type: "string", enum: ["purchase", "refund"] },
+      revenueRules: obj({ giftCards: { type: "string", enum: ["deferred", "at_sale"] } }),
       neverSample: { type: ["array", "null"], items: { type: "string" }, maxItems: 200 },
       lanes: {
         type: "array",

@@ -14,7 +14,9 @@ export const tool: Tool = {
     "otherwise). A purchase not stored yet gets a pending refund that applies when it arrives; " +
     "422 when it exceeds what is left. refundId makes the call once-only (a repeat returns the " +
     "stored refund). kind is refund, cancellation, return or chargeback; occurredAt is when the " +
-    "money went back (the revenue report's accounting period); items are lines " +
+    "money went back (the revenue report's accounting period); method is how it went back " +
+    "(original, the default, or card, bank, wallet, points, store_credit, gift_card, crypto, other: " +
+    "store_credit is a credit the person can spend on a later purchase); items are lines " +
     "{item_id, quantity, amount} (when every line has an amount and amount is omitted, the " +
     "refund is their sum).",
   inputSchema: obj(
@@ -25,6 +27,10 @@ export const tool: Tool = {
       propertyId: S.property,
       refundId: { type: "string", minLength: 1, maxLength: 128 },
       kind: { type: "string", enum: ["refund", "cancellation", "return", "chargeback"] },
+      method: {
+        type: "string",
+        enum: ["original", "card", "bank", "wallet", "points", "store_credit", "gift_card", "crypto", "other"],
+      },
       occurredAt: { type: "string", format: "date-time" },
       items: {
         type: "array",
@@ -54,6 +60,7 @@ export const tool: Tool = {
         ...(opt(a, "propertyId") && opt(a, "orderId") ? { propertyId: opt(a, "propertyId") } : {}),
         ...(opt(a, "refundId") ? { refundId: opt(a, "refundId") } : {}),
         ...(opt(a, "kind") ? { kind: opt(a, "kind") } : {}),
+        ...(opt(a, "method") ? { method: opt(a, "method") } : {}),
         ...(opt(a, "occurredAt") ? { occurredAt: opt(a, "occurredAt") } : {}),
         ...(Array.isArray(a.items) ? { items: a.items } : {}),
         ...(opt(a, "amount") ? { amount: opt(a, "amount") } : {}),

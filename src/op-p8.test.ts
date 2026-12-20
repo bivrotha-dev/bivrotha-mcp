@@ -44,7 +44,12 @@ describe("billing limit tools", () => {
   });
 
   it("set_billing_limits asks first when the cap refuses lookups or the budgets change", async () => {
-    const f = ok({});
+    // a dry run is sent only to an API that says it honours one (DX-86) and answers Preference-Applied
+    const f = vi.fn<typeof fetch>(async (u) =>
+      String(u).includes("/agents/me")
+        ? Response.json({ capabilities: { dryRun: true } })
+        : Response.json({}, { headers: { "preference-applied": "dry-run" } }),
+    );
     const args = {
       orgId: org,
       monthlySpendCapUsd: 50,
@@ -56,8 +61,9 @@ describe("billing limit tools", () => {
     expect(real.text).toContain("cap overage at $50 a month; at the cap: block_reads");
     expect(f).not.toHaveBeenCalled();
     await call("set_billing_limits", { ...args, dryRun: true }, f);
-    expect(new URL(String(f.mock.calls[0]?.[0])).pathname).toBe("/api/v1/billing/limits");
-    expect(JSON.parse(String(f.mock.calls[0]?.[1]?.body))).toMatchObject({
+    const put = f.mock.calls.find(([u]) => String(u).includes("/billing/limits"));
+    expect(new URL(String(put?.[0])).pathname).toBe("/api/v1/billing/limits");
+    expect(JSON.parse(String(put?.[1]?.body))).toMatchObject({
       monthlySpendCapUsd: 50,
       onCap: "block_reads",
       lookupBudgets: [{ scope: "key", id: key, monthlyLookupBudget: 100 }],

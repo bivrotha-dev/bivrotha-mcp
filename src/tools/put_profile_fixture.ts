@@ -5,7 +5,7 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "put_profile_fixture",
   access: "write",
-  toolset: "debug",
+  toolset: "people",
   op: "PUT /profiles/fixtures",
   idempotent: true,
   preview: (a) => `store a test profile for ${String(a.subject)} on property ${String(a.property)}`,

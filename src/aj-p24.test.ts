@@ -88,7 +88,12 @@ describe("journey enrolment, history and test-send tools (AJ-57, AJ-59)", () => 
       h,
     );
     expect(hit(h).url.pathname).toBe(`/api/v1/journeys/${J}/test-send`);
-    expect(JSON.parse(String(hit(h).init.body))).toEqual({ ...ts, orgId: "o" });
+    // the journey is in the path, not the body
+    expect(JSON.parse(String(hit(h).init.body))).toEqual({
+      step: "remind",
+      subject: "account:qa-1",
+      orgId: "o",
+    });
   });
 
   it("journey_test_send_state polls the send", async () => {

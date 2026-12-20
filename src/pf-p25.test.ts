@@ -28,11 +28,14 @@ describe("aspects mapping mode and usage (PF-38)", () => {
     expect(u.searchParams.has("key")).toBe(false);
   });
 
-  it("put_schema_settings sends aspects, null when left out", async () => {
+  it("put_schema_settings sends aspects, and null clears it; left out, the saved value stays", async () => {
     const f = ok();
     await call("put_schema_settings", { eventName: "x", aspects: "explicit" }, f);
     expect(JSON.parse(String(f.mock.calls[0]?.[1]?.body)).aspects).toBe("explicit");
-    await call("put_schema_settings", { eventName: "x" }, f);
+    await call("put_schema_settings", { eventName: "x", aspects: null }, f);
     expect(JSON.parse(String(f.mock.calls[1]?.[1]?.body)).aspects).toBeNull();
+    // only what was given (shared conformance: schema settings put); the API keeps the stored mode
+    await call("put_schema_settings", { eventName: "x" }, f);
+    expect(JSON.parse(String(f.mock.calls[2]?.[1]?.body))).not.toHaveProperty("aspects");
   });
 });

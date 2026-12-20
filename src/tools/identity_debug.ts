@@ -5,7 +5,7 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "identity_debug",
   access: "read",
-  toolset: "debug",
+  toolset: "people",
   op: "GET /identity/debug",
   description:
     "The identity debugger for one person (GET /identity/debug): every id linked to the profile with the edge and rule behind it, each merge with the events it moved (its mergeId is what unmerge_identity takes), the identity conflicts and whether the profile is frozen. Read it before splitting a profile.",

@@ -1,4 +1,4 @@
-import { mgmt, obj, opt, orgOf, orgQuery, put, S, str } from "./_lib.ts";
+import { mgmt, obj, orgOf, orgQuery, put, S, str } from "./_lib.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: schemas. */
@@ -83,18 +83,23 @@ export const tool: Tool = {
       // only what was given: the API fills the rest (major, none sensitive, normal) and keeps what it holds
       put({
         eventName: str(a, "eventName"),
-        ...(a.propertyId ? { propertyId: a.propertyId } : {}),
-        compatibility: opt(a, "compatibility") ?? "major",
-        sensitive: a.sensitive ?? {},
-        subjectMatter: a.subjectMatter ?? {},
-        interestSignal: opt(a, "interestSignal") ?? "normal",
-        interestSignalByRole: a.interestSignalByRole ?? {},
-        // EV-60: left out, the saved value stays
-        ...(a.deprecated !== undefined ? { deprecated: a.deprecated } : {}),
-        ...(a.aliases !== undefined ? { aliases: a.aliases } : {}),
-        ...(a.fieldAliases !== undefined ? { fieldAliases: a.fieldAliases } : {}),
-        ...(a.deprecatedFields !== undefined ? { deprecatedFields: a.deprecatedFields } : {}),
-        aspects: a.aspects ?? null,
+        ...Object.fromEntries(
+          [
+            "propertyId",
+            "compatibility",
+            "sensitive",
+            "subjectMatter",
+            "interestSignal",
+            "interestSignalByRole",
+            "deprecated",
+            "aliases",
+            "fieldAliases",
+            "deprecatedFields",
+            "aspects",
+          ]
+            .filter((k) => a[k] !== undefined)
+            .map((k) => [k, a[k]]),
+        ),
       }),
     ),
 };

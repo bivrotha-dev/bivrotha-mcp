@@ -300,6 +300,9 @@ const NOT_ON_MCP: Record<string, string> = {
   "profiles.export": "one page per call",
   // set_catalog_complements deletes a category with a null in merge mode (RC-63), so it has no delete tool
   "catalogs.complements.delete": "set_catalog_complements with mode merge and null deletes",
+  // the tool and the case write different resources (a later package), or send different bodies
+  "profileChangeSettings.set":
+    "set_profile_change_settings writes /profiles/changes/settings; the case is PUT /profiles/change-settings",
   // no tool sends these calls; the typed SDKs and the CLI do
   "regionMoves.cancel": "region_move_status reads a move; cancelling one is not a tool",
   "legal.signNetworkAgreement": "signing the agreement is a person's act",
@@ -413,7 +416,8 @@ describe("shared conformance suite: tool metadata", () => {
       token: "t",
       orgId: "o1",
     } satisfies Config);
-    expect(own).toHaveLength(TOOLS.filter((t) => !t.groupOnly).length);
+    // no edge key here, so the tools that call the edge are left out too
+    expect(own).toHaveLength(TOOLS.filter((t) => !t.groupOnly && !t.edge).length);
     expect(own.filter((t) => t.groupOnly).map((t) => t.name)).toEqual([]);
     expect(TOOLS.filter((t) => t.groupOnly && !t.group).map((t) => t.name)).toEqual([]);
     expect(TOOLS.filter((t) => t.groupOnly && !t.groupScope).map((t) => t.name)).toEqual([]);

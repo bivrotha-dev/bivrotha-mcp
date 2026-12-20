@@ -25,6 +25,11 @@ describe("import-run tools", () => {
     expect(JSON.parse(String(f.mock.calls[0]?.[1]?.body))).toMatchObject({
       mode: "url", format: "csv", sourceUrl: "https://f.example/a.csv", mapping, dryRun: true,
     });
+    // the url form, with no mode: the service infers it
+    await call("import_create", { orgId: org, propertyId: org, url: "https://f.example/a.csv", format: "csv", mapping, dryRun: true }, f);
+    const sent = JSON.parse(String(f.mock.calls[1]?.[1]?.body));
+    expect(sent).toMatchObject({ url: "https://f.example/a.csv" });
+    expect(sent.mode).toBeUndefined();
   });
 
   it("import_get and import_list read the run routes", async () => {

@@ -2,6 +2,7 @@
 // biome-ignore-all format: generated
 // biome-ignore-all assist/source/organizeImports: generated, sorted by file name
 import type { Tool } from "./_types.ts";
+import { tool as accept_property_move } from "./accept_property_move.ts";
 import { tool as account_export_schema } from "./account_export_schema.ts";
 import { tool as activate_consent_settings_version } from "./activate_consent_settings_version.ts";
 import { tool as add_preference_entries } from "./add_preference_entries.ts";
@@ -112,6 +113,7 @@ import { tool as get_profile_panel } from "./get_profile_panel.ts";
 import { tool as get_profile_panel_layout } from "./get_profile_panel_layout.ts";
 import { tool as get_profile_state_rules } from "./get_profile_state_rules.ts";
 import { tool as get_property_job } from "./get_property_job.ts";
+import { tool as get_property_region_move } from "./get_property_region_move.ts";
 import { tool as get_readiness } from "./get_readiness.ts";
 import { tool as get_recommend_settings } from "./get_recommend_settings.ts";
 import { tool as get_request } from "./get_request.ts";
@@ -199,6 +201,8 @@ import { tool as lookup_profile } from "./lookup_profile.ts";
 import { tool as mapping_coverage } from "./mapping_coverage.ts";
 import { tool as metrics_get } from "./metrics_get.ts";
 import { tool as monitor_create } from "./monitor_create.ts";
+import { tool as move_property } from "./move_property.ts";
+import { tool as move_property_region } from "./move_property_region.ts";
 import { tool as mrr_report } from "./mrr_report.ts";
 import { tool as network_status } from "./network_status.ts";
 import { tool as normalize_interest_values } from "./normalize_interest_values.ts";
@@ -241,6 +245,7 @@ import { tool as recommend_strategies } from "./recommend_strategies.ts";
 import { tool as record_fixture } from "./record_fixture.ts";
 import { tool as redeliver_webhook } from "./redeliver_webhook.ts";
 import { tool as refund_event } from "./refund_event.ts";
+import { tool as region_migration_report } from "./region_migration_report.ts";
 import { tool as register_property } from "./register_property.ts";
 import { tool as release_quarantined_events } from "./release_quarantined_events.ts";
 import { tool as remove_identity_contact } from "./remove_identity_contact.ts";
@@ -336,6 +341,7 @@ import { tool as whoami } from "./whoami.ts";
 
 /** Every tool, in file-name order. */
 export const TOOLS: Tool[] = [
+  accept_property_move,
   account_export_schema,
   activate_consent_settings_version,
   add_preference_entries,
@@ -446,6 +452,7 @@ export const TOOLS: Tool[] = [
   get_profile_panel_layout,
   get_profile_state_rules,
   get_property_job,
+  get_property_region_move,
   get_readiness,
   get_recommend_settings,
   get_request,
@@ -533,6 +540,8 @@ export const TOOLS: Tool[] = [
   mapping_coverage,
   metrics_get,
   monitor_create,
+  move_property,
+  move_property_region,
   mrr_report,
   network_status,
   normalize_interest_values,
@@ -575,6 +584,7 @@ export const TOOLS: Tool[] = [
   record_fixture,
   redeliver_webhook,
   refund_event,
+  region_migration_report,
   register_property,
   release_quarantined_events,
   remove_identity_contact,

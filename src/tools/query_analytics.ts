@@ -9,12 +9,12 @@ export const tool: Tool = {
   toolset: "analytics",
   output: OUT.query_analytics,
   description:
-    "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-10 steps, windowSeconds up to 90 days, range up to 366 days; stepWindows, order sequence|strict|any, exclude, matchOn attr.<key>, interval day|week|month answers { steps, series }, countBy person|subject|session|group; each step has medianSeconds and p90Seconds), retention (cohorts, periods, startEvent, returnEvent, grain day|week|month, mode on|on_or_after, cohortBy; up to 53 cohorts and 52 periods), paths (event, direction, pathSteps up to 10, limit, exclude, label, withinSeconds, graph: true answers { nodes, edges }), active (daily, weekly and monthly active people and DAU/MAU stickiness per day, from/to, events, windowDays 28|30), usage (events per day by outcome; days), attribution (conversions credited to touches: UTM, click-id, referrer, referral codes and declared touch types such as a partner or a code; model first|last|linear|position_based|time_decay with halfLifeDays, windowDays, days or from/to (at most 92 days), touch, conversion (any event: one outside the property's conversion list, or with where and valueAttr, is read from the events themselves), where (conditions on the conversion event, each dimension:op:value, e.g. attr.plan:eq:pro), valueAttr (revenue or attr.<key>), groupBy channel|source|campaign|code|touch_type|touch_id; the org's channel rules rename channels, see get_attribution_settings), attribution_paths (the sequences of touches before a conversion, one row per path with conversions and revenue; the attribution arguments plus channel, campaign and limit), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>: the variant the person was exposed to before the event, at most 3 different flag dimensions per query...) or query (the POST /analytics/query body in `query`; its own kind is events (groupBy, filters, measure), funnel, retention, paths, time_to_convert or ltv, with per-step where filters; see docs/analytics.md). propertyId (one id or a comma-separated list), groupId (only events that name that group; `by` and groupBy accept `group` too) and audienceId narrow every kind; `by` also splits a series or funnel into groups. from/to are RFC 3339 times. Answers { rows, meta, nextCursor? }: meta says how fresh the data is (asOf, rolledUpTo, partial) and whether a limit cut the rows (rowsTruncated). When more rows exist, nextCursor is set: send it back as `cursor` with the same arguments for the next page (breakdown, and query of kind events; up to 100,000 rows deep). tz (an IANA zone; default the org's analytics zone) cuts days and weeks and makes a date-only from/to that zone's midnight; countBy person|subject says what a people figure counts (default person: one per profile); traitAt and segmentAt (event|latest) read trait and segment dimensions as they were at each event; attribution takes currency (an ISO 4217 code) and otherwise answers one block per currency. Query measures also include min, max, median, p99, distinct, p90, per_person and {ratio:[a,b]}, with compareTo and cumulative. Larger results are asynchronous (`bivrotha query json --async` or POST /analytics/query?async=1) and are not run by this tool.",
+    "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-10 steps, windowSeconds up to 90 days, range up to 366 days; stepWindows, order sequence|strict|any, exclude, matchOn attr.<key>, interval day|week|month answers { steps, series }, countBy person|subject|session|group; each step has medianSeconds and p90Seconds), retention (cohorts, periods, startEvent, returnEvent, grain day|week|month, mode on|on_or_after, cohortBy; up to 53 cohorts and 52 periods), paths (event, direction, pathSteps up to 10, limit, exclude, label, withinSeconds, graph: true answers { nodes, edges }), active (daily, weekly and monthly active people and DAU/MAU stickiness per day, from/to, events, windowDays 28|30), usage (events per day by outcome; days), attribution (conversions credited to touches: UTM, click-id, referrer, referral codes and declared touch types such as a partner or a code; model first|last|linear|position_based|time_decay with halfLifeDays, windowDays, days or from/to (at most 92 days), touch, conversion (any event: one outside the property's conversion list, or with where and valueAttr, is read from the events themselves), where (conditions on the conversion event, each dimension:op:value, e.g. attr.plan:eq:pro), valueAttr (revenue or attr.<key>), groupBy channel|source|campaign|code|touch_type|touch_id; the org's channel rules rename channels, see get_attribution_settings), attribution_paths (the sequences of touches before a conversion, one row per path with conversions and revenue; the attribution arguments plus channel, campaign and limit), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>: the variant the person was exposed to before the event, at most 3 different flag dimensions per query...) or query (the POST /analytics/query body in `query`; its own kind is events (groupBy, filters, measure), funnel, retention, paths, time_to_convert or ltv, with per-step where filters; see docs/analytics.md). propertyId (one id or a comma-separated list), groupId (only events that name that group; `by` and groupBy accept `group` too) and audienceId narrow every kind; `by` also splits a series or funnel into groups. from/to are RFC 3339 times. Answers { rows, meta, nextCursor? }: meta says how fresh the data is (asOf, rolledUpTo, partial) and whether a limit cut the rows (rowsTruncated). When more rows exist, nextCursor is set: send it back as `cursor` with the same arguments for the next page (breakdown, and query of kind events; up to 100,000 rows deep). tz (an IANA zone; default the org's analytics zone) cuts days and weeks and makes a date-only from/to that zone's midnight; countBy person|subject says what a people figure counts (default person: one per profile); traitAt and segmentAt (event|latest) read trait and segment dimensions as they were at each event; attribution takes currency (an ISO 4217 code) and otherwise answers one block per currency. Query measures also include min, max, median, p99, distinct, p90, per_person and {ratio:[a,b]}, with compareTo and cumulative. kind=events lists the event names with count, firstSeen, lastSeen and a 7-day trend (from, to, propertyId, limit); kind=attributes (with event) lists the attributes that event carries: type, fillRate, distinctApprox, topValues (only values 5 or more sampled events carry), sensitive and declared, for building attr.<key> breakdowns and filters. includeAnonymous adds the events the edge counted without a profile; weighted=false returns raw counts of sampled events. Larger results are asynchronous (`bivrotha query json --async` or POST /analytics/query?async=1) and are not run by this tool.",
   inputSchema: obj(
     {
       orgId: S.org,
       kind: {
-        enum: ["series", "funnel", "retention", "paths", "active", "usage", "breakdown", "attribution", "attribution_paths", "query"],
+        enum: ["series", "funnel", "retention", "paths", "active", "usage", "breakdown", "attribution", "attribution_paths", "query", "events", "attributes"],
       },
       by: S.str,
       query: {
@@ -48,7 +48,7 @@ export const tool: Tool = {
       cohortBy: { enum: ["first_seen", "first_start_event"], description: "retention: how a person joins a cohort" },
       direction: { enum: ["next", "prev"], description: "paths: after (default) or before the event" },
       pathSteps: { type: "integer", minimum: 1, maximum: 10, description: "paths: how many steps to follow (default 1)" },
-      limit: { type: "integer", minimum: 1, maximum: 200, description: "paths and attribution_paths: most rows returned (default 25)" },
+      limit: { type: "integer", minimum: 1, maximum: 1000, description: "paths and attribution_paths: most rows returned (default 25, at most 200); events: most event names (at most 1000)" },
       label: { type: "string", description: "paths: attr.<key> or a dimension a step is labelled with" },
       withinSeconds: { type: "integer", minimum: 1, description: "paths: a step further than this from the anchor is null" },
       graph: { type: "boolean", description: "paths: answer { nodes, edges } for a flow diagram" },
@@ -117,6 +117,16 @@ export const tool: Tool = {
       traitAt: { enum: ["event", "latest"], description: "trait dimensions as at each event, or now (default latest)" },
       segmentAt: { enum: ["event", "latest"], description: "segment dimensions as at each event, or now (default latest)" },
       currency: { type: "string", description: "attribution: only this ISO 4217 currency" },
+      includeAnonymous: {
+        type: "boolean",
+        description:
+          "series (day), breakdown (by country or event) and query of kind events: add the events accepted without a profile, counted per UTC day and never stored; rows gain `anonymous`. Only a count, in UTC",
+      },
+      weighted: {
+        type: "boolean",
+        description: "false returns the raw counts of the kept events instead of counts weighted by the sample rate",
+      },
+      top: { type: "integer", minimum: 1, maximum: 25, description: "attributes: top values per attribute" },
       source: {
         enum: ["any", "live", "backfill"],
         description:
@@ -138,6 +148,21 @@ export const tool: Tool = {
         })}`,
       );
     const range = { from: opt(a, "from"), to: opt(a, "to") };
+    if (kind === "events")
+      return mgmt(
+        c,
+        `/analytics/events?${orgQuery(org, { ...range, propertyId, limit: a.limit === undefined ? undefined : String(a.limit), envelope: "1" })}`,
+      );
+    if (kind === "attributes")
+      return mgmt(
+        c,
+        `/analytics/events/${encodeURIComponent(str(a, "event"))}/attributes?${orgQuery(org, {
+          ...range,
+          propertyId,
+          top: a.top === undefined ? undefined : String(a.top),
+          envelope: "1",
+        })}`,
+      );
     // Every analysis is asked for as { rows, meta }, narrowed by the same scope.
     const groupId = opt(a, "groupId");
     const source = opt(a, "source");
@@ -147,6 +172,10 @@ export const tool: Tool = {
       traitAt: opt(a, "traitAt"),
       segmentAt: opt(a, "segmentAt"),
     };
+    const flags = {
+      includeAnonymous: a.includeAnonymous === undefined ? undefined : String(a.includeAnonymous),
+      weighted: a.weighted === undefined ? undefined : String(a.weighted),
+    };
     const scope = {
       propertyId,
       group: groupId,
@@ -154,6 +183,7 @@ export const tool: Tool = {
       source,
       envelope: "1",
       ...zoned,
+      ...flags,
     };
     if (kind === "series")
       return mgmt(
@@ -268,13 +298,15 @@ export const tool: Tool = {
           ...(groupId ? { groupId } : {}),
           ...(source ? { source } : {}),
           ...Object.fromEntries(Object.entries(zoned).filter(([, v]) => v !== undefined)),
+          ...(a.includeAnonymous === undefined ? {} : { includeAnonymous: a.includeAnonymous }),
+          ...(a.weighted === undefined ? {} : { weighted: a.weighted }),
           ...(opt(a, "cursor") ? { cursor: opt(a, "cursor") } : {}),
           ...q,
         }),
       });
     }
     throw new Error(
-      "kind must be series, funnel, retention, paths, active, usage, breakdown, attribution, attribution_paths or query",
+      "kind must be series, funnel, retention, paths, active, usage, breakdown, attribution, attribution_paths, events, attributes or query",
     );
   },
 };

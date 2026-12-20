@@ -30,6 +30,7 @@ import { tool as audience_from_template } from "./audience_from_template.ts";
 import { tool as audience_history } from "./audience_history.ts";
 import { tool as audience_overlap } from "./audience_overlap.ts";
 import { tool as audience_similar_interests } from "./audience_similar_interests.ts";
+import { tool as backfill_analytics_dimension } from "./backfill_analytics_dimension.ts";
 import { tool as backfill_warehouse_export } from "./backfill_warehouse_export.ts";
 import { tool as batch } from "./batch.ts";
 import { tool as billing_entitlements } from "./billing_entitlements.ts";
@@ -145,6 +146,7 @@ import { tool as flag_history } from "./flag_history.ts";
 import { tool as flag_stats } from "./flag_stats.ts";
 import { tool as get_account_export } from "./get_account_export.ts";
 import { tool as get_account_import } from "./get_account_import.ts";
+import { tool as get_analytics_dimensions } from "./get_analytics_dimensions.ts";
 import { tool as get_aspect } from "./get_aspect.ts";
 import { tool as get_billing_identity } from "./get_billing_identity.ts";
 import { tool as get_billing_limits } from "./get_billing_limits.ts";
@@ -387,6 +389,7 @@ import { tool as property_groups_list } from "./property_groups_list.ts";
 import { tool as propose_aspect_change } from "./propose_aspect_change.ts";
 import { tool as propose_taxonomy_nodes } from "./propose_taxonomy_nodes.ts";
 import { tool as purge_property } from "./purge_property.ts";
+import { tool as put_analytics_dimensions } from "./put_analytics_dimensions.ts";
 import { tool as put_catalog } from "./put_catalog.ts";
 import { tool as put_computed_trait } from "./put_computed_trait.ts";
 import { tool as put_consent_keys } from "./put_consent_keys.ts";
@@ -598,6 +601,7 @@ export const TOOLS: Tool[] = [
   audience_history,
   audience_overlap,
   audience_similar_interests,
+  backfill_analytics_dimension,
   backfill_warehouse_export,
   batch,
   billing_entitlements,
@@ -713,6 +717,7 @@ export const TOOLS: Tool[] = [
   flag_stats,
   get_account_export,
   get_account_import,
+  get_analytics_dimensions,
   get_aspect,
   get_billing_identity,
   get_billing_limits,
@@ -955,6 +960,7 @@ export const TOOLS: Tool[] = [
   propose_aspect_change,
   propose_taxonomy_nodes,
   purge_property,
+  put_analytics_dimensions,
   put_catalog,
   put_computed_trait,
   put_consent_keys,

@@ -43,10 +43,11 @@ export const tool: Tool = {
             "state",
             "freshness",
             "completeness",
+            "follows",
           ],
         },
         description:
-          "Sections to return; default all except freshness (when each part was last computed and when the next run is due; ask for it by name) and completeness (the share of each named completeness set the person has answered). An unknown name is a 400 that lists the valid ones.",
+          "Sections to return; default all except freshness (when each part was last computed and when the next run is due; ask for it by name), completeness (the share of each named completeness set the person has answered) and follows (the sellers, stores, brands and categories the person follows). An unknown name is a 400 that lists the valid ones.",
       },
       keys: {
         ...strs,

@@ -108,6 +108,7 @@ import { tool as get_group_preferences } from "./get_group_preferences.ts";
 import { tool as get_job } from "./get_job.ts";
 import { tool as get_labels } from "./get_labels.ts";
 import { tool as get_limits } from "./get_limits.ts";
+import { tool as get_org_policy } from "./get_org_policy.ts";
 import { tool as get_prediction_score } from "./get_prediction_score.ts";
 import { tool as get_preferences } from "./get_preferences.ts";
 import { tool as get_probe_windows } from "./get_probe_windows.ts";
@@ -453,6 +454,7 @@ export const TOOLS: Tool[] = [
   get_job,
   get_labels,
   get_limits,
+  get_org_policy,
   get_prediction_score,
   get_preferences,
   get_probe_windows,

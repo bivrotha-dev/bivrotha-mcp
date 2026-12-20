@@ -182,6 +182,8 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `aspect_coverage` | next release |
 | `aspect_question` | next release |
 | `aspect_usage` | next release |
+| `attach_audience_destination` | next release |
+| `audience_destination_status` | next release |
 | `audience_from_template` | next release |
 | `audience_history` | next release |
 | `audience_overlap` | next release |
@@ -195,8 +197,11 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `cancel_account_export` | 0.5.0 |
 | `cancel_account_import` | next release |
 | `catalog_feeds` | next release |
+| `catalog_owner_list` | next release |
+| `catalog_owner_put` | next release |
 | `catalog_slots` | next release |
 | `changelog` | 0.5.0 |
+| `check_audience_members` | next release |
 | `check_sensitivity` | next release |
 | `check_suppression` | next release |
 | `claim_sla` | 0.5.0 |
@@ -206,6 +211,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `clear_preferences` | 0.5.0 |
 | `clear_profile_state_rules` | next release |
 | `clear_test_data` | next release |
+| `clone_property` | next release |
 | `config_drift` | next release |
 | `config_plan` | next release |
 | `config_state` | next release |
@@ -220,6 +226,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `consent_notice_impact` | next release |
 | `consent_proof` | next release |
 | `consent_status` | 0.5.0 |
+| `consent_timeline` | next release |
 | `copy_flag` | next release |
 | `create_account_export` | 0.5.0 |
 | `create_account_import` | next release |
@@ -277,6 +284,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `explain_audience_membership` | next release |
 | `explain_code` | next release |
 | `explain_event` | 0.5.0 |
+| `export_audience` | next release |
 | `export_catalog_owner` | next release |
 | `export_group` | next release |
 | `export_profiles` | next release |
@@ -310,6 +318,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_interest_alias_apply` | next release |
 | `get_interest_settings` | next release |
 | `get_job` | 0.5.0 |
+| `get_journey_settings` | next release |
 | `get_labels` | 0.5.0 |
 | `get_limits` | next release |
 | `get_org_limits` | next release |
@@ -354,12 +363,14 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `integrations_status` | next release |
 | `journey_activate` | next release |
 | `journey_dry_run` | next release |
+| `journey_holdout_stats` | next release |
 | `journey_stats` | next release |
 | `journey_test_send` | next release |
 | `journey_test_send_state` | next release |
 | `journey_version` | next release |
 | `journey_versions` | next release |
 | `known_issues` | 0.5.0 |
+| `legal_processing_record` | next release |
 | `lift_tombstone` | 0.5.0 |
 | `list_account_exports` | 0.5.0 |
 | `list_account_imports` | next release |
@@ -378,6 +389,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_audit` | next release |
 | `list_audit_actions` | next release |
 | `list_audit_streams` | next release |
+| `list_catalog_changes` | next release |
 | `list_catalog_items` | 0.5.0 |
 | `list_connectors` | next release |
 | `list_consent_region_groups` | next release |
@@ -461,7 +473,12 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `move_property` | next release |
 | `move_property_region` | next release |
 | `mrr_report` | next release |
+| `network_agreement_status` | next release |
+| `network_contributions` | next release |
+| `network_ledger` | next release |
 | `network_received` | next release |
+| `network_report` | next release |
+| `network_reports` | next release |
 | `network_status` | 0.5.0 |
 | `next_questions` | next release |
 | `normalize_interest_values` | 0.5.0 |
@@ -487,6 +504,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `profile_changes` | 0.5.0 |
 | `profile_journeys` | next release |
 | `profile_why_not` | next release |
+| `promote_property` | next release |
 | `property_app_clients_set` | next release |
 | `property_group_create` | next release |
 | `property_group_delete` | next release |
@@ -521,6 +539,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `recommend_catalog` | next release |
 | `recommend_evaluation_get` | next release |
 | `recommend_evaluation_start` | next release |
+| `recommend_exposure_report` | next release |
 | `recommend_in_store` | next release |
 | `recommend_monitors` | next release |
 | `recommend_query` | next release |
@@ -567,6 +586,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `retention_preview` | 0.5.0 |
 | `retention_stores_get` | 0.5.0 |
 | `retention_stores_set` | 0.5.0 |
+| `retract_event` | next release |
 | `revenue_report` | 0.5.0 |
 | `revert_version` | 0.5.0 |
 | `review_identity` | next release |
@@ -588,6 +608,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `seed_property` | next release |
 | `send_test_event` | 0.5.0 |
 | `set_aspect_domain` | next release |
+| `set_audience_destination_enabled` | next release |
 | `set_billing_limits` | next release |
 | `set_catalog_synonyms` | next release |
 | `set_category_map` | next release |
@@ -602,6 +623,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `set_identity_rules` | next release |
 | `set_interest_alias` | 0.5.0 |
 | `set_interest_settings` | next release |
+| `set_journey_settings` | next release |
 | `set_labels` | 0.5.0 |
 | `set_milestones` | next release |
 | `set_preference_topics` | 0.5.0 |

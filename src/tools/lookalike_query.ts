@@ -24,7 +24,11 @@ export const tool: Tool = {
         'The site\'s consent state, e.g. ["personalization_site"]; without it only non-personal context is used',
     },
     scope: { type: "string", enum: ["site", "network", "auto"] },
-    outcomes: { ...strs, description: 'Limit the answer, e.g. ["conversion","categories"]' },
+    outcomes: {
+      ...strs,
+      description:
+        'Limit the answer, e.g. ["conversion","categories"]. Also next_attributes, price_band, condition, owners, engagement and attribute:attributes.<key> (at most 8 attribute: paths); these are site scope only',
+    },
     explain: { type: "boolean", description: "Top contributing dimensions" },
   }),
   run: (a, c) => mgmt(c, `/lookalike/query?${orgQuery(orgOf(a, c))}`, post(lookalikeQuery(a))),

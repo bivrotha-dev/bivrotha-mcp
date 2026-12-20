@@ -444,6 +444,7 @@ describe("DX-76: typed results", () => {
       "clear_catalog_vectors",
       "clear_preferences",
       "clear_test_data",
+      "delete_audience",
       "delete_events",
       "delete_group",
       "delete_source",

@@ -22,8 +22,11 @@ export const tool: Tool = {
     "unconverted}, the same events in that currency; `units` lists values that are not money " +
     "(points, credits, tokens; set_unit) on lines of their own, never converted and never in the total. " +
     "channel keeps the purchases of one sales channel (a refund follows its purchase); groupBy channel " +
-    "answers one report per channel as {channels: [{channel, currencies}]}. Sales volume is not revenue: " +
-    "see gmv_report.",
+    "answers one report per channel as {channels: [{channel, currencies}]}. Each currency row also has " +
+    "gmv (the sales volume of marketplace sellers), fees (what the platform took on those sales and " +
+    "the fees of purchases) and takeRate (fees / gmv, four places, null without sales volume): the " +
+    "platform's own revenue is fees, gmv is the sellers' sales, and none is added to gross. " +
+    "Sales volume is not revenue: see gmv_report.",
   inputSchema: obj(
     {
       orgId: S.org,

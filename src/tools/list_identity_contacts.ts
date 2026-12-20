@@ -1,5 +1,5 @@
-import { mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.js";
-import type { Tool } from "./_types.js";
+import { mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
 
 /** Group: people (docs/concepts/identity.md, Changing or removing an email or phone). */
 export const tool: Tool = {

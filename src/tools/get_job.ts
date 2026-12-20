@@ -1,5 +1,5 @@
-import { enc, mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.js";
-import type { Tool } from "./_types.js";
+import { enc, mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
 
 /** Group: operations. */
 export const tool: Tool = {

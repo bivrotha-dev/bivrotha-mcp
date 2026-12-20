@@ -2,8 +2,8 @@
  * Known issues as data (GET /api/v1/known-issues, public): the list docs/known-issues.md is
  * written from. Shared by the known_issues tool and doctor. Not a tool (the file starts with "_").
  */
-import { call } from "./_lib.js";
-import type { Config } from "./_types.js";
+import { call } from "./_lib.ts";
+import type { Config } from "./_types.ts";
 
 export interface KnownIssue {
   id: string;

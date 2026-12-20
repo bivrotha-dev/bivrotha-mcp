@@ -1,5 +1,5 @@
-import { call, obj, opt, S } from "./_lib.js";
-import type { Tool } from "./_types.js";
+import { call, obj, opt, S } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
 
 /** Group: orientation. */
 export const tool: Tool = {

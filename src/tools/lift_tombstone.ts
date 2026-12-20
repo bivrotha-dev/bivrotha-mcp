@@ -1,5 +1,5 @@
-import { json, mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.js";
-import type { Tool } from "./_types.js";
+import { json, mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
 
 /** Group: consent and erasure (docs/consent/revoke.md, Tombstones). */
 export const tool: Tool = {

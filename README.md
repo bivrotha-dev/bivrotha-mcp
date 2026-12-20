@@ -69,7 +69,7 @@ Start with `whoami`; run `doctor` when something does not work.
 - **Schemas**: `list_schemas`, `put_schema`, `list_schema_settings`, `put_schema_settings` (also the fields that describe an item, `subjectMatter`, and `interestSignal` per event and role)
 - **Sensitive terms**: `get_sensitive_terms` (the list the scanner uses, with its version, languages and strengths; public)
 - **Dry runs**: every write and sensitive tool takes `dryRun: true` and returns the diff, what the write needs and the audit events without changing anything or asking for confirmation (the API must report `capabilities.dryRun`; the answer must carry `Preference-Applied: dry-run`); `delete_events` and `event_exclude` keep their own `dryRun`, which counts
-- **Stored events**: `delete_events` (a real deletion needs confirmation; `dryRun` counts), `refund_event`, `list_refunds`, `revenue_report`
+- **Stored events**: `delete_events` (a real deletion needs confirmation; `dryRun` counts), `refund_event`, `list_refunds`, `revenue_report`, `retract_event` (edge credentials: take events your property sent out of every report; one id or up to 100; needs confirmation)
 - **Audiences**: `list_audiences`, `preview_audience`, `create_audience`, `update_audience`, `draft_audience`, `list_audience_drafts`
 - **Analytics**: `query_analytics` (`series`, `funnel`, `usage`)
 - **Flags**: `list_flags`, `save_flag`
@@ -476,6 +476,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `retention_preview`                 | 0.5.0        |
 | `retention_stores_get`              | 0.5.0        |
 | `retention_stores_set`              | 0.5.0        |
+| `retract_event`                     | next release |
 | `revenue_report`                    | 0.5.0        |
 | `revert_version`                    | 0.5.0        |
 | `review_identity`                   | ?            |

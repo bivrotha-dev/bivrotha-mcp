@@ -122,6 +122,14 @@ export const OUT = {
     receipt: open("The edge's dry-run receipt"),
   }),
   send_test_event: shape({ eventId: string, response: open("The edge's receipt") }, ["eventId"]),
+  retract_event: shape({
+    id: string,
+    retracted: boolean,
+    status: string,
+    replacedBy: string,
+    recompute: open("What was rebuilt"),
+    results: array(open("One retract result per id of a list call")),
+  }),
   get_limits: shape({
     org: shape({ orgId: string, effective: open(), resources: open(), rateLimit: open() }),
   }),

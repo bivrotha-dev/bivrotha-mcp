@@ -333,6 +333,7 @@ const NAMES = [
   "retention_preview",
   "retention_stores_get",
   "retention_stores_set",
+  "retract_event",
   "revenue_report",
   "revert_version",
   "review_identity",

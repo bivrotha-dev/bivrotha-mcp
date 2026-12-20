@@ -39,7 +39,7 @@ export const tool: Tool = {
       rules: {
         type: "object",
         description:
-          "pin, boost, bury, diversity (one {field, max, minGap} or a list of up to 5), explore, fatigue",
+          "pin, boost, bury, diversity (one {field, max, minGap} or a list of up to 5), explore, fatigue, affinity {price, condition}, statedPreference {weight, perField}, networkInterests. A boost or bury entry is {field, weight} with one matcher: value, values (any of up to 100), range {gte, gt, lte, lt} or decay (a half-life such as 14d on createdAt, updatedAt or restockedAt); op lt, lte, gt or gte with value compares numerically; add currency with a price field",
       },
       scope: {
         type: "object",

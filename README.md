@@ -39,6 +39,7 @@ Narrow a connection in the URL: `?read_only=1`, `?tools=whoami,lookup_profile`, 
 | `BIVROTHA_MCP_READ_ONLY=1`                 | Only read tools are listed and callable                                                                                                                                                 |
 | `BIVROTHA_MCP_TOOLS=a,b`                   | Tool allowlist                                                                                                                                                                          |
 | `BIVROTHA_MCP_TOOLSETS=debug,config`       | Serve only these toolsets, and `core` (always); unset = all                                                                                                                             |
+| `BIVROTHA_GROUP_TOKEN`                     | A store token (`g1.`): group mode, see below. The other credentials are ignored                                                                                                         |
 | `BIVROTHA_API_URL`, `BIVROTHA_EDGE_URL`    | Override `https://app.bivrotha.com` and `https://edge.bivrotha.com`                                                                                                                     |
 
 `npx @bivrotha/mcp --version` prints the version; `--postman openapi.json` turns the OpenAPI document into a Postman collection.
@@ -101,6 +102,23 @@ A test event that returns 202 is only processed if your organization's member po
 ## Toolsets
 
 Every tool is in one toolset: `core`, `people`, `events`, `debug`, `config`, `analytics`, `audiences`, `catalog`, `keys` or `billing`. A connection serves all of them by default; narrow it with `BIVROTHA_MCP_TOOLSETS=debug,config` (hosted: `?toolsets=debug,config` on the URL). `core` (`whoami`, `doctor`, `list_orgs`, `list_all`, `search_docs`) is always served, an unknown name is an error that lists the valid ones, and `initialize` says which toolsets are served. `BIVROTHA_MCP_TOOLSETS=debug` serves fewer than 15 tools: `get_request`, `list_requests`, `data_health`, `debug_traces`, `event_fate`, `explain_event`, `recent_events`, `explain_code`, `known_issues` and the core ones. The other new tools: `config_state`, `config_plan` (what a change would need approved), `list_connectors`, `connector_catalog`, `list_webhooks`, `webhook_deliveries`, `test_webhook`, `start_experiment`, `stop_experiment`, `journey_dry_run`, `journey_stats`, `test_transformation`, `list_dsr`, `get_dsr`, `create_dsr` and `search_docs`.
+
+## Group mode: one store
+
+A platform can hand its seller's agent an MCP server that sees one store and nothing else. Mint a store token with `POST /v1/group-tokens` (`mint_group_token`; scopes `group:read`, `group:relationship`, `group:audiences`, `group:analytics`, `group:recommend`; 60 s up to the organisation's ceiling, default 900 s) and give the agent `BIVROTHA_GROUP_TOKEN=g1....` (hosted: `Authorization: Bearer g1....` on the `/mcp` URL).
+
+Group mode is exclusive. `BIVROTHA_TOKEN`, `BIVROTHA_API_KEY`, `BIVROTHA_PROPERTY_ID` and `BIVROTHA_ORG` are ignored and never sent, so a misconfigured server cannot fall back to organisation-wide tools. Only tools marked `group` are listed, and only the ones whose scope the token holds; calling any other tool by name answers `unknown tool`. The store is read once from `GET /v1/group-tokens/me` and filled into every path: a `group` argument is ignored. The group routes are not feature-detected from `GET /v1/limits`: the edge that accepts the token at `GET /v1/group-tokens/me` is the release that serves them, and until it does the connection lists no tools.
+
+| Tool | Route | Scope |
+| --- | --- | --- |
+| `whoami` | the token itself: store, scopes, expiry | any |
+| `get_store` | `GET /v1/groups/{group}` | `group:read` |
+| `get_customer_relationship`, `lookup_customer_relationships` | `GET .../subjects/{subject}`, `POST .../subjects/lookup` | `group:relationship` |
+| `list_store_audiences`, `store_audience_members`, `store_audience_membership` | `GET .../audiences`, `.../{id}/members`, `.../{id}/membership/{subject}` | `group:audiences` |
+| `query_store_analytics`, `store_analytics_series`, `store_analytics_breakdown`, `store_analytics_funnel`, `store_analytics_retention` | `POST .../analytics/query`, `GET .../analytics/{kind}` | `group:analytics` |
+| `recommend_in_store` | `POST /v1/recommend` (the edge limits it to the store's own items) | `group:recommend` |
+
+Small counts arrive banded (under the organisation's minimum a count is `null`), an answer about too few people is `insufficientData`, and a token that has expired (or was revoked) answers "the store token expired; ask the platform for a new one": tokens are short-lived, so a long session needs the platform to mint a new one (and restart the server, or proxy the hosted URL and re-mint).
 
 ## Typed results
 

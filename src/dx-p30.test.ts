@@ -100,8 +100,10 @@ describe("DX-75: toolsets", () => {
     ).toEqual(["doctor", "list_all", "list_orgs", "search_docs", "whoami"]);
   });
   it("serves every tool when no toolset is asked for", () => {
-    expect(visibleTools(withEdge)).toHaveLength(TOOLS.length);
-    expect(visibleTools({ ...withEdge, toolsets: [] })).toHaveLength(TOOLS.length);
+    // the store tools of group mode (MK-97) are served only to a group token
+    const own = TOOLS.filter((t) => !t.groupOnly).length;
+    expect(visibleTools(withEdge)).toHaveLength(own);
+    expect(visibleTools({ ...withEdge, toolsets: [] })).toHaveLength(own);
   });
   it("?toolsets=debug serves core and debug only, under 15 tools", () => {
     const names = visibleTools({ ...base, toolsets: ["debug"] }).map((t) => t.name);
@@ -384,7 +386,7 @@ describe("DX-75: the new tools call the routes they name", () => {
 describe("DX-76: typed results", () => {
   it("every tool lists an outputSchema with an object at the root", async () => {
     const r = await rpc("tools/list", {}, undefined, edgeKey);
-    expect(r.result.tools).toHaveLength(TOOLS.length);
+    expect(r.result.tools).toHaveLength(TOOLS.filter((t) => !t.groupOnly).length);
     for (const t of r.result.tools) expect(t.outputSchema.type, t.name).toBe("object");
   });
   it("a tool that can write also allows the confirmation, approval and dry-run replies", () => {

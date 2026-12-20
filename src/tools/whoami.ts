@@ -6,9 +6,14 @@ export const tool: Tool = {
   name: "whoami",
   access: "read",
   toolset: "core",
+  group: true,
   op: "GET /agents/me",
   description:
-    "Who this token is: user, agent label, read-only and sandbox flags, the property and environment it is bound to, whether it redacts personal data, its requests-per-minute limit, and the orgs and roles it can use. Call this first.",
+    "Who this token is: user, agent label, read-only and sandbox flags, the property and environment it is bound to, whether it redacts personal data, its requests-per-minute limit, and the orgs and roles it can use. Call this first. In group mode (a store token) it answers the store, the scopes the token holds and when it ends.",
   inputSchema: obj({}),
-  run: (_a, c) => mgmt(c, "/agents/me"),
+  run: async (_a, c) => {
+    if (!c.groupToken) return mgmt(c, "/agents/me");
+    const { group, scopes, expiresAt } = c.groupInfo ?? { group: "", scopes: [], expiresAt: "" };
+    return { group, scopes, expiresAt };
+  },
 };

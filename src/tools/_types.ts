@@ -19,6 +19,14 @@ export interface Config {
   tools?: string[] | undefined;
   /** Toolsets to serve (BIVROTHA_MCP_TOOLSETS=debug,config, or ?toolsets= on the hosted URL); unset or empty = all. `core` is always served. */
   toolsets?: string[] | undefined;
+  /**
+   * Group mode (MK-97): a group token (`g1.`, BIVROTHA_GROUP_TOKEN or the hosted bearer). The server
+   * is then exclusive: `token`, `apiKey`, `propertyId` and `orgId` are ignored and never sent, only
+   * tools marked `group` are served, and every call carries this token to the edge and nothing else.
+   */
+  groupToken?: string | undefined;
+  /** What `GET /v1/group-tokens/me` said about `groupToken`; read once per token, never from a tool argument. */
+  groupInfo?: GroupInfo | undefined;
   /** Server name reported on initialize. */
   name?: string | undefined;
   /**
@@ -40,6 +48,13 @@ export interface Config {
    * confirmation token. Set per connection by the transport (bin.ts, app /mcp).
    */
   elicit?: ((req: ElicitRequest) => Promise<ElicitResult>) | undefined;
+}
+
+/** The identity of a group token: its group, the scopes it holds and when it ends (ISO instant). */
+export interface GroupInfo {
+  group: string;
+  scopes: string[];
+  expiresAt: string;
 }
 
 /** What a confirmation token is bound to. `hash` is sha256 of the token; the token itself is never stored. */
@@ -110,6 +125,15 @@ export interface Tool {
   idempotent?: boolean;
   /** Needs the edge credentials (bvk_ secret + property id); hidden when they are not configured. */
   edge?: boolean;
+  /**
+   * Served in group mode (MK-97): the tool only calls routes a group token may call. Without it a
+   * tool is not listed and not callable there ("unknown tool").
+   */
+  group?: true;
+  /** Served only in group mode: a store tool whose group comes from the token, so it has no meaning without one. */
+  groupOnly?: true;
+  /** The group token scope the tool needs (e.g. group:analytics); in group mode it is listed only when the token holds it. */
+  groupScope?: string;
   /** For write tools that are only sometimes sensitive (e.g. sharing mode other than private). */
   sensitiveWhen?: (a: Args) => boolean;
   /** Human summary of what a sensitive call would do, shown when confirmation is needed. */

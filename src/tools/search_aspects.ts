@@ -1,4 +1,4 @@
-import { mgmt, obj, opt, orgOf, orgQuery, S } from "./_lib.ts";
+import { mgmt, obj, opt, orgOf, orgQuery, S, str } from "./_lib.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: orientation. */
@@ -29,7 +29,7 @@ export const tool: Tool = {
     mgmt(
       c,
       `/aspects/search?${orgQuery(orgOf(a, c), {
-        q: opt(a, "q"),
+        q: str(a, "q"),
         limit: a.limit === undefined ? undefined : String(a.limit),
         domain: opt(a, "domain"),
         sensitivity: opt(a, "sensitivity"),

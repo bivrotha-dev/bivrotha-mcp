@@ -50,6 +50,9 @@ describe("put_schema_settings", () => {
       eventName: "listing_view",
       compatibility: "major",
       sensitive: {},
+      // the interest-signal defaults the tool sends when none are given (PF-P10)
+      interestSignal: "normal",
+      interestSignalByRole: {},
       subjectMatter: { title: "item", "items.brand": "item" },
     });
     await rpc("put_schema_settings", { eventName: "search" }, f, cfg);

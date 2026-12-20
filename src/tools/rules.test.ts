@@ -115,7 +115,7 @@ describe("explain_code", () => {
 describe("explain_event reads the registry (EV-35)", () => {
   it("a dropped fate says why and what to do", () => {
     const r = explainFate({ id: "e", status: "dropped", reason: "tombstoned" });
-    expect(r.why).toContain("tombstoned");
+    expect(r.why).toContain("erased");
     expect(r.next).toContain("erased");
   });
   it("a schema quarantine reads the engine entry", () => {

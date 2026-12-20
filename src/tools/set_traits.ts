@@ -71,7 +71,7 @@ export const tool: Tool = {
     },
     ["subject"],
   ),
-  run: (a, c) => {
+  run: async (a, c) => {
     const subject = str(a, "subject");
     const who = subject.startsWith("account:")
       ? { accountId: subject.slice("account:".length) }

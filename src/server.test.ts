@@ -504,6 +504,8 @@ describe("canonical hashes", () => {
 });
 
 describe("calls", () => {
+  const call = (name: string, args: object, f?: typeof fetch) =>
+    rpc("tools/call", { name, arguments: args }, f);
   it("calls the management API with bearer auth", async () => {
     const f = vi.fn<typeof fetch>(async () => new Response('{"id":"p"}'));
     const r = await rpc("tools/call", { name: "register_property", arguments: { orgId: "o" } }, f);
@@ -812,6 +814,7 @@ describe("explain and doctor", () => {
       "edge.stored",
       "edge.profile",
       "deprecations",
+      "sdk.versions",
       "readiness:api_reachable",
       "readiness:dpa_signed",
     ]);

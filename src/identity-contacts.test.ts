@@ -30,7 +30,9 @@ describe("identity contact tools", () => {
     const args = { subject: "u1", id: "bvt1.1.1.9f2c" };
     await call("remove_identity_contact", args, f);
     expect(f).not.toHaveBeenCalled();
-    await call("remove_identity_contact", { ...args, confirm: true }, f);
+    const first = await call("remove_identity_contact", args, f);
+    const { confirmationToken } = JSON.parse(first.result.content[0].text);
+    await call("remove_identity_contact", { ...args, confirmationToken }, f);
     const [url, init] = f.mock.calls[0] ?? [];
     expect(String(url)).toContain("/api/v1/identity/contacts/bvt1.1.1.9f2c?");
     expect(String(url)).toContain("subject=u1");

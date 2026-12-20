@@ -77,7 +77,15 @@ describe("dryRun on every write tool (DX-74)", () => {
       await rpc(cfg({ fetch: f }), t.name, { ...sample(t.inputSchema), dryRun: true });
       for (const [url, init] of writes(f)) {
         sent++;
-        expect(String(url), t.name).toMatch(/[?&]dryRun=1\b/);
+        // a few tools (batch, discard_events, release_quarantined_events) carry dryRun in the body
+        const inBody = (() => {
+          try {
+            return JSON.parse(String(init?.body)).dryRun === true;
+          } catch {
+            return false;
+          }
+        })();
+        if (!inBody) expect(String(url), t.name).toMatch(/[?&]dryRun=1\b/);
         expect(init?.method, t.name).toMatch(/POST|PUT|PATCH|DELETE/);
       }
     }
@@ -91,7 +99,7 @@ describe("dryRun on every write tool (DX-74)", () => {
     expect(JSON.parse(body.text)).toMatchObject({ dryRun: true, status: 200 });
     expect(hint.text).toBe("To apply: call again without dryRun");
     expect(r.result.isError).toBeUndefined();
-    const [[url, init]] = writes(f);
+    const [url, init] = writes(f)[0] ?? [];
     expect(String(url)).toMatch(/\/keys\/.+\/rotate\?.*dryRun=1/);
     expect(init?.method).toBe("POST");
   });

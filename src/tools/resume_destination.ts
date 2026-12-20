@@ -16,7 +16,10 @@ export const tool: Tool = {
     "Use it after fixing the receiver; a destination whose credentials were refused " +
     "(health.state needs_reauth) is resumed by update_destination with the new config as well. " +
     "Returns the destination with its new health. Needs the user's confirmation (confirmationToken).",
-  inputSchema: obj({ orgId: S.org, id: { type: "string", description: "Destination id" } }, ["id"]),
+  inputSchema: obj(
+    { orgId: S.org, id: { type: "string", description: "Destination id" }, confirm: S.confirm },
+    ["id"],
+  ),
   run: (a, c) =>
     mgmt(c, `/destinations/${enc(str(a, "id"))}/resume?${orgQuery(orgOf(a, c))}`, {
       method: "POST",

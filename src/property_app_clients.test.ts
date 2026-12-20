@@ -15,6 +15,12 @@ const call = async (args: unknown, f: typeof fetch) =>
       { ...base, fetch: f },
     )) ?? "null",
   );
+/** The agent's two steps (the plan item of the confirmation token): ask, then repeat with the token issued. */
+const confirmed = async (args: Record<string, unknown>, f: typeof fetch) => {
+  const first = await call(args, f);
+  const { confirmationToken } = JSON.parse(first.result.content[0].text);
+  return call({ ...args, confirmationToken }, f);
+};
 const ok = () => vi.fn<typeof fetch>(async () => Response.json({ mode: "attested" }));
 
 describe("property_app_clients_set (CS-80)", () => {
@@ -37,7 +43,7 @@ describe("property_app_clients_set (CS-80)", () => {
 
   it("no clients means an empty list, and confirm sends x-confirm-environment", async () => {
     const f = ok();
-    await call({ propertyId: P, mode: "open", confirm: true }, f);
+    await confirmed({ propertyId: P, mode: "open", confirm: true }, f);
     const init = f.mock.calls[0]?.[1];
     expect(JSON.parse(String(init?.body))).toEqual({ orgId: "o", mode: "open", clients: [] });
     const headers = (init?.headers ?? {}) as Record<string, string>;

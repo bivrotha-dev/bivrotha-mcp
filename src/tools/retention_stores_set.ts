@@ -23,6 +23,7 @@ export const tool: Tool = {
         minimum: 0,
         description: "Days to keep, within the store's range; null = the default",
       },
+      confirm: S.confirm,
     },
     ["store", "days"],
   ),

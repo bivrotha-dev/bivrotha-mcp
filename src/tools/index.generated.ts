@@ -93,6 +93,7 @@ import { tool as get_account_export } from "./get_account_export.ts";
 import { tool as get_account_import } from "./get_account_import.ts";
 import { tool as get_aspect } from "./get_aspect.ts";
 import { tool as get_billing_identity } from "./get_billing_identity.ts";
+import { tool as get_billing_limits } from "./get_billing_limits.ts";
 import { tool as get_catalog_import } from "./get_catalog_import.ts";
 import { tool as get_consent_keys } from "./get_consent_keys.ts";
 import { tool as get_consent_settings } from "./get_consent_settings.ts";
@@ -295,6 +296,7 @@ import { tool as search_docs } from "./search_docs.ts";
 import { tool as seed_property } from "./seed_property.ts";
 import { tool as send_test_event } from "./send_test_event.ts";
 import { tool as set_aspect_domain } from "./set_aspect_domain.ts";
+import { tool as set_billing_limits } from "./set_billing_limits.ts";
 import { tool as set_consent } from "./set_consent.ts";
 import { tool as set_consent_category_map } from "./set_consent_category_map.ts";
 import { tool as set_consent_region_group } from "./set_consent_region_group.ts";
@@ -441,6 +443,7 @@ export const TOOLS: Tool[] = [
   get_account_import,
   get_aspect,
   get_billing_identity,
+  get_billing_limits,
   get_catalog_import,
   get_consent_keys,
   get_consent_settings,
@@ -643,6 +646,7 @@ export const TOOLS: Tool[] = [
   seed_property,
   send_test_event,
   set_aspect_domain,
+  set_billing_limits,
   set_consent,
   set_consent_category_map,
   set_consent_region_group,

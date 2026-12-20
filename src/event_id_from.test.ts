@@ -43,3 +43,18 @@ describe("send_test_event dedupeKey", () => {
     expect(response).toMatchObject({ replayed: true, payloadMismatches: 1 });
   });
 });
+
+describe("send_test_event groups (EV-91)", () => {
+  it("sends the groups map in the envelope", async () => {
+    let sent: Record<string, unknown> = {};
+    const f = (async (_u: string, init?: { body?: string }) => {
+      sent = JSON.parse(init?.body ?? "{}");
+      return new Response(JSON.stringify({ status: "accepted" }), { status: 202 });
+    }) as unknown as typeof fetch;
+    const groups = { store: "981", business: "12" };
+    await call("send_test_event", { event: "listing_created", groups }, f);
+    expect(sent.groups).toEqual(groups);
+    await call("send_test_event", { event: "listing_created" }, f);
+    expect(sent).not.toHaveProperty("groups");
+  });
+});

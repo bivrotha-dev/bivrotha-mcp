@@ -8,7 +8,7 @@ export const tool: Tool = {
   toolset: "config",
   op: "POST /collaborations/{id}/runs",
   description:
-    "Run the agreed template of an active collaboration (clean room). A real run spends privacy budget (1 of 10 per run) and is allowed when any party has the cleanroom plan feature (402 plan_required otherwise). dryRun: true answers what the run would do and writes nothing: {wouldRun, blockedReason, budget: {limit, used, cost, remainingAfter}, wouldSuppress, kMin}; at most 5 a day per agreement. sandbox: true runs over synthetic parties on any plan with collaborations, spends nothing and answers sample: true with an empty ja_sample_ audience. A secure_match or lookalike result answers jointAudienceId (ja_...), which GET /audiences/{id} reads and POST /audiences/{id}/destinations activates. Needs collab.approve.",
+    "Run the agreed template of an active collaboration (clean room). A real run spends privacy budget (1 of 10 per run) and is allowed when any party has the cleanroom plan feature (402 plan_required otherwise). dryRun: true works on any plan with collaborations (wouldRun is false when no party has the cleanroom feature) and answers what the run would do and writes nothing: {wouldRun, blockedReason, budget: {limit, used, cost, remainingAfter}, wouldSuppress, kMin}; at most 5 a day per agreement across all its parties. sandbox: true runs over synthetic parties on any plan with collaborations, spends nothing and answers sample: true with an empty ja_sample_ audience. A secure_match or lookalike result answers jointAudienceId (ja_...), which GET /audiences/{id} reads and POST /audiences/{id}/destinations activates. Needs collab.approve.",
   inputSchema: obj(
     {
       orgId: S.org,

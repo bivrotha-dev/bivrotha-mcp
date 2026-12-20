@@ -13,18 +13,27 @@ export const tool: Tool = {
     `Replace catalog "${String(a.catalog ?? "default")}" with ${(a.items as unknown[] | undefined)?.length ?? 0} items: every other item is deleted.`,
   description:
     "Replace a whole recommendation catalog (any size): opens a replace session, sends the items in " +
-    "chunks of 1000, then commits. Items not sent are deleted; a failure aborts with nothing deleted. Needs the user's confirmation (confirmationToken).",
+    "chunks of 1000, then commits. Items not sent are deleted; a failure aborts with nothing deleted. With `owner` only that seller's items are replaced (every item must carry that owner). " +
+    "A commit that would delete more than the catalog's replaceMaxDeleteShare, or an empty one, answers 409 and keeps the session's items: `force` accepts it, `takeover` aborts another open session of the same scope. Needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
-    { catalog: S.str, items: { type: "array", items: { type: "object" } }, confirm: S.confirm },
+    {
+      catalog: S.str,
+      items: { type: "array", items: { type: "object" } },
+      owner: { ...S.str, description: "Replace only this seller's items" },
+      force: { type: "boolean", description: "Accept a replace that would delete too much" },
+      takeover: { type: "boolean", description: "Abort another open session of the same scope" },
+      confirm: S.confirm,
+    },
     ["items"],
   ),
   run: async (a, c) => {
     const catalog = String(a.catalog ?? "default");
     const items = (a.items as unknown[]) ?? [];
+    const scope = a.owner ? { owner: String(a.owner) } : {};
     if (c.dryRun) {
       // The begin call alone is dry-run (it checks permission, plan and approval); nothing is
       // uploaded. The counts come from comparing the ids sent with the ids stored.
-      const begin = (await mgmt(c, "/catalogs/items/replace", post({ catalog }))) as object;
+      const begin = (await mgmt(c, "/catalogs/items/replace", post({ catalog, ...scope }))) as object;
       const stored = new Set<string>();
       for (let cursor = ""; ; ) {
         const q = new URLSearchParams({ catalog, limit: "1000", ...(cursor ? { cursor } : {}) });
@@ -43,7 +52,11 @@ export const tool: Tool = {
         counts: { created: sent.size - updated, updated, deleted: stored.size - updated },
       };
     }
-    const { replaceId } = (await mgmt(c, "/catalogs/items/replace", post({ catalog }))) as {
+    const { replaceId } = (await mgmt(
+      c,
+      "/catalogs/items/replace",
+      post({ catalog, ...scope, ...(a.takeover ? { takeover: true } : {}) }),
+    )) as {
       replaceId: string;
     };
     try {
@@ -59,7 +72,7 @@ export const tool: Tool = {
       const done = (await mgmt(
         c,
         "/catalogs/items/replace/commit",
-        post({ catalog, replaceId }),
+        post({ catalog, replaceId, ...(a.force ? { force: true } : {}) }),
       )) as {
         deleted?: number;
       };

@@ -9,7 +9,7 @@ export const tool: Tool = {
   toolset: "analytics",
   output: OUT.query_analytics,
   description:
-    "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-5 steps, windowSeconds), usage (events per day by outcome; days), attribution (conversions credited to touches: UTM, click-id, referrer and declared touch types such as a partner or a code; model, windowDays, days or from/to, touch, conversion, groupBy touch_id for one row per partner or code; 422 not_a_conversion_event when conversion is not in the property's list), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>: the variant the person was exposed to before the event, at most 3 different flag dimensions per query...) or query (the POST /analytics/query body in `query`; its own kind is events (groupBy, filters, measure), funnel, retention, paths, time_to_convert or ltv, with per-step where filters; see docs/analytics.md). propertyId (one id or a comma-separated list), groupId (only events that name that group; `by` and groupBy accept `group` too) and audienceId narrow every kind; `by` also splits a series or funnel into groups. from/to are RFC 3339 times. Answers { rows, meta, nextCursor? }: meta says how fresh the data is (asOf, rolledUpTo, partial) and whether a limit cut the rows (rowsTruncated). When more rows exist, nextCursor is set: send it back as `cursor` with the same arguments for the next page (breakdown, and query of kind events; up to 100,000 rows deep). Larger results are asynchronous (`bivrotha query json --async` or POST /analytics/query?async=1) and are not run by this tool.",
+    "Analytics: kind=series (event count over time; event, grain hour|day, default day), funnel (2-5 steps, windowSeconds), usage (events per day by outcome; days), attribution (conversions credited to touches: UTM, click-id, referrer and declared touch types such as a partner or a code; model, windowDays, days or from/to, touch, conversion, groupBy touch_id for one row per partner or code; 422 not_a_conversion_event when conversion is not in the property's list), breakdown (event split by one dimension `by`: country, source, utm_source, segment, attr.<key>, trait.<key>, flag.<key>: the variant the person was exposed to before the event, at most 3 different flag dimensions per query...) or query (the POST /analytics/query body in `query`; its own kind is events (groupBy, filters, measure), funnel, retention, paths, time_to_convert or ltv, with per-step where filters; see docs/analytics.md). propertyId (one id or a comma-separated list), groupId (only events that name that group; `by` and groupBy accept `group` too) and audienceId narrow every kind; `by` also splits a series or funnel into groups. from/to are RFC 3339 times. Answers { rows, meta, nextCursor? }: meta says how fresh the data is (asOf, rolledUpTo, partial) and whether a limit cut the rows (rowsTruncated). When more rows exist, nextCursor is set: send it back as `cursor` with the same arguments for the next page (breakdown, and query of kind events; up to 100,000 rows deep). tz (an IANA zone; default the org's analytics zone) cuts days and weeks and makes a date-only from/to that zone's midnight; countBy person|subject says what a people figure counts (default person: one per profile); traitAt and segmentAt (event|latest) read trait and segment dimensions as they were at each event; attribution takes currency (an ISO 4217 code) and otherwise answers one block per currency. Query measures also include min, max, median, p99, distinct, p90, per_person and {ratio:[a,b]}, with compareTo and cumulative. Larger results are asynchronous (`bivrotha query json --async` or POST /analytics/query?async=1) and are not run by this tool.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -55,6 +55,11 @@ export const tool: Tool = {
         type: "string",
         description: "Only events that name this group (the event's groupId)",
       },
+      tz: { type: "string", description: "IANA time zone of days, weeks and the range, e.g. America/New_York" },
+      countBy: { enum: ["person", "subject"], description: "What people figures count (default person)" },
+      traitAt: { enum: ["event", "latest"], description: "trait dimensions as at each event, or now (default latest)" },
+      segmentAt: { enum: ["event", "latest"], description: "segment dimensions as at each event, or now (default latest)" },
+      currency: { type: "string", description: "attribution: only this ISO 4217 currency" },
       source: {
         enum: ["any", "live", "backfill"],
         description:
@@ -79,7 +84,20 @@ export const tool: Tool = {
     // Every analysis is asked for as { rows, meta }, narrowed by the same scope.
     const groupId = opt(a, "groupId");
     const source = opt(a, "source");
-    const scope = { propertyId, group: groupId, audienceId: opt(a, "audienceId"), source, envelope: "1" };
+    const zoned = {
+      tz: opt(a, "tz"),
+      countBy: opt(a, "countBy"),
+      traitAt: opt(a, "traitAt"),
+      segmentAt: opt(a, "segmentAt"),
+    };
+    const scope = {
+      propertyId,
+      group: groupId,
+      audienceId: opt(a, "audienceId"),
+      source,
+      envelope: "1",
+      ...zoned,
+    };
     if (kind === "series")
       return mgmt(
         c,
@@ -114,8 +132,10 @@ export const tool: Tool = {
           touch: opt(a, "touch"),
           conversion: opt(a, "conversion"),
           groupBy: opt(a, "groupBy"),
+          currency: opt(a, "currency"),
           propertyId,
           envelope: "1",
+          tz: zoned.tz,
           ...range,
         })}`,
       );
@@ -129,6 +149,7 @@ export const tool: Tool = {
           ...(scope.audienceId ? { audienceId: scope.audienceId } : {}),
           ...(groupId ? { groupId } : {}),
           ...(source ? { source } : {}),
+          ...Object.fromEntries(Object.entries(zoned).filter(([, v]) => v !== undefined)),
           ...(opt(a, "cursor") ? { cursor: opt(a, "cursor") } : {}),
           ...q,
         }),

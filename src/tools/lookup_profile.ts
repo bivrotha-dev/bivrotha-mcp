@@ -48,10 +48,11 @@ export const tool: Tool = {
             "risk_flags",
             "relations",
             "value",
+            "referral",
           ],
         },
         description:
-          "Sections to return; default all except freshness (when each part was last computed and when the next run is due; ask for it by name), completeness (the share of each named completeness set the person has answered) follows (the sellers, stores, brands and categories the person follows), risk_flags and relations (security data: values only with purpose security). An unknown name is a 400 that lists the valid ones.",
+          "Sections to return; default all except freshness (when each part was last computed and when the next run is due; ask for it by name), completeness (the share of each named completeness set the person has answered) follows (the sellers, stores, brands and categories the person follows), risk_flags and relations (security data: values only with purpose security), referral (who referred the person and what the people they referred did; server reads only). An unknown name is a 400 that lists the valid ones.",
       },
       keys: {
         ...strs,

@@ -1,4 +1,4 @@
-import { enc, mgmt, obj, orgOf, orgQuery, put, S, str } from "./_lib.ts";
+import { enc, json, mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: audiences. */
@@ -6,14 +6,16 @@ export const tool: Tool = {
   name: "update_audience",
   access: "write",
   toolset: "audiences",
-  op: "PUT /audiences/{id}",
+  op: "PATCH /audiences/{id}",
   description:
-    "Replace an audience's name, definition, purpose, k floor, dwell time (enterAfterSecs) and exit grace (exitGraceSecs). Windows are in days or exact seconds (window_secs, within_secs); see create_audience (it lists the valid preference keys; an unknown one is a 422). A changed definition is applied to everyone within seconds and announces the people it moves unless emit is none (a person whose own live event arrives just before the new definition loads can still be announced). Call with dryRun: true first: the answer carries wouldEnter, wouldExit, size and sizeAfter (null under the k floor).",
+    "Change some fields of an audience: send only what changes (name, description, definition, purpose, k floor, dwell time enterAfterSecs, exit grace exitGraceSecs, note); a rename keeps the definition and a call without a definition never re-evaluates anybody. Every save is a version (list_audience_versions). Windows are in days or exact seconds (window_secs, within_secs); see create_audience (it lists the valid preference keys; an unknown one is a 422). A changed definition is applied to everyone within seconds and announces the people it moves unless emit is none (a person whose own live event arrives just before the new definition loads can still be announced). Call with dryRun: true first: the answer carries wouldEnter, wouldExit, size and sizeAfter (null under the k floor).",
   inputSchema: obj(
     {
       orgId: S.org,
       id: { type: "string", format: "uuid" },
       name: S.str,
+      description: { type: "string", maxLength: 500 },
+      note: { type: "string", maxLength: 500, description: "Kept with the new version." },
       definition: { type: "object" },
       purpose: S.str,
       kMin: { type: "integer", minimum: 1 },
@@ -41,10 +43,10 @@ export const tool: Tool = {
           "Whether the people a new or changed definition moves are announced (audience_entered / audience_exited, destinations, journeys). Default all; none applies the change to everyone silently.",
       },
     },
-    ["id", "name", "definition"],
+    ["id"],
   ),
   run: (a, c) => {
     const { orgId: _o, id: _i, ...body } = a;
-    return mgmt(c, `/audiences/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c))}`, put(body));
+    return mgmt(c, `/audiences/${enc(str(a, "id"))}?${orgQuery(orgOf(a, c))}`, { method: "PATCH", ...json(body) });
   },
 };

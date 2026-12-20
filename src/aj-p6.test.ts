@@ -58,7 +58,7 @@ describe("audience waits and emit (AJ-16, AJ-17)", () => {
     expect(JSON.parse(r.result.content[0].text)).toMatchObject({ wouldEnter: 40, wouldExit: 0 });
     const [[url, init]] = f.mock.calls.filter(([, i]) => (i?.method ?? "GET") !== "GET");
     expect(String(url)).toMatch(/\/audiences\/.+\?.*dryRun=1/);
-    expect(init?.method).toBe("PUT");
+    expect(init?.method).toBe("PATCH");
     expect(JSON.parse(String(init?.body))).toMatchObject({
       enterAfterSecs: 120,
       exitGraceSecs: 30,

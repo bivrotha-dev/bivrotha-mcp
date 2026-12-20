@@ -7,7 +7,7 @@ export const tool: Tool = {
   access: "read",
   edge: true,
   description:
-    "Profile change feed from the edge (PRO-10): audiences entered or left, interests crossed, scores moved, preferences changed, and a person's consent changes (consent_changed: what was granted and withdrawn, from where), after a cursor. Pass the returned next as after to page. kinds keeps only those kinds, e.g. ["consent_changed"]; names=legacy returns segment_* kinds.",
+    "Profile change feed from the edge (PRO-10): audiences entered or left, interests crossed, scores moved, preferences changed, and a person's consent changes (consent_changed: what was granted and withdrawn, from where), after a cursor. Pass the returned next as after to page. kinds keeps only those kinds, e.g. [\"consent_changed\"]; names=legacy returns segment_* kinds.",
   inputSchema: obj({
     after: S.str,
     subject: S.str,

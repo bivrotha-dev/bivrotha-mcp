@@ -166,6 +166,7 @@ export const TOOL_SINCE: Record<string, string> = {
   list_account_exports: "0.5.0",
   list_account_imports: "unreleased",
   list_all: "0.5.0",
+  list_approvals: "unreleased",
   list_aspect_changes: "0.5.0",
   list_aspect_collisions: "unreleased",
   list_aspect_types: "unreleased",

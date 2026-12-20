@@ -52,6 +52,7 @@ import { tool as clear_aspect_override } from "./clear_aspect_override.ts";
 import { tool as clear_catalog_vectors } from "./clear_catalog_vectors.ts";
 import { tool as clear_preferences } from "./clear_preferences.ts";
 import { tool as clear_profile_state_rules } from "./clear_profile_state_rules.ts";
+import { tool as clear_sandbox } from "./clear_sandbox.ts";
 import { tool as clear_test_data } from "./clear_test_data.ts";
 import { tool as clone_property } from "./clone_property.ts";
 import { tool as config_drift } from "./config_drift.ts";
@@ -451,6 +452,7 @@ import { tool as search_aspects } from "./search_aspects.ts";
 import { tool as search_docs } from "./search_docs.ts";
 import { tool as seasonality } from "./seasonality.ts";
 import { tool as seed_property } from "./seed_property.ts";
+import { tool as seed_sandbox } from "./seed_sandbox.ts";
 import { tool as send_test_event } from "./send_test_event.ts";
 import { tool as set_aspect_domain } from "./set_aspect_domain.ts";
 import { tool as set_audience_destination_enabled } from "./set_audience_destination_enabled.ts";
@@ -577,6 +579,7 @@ export const TOOLS: Tool[] = [
   clear_catalog_vectors,
   clear_preferences,
   clear_profile_state_rules,
+  clear_sandbox,
   clear_test_data,
   clone_property,
   config_drift,
@@ -976,6 +979,7 @@ export const TOOLS: Tool[] = [
   search_docs,
   seasonality,
   seed_property,
+  seed_sandbox,
   send_test_event,
   set_aspect_domain,
   set_audience_destination_enabled,

@@ -210,6 +210,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `clear_catalog_vectors` | 0.5.0 |
 | `clear_preferences` | 0.5.0 |
 | `clear_profile_state_rules` | next release |
+| `clear_sandbox` | next release |
 | `clear_test_data` | next release |
 | `clone_property` | next release |
 | `config_drift` | next release |
@@ -607,6 +608,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `search_docs` | next release |
 | `seasonality` | next release |
 | `seed_property` | next release |
+| `seed_sandbox` | next release |
 | `send_test_event` | 0.5.0 |
 | `set_aspect_domain` | next release |
 | `set_audience_destination_enabled` | next release |

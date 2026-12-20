@@ -22,6 +22,7 @@ import { tool as apply_interest_aliases } from "./apply_interest_aliases.ts";
 import { tool as apply_mapping_suggestions } from "./apply_mapping_suggestions.ts";
 import { tool as approve_learned_schema } from "./approve_learned_schema.ts";
 import { tool as aspect_coverage } from "./aspect_coverage.ts";
+import { tool as aspect_domain_override } from "./aspect_domain_override.ts";
 import { tool as aspect_question } from "./aspect_question.ts";
 import { tool as aspect_usage } from "./aspect_usage.ts";
 import { tool as attach_audience_destination } from "./attach_audience_destination.ts";
@@ -596,6 +597,7 @@ export const TOOLS: Tool[] = [
   apply_mapping_suggestions,
   approve_learned_schema,
   aspect_coverage,
+  aspect_domain_override,
   aspect_question,
   aspect_usage,
   attach_audience_destination,

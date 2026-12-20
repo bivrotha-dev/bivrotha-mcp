@@ -79,7 +79,16 @@ export const tool: Tool = {
         description:
           "Which interests to list (MK-6): buy (default, the person's taste), sell or source (what they list or source, first-party only) or all. Each interest says its context.",
       },
-      explain: { type: "boolean", description: "Add why each value is there (PRO-4)" },
+      explain: {
+        anyOf: [{ type: "boolean" }, { const: "display" }],
+        description:
+          "true adds why each value is there (PRO-4). \"display\" returns one sentence per value (reasonText, reasonCode) and no evidence: text safe to show to the person (MK-98).",
+      },
+      locale: {
+        type: "string",
+        description:
+          "With explain display: the language of reasonText (en, es, fr, de, it, pt, nl, ja; default en)",
+      },
       at: {
         type: "string",
         description:
@@ -130,7 +139,8 @@ export const tool: Tool = {
         purpose: opt(a, "purpose"),
         include: list(a, "include"),
         keys: list(a, "keys"),
-        explain: a.explain === true ? "1" : undefined,
+        explain: a.explain === "display" ? "display" : a.explain === true ? "1" : undefined,
+        locale: opt(a, "locale"),
         scope: opt(a, "scope"),
         property: opt(a, "property"),
         at: opt(a, "at"),

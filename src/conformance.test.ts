@@ -73,16 +73,17 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
     case "operatorAccess.approve":
     case "operatorAccess.deny":
     case "operatorAccess.revoke":
-      return [
-        "operator_access_decide",
-        { id: a.id, decision: op.split(".")[1], confirm: true },
-      ];
+      return [`operator_access_${op.split(".")[1]}`, { id: a.id, confirm: true }];
     case "properties.reset":
       return ["reset_property", { propertyId: a.id, confirm: a.confirm }];
     case "properties.seed":
       return ["seed_property", { propertyId: a.id, profiles: a.profiles, days: a.days }];
     case "properties.seedStatus":
-      return ["get_property_job", { propertyId: a.id, kind: "seed" }];
+      return ["get_property_job", { propertyId: a.id }];
+    case "properties.delete":
+      return ["delete_property", { propertyId: a.id, confirm: true }];
+    case "properties.purge":
+      return ["purge_property", { propertyId: a.id, confirm: true }];
     case "properties.restore":
       return ["restore_property", { propertyId: a.id }];
     case "tombstone.get":

@@ -8,5 +8,7 @@ import { tool as setCatalogTriggers } from "./set_catalog_triggers.ts";
 export const tool: Tool = {
   ...setCatalogTriggers,
   name: "catalog_triggers_set",
+  access: "write",
+  toolset: "catalog",
   description: `${setCatalogTriggers.description} catalog_triggers_set is the same tool as set_catalog_triggers.`,
 };

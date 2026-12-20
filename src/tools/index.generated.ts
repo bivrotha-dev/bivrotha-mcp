@@ -33,6 +33,7 @@ import { tool as audience_from_template } from "./audience_from_template.ts";
 import { tool as audience_history } from "./audience_history.ts";
 import { tool as audience_overlap } from "./audience_overlap.ts";
 import { tool as audience_similar_interests } from "./audience_similar_interests.ts";
+import { tool as backfill_analytics_dimension } from "./backfill_analytics_dimension.ts";
 import { tool as backfill_warehouse_export } from "./backfill_warehouse_export.ts";
 import { tool as batch } from "./batch.ts";
 import { tool as billing_entitlements } from "./billing_entitlements.ts";
@@ -68,6 +69,7 @@ import { tool as config_drift } from "./config_drift.ts";
 import { tool as config_plan } from "./config_plan.ts";
 import { tool as config_state } from "./config_state.ts";
 import { tool as connect_destination_session } from "./connect_destination_session.ts";
+import { tool as connect_webhook_source } from "./connect_webhook_source.ts";
 import { tool as connector_catalog } from "./connector_catalog.ts";
 import { tool as connector_source_stats } from "./connector_source_stats.ts";
 import { tool as connectors_backfill } from "./connectors_backfill.ts";
@@ -83,6 +85,7 @@ import { tool as copy_flag } from "./copy_flag.ts";
 import { tool as create_account_export } from "./create_account_export.ts";
 import { tool as create_account_import } from "./create_account_import.ts";
 import { tool as create_audience } from "./create_audience.ts";
+import { tool as create_audience_from_report } from "./create_audience_from_report.ts";
 import { tool as create_campaign_link } from "./create_campaign_link.ts";
 import { tool as create_catalog_entry } from "./create_catalog_entry.ts";
 import { tool as create_destination } from "./create_destination.ts";
@@ -127,6 +130,7 @@ import { tool as discard_events } from "./discard_events.ts";
 import { tool as disconnect_destination_oauth } from "./disconnect_destination_oauth.ts";
 import { tool as doctor } from "./doctor.ts";
 import { tool as draft_audience } from "./draft_audience.ts";
+import { tool as draft_report } from "./draft_report.ts";
 import { tool as dry_run_event } from "./dry_run_event.ts";
 import { tool as dsr_bulk } from "./dsr_bulk.ts";
 import { tool as dsr_bulk_status } from "./dsr_bulk_status.ts";
@@ -146,6 +150,7 @@ import { tool as events_counts } from "./events_counts.ts";
 import { tool as events_restore } from "./events_restore.ts";
 import { tool as experiment_results } from "./experiment_results.ts";
 import { tool as explain_audience_membership } from "./explain_audience_membership.ts";
+import { tool as explain_change } from "./explain_change.ts";
 import { tool as explain_code } from "./explain_code.ts";
 import { tool as explain_event } from "./explain_event.ts";
 import { tool as export_audience } from "./export_audience.ts";
@@ -158,7 +163,9 @@ import { tool as flag_history } from "./flag_history.ts";
 import { tool as flag_stats } from "./flag_stats.ts";
 import { tool as get_account_export } from "./get_account_export.ts";
 import { tool as get_account_import } from "./get_account_import.ts";
+import { tool as get_analytics_dimensions } from "./get_analytics_dimensions.ts";
 import { tool as get_aspect } from "./get_aspect.ts";
+import { tool as get_attribution_settings } from "./get_attribution_settings.ts";
 import { tool as get_billing_identity } from "./get_billing_identity.ts";
 import { tool as get_billing_limits } from "./get_billing_limits.ts";
 import { tool as get_billing_portal } from "./get_billing_portal.ts";
@@ -167,6 +174,7 @@ import { tool as get_catalog_import } from "./get_catalog_import.ts";
 import { tool as get_catalog_sensitivity } from "./get_catalog_sensitivity.ts";
 import { tool as get_catalog_stats } from "./get_catalog_stats.ts";
 import { tool as get_catalog_triggers } from "./get_catalog_triggers.ts";
+import { tool as get_computed_trait } from "./get_computed_trait.ts";
 import { tool as get_consent_keys } from "./get_consent_keys.ts";
 import { tool as get_consent_settings } from "./get_consent_settings.ts";
 import { tool as get_conversions } from "./get_conversions.ts";
@@ -209,6 +217,7 @@ import { tool as get_recommend_settings } from "./get_recommend_settings.ts";
 import { tool as get_request } from "./get_request.ts";
 import { tool as get_rights_policy } from "./get_rights_policy.ts";
 import { tool as get_schema_bundle } from "./get_schema_bundle.ts";
+import { tool as get_score_value } from "./get_score_value.ts";
 import { tool as get_sensitive_terms } from "./get_sensitive_terms.ts";
 import { tool as get_size_conversions } from "./get_size_conversions.ts";
 import { tool as get_sla } from "./get_sla.ts";
@@ -234,6 +243,7 @@ import { tool as import_get } from "./import_get.ts";
 import { tool as import_list } from "./import_list.ts";
 import { tool as import_resume } from "./import_resume.ts";
 import { tool as import_status } from "./import_status.ts";
+import { tool as install_computed_trait_set } from "./install_computed_trait_set.ts";
 import { tool as install_vocabulary } from "./install_vocabulary.ts";
 import { tool as integrations_status } from "./integrations_status.ts";
 import { tool as journey_activate } from "./journey_activate.ts";
@@ -270,8 +280,10 @@ import { tool as list_audit } from "./list_audit.ts";
 import { tool as list_audit_actions } from "./list_audit_actions.ts";
 import { tool as list_audit_streams } from "./list_audit_streams.ts";
 import { tool as list_campaign_links } from "./list_campaign_links.ts";
+import { tool as list_catalog_actions } from "./list_catalog_actions.ts";
 import { tool as list_catalog_changes } from "./list_catalog_changes.ts";
 import { tool as list_catalog_items } from "./list_catalog_items.ts";
+import { tool as list_computed_trait_sets } from "./list_computed_trait_sets.ts";
 import { tool as list_computed_traits } from "./list_computed_traits.ts";
 import { tool as list_connectors } from "./list_connectors.ts";
 import { tool as list_consent_region_groups } from "./list_consent_region_groups.ts";
@@ -323,6 +335,7 @@ import { tool as list_risk_flag_keys } from "./list_risk_flag_keys.ts";
 import { tool as list_sandboxes } from "./list_sandboxes.ts";
 import { tool as list_schema_settings } from "./list_schema_settings.ts";
 import { tool as list_schemas } from "./list_schemas.ts";
+import { tool as list_scores } from "./list_scores.ts";
 import { tool as list_sdk_versions } from "./list_sdk_versions.ts";
 import { tool as list_sender_domains } from "./list_sender_domains.ts";
 import { tool as list_sensitive_terms } from "./list_sensitive_terms.ts";
@@ -398,6 +411,7 @@ import { tool as prediction_scores } from "./prediction_scores.ts";
 import { tool as preference_definitions } from "./preference_definitions.ts";
 import { tool as preview_audience } from "./preview_audience.ts";
 import { tool as preview_catalog_mapping } from "./preview_catalog_mapping.ts";
+import { tool as preview_computed_trait } from "./preview_computed_trait.ts";
 import { tool as preview_destination } from "./preview_destination.ts";
 import { tool as preview_explain_template } from "./preview_explain_template.ts";
 import { tool as preview_function } from "./preview_function.ts";
@@ -417,7 +431,9 @@ import { tool as property_groups_list } from "./property_groups_list.ts";
 import { tool as propose_aspect_change } from "./propose_aspect_change.ts";
 import { tool as propose_taxonomy_nodes } from "./propose_taxonomy_nodes.ts";
 import { tool as purge_property } from "./purge_property.ts";
+import { tool as put_analytics_dimensions } from "./put_analytics_dimensions.ts";
 import { tool as put_attribution_codes } from "./put_attribution_codes.ts";
+import { tool as put_attribution_settings } from "./put_attribution_settings.ts";
 import { tool as put_catalog } from "./put_catalog.ts";
 import { tool as put_catalog_signals } from "./put_catalog_signals.ts";
 import { tool as put_computed_trait } from "./put_computed_trait.ts";
@@ -431,6 +447,7 @@ import { tool as put_group_token_policy } from "./put_group_token_policy.ts";
 import { tool as put_groups_batch } from "./put_groups_batch.ts";
 import { tool as put_identity_kind } from "./put_identity_kind.ts";
 import { tool as put_identity_relation } from "./put_identity_relation.ts";
+import { tool as put_prediction_scores } from "./put_prediction_scores.ts";
 import { tool as put_preference_definition } from "./put_preference_definition.ts";
 import { tool as put_profile_fixture } from "./put_profile_fixture.ts";
 import { tool as put_profile_state_rules } from "./put_profile_state_rules.ts";
@@ -438,6 +455,7 @@ import { tool as put_rights_policy } from "./put_rights_policy.ts";
 import { tool as put_risk_flag_key } from "./put_risk_flag_key.ts";
 import { tool as put_schema } from "./put_schema.ts";
 import { tool as put_schema_settings } from "./put_schema_settings.ts";
+import { tool as put_score } from "./put_score.ts";
 import { tool as put_standing_query } from "./put_standing_query.ts";
 import { tool as put_touch_type } from "./put_touch_type.ts";
 import { tool as put_wearer } from "./put_wearer.ts";
@@ -575,6 +593,7 @@ import { tool as store_audience_members } from "./store_audience_members.ts";
 import { tool as store_audience_membership } from "./store_audience_membership.ts";
 import { tool as suggest_aspects } from "./suggest_aspects.ts";
 import { tool as suggest_mappings } from "./suggest_mappings.ts";
+import { tool as suggestions_report } from "./suggestions_report.ts";
 import { tool as sync_destination } from "./sync_destination.ts";
 import { tool as test_connector_source } from "./test_connector_source.ts";
 import { tool as test_consent_webhook } from "./test_consent_webhook.ts";
@@ -642,6 +661,7 @@ export const TOOLS: Tool[] = [
   audience_history,
   audience_overlap,
   audience_similar_interests,
+  backfill_analytics_dimension,
   backfill_warehouse_export,
   batch,
   billing_entitlements,
@@ -677,6 +697,7 @@ export const TOOLS: Tool[] = [
   config_plan,
   config_state,
   connect_destination_session,
+  connect_webhook_source,
   connector_catalog,
   connector_source_stats,
   connectors_backfill,
@@ -692,6 +713,7 @@ export const TOOLS: Tool[] = [
   create_account_export,
   create_account_import,
   create_audience,
+  create_audience_from_report,
   create_campaign_link,
   create_catalog_entry,
   create_destination,
@@ -736,6 +758,7 @@ export const TOOLS: Tool[] = [
   disconnect_destination_oauth,
   doctor,
   draft_audience,
+  draft_report,
   dry_run_event,
   dsr_bulk,
   dsr_bulk_status,
@@ -755,6 +778,7 @@ export const TOOLS: Tool[] = [
   events_restore,
   experiment_results,
   explain_audience_membership,
+  explain_change,
   explain_code,
   explain_event,
   export_audience,
@@ -767,7 +791,9 @@ export const TOOLS: Tool[] = [
   flag_stats,
   get_account_export,
   get_account_import,
+  get_analytics_dimensions,
   get_aspect,
+  get_attribution_settings,
   get_billing_identity,
   get_billing_limits,
   get_billing_portal,
@@ -776,6 +802,7 @@ export const TOOLS: Tool[] = [
   get_catalog_sensitivity,
   get_catalog_stats,
   get_catalog_triggers,
+  get_computed_trait,
   get_consent_keys,
   get_consent_settings,
   get_conversions,
@@ -818,6 +845,7 @@ export const TOOLS: Tool[] = [
   get_request,
   get_rights_policy,
   get_schema_bundle,
+  get_score_value,
   get_sensitive_terms,
   get_size_conversions,
   get_sla,
@@ -843,6 +871,7 @@ export const TOOLS: Tool[] = [
   import_list,
   import_resume,
   import_status,
+  install_computed_trait_set,
   install_vocabulary,
   integrations_status,
   journey_activate,
@@ -879,8 +908,10 @@ export const TOOLS: Tool[] = [
   list_audit_actions,
   list_audit_streams,
   list_campaign_links,
+  list_catalog_actions,
   list_catalog_changes,
   list_catalog_items,
+  list_computed_trait_sets,
   list_computed_traits,
   list_connectors,
   list_consent_region_groups,
@@ -932,6 +963,7 @@ export const TOOLS: Tool[] = [
   list_sandboxes,
   list_schema_settings,
   list_schemas,
+  list_scores,
   list_sdk_versions,
   list_sender_domains,
   list_sensitive_terms,
@@ -1007,6 +1039,7 @@ export const TOOLS: Tool[] = [
   preference_definitions,
   preview_audience,
   preview_catalog_mapping,
+  preview_computed_trait,
   preview_destination,
   preview_explain_template,
   preview_function,
@@ -1026,7 +1059,9 @@ export const TOOLS: Tool[] = [
   propose_aspect_change,
   propose_taxonomy_nodes,
   purge_property,
+  put_analytics_dimensions,
   put_attribution_codes,
+  put_attribution_settings,
   put_catalog,
   put_catalog_signals,
   put_computed_trait,
@@ -1040,6 +1075,7 @@ export const TOOLS: Tool[] = [
   put_groups_batch,
   put_identity_kind,
   put_identity_relation,
+  put_prediction_scores,
   put_preference_definition,
   put_profile_fixture,
   put_profile_state_rules,
@@ -1047,6 +1083,7 @@ export const TOOLS: Tool[] = [
   put_risk_flag_key,
   put_schema,
   put_schema_settings,
+  put_score,
   put_standing_query,
   put_touch_type,
   put_wearer,
@@ -1184,6 +1221,7 @@ export const TOOLS: Tool[] = [
   store_audience_membership,
   suggest_aspects,
   suggest_mappings,
+  suggestions_report,
   sync_destination,
   test_connector_source,
   test_consent_webhook,

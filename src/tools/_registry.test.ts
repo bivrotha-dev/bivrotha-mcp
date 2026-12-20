@@ -9,6 +9,7 @@ const NAMES = [
   "activate_consent_settings_version",
   "alias_identities_batch",
   "alias_identity",
+  "aspect_usage",
   "batch",
   "billing_entitlements",
   "billing_summary",

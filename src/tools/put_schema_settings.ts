@@ -17,7 +17,9 @@ export const tool: Tool = {
     "property's own and replaces the org-wide one for it. interestSignal (none, weak, normal, " +
     "strong; default normal) sets how much the event builds interest: none keeps the event and " +
     "builds no interest, session or action; interestSignalByRole overrides it per context.role " +
-    "(staff and support build none unless set). Replaces the whole row.",
+    "(staff and support build none unless set). aspects (auto, explicit, off; null follows the " +
+    "property's aspectsMode) is how this event's fields are read as aspects: explicit reads only full " +
+    "aspect keys and schema fields annotated x-aspect, off reads nothing. Replaces the whole row.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -37,6 +39,7 @@ export const tool: Tool = {
         description: "context.role (a lower-case slug) -> none, weak, normal or strong",
         additionalProperties: { enum: ["none", "weak", "normal", "strong"] },
       },
+      aspects: { enum: ["auto", "explicit", "off", null] },
     },
     ["eventName"],
   ),
@@ -52,6 +55,7 @@ export const tool: Tool = {
         subjectMatter: a.subjectMatter ?? {},
         interestSignal: opt(a, "interestSignal") ?? "normal",
         interestSignalByRole: a.interestSignalByRole ?? {},
+        aspects: a.aspects ?? null,
       }),
     ),
 };

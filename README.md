@@ -160,6 +160,8 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `approve_learned_schema`            | next release |
 | `aspect_question`                   | next release |
 | `aspect_usage`                      | ?            |
+| `attach_audience_destination`       | next release |
+| `audience_destination_status`       | next release |
 | `audience_from_template`            | next release |
 | `audience_history`                  | next release |
 | `audience_overlap`                  | next release |
@@ -496,6 +498,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `seed_property`                     | next release |
 | `send_test_event`                   | 0.5.0        |
 | `set_aspect_domain`                 | next release |
+| `set_audience_destination_enabled`  | next release |
 | `set_billing_limits`                | ?            |
 | `set_consent`                       | next release |
 | `set_consent_category_map`          | 0.5.0        |

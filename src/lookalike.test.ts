@@ -62,6 +62,15 @@ describe("lookalike tools", () => {
     expect(r.result.content[0].text).toContain("214");
   });
 
+  it("lookalike_index reads the index and can leave the history out", async () => {
+    const f = ok({ status: "ready", rowCap: 500000 });
+    await rpc("lookalike_index", {}, f);
+    await rpc("lookalike_index", { history: false }, f);
+    expect(sent(f, 0).url).toContain("/lookalike/index?");
+    expect(sent(f, 0).url).not.toContain("history=");
+    expect(sent(f, 0).method).toBe("GET");
+    expect(sent(f, 1).url).toContain("history=0");
+  });
   it("lookalike_seeds lists, adds and removes", async () => {
     const f = ok([]);
     await rpc("lookalike_seeds", { action: "list" }, f);

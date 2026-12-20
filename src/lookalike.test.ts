@@ -134,6 +134,16 @@ describe("lookalike tools", () => {
     expect(JSON.stringify(bad)).toMatch(/run, show, tune or series/);
   });
 
+  it("lookalike_budget reads today's budget, for one property when asked, in read-only mode too", async () => {
+    const f = ok({ day: "2026-12-19", properties: [] });
+    const r = await rpc("lookalike_budget", { propertyId: "p_1" }, f, { readOnly: true });
+    expect(r.result.isError).toBeFalsy();
+    expect(sent(f).method).toBe("GET");
+    expect(sent(f).url).toBe("http://a/api/v1/lookalike/budget?orgId=o&org=o&propertyId=p_1");
+    await rpc("lookalike_budget", {}, f);
+    expect(sent(f, 1).url).toBe("http://a/api/v1/lookalike/budget?orgId=o&org=o");
+  });
+
   it("read-only mode keeps lookalike_query and hides the writers", async () => {
     const f = ok({ status: "ok" });
     expect((await rpc("lookalike_query", {}, f, { readOnly: true })).result).toBeDefined();

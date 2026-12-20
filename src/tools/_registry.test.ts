@@ -135,6 +135,7 @@ const NAMES = [
   "list_webhook_events",
   "list_wearers",
   "lookalike_backtest",
+  "lookalike_budget",
   "lookalike_query",
   "lookalike_score",
   "lookalike_seeds",

@@ -8,7 +8,7 @@ export const tool: Tool = {
   toolset: "audiences",
   op: "GET /audiences",
   description:
-    "List audiences (segments) of an org with their definitions, purpose and k-anonymity floor. groupId lists only the audiences a group owns.",
+    "List audiences (segments) of an org with their definitions, purpose and k-anonymity floor. groupId lists only the audiences a group owns. dependsOn lists the audiences (ids) a definition reads through its audience rules.",
   inputSchema: obj({
     orgId: S.org,
     groupId: {

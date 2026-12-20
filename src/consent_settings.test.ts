@@ -39,4 +39,27 @@ describe("set_consent_settings (CS-30, CS-37)", () => {
       onRevoke: "keep",
     });
   });
+
+  it("sends the signal lists of each row and the acknowledgement of a US row (CS-6)", async () => {
+    const f = vi.fn<typeof fetch>(async () => Response.json({}));
+    const regions = [{ region: "DE", mode: "opt_in", dntRemoves: ["analytics"] }];
+    await call("set_consent_settings", { regions, acknowledge: ["gpc_below_required"] }, f);
+    expect(JSON.parse(String(f.mock.calls[0]?.[1]?.body))).toEqual({
+      orgId: "o",
+      regions,
+      acknowledge: ["gpc_below_required"],
+    });
+    await call(
+      "patch_consent_settings",
+      { upsert: regions, acknowledge: ["gpc_below_required"] },
+      f,
+    );
+    const patch = f.mock.calls[1]?.[1];
+    expect(patch?.method).toBe("PATCH");
+    expect(JSON.parse(String(patch?.body))).toEqual({
+      orgId: "o",
+      upsert: regions,
+      acknowledge: ["gpc_below_required"],
+    });
+  });
 });

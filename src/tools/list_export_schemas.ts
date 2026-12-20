@@ -9,7 +9,7 @@ export const tool: Tool = {
   op: "GET /warehouse/exports/schemas",
   description:
     "The typed, versioned schema of every warehouse export dataset (events, profiles, audience_membership, event_changes, " +
-    "consent_receipts): column names in file order, types (string, int64, float64, bool, timestamp, json), " +
+    "identity_changes, consent_receipts): column names in file order, types (string, int64, float64, bool, timestamp, json), " +
     "nullability, the key a typed table upserts on and whether changed rows are exported again " +
     "(GET /warehouse/exports/schemas). These are the columns of Parquet files and typed tables; pass `dataset` for one.",
   inputSchema: obj({

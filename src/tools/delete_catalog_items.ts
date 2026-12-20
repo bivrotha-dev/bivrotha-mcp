@@ -35,6 +35,12 @@ export const tool: Tool = {
         description:
           "With ids: also delete the co-visit, co-buy, popularity and view/purchase rows of the ids. Use it for an id that will be reused for something else; a plain delete keeps them, so a re-added id is the same item to the signals. 409 item_in_other_catalog when another catalog holds an id.",
       },
+      reason: {
+        type: "string",
+        enum: ["removed", "sold"],
+        description:
+          "With ids: why they go. `sold` records each as a sale, which starts the journeys whose entry is a sold change; default removed. Prefer marking a sold item available:false and keeping it.",
+      },
       confirm: S.confirm,
     },
     [],
@@ -53,6 +59,7 @@ export const tool: Tool = {
         ...(a.filter ? { filter: a.filter } : {}),
         ...(a.dryRun ? { dryRun: true } : {}),
         ...(a.purgeSignals ? { purgeSignals: true } : {}),
+        ...(a.reason === "sold" ? { reason: "sold" } : {}),
       }),
     }),
 };

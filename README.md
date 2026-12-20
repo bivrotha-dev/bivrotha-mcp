@@ -72,7 +72,7 @@ Start with `whoami`; run `doctor` when something does not work.
 - **Dry runs**: every write and sensitive tool takes `dryRun: true` and returns the diff, what the write needs and the audit events without changing anything or asking for confirmation (the API must report `capabilities.dryRun`; the answer must carry `Preference-Applied: dry-run`); `delete_events` and `event_exclude` keep their own `dryRun`, which counts
 - **Stored events**: `delete_events` (a real deletion needs confirmation; `dryRun` counts), `refund_event`, `list_refunds`, `revenue_report`
 - **Audiences**: `list_audiences`, `preview_audience`, `create_audience`, `update_audience`, `draft_audience`, `list_audience_drafts`
-- **Analytics**: `query_analytics` (`series`, `funnel`, `usage`)
+- **Analytics**: `query_analytics` (`series`, `funnel`, `usage`), `explain_change` (why a number changed), `draft_report` (a report from a plain-language description)
 - **Flags**: `list_flags`, `save_flag`
 - **Catalog items**: `list_catalog_items`, `upsert_catalog_items`, `patch_catalog_items` (change fields in place), `import_catalog_items` (file import, confirmation for replace) and `get_catalog_import`, `replace_catalog_items` (whole-catalog swap, needs confirmation), `put_catalog` (declare the item vector space)
 - **Destinations**: `list_destinations`, `create_destination`, `update_destination`, `test_destination`
@@ -190,6 +190,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `audience_history` | next release |
 | `audience_overlap` | next release |
 | `audience_similar_interests` | next release |
+| `backfill_analytics_dimension` | next release |
 | `backfill_warehouse_export` | next release |
 | `batch` | next release |
 | `billing_entitlements` | next release |
@@ -279,6 +280,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `disconnect_destination_oauth` | next release |
 | `doctor` | 0.5.0 |
 | `draft_audience` | 0.5.0 |
+| `draft_report` | next release |
 | `dry_run_event` | 0.5.0 |
 | `dsr_bulk` | next release |
 | `dsr_bulk_status` | next release |
@@ -297,6 +299,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `events_restore` | next release |
 | `experiment_results` | next release |
 | `explain_audience_membership` | next release |
+| `explain_change` | next release |
 | `explain_code` | next release |
 | `explain_event` | 0.5.0 |
 | `export_audience` | next release |
@@ -309,6 +312,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `flag_stats` | next release |
 | `get_account_export` | 0.5.0 |
 | `get_account_import` | next release |
+| `get_analytics_dimensions` | next release |
 | `get_aspect` | 0.5.0 |
 | `get_billing_identity` | 0.5.0 |
 | `get_billing_limits` | next release |
@@ -564,6 +568,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `propose_aspect_change` | next release |
 | `propose_taxonomy_nodes` | next release |
 | `purge_property` | next release |
+| `put_analytics_dimensions` | next release |
 | `put_attribution_codes` | ? |
 | `put_catalog` | 0.5.0 |
 | `put_computed_trait` | next release |

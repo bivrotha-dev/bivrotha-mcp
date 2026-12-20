@@ -234,6 +234,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `create_account_export` | 0.5.0 |
 | `create_account_import` | next release |
 | `create_audience` | 0.5.0 |
+| `create_campaign_link` | ? |
 | `create_catalog_entry` | next release |
 | `create_destination` | 0.5.0 |
 | `create_dsr` | next release |
@@ -308,6 +309,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_aspect` | 0.5.0 |
 | `get_billing_identity` | 0.5.0 |
 | `get_billing_limits` | next release |
+| `get_billing_portal` | next release |
 | `get_catalog_complements` | next release |
 | `get_catalog_import` | next release |
 | `get_catalog_sensitivity` | next release |
@@ -404,6 +406,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_aspect_mappings` | next release |
 | `list_aspect_types` | next release |
 | `list_aspects` | 0.5.0 |
+| `list_attribution_codes` | ? |
 | `list_audience_drafts` | 0.5.0 |
 | `list_audience_members` | next release |
 | `list_audience_templates` | next release |
@@ -412,6 +415,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_audit` | next release |
 | `list_audit_actions` | next release |
 | `list_audit_streams` | next release |
+| `list_campaign_links` | ? |
 | `list_catalog_changes` | next release |
 | `list_catalog_items` | 0.5.0 |
 | `list_computed_traits` | next release |
@@ -554,6 +558,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `propose_aspect_change` | next release |
 | `propose_taxonomy_nodes` | next release |
 | `purge_property` | next release |
+| `put_attribution_codes` | ? |
 | `put_catalog` | 0.5.0 |
 | `put_computed_trait` | next release |
 | `put_consent_keys` | 0.5.0 |

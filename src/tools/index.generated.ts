@@ -76,6 +76,7 @@ import { tool as copy_flag } from "./copy_flag.ts";
 import { tool as create_account_export } from "./create_account_export.ts";
 import { tool as create_account_import } from "./create_account_import.ts";
 import { tool as create_audience } from "./create_audience.ts";
+import { tool as create_campaign_link } from "./create_campaign_link.ts";
 import { tool as create_catalog_entry } from "./create_catalog_entry.ts";
 import { tool as create_destination } from "./create_destination.ts";
 import { tool as create_dsr } from "./create_dsr.ts";
@@ -150,8 +151,8 @@ import { tool as get_account_import } from "./get_account_import.ts";
 import { tool as get_aspect } from "./get_aspect.ts";
 import { tool as get_billing_identity } from "./get_billing_identity.ts";
 import { tool as get_billing_limits } from "./get_billing_limits.ts";
-import { tool as get_catalog_complements } from "./get_catalog_complements.ts";
 import { tool as get_billing_portal } from "./get_billing_portal.ts";
+import { tool as get_catalog_complements } from "./get_catalog_complements.ts";
 import { tool as get_catalog_import } from "./get_catalog_import.ts";
 import { tool as get_catalog_sensitivity } from "./get_catalog_sensitivity.ts";
 import { tool as get_catalog_stats } from "./get_catalog_stats.ts";
@@ -247,6 +248,7 @@ import { tool as list_aspect_collisions } from "./list_aspect_collisions.ts";
 import { tool as list_aspect_mappings } from "./list_aspect_mappings.ts";
 import { tool as list_aspect_types } from "./list_aspect_types.ts";
 import { tool as list_aspects } from "./list_aspects.ts";
+import { tool as list_attribution_codes } from "./list_attribution_codes.ts";
 import { tool as list_audience_drafts } from "./list_audience_drafts.ts";
 import { tool as list_audience_members } from "./list_audience_members.ts";
 import { tool as list_audience_templates } from "./list_audience_templates.ts";
@@ -255,6 +257,7 @@ import { tool as list_audiences } from "./list_audiences.ts";
 import { tool as list_audit } from "./list_audit.ts";
 import { tool as list_audit_actions } from "./list_audit_actions.ts";
 import { tool as list_audit_streams } from "./list_audit_streams.ts";
+import { tool as list_campaign_links } from "./list_campaign_links.ts";
 import { tool as list_catalog_changes } from "./list_catalog_changes.ts";
 import { tool as list_catalog_items } from "./list_catalog_items.ts";
 import { tool as list_computed_traits } from "./list_computed_traits.ts";
@@ -397,6 +400,7 @@ import { tool as property_groups_list } from "./property_groups_list.ts";
 import { tool as propose_aspect_change } from "./propose_aspect_change.ts";
 import { tool as propose_taxonomy_nodes } from "./propose_taxonomy_nodes.ts";
 import { tool as purge_property } from "./purge_property.ts";
+import { tool as put_attribution_codes } from "./put_attribution_codes.ts";
 import { tool as put_catalog } from "./put_catalog.ts";
 import { tool as put_computed_trait } from "./put_computed_trait.ts";
 import { tool as put_consent_keys } from "./put_consent_keys.ts";
@@ -658,6 +662,7 @@ export const TOOLS: Tool[] = [
   create_account_export,
   create_account_import,
   create_audience,
+  create_campaign_link,
   create_catalog_entry,
   create_destination,
   create_dsr,
@@ -732,8 +737,8 @@ export const TOOLS: Tool[] = [
   get_aspect,
   get_billing_identity,
   get_billing_limits,
-  get_catalog_complements,
   get_billing_portal,
+  get_catalog_complements,
   get_catalog_import,
   get_catalog_sensitivity,
   get_catalog_stats,
@@ -829,6 +834,7 @@ export const TOOLS: Tool[] = [
   list_aspect_mappings,
   list_aspect_types,
   list_aspects,
+  list_attribution_codes,
   list_audience_drafts,
   list_audience_members,
   list_audience_templates,
@@ -837,6 +843,7 @@ export const TOOLS: Tool[] = [
   list_audit,
   list_audit_actions,
   list_audit_streams,
+  list_campaign_links,
   list_catalog_changes,
   list_catalog_items,
   list_computed_traits,
@@ -979,6 +986,7 @@ export const TOOLS: Tool[] = [
   propose_aspect_change,
   propose_taxonomy_nodes,
   purge_property,
+  put_attribution_codes,
   put_catalog,
   put_computed_trait,
   put_consent_keys,

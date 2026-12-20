@@ -56,7 +56,7 @@ describe("audience waits and emit (AJ-16, AJ-17)", () => {
       dryRun: true,
     });
     expect(JSON.parse(r.result.content[0].text)).toMatchObject({ wouldEnter: 40, wouldExit: 0 });
-    const [[url, init]] = f.mock.calls.filter(([, i]) => (i?.method ?? "GET") !== "GET");
+    const [url, init] = f.mock.calls.filter(([, i]) => (i?.method ?? "GET") !== "GET")[0] ?? [];
     expect(String(url)).toMatch(/\/audiences\/.+\?.*dryRun=1/);
     expect(init?.method).toBe("PUT");
     expect(JSON.parse(String(init?.body))).toMatchObject({

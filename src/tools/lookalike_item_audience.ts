@@ -4,6 +4,7 @@ import type { Tool } from "./_types.ts";
 /** Group: lookalikes (docs/recipes/new-listing-audience.md): who an item suits; aggregates, never ids. */
 export const tool: Tool = {
   name: "lookalike_item_audience",
+  toolset: "analytics",
   access: "read",
   op: "POST /lookalike/item-audience",
   description:

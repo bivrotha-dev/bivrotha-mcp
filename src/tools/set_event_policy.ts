@@ -80,6 +80,20 @@ export const tool: Tool = {
       aspectsMode: { type: "string", enum: ["auto", "explicit", "off"] },
       refundedPurchases: { type: "string", enum: ["count", "exclude"] },
       revenueRefundsBy: { type: "string", enum: ["purchase", "refund"] },
+      returnEffects: {
+        type: "object",
+        description:
+          "What a returned purchase undoes, by reason (did_not_fit, not_as_described, damaged, wrong_item, not_authentic, changed_mind, late, other): {purchased: remove|keep, interest: 0..1, size: keep|remove|negative, boughtTogether: remove|keep}. {} (default) uses the built-in table.",
+        additionalProperties: {
+          type: "object",
+          properties: {
+            purchased: { type: "string", enum: ["remove", "keep"] },
+            interest: { type: "number", minimum: 0, maximum: 1 },
+            size: { type: "string", enum: ["keep", "remove", "negative"] },
+            boughtTogether: { type: "string", enum: ["remove", "keep"] },
+          },
+        },
+      },
       neverSample: { type: ["array", "null"], items: { type: "string" }, maxItems: 200 },
       lanes: {
         type: "array",

@@ -22,7 +22,8 @@ export const tool: Tool = {
     "urlStripParams are the parameters removed from page URLs and referrers (null = the default list, [] = none) and " +
     "piiSubjectIds (warn|block) is what an email-shaped subject id does. aspectsMode (auto, the default; explicit; off) is how the " +
     "property's fields are read as aspects: auto reads full aspect keys, retired names and objects named after an aspect domain, explicit " +
-    "reads only full keys and schema fields annotated x-aspect, off reads nothing (an event's own aspects setting in put_schema_settings wins). Fields left out go back to their defaults. " +
+    "reads only full keys and schema fields annotated x-aspect, off reads nothing (an event's own aspects setting in put_schema_settings wins). " +
+    "refundedPurchases (count, the default, or exclude) is what a fully refunded or cancelled purchase counts for: exclude leaves it out of experiments, funnels, attribution, lookalike seeds, prediction labels and recommendation signals (revenue and lifetime value are net either way); revenueRefundsBy (purchase, the default, or refund) is the period the revenue report puts a refund in. Fields left out go back to their defaults. " +
     "Events over budget or sampled out are dropped, so this needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
@@ -73,6 +74,8 @@ export const tool: Tool = {
       },
       piiSubjectIds: { type: "string", enum: ["warn", "block"] },
       aspectsMode: { type: "string", enum: ["auto", "explicit", "off"] },
+      refundedPurchases: { type: "string", enum: ["count", "exclude"] },
+      revenueRefundsBy: { type: "string", enum: ["purchase", "refund"] },
       neverSample: { type: ["array", "null"], items: { type: "string" }, maxItems: 200 },
       rules: {
         type: "object",

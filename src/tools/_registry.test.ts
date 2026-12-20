@@ -77,6 +77,7 @@ const NAMES = [
   "delete_explain_templates",
   "delete_group",
   "delete_property",
+  "delete_refund",
   "delete_source",
   "delete_wearer",
   "delivery_log",

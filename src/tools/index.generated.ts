@@ -331,6 +331,7 @@ import { tool as upsert_catalog_items } from "./upsert_catalog_items.ts";
 import { tool as verify_integration } from "./verify_integration.ts";
 import { tool as visitor_token_revoke } from "./visitor_token_revoke.ts";
 import { tool as webhook_deliveries } from "./webhook_deliveries.ts";
+import { tool as webhook_rotate } from "./webhook_rotate.ts";
 import { tool as webhook_rotate_secret } from "./webhook_rotate_secret.ts";
 import { tool as whoami } from "./whoami.ts";
 
@@ -665,6 +666,7 @@ export const TOOLS: Tool[] = [
   verify_integration,
   visitor_token_revoke,
   webhook_deliveries,
+  webhook_rotate,
   webhook_rotate_secret,
   whoami,
 ];

@@ -15,6 +15,13 @@ export const tool: Tool = {
       definition: { type: "object" },
       usage: { type: "string", description: "first_party, export, advertising or network" },
       kMin: { type: "integer", minimum: 1 },
+      propertyIds: {
+        type: "array",
+        items: { type: "string", format: "uuid" },
+        maxItems: 20,
+        description:
+          "Count the events of these properties only (default: every property). Traits, preferences and scores stay organization-wide.",
+      },
       purpose: {
         type: "string",
         description: "The purpose a reachable rule without one is read under (default analytics)",

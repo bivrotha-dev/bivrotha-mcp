@@ -8,7 +8,9 @@ export const tool: Tool = {
   toolset: "events",
   op: "PUT /aspects/domains/{domain}/override",
   preview: (a) =>
-    `switch aspect domain ${String(a.domain)} off for this org: no aspect of it is read from events, stored or computed`,
+    a.purposes !== undefined || a.personalization !== undefined
+      ? `set aspect domain ${String(a.domain)} for this org: purposes ${JSON.stringify(a.purposes ?? "unchanged")}, personalization ${String(a.personalization ?? "unchanged")}`
+      : `switch aspect domain ${String(a.domain)} off for this org: no aspect of it is read from events, stored or computed`,
   description:
     "Switch a whole aspect domain off for this org (PUT /aspects/domains/{domain}/override with {disabled: true}), " +
     "or, when you send purposes or personalization, set the purposes of every aspect of the domain (null = the standard ones) " +

@@ -21,6 +21,11 @@ export const tool: Tool = {
       propertyId: S.property,
       jsonSchema: { type: "object" },
       defaultSharing: { enum: ["private", "network"] },
+      interestContext: {
+        enum: ["buy", "sell", "source", "none"],
+        description:
+          "How events of this name build interests (MK-6): buy (default), sell or source (kept apart from the person's own taste, never shared) or none (no interest signals). Omitted keeps the vocabulary's default.",
+      },
       confirm: S.confirm,
     },
     ["eventName", "jsonSchema"],
@@ -34,6 +39,7 @@ export const tool: Tool = {
         jsonSchema: a.jsonSchema,
         ...(a.propertyId ? { propertyId: a.propertyId } : {}),
         ...(a.defaultSharing ? { defaultSharing: a.defaultSharing } : {}),
+        ...(a.interestContext ? { interestContext: a.interestContext } : {}),
       }),
     ),
 };

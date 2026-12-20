@@ -15,7 +15,7 @@ export const tool: Tool = {
     `piiMode=${String(a.piiMode ?? "redact")}, ${Object.keys((a.rules as object) ?? {}).length} rule(s). The edge applies it within ~30 seconds.`,
   description:
     "Replace a property's event policy: schemaMode, piiMode (off, flag, redact or block; default redact, which replaces email, phone, card, IP address, IBAN, national id, API key and token values, and address and name fields, with [redacted]), sessionTimeoutSeconds (60..86400, default 1800: inactivity that ends a session), clockSkew ({correct: boolean, maxSeconds: 60..2592000}: whether sentAt corrects occurredAt and the largest clock difference corrected, default on and 86400), lateEvents ({lateAfterSeconds 60..86400, action mark|profile_only, journeysMaxAgeSeconds 60..34128000: the age past which an event starts no journey, destinationsMaxAgeSeconds 60..34128000: the age past which an event is not sent to ads, CRM, chat or automation destinations; null = no limit}), unknownEvents and unregisteredFields " +
-    "(allow, warn, quarantine or reject; null follows schemaMode), oversize (reject, the default, refuses an event with a string over 4096 characters; truncate cuts it and warns) and rules (event name or * -> " +
+    "(allow, warn, quarantine or reject; null follows schemaMode), oversize (reject, the default, refuses an event with a string over 4096 characters; truncate cuts it and warns), sensitiveItems (keep, the default: a sensitive word only in a title, name, category or description of an item stores and counts the event, builds no interest and keeps it inside the org; quarantine holds it back) with sensitiveAllow (words of the sensitive-term list accepted in those fields, max 200), and rules (event name or * -> " +
     "{sampleRate 0..1, sampleBy event|subject|session (subject keeps a person's events together so funnels stay whole), dailyBudget, onOverBudget drop|quarantine|sample (quarantine holds up to 5x the budget for release_quarantined_events), overBudgetSampleRate 0..1, schemaMode, piiMode}). neverSample (event names no sampling rule applies to, max 200; null = identify, traits, group and every event with a revenue field; a rule that samples a listed event is refused with never_sample_conflict). The PII guard: piiKinds overrides piiMode per kind (email, phone, card, secret, ip), " +
     "piiRules adds your own patterns {name, pattern (RE2: no lookaround or backreferences), action} (max 20, reported as pii:<name>), " +
     "piiAllow lists field paths the guard skips (attributes.support_email, attributes.items[].contact; * is one segment), " +
@@ -42,6 +42,8 @@ export const tool: Tool = {
       unknownEvents: { enum: ["allow", "warn", "quarantine", "reject", null] },
       unregisteredFields: { enum: ["allow", "warn", "quarantine", "reject", null] },
       oversize: { type: "string", enum: ["reject", "truncate"] },
+      sensitiveItems: { type: "string", enum: ["keep", "quarantine"] },
+      sensitiveAllow: { type: "array", maxItems: 200, items: { type: "string", maxLength: 64 } },
       piiKinds: obj({
         email: PII_ACTION,
         phone: PII_ACTION,

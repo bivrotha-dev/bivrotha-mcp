@@ -243,6 +243,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_account_imports` | ? |
 | `list_all` | 0.5.0 |
 | `list_aspect_changes` | 0.5.0 |
+| `list_aspect_collisions` | ? |
 | `list_aspect_types` | ? |
 | `list_aspects` | 0.5.0 |
 | `list_audience_drafts` | 0.5.0 |
@@ -316,6 +317,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `query_analytics` | 0.5.0 |
 | `recent_events` | 0.5.0 |
 | `recommend` | 0.5.0 |
+| `recommend_batch` | ? |
 | `recommend_catalog` | ? |
 | `recommend_evaluation_get` | ? |
 | `recommend_evaluation_start` | ? |
@@ -357,6 +359,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `sdk_status` | 0.5.0 |
 | `search_docs` | next release |
 | `send_test_event` | 0.5.0 |
+| `set_aspect_domain` | ? |
 | `set_consent_category_map` | 0.5.0 |
 | `set_consent_region_group` | ? |
 | `set_consent_settings` | 0.5.0 |

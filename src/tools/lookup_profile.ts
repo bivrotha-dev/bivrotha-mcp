@@ -68,6 +68,17 @@ export const tool: Tool = {
         description:
           "Property id: read each trait as that property holds it (its own value, including one written for that property only, else the newest org-wide value). Each trait names the property its value came from in propertyId; with explain, traitsExplain.<key>.byProperty lists every property's value. Without it the read is org-wide and leaves out values written for one property only.",
       },
+      scopeProperty: {
+        ...S.str,
+        description:
+          "Property id (MK-5): read the person as that property sees it (what its events built), whatever property resolved the subject. Needs no `scope`; an id that is not a property of the org is 400 unknown_property.",
+      },
+      interestContext: {
+        type: "string",
+        enum: ["buy", "sell", "source", "all"],
+        description:
+          "Which interests to list (MK-6): buy (default, the person's taste), sell or source (what they list or source, first-party only) or all. Each interest says its context.",
+      },
       explain: { type: "boolean", description: "Add why each value is there (PRO-4)" },
       at: {
         type: "string",
@@ -124,6 +135,8 @@ export const tool: Tool = {
         property: opt(a, "property"),
         at: opt(a, "at"),
         traitProperty: opt(a, "traitProperty"),
+        scopeProperty: opt(a, "scopeProperty"),
+        interestContext: opt(a, "interestContext"),
         "interests.limit": num(a, "interestsLimit"),
         "interests.minScore": num(a, "interestsMinScore"),
         "interests.prefix": list(a, "interestsPrefix"),

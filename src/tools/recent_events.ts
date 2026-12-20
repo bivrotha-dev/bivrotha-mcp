@@ -8,7 +8,7 @@ export const tool: Tool = {
   toolset: "debug",
   op: "GET /agents/events",
   description:
-    "Recent accepted events (with purposes and attribute names, never values) and rejected ones (with reason) for an org, newest first. Filter by property, event name, subject or event id.",
+    "Recent accepted events (with purposes, attribute names and `warnings`: the engine's notes, such as an aspect value it coerced or did not store, never values) and rejected ones (with reason) for an org, newest first. Filter by property, event name, subject or event id.",
   inputSchema: obj({
     orgId: S.org,
     propertyId: S.property,

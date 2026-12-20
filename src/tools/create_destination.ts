@@ -54,6 +54,13 @@ export const tool: Tool = {
         maximum: 64,
         description: "Failed attempts before a delivery is dead-lettered (default 33)",
       },
+      ratePerSec: {
+        type: "number",
+        minimum: 0,
+        maximum: 10000,
+        description:
+          "Requests per second sent to the destination, 0 to 10000 (default 0: unlimited)",
+      },
       maxAgeHours: {
         type: "integer",
         minimum: 1,
@@ -79,6 +86,7 @@ export const tool: Tool = {
         ...(a.captureBodies ? { captureBodies: a.captureBodies } : {}),
         ...(a.maxAttempts !== undefined ? { maxAttempts: a.maxAttempts } : {}),
         ...(a.maxAgeHours !== undefined ? { maxAgeHours: a.maxAgeHours } : {}),
+        ...(a.ratePerSec !== undefined ? { ratePerSec: a.ratePerSec } : {}),
       }),
     ),
 };

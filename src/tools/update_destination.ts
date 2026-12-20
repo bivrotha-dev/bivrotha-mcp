@@ -52,6 +52,13 @@ export const tool: Tool = {
         description:
           "Failed attempts before a delivery is dead-lettered (default 33); left out, it is reset to the default",
       },
+      ratePerSec: {
+        type: "number",
+        minimum: 0,
+        maximum: 10000,
+        description:
+          "Requests per second sent to the destination, 0 to 10000 (0: unlimited); left out, it is reset to unlimited",
+      },
       maxAgeHours: {
         type: "integer",
         minimum: 1,
@@ -82,6 +89,7 @@ export const tool: Tool = {
         ...(a.filter ? { filter: a.filter } : {}),
         ...(a.maxAttempts !== undefined ? { maxAttempts: a.maxAttempts } : {}),
         ...(a.maxAgeHours !== undefined ? { maxAgeHours: a.maxAgeHours } : {}),
+        ...(a.ratePerSec !== undefined ? { ratePerSec: a.ratePerSec } : {}),
       }),
     );
   },

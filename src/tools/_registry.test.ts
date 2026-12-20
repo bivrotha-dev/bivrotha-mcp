@@ -19,6 +19,7 @@ const NAMES = [
   "alias_identity",
   "apply_mapping_suggestions",
   "aspect_question",
+  "aspect_usage",
   "audience_from_template",
   "audience_history",
   "audience_overlap",

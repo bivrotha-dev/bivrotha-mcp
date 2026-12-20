@@ -16,7 +16,10 @@ export const tool: Tool = {
     "for types without one), origin (hand or generated) and rule; graph.truncated says the list " +
     "was cut. " +
     "filledBy says who fills it: sent (only what you send), derived (from other aspects) or " +
-    "counted (the platform counts it from standard events). An aspect the org defined itself, " +
+    "counted (the platform counts it from standard events). taxonomyNode is the network node an " +
+    "affinity aspect stands for and fedBy ({source: interest, node | kind, within?}) says it is a " +
+    "read-only projection of the person's interests: the engine writes it and a value sent for it is " +
+    "dropped (null for any other aspect). An aspect the org defined itself, " +
     "x.<name>, answers with origin: org.",
   inputSchema: obj(
     {

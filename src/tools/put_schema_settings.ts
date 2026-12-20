@@ -23,7 +23,9 @@ export const tool: Tool = {
     "attribute to its new one, deprecated ({since, sunset, replacement}; null clears) marks the " +
     "event on its way out and deprecatedFields does the same per attribute: senders get a " +
     "deprecated warning, and after the sunset the use follows the schema mode. Omitted renames " +
-    "and deprecations keep their saved value; the rest of the row is replaced.",
+    "and deprecations keep their saved value; the rest of the row is replaced. aspects (auto, explicit, off; null " +
+    "follows the property's aspectsMode) is how this event's fields are read as aspects: explicit reads only " +
+    "full aspect keys and schema fields annotated x-aspect, off reads nothing.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -60,6 +62,7 @@ export const tool: Tool = {
         description: "Attribute -> { since, sunset?, replacement? } (at most 50)",
         additionalProperties: { type: "object", properties: { since: S.str, sunset: S.str, replacement: S.str }, required: ["since"] },
       },
+      aspects: { enum: ["auto", "explicit", "off", null] },
     },
     ["eventName"],
   ),
@@ -80,6 +83,7 @@ export const tool: Tool = {
         ...(a.aliases !== undefined ? { aliases: a.aliases } : {}),
         ...(a.fieldAliases !== undefined ? { fieldAliases: a.fieldAliases } : {}),
         ...(a.deprecatedFields !== undefined ? { deprecatedFields: a.deprecatedFields } : {}),
+        aspects: a.aspects ?? null,
       }),
     ),
 };

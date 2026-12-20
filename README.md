@@ -238,6 +238,8 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `create_function_destination` | next release |
 | `create_journey` | next release |
 | `create_key` | 0.5.0 |
+| `create_prediction` | next release |
+| `create_pull_source` | next release |
 | `create_source` | 0.5.0 |
 | `create_template_destination` | next release |
 | `data_health` | next release |
@@ -247,15 +249,19 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `decide_rights_case` | next release |
 | `delete_audience` | next release |
 | `delete_catalog_items` | next release |
+| `delete_computed_trait` | next release |
 | `delete_custom_aspect` | next release |
 | `delete_events` | 0.5.0 |
 | `delete_explain_templates` | 0.5.0 |
 | `delete_group` | 0.5.0 |
+| `delete_preference_definition` | next release |
 | `delete_profile_fixture` | next release |
 | `delete_property` | next release |
+| `delete_pull_source` | next release |
 | `delete_refund` | next release |
 | `delete_sandbox` | next release |
 | `delete_source` | 0.5.0 |
+| `delete_standing_query` | next release |
 | `delete_wearer` | next release |
 | `delivery_log` | next release |
 | `delivery_log_stats` | next release |
@@ -326,6 +332,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_org_limits` | next release |
 | `get_org_policy` | next release |
 | `get_outbound_addresses` | next release |
+| `get_prediction` | next release |
 | `get_prediction_score` | next release |
 | `get_preferences` | 0.5.0 |
 | `get_probe_windows` | 0.5.0 |
@@ -348,10 +355,12 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_support_info` | next release |
 | `get_support_ticket` | next release |
 | `get_tombstone` | 0.5.0 |
+| `get_unknown_items` | next release |
 | `get_unmapped_categories` | next release |
 | `get_vault_key` | next release |
 | `get_webhook_delivery` | next release |
 | `group_trait_history` | next release |
+| `identity_debug` | next release |
 | `import_cancel` | next release |
 | `import_catalog_items` | next release |
 | `import_create` | next release |
@@ -373,6 +382,10 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `journey_versions` | next release |
 | `known_issues` | 0.5.0 |
 | `legal_processing_record` | next release |
+| `license_activate` | next release |
+| `license_deliveries` | next release |
+| `license_export` | next release |
+| `license_insight` | next release |
 | `lift_tombstone` | 0.5.0 |
 | `list_account_exports` | 0.5.0 |
 | `list_account_imports` | next release |
@@ -393,6 +406,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_audit_streams` | next release |
 | `list_catalog_changes` | next release |
 | `list_catalog_items` | 0.5.0 |
+| `list_computed_traits` | next release |
 | `list_connectors` | next release |
 | `list_consent_region_groups` | next release |
 | `list_consent_settings_versions` | next release |
@@ -425,9 +439,14 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_member_tokens` | next release |
 | `list_milestones` | next release |
 | `list_orgs` | 0.5.0 |
+| `list_predictions` | next release |
+| `list_preference_definitions` | next release |
 | `list_preference_topics` | 0.5.0 |
 | `list_profile_addresses` | next release |
+| `list_profile_changes` | next release |
 | `list_properties` | 0.5.0 |
+| `list_pull_runs` | next release |
+| `list_pull_sources` | next release |
 | `list_push_tokens` | next release |
 | `list_refunds` | 0.5.0 |
 | `list_requests` | next release |
@@ -437,6 +456,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_sdk_versions` | next release |
 | `list_sensitive_terms` | next release |
 | `list_sources` | 0.5.0 |
+| `list_standing_queries` | next release |
 | `list_store_audiences` | next release |
 | `list_support_tickets` | next release |
 | `list_suppressions` | next release |
@@ -449,6 +469,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_webhook_event_types` | 0.5.0 |
 | `list_webhook_events` | next release |
 | `list_webhooks` | next release |
+| `listing_licenses` | next release |
 | `log_drain_create` | next release |
 | `log_drain_delete` | next release |
 | `log_drain_test` | next release |
@@ -464,11 +485,14 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `lookup_customer_relationships` | next release |
 | `lookup_group_subjects` | next release |
 | `lookup_profile` | 0.5.0 |
+| `lookup_profiles` | next release |
 | `lookup_profiles_at` | next release |
 | `map_aspect` | next release |
 | `mapping_coverage` | next release |
 | `mapping_values_put` | next release |
 | `mappings_unmapped` | next release |
+| `market_ledger` | next release |
+| `market_statements` | next release |
 | `metrics_get` | next release |
 | `mint_embed_token` | next release |
 | `mint_group_token` | next release |
@@ -517,6 +541,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `propose_taxonomy_nodes` | next release |
 | `purge_property` | next release |
 | `put_catalog` | 0.5.0 |
+| `put_computed_trait` | next release |
 | `put_consent_keys` | 0.5.0 |
 | `put_custom_aspect` | next release |
 | `put_group` | 0.5.0 |
@@ -525,11 +550,13 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `put_group_token_policy` | next release |
 | `put_groups_batch` | next release |
 | `put_identity_kind` | 0.5.0 |
+| `put_preference_definition` | next release |
 | `put_profile_fixture` | next release |
 | `put_profile_state_rules` | next release |
 | `put_rights_policy` | next release |
 | `put_schema` | 0.5.0 |
 | `put_schema_settings` | 0.5.0 |
+| `put_standing_query` | next release |
 | `put_wearer` | next release |
 | `query_analytics` | 0.5.0 |
 | `query_store_analytics` | next release |
@@ -590,8 +617,10 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `retention_preview` | 0.5.0 |
 | `retention_stores_get` | 0.5.0 |
 | `retention_stores_set` | 0.5.0 |
+| `retire_prediction` | next release |
 | `retract_event` | next release |
 | `revenue_report` | 0.5.0 |
+| `revenue_streams` | next release |
 | `revert_version` | 0.5.0 |
 | `review_identity` | next release |
 | `revoke_key` | 0.5.0 |
@@ -600,6 +629,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `rotate_key` | 0.5.0 |
 | `rotate_source` | 0.5.0 |
 | `run_collaboration` | next release |
+| `run_pull_source` | next release |
 | `sandbox_status` | next release |
 | `save_flag` | 0.5.0 |
 | `schema_impact` | next release |
@@ -669,12 +699,15 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `trash_list` | next release |
 | `unmap_aspect` | next release |
 | `unmerge_identities` | next release |
+| `unmerge_identity` | next release |
 | `update_audience` | 0.5.0 |
 | `update_connector_source` | next release |
 | `update_destination` | 0.5.0 |
 | `update_key` | 0.5.0 |
 | `update_org` | next release |
+| `update_prediction` | next release |
 | `update_property` | 0.5.0 |
+| `update_pull_source` | next release |
 | `update_source` | 0.5.0 |
 | `upsert_catalog_items` | 0.5.0 |
 | `usage_by_group` | next release |

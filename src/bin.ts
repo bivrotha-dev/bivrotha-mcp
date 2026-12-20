@@ -46,11 +46,19 @@ if (flag === "--postman") {
       .map((t) => t.trim())
       .filter(Boolean),
     toolsets: parseToolsets(env.BIVROTHA_MCP_TOOLSETS),
+    // Group mode (MK-97) is exclusive: with a group token the other credentials are ignored and never sent
+    groupToken: env.BIVROTHA_GROUP_TOKEN || undefined,
   };
   const badToolsets = unknownToolsets(cfg.toolsets);
   if (badToolsets.length) {
     process.stderr.write(
       `unknown toolset in BIVROTHA_MCP_TOOLSETS: ${badToolsets.join(", ")}; valid toolsets are ${TOOLSETS.join(", ")}\n`,
+    );
+    process.exit(1);
+  }
+  if (cfg.groupToken && !cfg.groupToken.startsWith("g1.")) {
+    process.stderr.write(
+      "not_a_group_token: BIVROTHA_GROUP_TOKEN must be a g1. group token (POST /v1/group-tokens)\n",
     );
     process.exit(1);
   }

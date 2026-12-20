@@ -8,7 +8,7 @@ export const tool: Tool = {
   toolset: "audiences",
   op: "POST /audiences/recommend",
   description:
-    "Rank catalog items for a subject: POST /recommend, the one recommend body (docs/recommendations.md). Name a slot, or a catalog and a strategy; candidateIds re-ranks ids you already have. Strategies: for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, recently_updated, lookalike, from_followed (new items from the owners the subject follows). filters take `conditions`, `sizes` (with `sizeSystem`), `colors`, `materials`, `departments` and `genders` (any-of), and rules and `fields` name the item fields (condition, size, sizeSystem, color, material, department, gender). Any other field of the body (filters, rules, weights, personalWeight, seenIds, candidates, fields, ...) is passed through. An agent caller (actor.kind agent, staff, system or automation) is answered without the subject's recently viewed items. `simulate` ranks for a made-up person (no consent check, no stored profile, nothing logged) on a dev or test-mode property, to build and test before there is traffic; a live property answers 403 simulate_not_allowed. Returns items with reason codes, a recId and the strategy used (strategy none: the subject is in a holdout variant and items is empty).",
+    "Rank catalog items for a subject: POST /recommend, the one recommend body (docs/recommendations.md). Name a slot, or a catalog and a strategy; candidateIds re-ranks ids you already have. Strategies: for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, recently_updated, lookalike, from_followed (new items from the owners the subject follows), bundle_with (more from the one owner of itemId or of most of cartItemIds; no subject needed). filters take `conditions`, `sizes` (with `sizeSystem`), `colors`, `materials`, `departments` and `genders` (any-of), and rules and `fields` name the item fields (condition, size, sizeSystem, color, material, department, gender). Any other field of the body (filters, rules, weights, personalWeight, seenIds, candidates, fields, ...) is passed through. An agent caller (actor.kind agent, staff, system or automation) is answered without the subject's recently viewed items. `simulate` ranks for a made-up person (no consent check, no stored profile, nothing logged) on a dev or test-mode property, to build and test before there is traffic; a live property answers 403 simulate_not_allowed. Returns items with reason codes, a recId and the strategy used (strategy none: the subject is in a holdout variant and items is empty).",
   inputSchema: obj({
     orgId: S.org,
     subject: {
@@ -20,9 +20,15 @@ export const tool: Tool = {
     strategy: {
       type: "string",
       description:
-        "for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, recently_updated, lookalike or from_followed",
+        "for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, recently_updated, lookalike, from_followed or bundle_with (more from the one owner of itemId or of most of cartItemIds)",
     },
-    itemId: { type: "string", description: "Anchor for similar, viewed_together, bought_together" },
+    itemId: { type: "string", description: "Anchor for similar, viewed_together, bought_together, bundle_with" },
+    cartItemIds: {
+      type: "array",
+      items: { type: "string" },
+      maxItems: 100,
+      description: "bundle_with: the items in the cart; the bundle is of the owner of itemId, else the owner most of them share",
+    },
     candidateIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
     seenIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
     limit: { type: "integer", minimum: 1, maximum: 1000 },

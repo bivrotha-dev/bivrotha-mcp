@@ -15,7 +15,7 @@ export const tool: Tool = {
     }: its items disappear from recommendations at once, with the co-visit, co-buy and popularity rows that name them and the item id on feedback lines. Buyers' history is kept. This cannot be undone.`,
   description:
     "Erase everything stored under a catalog owner id (a marketplace seller): the owner's items, the co-visit, co-buy and popularity rows that name them, inbox rows and the item id on recommendation feedback lines. " +
-    "Call it first with `dryRun: true`: it deletes nothing and answers the counts {items, covisitRows, cobuyRows, popularityRows, feedbackLines, inboxRows}; tell the user those counts, then call again without dryRun. " +
+    "Call it first with `dryRun: true`: it deletes nothing and answers the counts {items, covisitRows, cobuyRows, popularityRows, feedbackLines, inboxRows, exposureRows}; tell the user those counts, then call again without dryRun. " +
     "Erasing needs the user's confirmation (confirmationToken). When the owner is a person, the same erasure runs with create_dsr `includeOwned`.",
   inputSchema: obj(
     {

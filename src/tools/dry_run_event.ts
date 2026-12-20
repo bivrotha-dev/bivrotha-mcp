@@ -20,7 +20,7 @@ export const tool: Tool = {
   access: "read",
   edge: true,
   description:
-    "Ask the edge what it would do with one event, and store nothing (?dryRun=1): the engine outcome (accept, quarantine or drop), the consent decision with the purposes kept and dropped and the reason, the identity outcome (would it create, link or merge profiles, and how many events would move), and the destinations it would reach. Use this to check whether an identify would merge two people before shipping: send the event `identify` with anonymousId and accountId. Both blocks are predictions at that instant. The identity block needs the server key and is absent for a public key.",
+    "Ask the edge what it would do with one event, and store nothing (?dryRun=1): the engine outcome (accept, quarantine or drop), for every aspect value what the engine makes of it (engine.aspects.items: accepted, coerced or type_rejected, with the rule), the consent decision with the purposes kept and dropped and the reason, the identity outcome (would it create, link or merge profiles, and how many events would move), and the destinations it would reach. Use this to check whether an identify would merge two people before shipping: send the event `identify` with anonymousId and accountId. Both blocks are predictions at that instant. The identity block needs the server key and is absent for a public key.",
   inputSchema: obj(
     {
       event: S.str,

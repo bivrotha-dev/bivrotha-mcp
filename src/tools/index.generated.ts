@@ -42,6 +42,7 @@ import { tool as clear_catalog_vectors } from "./clear_catalog_vectors.ts";
 import { tool as clear_preferences } from "./clear_preferences.ts";
 import { tool as clear_profile_state_rules } from "./clear_profile_state_rules.ts";
 import { tool as clear_test_data } from "./clear_test_data.ts";
+import { tool as clone_property } from "./clone_property.ts";
 import { tool as config_drift } from "./config_drift.ts";
 import { tool as config_plan } from "./config_plan.ts";
 import { tool as config_state } from "./config_state.ts";
@@ -273,6 +274,7 @@ import { tool as preview_warehouse_model } from "./preview_warehouse_model.ts";
 import { tool as profile_change_settings } from "./profile_change_settings.ts";
 import { tool as profile_changes } from "./profile_changes.ts";
 import { tool as profile_why_not } from "./profile_why_not.ts";
+import { tool as promote_property } from "./promote_property.ts";
 import { tool as property_app_clients_set } from "./property_app_clients_set.ts";
 import { tool as property_group_create } from "./property_group_create.ts";
 import { tool as property_group_delete } from "./property_group_delete.ts";
@@ -459,6 +461,7 @@ export const TOOLS: Tool[] = [
   clear_preferences,
   clear_profile_state_rules,
   clear_test_data,
+  clone_property,
   config_drift,
   config_plan,
   config_state,
@@ -690,6 +693,7 @@ export const TOOLS: Tool[] = [
   profile_change_settings,
   profile_changes,
   profile_why_not,
+  promote_property,
   property_app_clients_set,
   property_group_create,
   property_group_delete,

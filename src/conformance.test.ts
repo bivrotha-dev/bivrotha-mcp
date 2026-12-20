@@ -29,6 +29,10 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["get_aspect", a];
     case "aspects.custom.put":
       return ["put_custom_aspect", { key: a.key, ...(a.aspect as object) }];
+    case "aspects.question":
+      return ["aspect_question", a];
+    case "aspects.proposals.create":
+      return ["propose_aspect_change", a.proposal as Record<string, unknown>];
     case "aspects.setOverride":
       // the cases never touch purposes/explicitConsent, so no confirmation is involved
       return ["override_aspect", { key: a.key, ...(a.override as object) }];

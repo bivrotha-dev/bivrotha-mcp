@@ -165,6 +165,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `config_state` | next release |
 | `connect_destination_session` | ? |
 | `connector_catalog` | next release |
+| `connector_source_stats` | ? |
 | `connectors_backfill` | ? |
 | `consent_change_status` | ? |
 | `consent_coverage` | 0.5.0 |
@@ -379,6 +380,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `source_stats` | 0.5.0 |
 | `start_experiment` | next release |
 | `stop_experiment` | next release |
+| `test_connector_source` | ? |
 | `test_consent_webhook` | 0.5.0 |
 | `test_destination` | ? |
 | `test_transformation` | ? |

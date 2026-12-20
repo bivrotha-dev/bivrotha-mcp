@@ -281,6 +281,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_audiences` | 0.5.0 |
 | `list_audit` | next release |
 | `list_audit_actions` | next release |
+| `list_audit_streams` | next release |
 | `list_catalog_items` | 0.5.0 |
 | `list_connectors` | next release |
 | `list_consent_region_groups` | next release |
@@ -388,6 +389,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `remove_trait` | next release |
 | `replace_catalog_items` | 0.5.0 |
 | `replace_event` | next release |
+| `replay_audit_stream` | next release |
 | `replay_destination` | ? |
 | `replay_events` | ? |
 | `replay_transformation_failures` | ? |

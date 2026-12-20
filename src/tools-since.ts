@@ -132,6 +132,7 @@ export const TOOL_SINCE: Record<string, string> = {
   set_preferences: "0.5.0",
   set_preferences_batch: "0.5.0",
   set_recommend_settings: "0.5.0",
+  set_traits_bulk: "unreleased",
   source_stats: "0.5.0",
   test_consent_webhook: "0.5.0",
   test_warehouse_connection: "0.5.0",

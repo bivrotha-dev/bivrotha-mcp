@@ -21,6 +21,11 @@ export function operatorFields(a: Record<string, unknown>): Record<string, unkno
   ] as const) {
     if (a[arg] !== undefined) out[field] = a[arg];
   }
+  if (a.scope !== undefined) {
+    if (a.scope !== "org" && a.scope !== "property")
+      throw new Error('scope is "org" or "property"');
+    if (a.scope === "property") out.scope = "property";
+  }
   return out;
 }
 
@@ -48,6 +53,12 @@ export const tool: Tool = {
       append: byKey(valueOrList),
       remove: byKey(valueOrList),
       unset: { type: "array", items: { type: "string" }, maxItems: 100 },
+      scope: {
+        type: "string",
+        enum: ["org", "property"],
+        description:
+          "org (default): the value is the person's, read from any property. property: the value belongs to the property of the key; other properties and the org-wide read never show it, and a property keeps one value per trait key.",
+      },
       eventId: { type: "string", description: "Your UUIDv7, to retry without counting twice" },
       occurredAt: { type: "string", format: "date-time" },
       seq: {

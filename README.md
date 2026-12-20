@@ -342,6 +342,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `set_property_write_proof` | ? |
 | `set_recommend_settings` | 0.5.0 |
 | `set_traits` | ? |
+| `set_traits_bulk` | next release |
 | `source_stats` | 0.5.0 |
 | `test_consent_webhook` | 0.5.0 |
 | `test_destination` | ? |

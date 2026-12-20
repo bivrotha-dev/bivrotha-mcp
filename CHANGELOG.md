@@ -6,6 +6,7 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- `set_traits_bulk` (EV-75): traits for up to 1000 accounts in one call through `POST /v1/traits/batch`. `set_traits` takes `scope` and `lookup_profile` takes `traitProperty` (EV-76).
 - `dryRun: true` on every write and sensitive tool: returns the diff, what the write needs (permission, plan, approval) and the audit events, changes nothing and needs no confirmation. Refused unless `GET /agents/me` reports `capabilities.dryRun`; fails with `dry run not honoured` when an answer lacks `Preference-Applied: dry-run`. `replace_catalog_items` returns the created, updated and deleted counts; `alias_identity` previews the merge.
 - Tool `property_app_clients_set` (CS-80): register a property's native apps and set what a public-key call with no Origin must prove (`open`, `visitor_token`, `attested`); a prod property needs `confirm: true`.
 - Tools `destination_data_flow` (read: what a destination, or every destination of a group, received per purpose, country and field name, with the vendor and its role) and `connect_destination_session` (sensitive: a single-use hosted link where a group's tenant creates its own destination). `create_destination` takes `groupId` and `groupMatch`.

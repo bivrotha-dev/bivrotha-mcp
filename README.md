@@ -283,6 +283,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `erase_catalog_owner` | next release |
 | `erase_group` | next release |
 | `erase_subject` | next release |
+| `estimate_cost` | next release |
 | `evaluate_flag` | 0.5.0 |
 | `event_exclude` | 0.5.0 |
 | `event_fate` | 0.5.0 |
@@ -306,6 +307,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_aspect` | 0.5.0 |
 | `get_billing_identity` | 0.5.0 |
 | `get_billing_limits` | next release |
+| `get_billing_portal` | next release |
 | `get_catalog_import` | next release |
 | `get_catalog_sensitivity` | next release |
 | `get_catalog_stats` | next release |

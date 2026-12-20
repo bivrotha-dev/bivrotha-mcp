@@ -125,6 +125,7 @@ import { tool as enrol_in_journey } from "./enrol_in_journey.ts";
 import { tool as erase_catalog_owner } from "./erase_catalog_owner.ts";
 import { tool as erase_group } from "./erase_group.ts";
 import { tool as erase_subject } from "./erase_subject.ts";
+import { tool as estimate_cost } from "./estimate_cost.ts";
 import { tool as evaluate_flag } from "./evaluate_flag.ts";
 import { tool as event_exclude } from "./event_exclude.ts";
 import { tool as event_fate } from "./event_fate.ts";
@@ -694,6 +695,7 @@ export const TOOLS: Tool[] = [
   erase_catalog_owner,
   erase_group,
   erase_subject,
+  estimate_cost,
   evaluate_flag,
   event_exclude,
   event_fate,

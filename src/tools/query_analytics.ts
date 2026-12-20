@@ -45,6 +45,14 @@ export const tool: Tool = {
         enum: ["channel", "touch_type", "touch_id", "campaign"],
         description: "attribution: how rows group (default channel)",
       },
+      channel: {
+        type: "string",
+        description: "attribution: only conversions whose event happened in this sales channel (a lower-case slug)",
+      },
+      split: {
+        enum: ["channel"],
+        description: "attribution: `channel` adds salesChannels, the credited conversions split by the sales channel of their event",
+      },
       days: { type: "integer", minimum: 1, maximum: 366 },
       propertyId: {
         type: "string",
@@ -114,6 +122,8 @@ export const tool: Tool = {
           touch: opt(a, "touch"),
           conversion: opt(a, "conversion"),
           groupBy: opt(a, "groupBy"),
+          channel: opt(a, "channel"),
+          by: opt(a, "split"),
           propertyId,
           envelope: "1",
           ...range,

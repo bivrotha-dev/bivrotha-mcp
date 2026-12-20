@@ -537,6 +537,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `recommend_bulk_create` | next release |
 | `recommend_bulk_status` | next release |
 | `recommend_catalog` | next release |
+| `recommend_demand` | next release |
 | `recommend_evaluation_get` | next release |
 | `recommend_evaluation_start` | next release |
 | `recommend_exposure_report` | next release |

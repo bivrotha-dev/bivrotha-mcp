@@ -379,6 +379,7 @@ import { tool as recommend_batch } from "./recommend_batch.ts";
 import { tool as recommend_bulk_create } from "./recommend_bulk_create.ts";
 import { tool as recommend_bulk_status } from "./recommend_bulk_status.ts";
 import { tool as recommend_catalog } from "./recommend_catalog.ts";
+import { tool as recommend_demand } from "./recommend_demand.ts";
 import { tool as recommend_evaluation_get } from "./recommend_evaluation_get.ts";
 import { tool as recommend_evaluation_start } from "./recommend_evaluation_start.ts";
 import { tool as recommend_exposure_report } from "./recommend_exposure_report.ts";
@@ -901,6 +902,7 @@ export const TOOLS: Tool[] = [
   recommend_bulk_create,
   recommend_bulk_status,
   recommend_catalog,
+  recommend_demand,
   recommend_evaluation_get,
   recommend_evaluation_start,
   recommend_exposure_report,

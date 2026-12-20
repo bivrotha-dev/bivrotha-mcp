@@ -23,7 +23,7 @@ export const tool: Tool = {
     category: S.str,
     brand: S.str,
     available: { type: "boolean" },
-    taxonomySource: { type: "string", enum: ["auto", "manual", "none"] },
+    taxonomySource: { type: "string", enum: ["auto", "manual", "mapped", "none"] },
     updatedSince: { type: "string", description: "RFC 3339" },
     search: { ...S.str, description: "Substring of title or id, 2+ characters" },
     sort: { ...S.str, description: "id, updatedAt or createdAt; a leading - descends" },

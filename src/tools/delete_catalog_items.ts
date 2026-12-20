@@ -9,7 +9,7 @@ const FILTER = {
     category: S.str,
     brand: S.str,
     available: { type: "boolean" },
-    taxonomySource: { type: "string", enum: ["auto", "manual", "none"] },
+    taxonomySource: { type: "string", enum: ["auto", "manual", "mapped", "none"] },
     updatedBefore: { type: "string", description: "RFC 3339" },
   },
 };

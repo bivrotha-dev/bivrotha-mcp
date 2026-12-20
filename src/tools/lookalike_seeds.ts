@@ -1,10 +1,13 @@
 import { enc, mgmt, obj, orgOf, orgQuery, post, S, str } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: lookalikes (docs/lookalikes.md): aggregates over >= 50 similar past visitors, never ids. */
 export const tool: Tool = {
   name: "lookalike_seeds",
   access: "write",
+  toolset: "analytics",
+  output: OUT.lookalike_seeds,
   description:
     "Seeds for similar-to-seed scores and lookalike audiences: list them, add one from a segment, audience, uploaded list or predicate (needs at least 50 members; unit group with groupKind seeds from groups of that kind), or remove one. `best_customers` (top LTV decile) is built in.",
   inputSchema: obj(

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import whole from "../../conformance.json" with { type: "json" };
-import { type Config, handleLine, TOOLS } from "./server.ts";
+import { OUTPUTS, PARTIAL } from "./outputs.generated.ts";
+import { type Config, handleLine, outputSchemaOf, TOOLS, TOOLSETS } from "./server.ts";
 
 type Ex = { request: Record<string, unknown>; status: number; response: unknown };
 type Case = {
@@ -164,4 +165,27 @@ describe("shared conformance suite: tool inputs", () => {
       expect((input.required ?? []).filter(own)).toEqual(expect.arrayContaining(c.required));
     });
   }
+});
+
+// DX-75, DX-76: every tool is in a toolset and has a result schema, from its OpenAPI operation
+// (generated, outputs.generated.ts) or written by hand (tools/_outputs.ts).
+describe("shared conformance suite: tool metadata", () => {
+  it("every tool has a toolset", () => {
+    expect(
+      TOOLS.filter((t) => !t.toolset || !TOOLSETS.includes(t.toolset)).map((t) => t.name),
+    ).toEqual([]);
+  });
+  it("every tool has an operation or a result schema, never both", () => {
+    expect(TOOLS.filter((t) => !t.op && !t.output).map((t) => t.name)).toEqual([]);
+    expect(TOOLS.filter((t) => t.op && t.output).map((t) => t.name)).toEqual([]);
+  });
+  it("a tool with an operation has its generated schema once the management operations are in", () => {
+    const names = new Set(TOOLS.map((t) => t.name));
+    expect(Object.keys(OUTPUTS).filter((n) => !names.has(n))).toEqual([]);
+    if (!PARTIAL)
+      expect(TOOLS.filter((t) => t.op && !OUTPUTS[t.name]).map((t) => t.name)).toEqual([]);
+  });
+  it("every outputSchema is an object schema", () => {
+    for (const t of TOOLS) expect(outputSchemaOf(t).type, t.name).toBe("object");
+  });
 });

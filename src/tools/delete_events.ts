@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "delete_events",
   access: "write",
+  toolset: "events",
+  op: "DELETE /events",
+  destructive: true,
   // A dry run only counts; a real deletion cannot be undone.
   sensitiveWhen: (a) => a.dryRun !== true,
   preview: (a) =>

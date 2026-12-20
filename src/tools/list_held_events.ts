@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_held_events",
   access: "read",
+  toolset: "events",
+  op: "GET /events",
   description:
     "Events that were held back instead of stored, newest first: quarantined by the edge (reason policy:schema, bot:<check>) or the engine (schema:<code>), and dead letters (state failed, reason engine_failed). Filter by propertyId, state, eventName, reason prefix (policy:, schema:unknown_schema), source and a from/to time range. The answer has the page, nextCursor and counts by state and reason over the whole filter. Fix the cause (register the schema), then use replay_events with dryRun: true.",
   inputSchema: obj({

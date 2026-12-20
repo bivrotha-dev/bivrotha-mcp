@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "put_consent_keys",
   access: "sensitive",
+  toolset: "people",
+  op: "PUT /consent/cmp-keys",
+  idempotent: true,
   preview: (a) =>
     `Replace the consent signing keys of property ${String(a.propertyId)} with ${
       Array.isArray(a.keys) ? a.keys.length : 0

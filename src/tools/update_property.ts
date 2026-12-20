@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "update_property",
   access: "write",
+  toolset: "config",
+  op: "PUT /properties/{id}",
+  idempotent: true,
   sensitiveWhen: (a) => a.sharingMode !== undefined,
   preview: (a) => `Change the property's sharing mode to "${String(a.sharingMode)}".`,
   description:

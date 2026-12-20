@@ -5,6 +5,9 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "clear_catalog_vectors",
   access: "sensitive",
+  toolset: "catalog",
+  op: "DELETE /catalogs/vectors",
+  destructive: true,
   preview: (a) =>
     `Remove every item vector of catalog ${String(a.name)}: similar and for_you fall back to catalog fields until the vectors are sent again. The items stay.`,
   description:

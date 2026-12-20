@@ -1,10 +1,13 @@
 import { mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: recommendation catalog items (RC-27). */
 export const tool: Tool = {
   name: "get_catalog_import",
   access: "read",
+  toolset: "catalog",
+  output: OUT.get_catalog_import,
   description:
     "A catalog import by id: status (queued, running, succeeded, failed, cancelled), progress (bytesRead, linesRead, upserted, skipped, rejected, deleted) and its error. With `rejects: true`, the rejected lines instead, as an array of {line, reason, raw}. Call it again to follow a running import.",
   inputSchema: obj(

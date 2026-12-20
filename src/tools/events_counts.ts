@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "events_counts",
   access: "read",
+  toolset: "events",
+  op: "GET /v1/events/counts",
   edge: true,
   description:
     "How many events the edge accepted in a window, by status (queued, processed, stored, quarantined, failed, test, anonymous, dropped) and by hour or day, from the edge. Compare it with what you sent to find a gap after an incident: take the hour that differs and list it with list_events or look the ids up with get_event_fates. The window is at most 31 days; to defaults to now, from to 24 hours before to. Counts of days older than the receipt period have day resolution only.",

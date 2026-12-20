@@ -1,4 +1,5 @@
 import { mgmt, obj, opt } from "./_lib.js";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.js";
 
 interface EventType {
@@ -14,6 +15,8 @@ interface EventType {
 export const tool: Tool = {
   name: "list_webhook_event_types",
   access: "read",
+  toolset: "config",
+  output: OUT.list_webhook_event_types,
   description:
     "List every webhook event type the platform sends (data, management, alert, incident, journey). Returns type, family, summary and since; pass `type` for one type's full entry with its JSON Schema and a sample body.",
   inputSchema: obj({

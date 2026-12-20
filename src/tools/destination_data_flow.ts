@@ -1,10 +1,13 @@
 import { enc, mgmt, obj, orgOf, orgQuery, S } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: destinations. */
 export const tool: Tool = {
   name: "destination_data_flow",
   access: "read",
+  toolset: "config",
+  output: OUT.destination_data_flow,
   description:
     "What a destination received (GET /destinations/{id}/data-flow): events sent per consent purpose " +
     "with the number of receipts, per country and per field name, with the vendor and its role " +

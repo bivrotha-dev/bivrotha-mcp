@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "source_stats",
   access: "read",
+  toolset: "events",
+  op: "GET /sources/{id}/stats",
   description:
     "Volume and outcomes of one source over the last days: accepted, quarantined, rejected, duplicate, anonymous (consent-dropped, with reasons), sampled, overBudget, held, test; a 5-minute, hourly or daily series; lastSeenAt / lastEventAt; the SDK versions seen. groupBy eventName, reason or sdkVersion adds the top groups by volume. bucket 5m covers at most 48 hours and hour at most 30 days; since and until (ISO times) replace days.",
   inputSchema: obj(

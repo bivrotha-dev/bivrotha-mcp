@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_limit_increase_requests",
   access: "read",
+  toolset: "billing",
+  op: "GET /limits/increase-requests",
   description:
     "The org's requests for a higher rate limit, newest first (GET /limits/increase-requests), each " +
     "open, approved or declined, with the scope, the value asked for and the operator's note.",

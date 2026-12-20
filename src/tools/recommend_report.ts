@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "recommend_report",
   access: "read",
+  toolset: "audiences",
+  op: "GET /recommend/report",
   description:
     "How recommendations perform: shown, viewed, clicked, converted, revenue, click-through, conversion rate and revenue per shown item per slot, strategy and variant, each experiment arm with its lift against the baseline (ctr, conversionRate, revenuePerShown, each with a 95% interval). `groupBy` cuts the lines by up to 3 of day, catalog, owner, category, fallback, personalized, device, position (owner and category within 31 days). `answers` says how each slot's answers were served (share served as a fallback, and why). Events need only recId and itemId: the rest comes from the server's answer log.",
   inputSchema: obj({

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "recent_events",
   access: "read",
+  toolset: "debug",
+  op: "GET /agents/events",
   description:
     "Recent accepted events (with purposes and attribute names, never values) and rejected ones (with reason) for an org, newest first. Filter by property, event name, subject or event id.",
   inputSchema: obj({

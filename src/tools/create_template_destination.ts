@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "create_template_destination",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /destinations",
+  openWorld: true,
   preview: (a) =>
     `Create the custom HTTP destination "${String(a.name)}": events will be sent to ${String((a.template as { url?: unknown } | undefined)?.url ?? "its URL")}.`,
   description:

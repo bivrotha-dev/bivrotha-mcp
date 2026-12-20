@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "test_consent_webhook",
   access: "read",
+  toolset: "people",
+  op: "POST /consent/cmp-keys/test",
+  openWorld: true,
   description:
     "Run a consent platform's webhook payload through the consent service's real checks without recording anything, and name the check that fails (headers, timestamp_window, kid_known, key_active, request_signature, replay, adapter_decode, property_known, receipt_fields, receipt_signature, issued_at). Pass the X-Consent-Kid, X-Consent-Timestamp and X-Consent-Signature values and the body exactly as signed; its property_id must be propertyId.",
   inputSchema: obj(
@@ -26,7 +29,11 @@ export const tool: Tool = {
         orgId: orgOf(a, c),
         propertyId: str(a, "propertyId"),
         cmp: str(a, "cmp"),
-        headers: { kid: str(a, "kid"), timestamp: str(a, "timestamp"), signature: str(a, "signature") },
+        headers: {
+          kid: str(a, "kid"),
+          timestamp: str(a, "timestamp"),
+          signature: str(a, "signature"),
+        },
         body: str(a, "body"),
       }),
     }),

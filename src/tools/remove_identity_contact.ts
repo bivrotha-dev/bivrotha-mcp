@@ -5,6 +5,9 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "remove_identity_contact",
   access: "sensitive",
+  toolset: "people",
+  op: "DELETE /identity/contacts/{id}",
+  destructive: true,
   preview: (a) =>
     `Remove contact "${String(a.id)}" from subject "${String(a.subject)}": it stops resolving to this person and events carrying it no longer link to them.`,
   description:

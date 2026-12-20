@@ -18,6 +18,8 @@ const pair = obj(
 export const tool: Tool = {
   name: "alias_identities_batch",
   access: "write",
+  toolset: "people",
+  op: "POST /v1/alias/batch",
   edge: true,
   // A dry run changes nothing; a real run merges profiles and needs the user's confirmation.
   sensitiveWhen: (a) => a.dryRun !== true,

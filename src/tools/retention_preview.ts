@@ -1,10 +1,13 @@
 import { mgmt, obj, opt, orgOf, orgQuery, put, S } from "./_lib.js";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.js";
 
 /** Group: privacy (docs/consent/dsr-retention-audit.md). */
 export const tool: Tool = {
   name: "retention_preview",
   access: "read",
+  toolset: "config",
+  output: OUT.retention_preview,
   description:
     "Dry run of an event retention policy (PUT /retention?dryRun=1): how many stored events it would delete on the next hourly run that no other policy already deletes (wouldDelete.events, oldestOccurredAt, byEventName) and how many are already due (alreadyOverdue). Writes nothing. Scope by eventName, purpose, propertyId and region (the visitor's location: EU, EEA, UK, a country or a subdivision); give at least one. days above the answer's maxDays is refused.",
   inputSchema: obj(

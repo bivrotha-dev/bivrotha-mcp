@@ -7,6 +7,8 @@ const STATES = ["ok", "degraded", "failing", "needs_reauth", "paused"];
 export const tool: Tool = {
   name: "destination_health",
   access: "read",
+  toolset: "config",
+  op: "GET /destinations",
   description:
     "Destinations by health (GET /destinations?filter[health]=...): each answers health {state, since, " +
     "lastError, lastErrorStatus, consecutiveFailures, paused, pausedUntil, failingAfter, pauseAfter, " +

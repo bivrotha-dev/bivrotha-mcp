@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "transformation_stats",
   access: "read",
+  toolset: "events",
+  op: "GET /transformations/{id}/stats",
   description:
     "How often one transformation ran in the last hours (GET /transformations/{name}/stats): runs, " +
     "failures, dropped, changed, failureRate, p50, p95 and max run time in microseconds (exact to a " +

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "release_quarantined_events",
   access: "write",
+  toolset: "events",
+  op: "POST /events/quarantine/release",
   // A dry run only counts; a release puts events into the live pipeline, where they are billed.
   sensitiveWhen: (a) => a.dryRun !== true,
   preview: (a) =>

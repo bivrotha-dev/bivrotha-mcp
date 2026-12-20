@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_milestones",
   access: "read",
+  toolset: "people",
+  op: "GET /milestones",
   description:
     "The org's milestones in stage order (the first-time events: signup, first listing, first sale), each with its event, conditions, aspect and stage value. stats=true adds how many subjects reached each and the median days from the milestone before it.",
   inputSchema: obj({ orgId: S.org, stats: { type: "boolean" } }, []),

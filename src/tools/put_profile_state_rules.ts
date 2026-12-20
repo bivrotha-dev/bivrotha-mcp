@@ -8,6 +8,9 @@ const events = { type: "array", maxItems: 50, items: { type: "string" } };
 export const tool: Tool = {
   name: "put_profile_state_rules",
   access: "write",
+  toolset: "people",
+  op: "PUT /profiles/state-rules",
+  idempotent: true,
   preview: (a) =>
     `set the intent and lifecycle rules of ${a.property ? `property ${String(a.property)}` : "the org"}; fields left out return to their defaults`,
   description:

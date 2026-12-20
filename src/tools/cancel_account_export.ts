@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "cancel_account_export",
   access: "write",
+  toolset: "config",
+  op: "DELETE /account/exports/{id}",
   description:
     "Cancel a queued or running account export, or stop an export schedule " +
     "(DELETE /account/exports/{id}). Parts already written stay where they are.",

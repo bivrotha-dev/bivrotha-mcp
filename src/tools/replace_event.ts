@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "replace_event",
   access: "write",
+  toolset: "events",
+  op: "PUT /events/{eventId}",
   description:
     "Correct one stored event in place, under the same id (PUT /events/{eventId}). Send the whole " +
     "corrected event: propertyId, eventName, subject and attributes, and optionally occurredAt and " +
@@ -24,7 +26,10 @@ export const tool: Tool = {
         type: "object",
         description: 'The envelope subject, e.g. { "propertyIdScoped": "user_42" }',
       },
-      attributes: { type: "object", description: "The corrected attributes (replaces the stored ones)" },
+      attributes: {
+        type: "object",
+        description: "The corrected attributes (replaces the stored ones)",
+      },
       occurredAt: { type: "string", format: "date-time" },
       purposes: { type: "array", items: { type: "string" }, description: "e.g. PURPOSE_ANALYTICS" },
     },

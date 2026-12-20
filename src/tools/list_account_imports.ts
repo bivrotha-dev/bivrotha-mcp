@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_account_imports",
   access: "read",
+  toolset: "config",
+  op: "GET /account/imports",
   description:
     "Account imports of the organisation, newest first (GET /account/imports): status, scope, " +
     "source, counts and the credentials to create again.",

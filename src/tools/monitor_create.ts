@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "monitor_create",
   access: "write",
+  toolset: "analytics",
+  op: "POST /analytics/monitors",
   description:
     "Create a volume monitor (POST /analytics/monitors) on an event, a source or an API key. Give exactly one of event, sourceId or keyId. " +
     "rule drop_to_zero, spike or both compares the last windowMinutes (5 to 1440, steps of 5) with the same window over the previous 7 days (factor is the spike multiple). " +

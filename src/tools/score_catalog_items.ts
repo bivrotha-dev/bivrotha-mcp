@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "score_catalog_items",
   access: "read",
+  toolset: "catalog",
+  op: "POST /catalogs/items/score",
   description:
     "Score draft items before they are listed (POST /catalogs/items/score, up to 100): the " +
     "catalog's trained sell-through model answers each item's probability of selling within the " +

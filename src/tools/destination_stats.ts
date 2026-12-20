@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "destination_stats",
   access: "read",
+  toolset: "config",
+  op: "GET /destinations/{id}/stats",
   description:
     "Delivery statistics of one destination (GET /destinations/{id}/stats): per UTC day the events " +
     "sent, failed, retried, skipped by consent, filtered and disabled, the reason codes behind them, " +

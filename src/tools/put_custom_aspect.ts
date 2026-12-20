@@ -23,6 +23,9 @@ const FIELDS = [
 export const tool: Tool = {
   name: "put_custom_aspect",
   access: "write",
+  toolset: "events",
+  op: "PUT /aspects/custom/{key}",
+  idempotent: true,
   sensitiveWhen: (a) => a.purposes !== undefined || a.explicitConsent !== undefined,
   preview: (a) =>
     `save the org's own aspect ${String(a.key)} (${String(a.type)}): purposes ${JSON.stringify(a.purposes ?? "default")}, ` +

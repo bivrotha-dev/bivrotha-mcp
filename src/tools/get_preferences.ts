@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_preferences",
   access: "read",
+  toolset: "people",
+  op: "GET /profiles/preferences",
   description:
     "Stored preferences of a subject (stated, inferred and network values). With history: true, who or what set each value and when, newest first (key narrows it to one preference; each row has `changes` {added, removed, updated} for lists). With hiddenItems: true, a page of the subject's hide list (hidden_items) with limit and cursor.",
   inputSchema: obj(

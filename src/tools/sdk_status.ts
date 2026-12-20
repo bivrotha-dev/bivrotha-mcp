@@ -10,6 +10,8 @@ interface Row {
 export const tool: Tool = {
   name: "sdk_status",
   access: "read",
+  toolset: "config",
+  op: "GET /sdks",
   description:
     "Which Bivrotha SDKs and packages are published, and the install command that works today " +
     "(GET /sdks; public, needs no token): per package the version in the repository, whether its " +

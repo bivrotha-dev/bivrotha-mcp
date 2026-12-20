@@ -1,4 +1,5 @@
 import { enc, mgmt, obj, orgOf, orgQuery, post, S, str } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 const weights = {
@@ -14,6 +15,8 @@ const METRICS = ["top_decile_lift", "auc", "log_loss", "category_hit_rate"];
 export const tool: Tool = {
   name: "lookalike_backtest",
   access: "write",
+  toolset: "analytics",
+  output: OUT.lookalike_backtest,
   description:
     "Measure how well lookalikes predict. `run` starts a backtest (held-out recent visitors; result has modes full, context_only and context_logistic with AUC, log-loss, calibration and top-decile lift, by_referrer, and per-outcome metrics) and returns its id; give `blockWeights` or `blockWeightsPreset` to test other block weights without touching the live index. `tune` compares a grid of weight candidates (or your own `candidates`) on one held-out set by `metric` and never applies the result: the answer holds candidates, best, current and improvement; apply the best with the lookalike config. `show` reads one run. `series` returns a metric's history as points of id, startedAt and value from the automatic weekly backtests.",
   inputSchema: obj(

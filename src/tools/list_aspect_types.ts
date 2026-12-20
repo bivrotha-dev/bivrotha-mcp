@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_aspect_types",
   access: "read",
+  toolset: "events",
+  op: "GET /aspects/types",
   description:
     "The closed list of aspect value types (GET /aspects/types): string, integer, number, boolean, " +
     "date, datetime, enum, multi_enum, money, ratio, score, range, array, map, object, id, " +

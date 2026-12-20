@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "set_property_write_proof",
   access: "write",
+  toolset: "config",
+  op: "PATCH /properties/{id}",
   // visitor_token refuses every public-key write that has no valid token: it can stop a live app's events
   sensitiveWhen: (a) => a.writeProof === "visitor_token",
   preview: (a) =>

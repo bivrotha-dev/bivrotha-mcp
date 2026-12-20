@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "resume_destination",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /destinations/{id}/resume",
+  openWorld: true,
   preview: (a) =>
     `Resume destination ${String(a.id)}: the events it holds are sent to it at once, in order.`,
   description:

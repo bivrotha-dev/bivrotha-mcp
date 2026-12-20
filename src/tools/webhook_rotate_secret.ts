@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "webhook_rotate_secret",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /webhooks/{id}/secret/rotate",
+  destructive: true,
   preview: (a) =>
     `Replace the signing secret of webhook ${String(a.webhookId)}: the old secret stops signing now and deliveries fail verification at the receiver until the new one is installed.`,
   description:

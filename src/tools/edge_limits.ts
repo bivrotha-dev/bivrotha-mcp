@@ -1,10 +1,13 @@
 import { call, edge, obj } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: orientation. */
 export const tool: Tool = {
   name: "edge_limits",
   access: "read",
+  toolset: "billing",
+  output: OUT.edge_limits,
   description:
     "Every limit the edge enforces now (GET /v1/limits): body, batch and attribute caps, `rate.scopes` " +
     "(each bucket, its refill, burst and who it applies to: browser or server), `serverBatch` (up to " +

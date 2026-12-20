@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "delete_group",
   access: "sensitive",
+  toolset: "people",
+  op: "DELETE /profiles/groups",
+  destructive: true,
   preview: (a) => `Delete group "${String(a.group)}" and its memberships (member profiles stay).`,
   description:
     "Delete a group profile and its member list; member profiles are kept. Needs the user's confirmation (confirmationToken).",

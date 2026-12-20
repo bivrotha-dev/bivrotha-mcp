@@ -6,6 +6,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_deprecations",
   access: "read",
+  toolset: "config",
+  op: "GET /deprecations",
   description:
     "The deprecated routes, parameters, fields and event names this org still uses (GET " +
     "/deprecations): what, calls in the window, last seen, by which user or key, what to use " +

@@ -7,6 +7,8 @@ const KINDS = ["wrong", "missing", "unclear", "broken_example"];
 export const tool: Tool = {
   name: "report_docs_problem",
   access: "write",
+  toolset: "config",
+  op: "POST /docs/feedback",
   description:
     "Report a problem with a docs page or a package: POST /docs/feedback, public, needs no token " +
     "and no GitHub account. `page` is a doc slug (quickstart, concepts/purposes), packages/<name> or " +

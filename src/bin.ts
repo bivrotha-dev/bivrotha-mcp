@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { loadCliCreds } from "./cliauth.ts";
 import { postmanFromOpenApi } from "./postman.ts";
-import { VERSION } from "./server.ts";
+import { parseToolsets, TOOLSETS, unknownToolsets, VERSION } from "./server.ts";
 import { stdioServer } from "./stdio.ts";
 
 const env = process.env;
@@ -45,7 +45,15 @@ if (flag === "--postman") {
     tools: env.BIVROTHA_MCP_TOOLS?.split(",")
       .map((t) => t.trim())
       .filter(Boolean),
+    toolsets: parseToolsets(env.BIVROTHA_MCP_TOOLSETS),
   };
+  const badToolsets = unknownToolsets(cfg.toolsets);
+  if (badToolsets.length) {
+    process.stderr.write(
+      `unknown toolset in BIVROTHA_MCP_TOOLSETS: ${badToolsets.join(", ")}; valid toolsets are ${TOOLSETS.join(", ")}\n`,
+    );
+    process.exit(1);
+  }
   // Credential kind by prefix (DX-11): a property key is not a management token. Never printed.
   if (cfg.token?.startsWith("bvk_") || cfg.token?.startsWith("bvp_")) {
     process.stderr.write(

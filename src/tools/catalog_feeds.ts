@@ -1,4 +1,5 @@
 import { json, mgmt, obj, opt, orgOf, orgQuery, post, S, str } from "./_lib.js";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.js";
 
 const ACTIONS = ["list", "columns", "create", "update", "delete", "run", "rotate_token"];
@@ -7,6 +8,8 @@ const ACTIONS = ["list", "columns", "create", "update", "delete", "run", "rotate
 export const tool: Tool = {
   name: "catalog_feeds",
   access: "write",
+  toolset: "catalog",
+  output: OUT.catalog_feeds,
   description:
     "Pull feeds that fill a recommendation catalog. list (with the lastOkStartedAt of each), columns (the column names a feed is read by), create (catalog, url, format json|csv|product_xml, mode replace|upsert, everyMinutes, fieldMap; the hookToken is shown once), update (feedId plus only what changes: url, format, mode, everyMinutes, fieldMap; the id and hook token stay; catalog cannot change), run (feedId; full: true leaves {lastRunAt} empty in a delta url so the source sends everything), rotate_token (feedId; the old hook token stops working at once) or delete. A url with {lastRunAt} or {lastRunAtUnix} is a delta feed and needs mode upsert; a row with _deleted true, or a JSON `deleted` array, deletes items.",
   inputSchema: obj(

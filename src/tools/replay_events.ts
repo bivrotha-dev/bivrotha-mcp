@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "replay_events",
   access: "write",
+  toolset: "events",
+  op: "POST /events/replay",
   // A dry run only counts; a release puts the events back into the pipeline.
   sensitiveWhen: (a) => a.dryRun !== true,
   preview: (a) =>

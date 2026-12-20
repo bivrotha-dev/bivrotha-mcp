@@ -1,4 +1,5 @@
 import { edge, obj, post, S, str, testEnvelope } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 /** One dry-run receipt (the edge's answer for ?dryRun=1), the parts this tool reads. */
@@ -18,6 +19,8 @@ interface DryReceipt {
 export const tool: Tool = {
   name: "dry_run_event",
   access: "read",
+  toolset: "events",
+  output: OUT.dry_run_event,
   edge: true,
   description:
     "Ask the edge what it would do with one event, and store nothing (?dryRun=1): the engine outcome (accept, quarantine or drop), the consent decision with the purposes kept and dropped and the reason, the identity outcome (would it create, link or merge profiles, and how many events would move), and the destinations it would reach. Use this to check whether an identify would merge two people before shipping: send the event `identify` with anonymousId and accountId. Both blocks are predictions at that instant. The identity block needs the server key and is absent for a public key.",

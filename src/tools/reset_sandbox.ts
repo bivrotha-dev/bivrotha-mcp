@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "reset_sandbox",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /agents/sandbox/reset",
+  destructive: true,
   preview: (a) =>
     `Remove everything in the seeded sandbox${a.orgId ? ` ${String(a.orgId)}` : ""} (events, profiles, ` +
     `catalog, audiences, flags, experiments, schemas) and seed it again${a.seed ? ` with the ${String(a.seed)} dataset` : ""}.`,

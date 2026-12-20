@@ -17,6 +17,8 @@ export interface Config {
   readOnly?: boolean | undefined;
   /** Allowlist of tool names (BIVROTHA_MCP_TOOLS=a,b,c); unset = all. */
   tools?: string[] | undefined;
+  /** Toolsets to serve (BIVROTHA_MCP_TOOLSETS=debug,config, or ?toolsets= on the hosted URL); unset or empty = all. `core` is always served. */
+  toolsets?: string[] | undefined;
   /** Server name reported on initialize. */
   name?: string | undefined;
   /**
@@ -72,10 +74,40 @@ export interface ElicitResult {
 export type Access = "read" | "write" | "sensitive";
 export type Args = Record<string, unknown>;
 
+/** The groups tools are served in (DX-75). `core` is always served; the others can be picked with toolsets. */
+export const TOOLSETS = [
+  "core",
+  "people",
+  "events",
+  "debug",
+  "config",
+  "analytics",
+  "audiences",
+  "catalog",
+  "keys",
+  "billing",
+] as const;
+export type Toolset = (typeof TOOLSETS)[number];
+
 export interface Tool {
   name: string;
   description: string;
   access: Access;
+  /** The group the tool is served in; a tool with none is `core`. */
+  toolset?: Toolset;
+  /**
+   * The OpenAPI operation the result comes from, e.g. "GET /profiles/lookup" (management paths) or
+   * "POST /v1/events" (edge); its 2xx response is the tool's outputSchema (DX-76, outputs.generated.ts).
+   */
+  op?: string;
+  /** Hand-written result schema, for a tool that composes calls or reshapes the answer (no `op`). */
+  output?: Record<string, unknown>;
+  /** The tool deletes or overwrites data that cannot be restored from the answer (destructiveHint). */
+  destructive?: boolean;
+  /** The tool reaches a system outside the platform (a webhook endpoint, a destination, a payment): openWorldHint. */
+  openWorld?: boolean;
+  /** Repeating the call with the same arguments has the same effect (PUT-style tools): idempotentHint. */
+  idempotent?: boolean;
   /** Needs the edge credentials (bvk_ secret + property id); hidden when they are not configured. */
   edge?: boolean;
   /** For write tools that are only sometimes sensitive (e.g. sharing mode other than private). */

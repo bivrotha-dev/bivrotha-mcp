@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "retention_stores_set",
   access: "sensitive",
+  toolset: "config",
+  op: "PUT /retention/stores",
+  idempotent: true,
   preview: (a) =>
     a.days === null || a.days === undefined
       ? `Put the ${String(a.store)} store back to its default retention.`

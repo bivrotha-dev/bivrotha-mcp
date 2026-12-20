@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "set_consent_region_group",
   access: "write",
+  toolset: "people",
+  op: "PUT /consent/region-groups/{name}",
+  idempotent: true,
   description:
     "Create or replace one region group of the org so region policy rows can name it (for example OPT_IN = EEA + UK + CH + CA-QC + BR). name is 4 to 32 characters (A-Z, 0-9, _) and not a built-in group; members are countries (DE), subdivisions (CA-QC) and built-in group names (EEA, UK); groups do not nest. 422 reserved_group_name, overlapping_groups. Needs property.manage and may require approval.",
   inputSchema: obj(

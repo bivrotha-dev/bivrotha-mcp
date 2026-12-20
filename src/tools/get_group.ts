@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_group",
   access: "read",
+  toolset: "people",
+  op: "GET /profiles/groups",
   description:
     "Account or group profile (a company, team or household): its traits and members, with member profiles rolled up.",
   inputSchema: obj(

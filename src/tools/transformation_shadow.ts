@@ -1,10 +1,13 @@
 import { enc, mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: transformations (IN-60). */
 export const tool: Tool = {
   name: "transformation_shadow",
   access: "write",
+  toolset: "events",
+  output: OUT.transformation_shadow,
   description:
     "Try an inactive version of a transformation on live events without applying it " +
     "(/transformations/{name}/versions/{version}/shadow). action status (default) reads what the " +

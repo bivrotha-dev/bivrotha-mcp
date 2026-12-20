@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_taxonomy_proposals",
   access: "read",
+  toolset: "events",
+  op: "GET /taxonomy/proposals",
   description:
     "The taxonomy nodes this org proposed with their state (GET /taxonomy/proposals): pending, " +
     "approved or rejected, when they were filed and decided, and the reviewer's note. state keeps " +

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "replay_webhooks",
   access: "write",
+  toolset: "config",
+  op: "POST /webhooks/{id}/replay",
   description:
     "Queue again what a webhook missed or failed to deliver, by time window (since; at most 30 days, 5000 deliveries per call) or by audit position (afterSeq: every audit entry after that seq, up to limit, default 1000, for a receiver that kept the last seq it saw). Event ids do not change, so receivers de-duplicate on x-bivrotha-delivery; audit entries also carry seq, which is the safer key. Returns { queued, skipped, nextSince, lastSeq }; call again with since = nextSince, or afterSeq = lastSeq, when it is set.",
   inputSchema: obj(

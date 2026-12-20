@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "remove_trait",
   access: "sensitive",
+  toolset: "people",
+  op: "DELETE /profiles/traits",
+  destructive: true,
   preview: (a) =>
     `Remove the trait "${String(a.key)}" from subject "${String(a.subject)}": the value is deleted from its profile (the history keeps that it was removed).`,
   description:

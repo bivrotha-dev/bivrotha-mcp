@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "connect_destination_session",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /destinations/connect-sessions",
+  openWorld: true,
   preview: (a) =>
     `Create a single-use link where the tenant of group "${String(a.groupId)}" connects a destination.`,
   description:

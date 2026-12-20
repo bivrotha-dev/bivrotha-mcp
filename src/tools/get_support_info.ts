@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_support_info",
   access: "read",
+  toolset: "core",
+  op: "GET /support",
   description:
     "How to reach Bivrotha support: the address, the hours, severities S1 to S4 and the first-response " +
     "target of every plan (GET /support; public). With a token and an org it also gives the org's plan, " +

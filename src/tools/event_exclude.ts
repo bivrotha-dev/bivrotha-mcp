@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "event_exclude",
   access: "write",
+  toolset: "events",
+  op: "PATCH /events/{eventId}",
   description:
     "Keep stored events out of aggregates after the fact, or put them back (excludeFrom: []). " +
     "excludeFrom names popularity (trending, popular, popular_in_segment, viewed_together), " +

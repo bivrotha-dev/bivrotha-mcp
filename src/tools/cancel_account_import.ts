@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "cancel_account_import",
   access: "write",
+  toolset: "config",
+  op: "DELETE /account/imports/{id}",
   description:
     "Cancel a queued or running account import (DELETE /account/imports/{id}). The load is one " +
     "transaction, so nothing it loaded stays and the organisation is empty again.",

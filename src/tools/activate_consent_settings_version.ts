@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "activate_consent_settings_version",
   access: "write",
+  toolset: "people",
+  op: "POST /consent/settings/versions/{version}/activate",
   description:
     "Make a version of the consent region policies the live one: the live rows are replaced by those of the version and the change is recorded as a new version (restoredFrom). dryRun: true writes nothing and returns the estimated impact over the last 7 days of events. Needs property.manage and may require approval.",
   inputSchema: obj(

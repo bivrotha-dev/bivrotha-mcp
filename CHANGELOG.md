@@ -8,6 +8,11 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 - `set_traits_bulk` (EV-75): traits for up to 1000 accounts in one call through `POST /v1/traits/batch`. `set_traits` takes `scope` and `lookup_profile` takes `traitProperty` (EV-76).
 - Tool `consent_notice_impact` (read): what a consent notice list would do before it is saved, per material version (CS-18).
+- Toolsets (DX-75): every tool is in one of `core`, `people`, `events`, `debug`, `config`, `analytics`, `audiences`, `catalog`, `keys`, `billing`. `BIVROTHA_MCP_TOOLSETS=debug,config` (hosted: `?toolsets=`) serves only those and `core`; the default is all, and an unknown name is an error that lists the valid ones. `initialize` says which toolsets are served.
+- Tools `get_request`, `list_requests`, `data_health`, `debug_traces`, `config_state`, `config_plan`, `start_experiment`, `stop_experiment`, `journey_dry_run`, `journey_stats`, `test_transformation`, `list_connectors`, `connector_catalog`, `list_webhooks`, `webhook_deliveries`, `test_webhook`, `list_dsr`, `get_dsr`, `create_dsr` and `search_docs` (the docs search, no token).
+- Typed results (DX-76): every tool lists an `outputSchema` and `tools/call` returns `structuredContent` next to the JSON text (an array as `{items}`). Docs as resources (`bivrotha://docs/<slug>`, `resources/list`, `resources/templates/list`, `resources/read`) and six prompts (`prompts/list`, `prompts/get`).
+- List envelope (DX-87): the paged list tools (`all` and cursor paging) send `Accept: application/vnd.bivrotha.list+json`, so they answer `{items, total, nextCursor}` (default page 100) instead of a bare array; `all: true` reads every page as before.
+
 - `dryRun: true` on every write and sensitive tool: returns the diff, what the write needs (permission, plan, approval) and the audit events, changes nothing and needs no confirmation. Refused unless `GET /agents/me` reports `capabilities.dryRun`; fails with `dry run not honoured` when an answer lacks `Preference-Applied: dry-run`. `replace_catalog_items` returns the created, updated and deleted counts; `alias_identity` previews the merge.
 - Tool `property_app_clients_set` (CS-80): register a property's native apps and set what a public-key call with no Origin must prove (`open`, `visitor_token`, `attested`); a prod property needs `confirm: true`.
 - Tools `destination_data_flow` (read: what a destination, or every destination of a group, received per purpose, country and field name, with the vendor and its role) and `connect_destination_session` (sensitive: a single-use hosted link where a group's tenant creates its own destination). `create_destination` takes `groupId` and `groupMatch`.
@@ -21,6 +26,7 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Changed
 
+- `destructiveHint` is true only for a tool that deletes or overwrites (it was true for every tool that needs confirmation); `openWorldHint` is true for the tools that reach a system outside the platform, `idempotentHint` for the PUT-style tools.
 - The server exits with `not_a_management_token` when `BIVROTHA_TOKEN` starts with `bvk_` or `bvp_`; the message never holds the token.
 - `lookup_profile` `keys` is described as globs over `<section>.<key>`, e.g. `interest.fashion/*, trait.plan`.
 

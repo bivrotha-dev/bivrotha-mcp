@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_account_import",
   access: "read",
+  toolset: "config",
+  op: "GET /account/imports/{id}",
   description:
     "One account import (GET /account/imports/{id}): status, progress and, once it has ended, the " +
     "rows loaded per table, the tables it skipped and needsCredentials, the keys, signing secrets " +

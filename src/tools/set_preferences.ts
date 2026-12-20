@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "set_preferences",
   access: "write",
+  toolset: "people",
+  op: "PUT /profiles/preferences",
+  idempotent: true,
   description:
     "Set preferences of a subject: values maps key to value (null clears a key). Recorded as set by your member id; a stated value wins over inferred and network ones. not_interested and category take a network node (dotted, from the taxonomy), private/<kind>/<value> or an item id; an entry that looks like a node but is not one is saved and answered in `warnings` (unknown_interest_node, with a suggestion). A list value may hold entries {value, weight, expiresAt, note} instead of plain strings; a list over its cap is truncated and answered in `warnings` (truncated), never rejected. To add or remove a few entries use add_preference_entries and remove_preference_entries.",
   inputSchema: obj(

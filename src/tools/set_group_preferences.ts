@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "set_group_preferences",
   access: "write",
+  toolset: "people",
+  op: "PUT /profiles/preferences",
+  idempotent: true,
   description:
     "Set one group's preferences of a subject (a store, a brand, a business account): channel_email, channel_sms, channel_push, channel_in_app, channel_chat true or false, or any custom key declared group_scoped. A channel opt-in with consent {source, note} records a group-scoped consent receipt; it is not org consent and never changes what the person agreed to for the org.",
   inputSchema: obj(

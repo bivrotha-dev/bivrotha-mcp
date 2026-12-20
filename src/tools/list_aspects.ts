@@ -8,6 +8,8 @@ const COMPACT = "key,type,values,unit,cardinality,sources,sensitivity,purposes,h
 export const tool: Tool = {
   name: "list_aspects",
   access: "read",
+  toolset: "events",
+  op: "GET /aspects",
   description:
     "Standard aspects (what a profile can say about a person, e.g. demographics.age_band) with this " +
     "org's overrides and the org's own aspects, named x.<name> (GET /aspects). To find an aspect by meaning use search_aspects. Filters (each a " +

@@ -1,10 +1,13 @@
 import { call, mgmt, obj, opt, orgQuery, S } from "./_lib.js";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.js";
 
 /** Group: orientation. */
 export const tool: Tool = {
   name: "get_limits",
   access: "read",
+  toolset: "billing",
+  output: OUT.get_limits,
   description:
     "The edge's limits as it enforces them now (GET /v1/limits on the edge; public, needs no key): " +
     "body, batch and attribute caps, retention windows and rateLimits.buckets, the token buckets " +

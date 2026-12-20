@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_export_schemas",
   access: "read",
+  toolset: "config",
+  op: "GET /warehouse/exports/schemas",
   description:
     "The typed, versioned schema of every warehouse export dataset (events, profiles, audience_membership, event_changes, " +
     "consent_receipts): column names in file order, types (string, int64, float64, bool, timestamp, json), " +

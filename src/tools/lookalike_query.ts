@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "lookalike_query",
   access: "read",
+  toolset: "analytics",
+  op: "POST /lookalike/query",
   description:
     "What visitors like this one went on to do: conversion (with lift over the base rate), AOV, LTV band, top categories/brands/sizes, next items, discount responsiveness, return and churn risk, channel and best send hour. Works for a first-time visitor from context alone (referrer, utm, userAgent, landingUrl, localHour, in-session events). Returns status insufficient_support, no_consent or index_building with no numbers when it cannot answer.",
   inputSchema: obj({

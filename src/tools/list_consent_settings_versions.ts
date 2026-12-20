@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_consent_settings_versions",
   access: "read",
+  toolset: "people",
+  op: "GET /consent/settings/versions",
   description:
     "The versions of the org's consent region policies (or one property's), newest first: who changed them, when, which fields, and revertedTo when a version was restored. Give version to read one version's value (with diffAgainst for the changed fields since another version).",
   inputSchema: obj({

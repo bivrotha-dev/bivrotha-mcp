@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "preview_audience",
   access: "read",
+  toolset: "audiences",
+  op: "POST /audiences/preview",
   description:
     "Size of an unsaved audience definition before create_audience: the estimate (exact, or sampled with its margin above 200,000 profiles), a count per rule alone and combined, and warnings for names that match nothing (with the closest real name). Counts under kMin are withheld. Besides the event, trait and other rules, two read people's reachability: {type:'consent', purpose} (the person grants the purpose) and {type:'reachable', channel: email|sms|push|in_app, purpose} (an address on file, the channel not switched off, the purpose consented).",
   inputSchema: obj(

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_probe_windows",
   access: "read",
+  toolset: "config",
+  op: "GET /status/probes",
   description:
     "The external prober's results (GET /status/probes, public): per component and region, the " +
     "probes sent, how many failed (unexpected status or over 10 s) and the probe latency, in " +

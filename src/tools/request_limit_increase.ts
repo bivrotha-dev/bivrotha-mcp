@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "request_limit_increase",
   access: "write",
+  toolset: "billing",
+  op: "POST /limits/increase-requests",
   description:
     "Ask for a higher rate limit (POST /limits/increase-requests): scope property or org is edge " +
     "requests per second, mgmt is management API requests per minute per credential; `requested` is the " +

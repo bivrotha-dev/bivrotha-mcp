@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_slo_history",
   access: "read",
+  toolset: "config",
+  op: "GET /status/slos/{id}/history",
   description:
     "One published SLO's attainment per month (GET /status/slos/{id}/history, public), oldest " +
     "first: attainment 0..1, windows measured and whether it met the objective. id is e.g. " +

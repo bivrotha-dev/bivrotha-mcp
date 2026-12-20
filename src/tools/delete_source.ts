@@ -5,6 +5,9 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "delete_source",
   access: "sensitive",
+  toolset: "events",
+  op: "DELETE /sources/{id}",
+  destructive: true,
   preview: (a) =>
     `Delete source ${String(a.id)}: every key it has stops working at once and its clients stop sending data.`,
   description:

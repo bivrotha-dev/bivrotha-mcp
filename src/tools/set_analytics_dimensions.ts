@@ -9,6 +9,8 @@ export const tool: Tool = {
   ...put,
   name: "set_analytics_dimensions",
   op: "PUT /analytics/dimensions",
+  // written out so docs-facts reads them from the file
+  access: "write",
   toolset: "analytics",
   description: `Alias of put_analytics_dimensions. ${put.description}`,
 };

@@ -48,7 +48,9 @@ describe("delete_events (EV-102)", () => {
     expect(sent(f, 1).body).toMatchObject({ async: true, confirm: 7 });
   });
 
-  it("refuses a selector that only narrows", () => {
-    expect(() => tool.run({ source: "pos", async: true }, cfg(fake({})))).toThrow(/give eventId/);
+  it("refuses a selector that only narrows", async () => {
+    await expect(tool.run({ source: "pos", async: true }, cfg(fake({})))).rejects.toThrow(
+      /give eventId/,
+    );
   });
 });

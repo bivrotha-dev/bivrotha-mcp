@@ -21,7 +21,7 @@ describe("interest settings tools (PF-P17)", () => {
     const res = await rpc("get_interest_settings", {}, f);
     expect(res.error).toBeUndefined();
     const [url, init] = f.mock.calls[0] ?? [];
-    expect(String(url)).toBe("http://a/api/v1/interests/settings?orgId=o");
+    expect(String(url)).toBe("http://a/api/v1/interests/settings?orgId=o&org=o");
     expect(init?.method ?? "GET").toBe("GET");
   });
 
@@ -34,7 +34,7 @@ describe("interest settings tools (PF-P17)", () => {
     const res = await rpc("set_interest_settings", { orgId: "o", ...patch }, f);
     expect(res.error).toBeUndefined();
     const [url, init] = f.mock.calls[0] ?? [];
-    expect(String(url)).toBe("http://a/api/v1/interests/settings?orgId=o");
+    expect(String(url)).toBe("http://a/api/v1/interests/settings?orgId=o&org=o");
     expect(init?.method).toBe("PUT");
     expect(JSON.parse(String(init?.body))).toEqual(patch);
   });

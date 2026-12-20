@@ -25,7 +25,8 @@ export const tool: Tool = {
     return mgmt(
       c,
       `/properties/moves/${enc(str(a, "moveId"))}/${reject ? "reject" : "accept"}?${orgQuery(orgOf(a, c))}`,
-      post(reject && typeof a.reason === "string" ? { reason: a.reason } : {}),
+      // no body unless a reason is sent: the shared fixture's request has none
+      reject && typeof a.reason === "string" ? post({ reason: a.reason }) : { method: "POST" },
     );
   },
 };

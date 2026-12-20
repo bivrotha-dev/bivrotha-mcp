@@ -9,6 +9,8 @@ export const tool: Tool = {
   ...get,
   name: "list_analytics_dimensions",
   op: "GET /analytics/dimensions",
+  // written out so docs-facts reads them from the file
+  access: "read",
   toolset: "analytics",
   description: `Alias of get_analytics_dimensions. ${get.description}`,
 };

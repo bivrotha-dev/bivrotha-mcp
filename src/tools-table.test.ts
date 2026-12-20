@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PART, renderTable, splice, tableFromDir } from "../scripts/tools-table.mjs";
 import { TOOLS } from "./server.ts";
@@ -21,12 +21,17 @@ describe("the tools table of the AI agents guide", () => {
     expect(tableFromDir()).toBe(table);
   });
 
-  it("the page holds exactly that table, and the aspect tools are in it", () => {
-    const page = readFileSync(new URL(`../../../${PART}`, import.meta.url), "utf8");
-    expect(splice(page, table), "run: node sdk/mcp/scripts/tools-table.mjs --write").toBe(page);
-    for (const n of ["list_aspects", "get_aspect", "override_aspect", "clear_aspect_override"])
-      expect(page).toContain(`| \`${n}\` |`);
-  });
+  // The docs page is the monorepo's: the public mirror carries the package alone.
+  const partUrl = new URL(`../../../${PART}`, import.meta.url);
+  it.skipIf(!existsSync(partUrl))(
+    "the page holds exactly that table, and the aspect tools are in it",
+    () => {
+      const page = readFileSync(partUrl, "utf8");
+      expect(splice(page, table), "run: node sdk/mcp/scripts/tools-table.mjs --write").toBe(page);
+      for (const n of ["list_aspects", "get_aspect", "override_aspect", "clear_aspect_override"])
+        expect(page).toContain(`| \`${n}\` |`);
+    },
+  );
 
   it("every tool has a row", () => {
     const rows = table.split("\n").slice(2);

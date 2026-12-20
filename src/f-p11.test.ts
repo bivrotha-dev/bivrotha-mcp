@@ -1,7 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
 import { type Config, handleLine } from "./server.ts";
 
-const base: Config = { apiUrl: "http://a", edgeUrl: "http://e", token: "t", orgId: "o" };
+// send_test_event is an edge tool: it is listed only with an edge key (apiKey + propertyId)
+const base: Config = {
+  apiUrl: "http://a",
+  edgeUrl: "http://e",
+  token: "t",
+  orgId: "o",
+  apiKey: "k",
+  propertyId: "p",
+};
 const call = async (name: string, args: unknown, f: typeof fetch) =>
   JSON.parse(
     (await handleLine(

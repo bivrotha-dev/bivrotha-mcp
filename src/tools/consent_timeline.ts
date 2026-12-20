@@ -7,7 +7,6 @@ export const tool: Tool = {
   access: "read",
   toolset: "people",
   op: "GET /consent/subject/timeline",
-  idempotent: true,
   description:
     "The signed timeline of one person (GET /consent/subject/timeline; needs audit.read and data.read, and each call is audited as consent.timeline_export with the person by hash): receipts, revocations, consent changes (with audit sequence and hash), opt-outs and opt-ins, policy changes, rights requests, exports and disclosures to destinations, in one stable order. Each page carries a digest and an evidence-key signature to check offline against /.well-known/bivrotha-evidence-keys.json, and the digest of the page before it. Page with limit (max 500) and the returned nextCursor.",
   inputSchema: obj(

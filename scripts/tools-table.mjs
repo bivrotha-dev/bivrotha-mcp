@@ -99,6 +99,19 @@ export function descriptionOf(src) {
   }
 }
 
+/**
+ * The description of an alias tool, which opens with `${other.description}`: the one of the tool file
+ * it imports `other` from (an alias of an alias is followed).
+ */
+export function inheritedDescription(src, read) {
+  const name = /^ {2}description:\s*`\$\{(\w+)\.description\}/m.exec(src)?.[1];
+  const imported = new RegExp(`\\{[^}]*\\bas ${name}\\b[^}]*\\} from "\\./([^"]+)"`);
+  const file = name && imported.exec(src)?.[1];
+  if (!file) return "";
+  const s = read(file.replace(/\.js$/, ".ts"));
+  return descriptionOf(s) || inheritedDescription(s, read);
+}
+
 /** The tools of a folder of tool files, as the table reads them. */
 export function toolsFromSources(list, read) {
   return list
@@ -111,7 +124,7 @@ export function toolsFromSources(list, read) {
       toolset: /^ {2}toolset: "([^"]+)",$/m.exec(s)?.[1],
       edge: /^ {2}edge: true,$/m.test(s),
       sensitiveWhen: /^ {2}sensitiveWhen:/m.test(s),
-      description: descriptionOf(s),
+      description: descriptionOf(s) || inheritedDescription(s, read),
     }));
 }
 

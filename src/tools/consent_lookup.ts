@@ -11,7 +11,6 @@ export const tool: Tool = {
   toolset: "people",
   op: "POST /v1/consent/lookup",
   edge: true,
-  idempotent: true,
   description:
     "What many people have agreed to, in one call (POST /v1/consent/lookup, property secret): up to 1000 subjects, answered in the order asked as {subject, found, purposes, denied, state}. A person nothing is known about is found:false, never an error. `region` judges the region defaults. No receipts: use get_consent_subject for one person's receipts.",
   inputSchema: obj(

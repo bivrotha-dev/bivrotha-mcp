@@ -13,7 +13,7 @@ export const tool: Tool = {
   output: OUT.test_warehouse_connection,
   openWorld: true,
   description:
-    "Test a warehouse connection with the warehouse worker, which connects the way a sync or export would. Give connectionId for a saved connection, or driver, config and secrets for one that is not saved yet (the secrets are used once and never returned). Answers ok and the steps resolve, tls, auth, pull_select (SELECT 1) and, for export sinks, export_write and export_delete (a probe file is written and removed; a table sink gets one row inserted and deleted), each with a plain message and the missing grant when there is one. At most 10 tests a minute per org.",
+    "Test a warehouse connection with the warehouse worker, which connects the way a sync or export would. Give connectionId for a saved connection, or driver, config and secrets for one that is not saved yet (the secrets are used once and never returned). Answers ok and the steps resolve, bastion (first, for a connection through an SSH bastion), tls, auth, pull_select (SELECT 1) and, for export sinks, export_write and export_delete (a probe file is written and removed; a table sink gets one row inserted and deleted), each with a plain message and the missing grant when there is one. At most 10 tests a minute per org.",
   inputSchema: obj({
     orgId: S.org,
     connectionId: { ...S.uuid, description: "A saved connection to test" },

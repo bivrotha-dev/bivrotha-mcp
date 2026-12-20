@@ -40,16 +40,20 @@ export const tool: Tool = {
     const flag = doc.flags?.find((f) => f.key === key);
     if (!flag) return { key, found: false };
     const personalization = (consent.purposes ?? []).includes("personalization");
-    const d = evaluateFlag(flag, {
-      subject,
-      personalization,
-      segments: doc.segments,
-      traits: doc.traits,
-      preferences: doc.preferences,
-      bucket_id: doc.bucketId,
-      environment: doc.environment,
-      now: Date.now(),
-    });
+    const d = evaluateFlag(
+      flag,
+      {
+        subject,
+        personalization,
+        segments: doc.segments,
+        traits: doc.traits,
+        preferences: doc.preferences,
+        bucket_id: doc.bucketId,
+        environment: doc.environment,
+        now: Date.now(),
+      },
+      doc.flags,
+    );
     return {
       key,
       found: true,

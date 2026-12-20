@@ -17,6 +17,16 @@ export const tool: Tool = {
       soldRetentionDays: { type: "integer", minimum: 1, maximum: 365 },
       stockFromEvents: { type: "boolean" },
       pairLevel: { type: "string", enum: ["auto", "item", "group"] },
+      groupFallback: {
+        type: "object",
+        description:
+          "The key an item without a productKey takes: fields (1-6 of brand, category, owner, attributes.<key>) and priceBands (ascending upper bounds, up to 20, or null). Unset: brand, category path top and taxonomy.",
+        properties: {
+          fields: { type: "array", items: S.str, minItems: 1, maxItems: 6 },
+          priceBands: { type: ["array", "null"], items: { type: "number" }, maxItems: 20 },
+        },
+        required: ["fields"],
+      },
       replaceMaxDeleteShare: { type: "number", minimum: 0, maximum: 1 },
       vector: {
         type: "object",
@@ -41,6 +51,7 @@ export const tool: Tool = {
         ...(a.soldRetentionDays === undefined ? {} : { soldRetentionDays: a.soldRetentionDays }),
         ...(a.stockFromEvents === undefined ? {} : { stockFromEvents: a.stockFromEvents }),
         ...(a.pairLevel === undefined ? {} : { pairLevel: a.pairLevel }),
+        ...(a.groupFallback === undefined ? {} : { groupFallback: a.groupFallback }),
         ...(a.replaceMaxDeleteShare === undefined
           ? {}
           : { replaceMaxDeleteShare: a.replaceMaxDeleteShare }),

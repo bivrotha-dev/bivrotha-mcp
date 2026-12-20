@@ -321,6 +321,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_support_tickets` | ? |
 | `list_taxonomy` | next release |
 | `list_taxonomy_proposals` | next release |
+| `list_teams` | ? |
 | `list_versions` | 0.5.0 |
 | `list_wearers` | ? |
 | `list_webhook_event_types` | 0.5.0 |

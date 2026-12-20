@@ -37,17 +37,18 @@ describe("destination retry limits (IN-1)", () => {
         config: {},
         maxAttempts: 3,
         maxAgeHours: 1,
+        ratePerSec: 25,
       },
       f,
     );
     await confirmed(
       "update_destination",
-      { orgId: "o", id: "d", config: {}, maxAttempts: 5, maxAgeHours: 48 },
+      { orgId: "o", id: "d", config: {}, maxAttempts: 5, maxAgeHours: 48, ratePerSec: 0 },
       f,
     );
     const bodies = f.mock.calls.map((c) => JSON.parse(String((c[1] as RequestInit).body)));
-    expect(bodies[0]).toMatchObject({ maxAttempts: 3, maxAgeHours: 1 });
-    expect(bodies[1]).toMatchObject({ maxAttempts: 5, maxAgeHours: 48 });
+    expect(bodies[0]).toMatchObject({ maxAttempts: 3, maxAgeHours: 1, ratePerSec: 25 });
+    expect(bodies[1]).toMatchObject({ maxAttempts: 5, maxAgeHours: 48, ratePerSec: 0 });
   });
   it("leaves them out when the caller does not set them", async () => {
     const f = vi.fn<typeof fetch>(async () => Response.json({ id: "d" }));
@@ -55,6 +56,7 @@ describe("destination retry limits (IN-1)", () => {
     const body = JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit).body));
     expect(body).not.toHaveProperty("maxAttempts");
     expect(body).not.toHaveProperty("maxAgeHours");
+    expect(body).not.toHaveProperty("ratePerSec");
   });
 });
 

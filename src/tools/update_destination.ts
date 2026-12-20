@@ -121,6 +121,13 @@ export const tool: Tool = {
         description:
           "Failed attempts before a delivery is dead-lettered (default 33); left out, it is kept",
       },
+      ratePerSec: {
+        type: "number",
+        minimum: 0,
+        maximum: 10000,
+        description:
+          "Requests per second sent to the destination, 0 to 10000 (0: unlimited; the same setting as delivery.maxPerSecond); left out, it is kept",
+      },
       maxAgeHours: {
         type: "integer",
         minimum: 1,
@@ -151,6 +158,7 @@ export const tool: Tool = {
       "requirePurposes",
       "regions",
       "delivery",
+      "ratePerSec",
     ];
     const body = Object.fromEntries(keep.filter((k) => a[k] !== undefined).map((k) => [k, a[k]]));
     if (!Object.keys(body).length) throw new Error("pass at least one field to change");

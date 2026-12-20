@@ -8,7 +8,7 @@ export const tool: Tool = {
   toolset: "audiences",
   op: "POST /audiences/recommend",
   description:
-    "Rank catalog items for a subject: POST /recommend, the one recommend body (docs/recommendations.md). Name a slot, or a catalog and a strategy; candidateIds re-ranks ids you already have. Strategies: for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, recently_updated, lookalike, from_followed (new items from the owners the subject follows). filters take `conditions`, `sizes` (with `sizeSystem`), `colors`, `materials`, `departments` and `genders` (any-of), and rules and `fields` name the item fields (condition, size, sizeSystem, color, material, department, gender). Any other field of the body (filters, rules, weights, personalWeight, seenIds, candidates, fields, ...) is passed through. An agent caller (actor.kind agent, staff, system or automation) is answered without the subject's recently viewed items. `simulate` ranks for a made-up person (no consent check, no stored profile, nothing logged) on a dev or test-mode property, to build and test before there is traffic; a live property answers 403 simulate_not_allowed. Returns items with reason codes, a recId and the strategy used (strategy none: the subject is in a holdout variant and items is empty).",
+    "Rank catalog items for a subject: POST /recommend, the one recommend body (docs/recommendations.md). Name a slot, or a catalog and a strategy; candidateIds re-ranks ids you already have. Strategies: for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, recently_updated, lookalike, from_followed (new items from the owners the subject follows), ending_soon (items whose availableUntil is within 72 hours, soonest end first). One member per variation group (items sharing groupId) is returned unless rules.collapse is none; `locale` also picks the item translations. filters take `conditions`, `sizes` (with `sizeSystem`), `colors`, `materials`, `departments` and `genders` (any-of), and rules and `fields` name the item fields (condition, size, sizeSystem, color, material, department, gender). Any other field of the body (filters, rules, weights, personalWeight, seenIds, candidates, fields, ...) is passed through. An agent caller (actor.kind agent, staff, system or automation) is answered without the subject's recently viewed items. `simulate` ranks for a made-up person (no consent check, no stored profile, nothing logged) on a dev or test-mode property, to build and test before there is traffic; a live property answers 403 simulate_not_allowed. Returns items with reason codes, a recId and the strategy used (strategy none: the subject is in a holdout variant and items is empty).",
   inputSchema: obj({
     orgId: S.org,
     subject: {
@@ -20,7 +20,7 @@ export const tool: Tool = {
     strategy: {
       type: "string",
       description:
-        "for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, recently_updated, lookalike or from_followed",
+        "for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, recently_updated, lookalike, from_followed or ending_soon",
     },
     itemId: { type: "string", description: "Anchor for similar, viewed_together, bought_together" },
     candidateIds: { type: "array", items: { type: "string" }, maxItems: 1000 },
@@ -29,7 +29,7 @@ export const tool: Tool = {
     locale: {
       type: "string",
       description:
-        "The language of reason.text (en, es, fr, de, it, pt, nl, ja; a tag such as pt-BR reads as pt); the org's own explanation texts apply. Default: the English reason texts. Not filters.locale.",
+        "The language of reason.text (en, es, fr, de, it, pt, nl, ja; a tag such as pt-BR reads as pt); the org's own explanation texts apply. Default: the English reason texts. It also picks the item's translations: the exact tag, else the language, else the item's own title, url and image.",
     },
     purpose: { type: "string", description: "e.g. recommendations or personalization" },
     context: {

@@ -1,0 +1,52 @@
+import { mgmt, obj, S } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
+
+const FILTER = {
+  type: "object",
+  description: "Every item matching all keys is deleted; at least one key",
+  properties: {
+    owner: S.str,
+    category: S.str,
+    brand: S.str,
+    available: { type: "boolean" },
+    taxonomySource: { type: "string", enum: ["auto", "manual", "none"] },
+    updatedBefore: { type: "string", description: "RFC 3339" },
+  },
+};
+
+/** Group: recommendation catalog items (RC-37). */
+export const tool: Tool = {
+  name: "delete_catalog_items",
+  access: "write",
+  toolset: "catalog",
+  op: "DELETE /catalogs/items",
+  destructive: true,
+  description:
+    "Delete recommendation catalog items by `ids` (1-1000) or by `filter` (owner, category, brand, available, taxonomySource, updatedBefore; one of ids or filter, never both). " +
+    "With a filter, call it first with `dryRun: true`: it deletes nothing and answers {wouldDelete}; tell the user that count, then call again without dryRun. Deleting needs the user's confirmation (confirmationToken). To delete everything, delete the catalog instead.",
+  inputSchema: obj(
+    {
+      catalog: S.str,
+      ids: { type: "array", items: { type: "string" }, maxItems: 1000 },
+      filter: FILTER,
+      dryRun: { type: "boolean", description: "With filter: count only, delete nothing" },
+      confirm: S.confirm,
+    },
+    [],
+  ),
+  sensitiveWhen: (a) => a.dryRun !== true,
+  preview: (a) =>
+    a.filter
+      ? `Delete every item of catalog "${String(a.catalog ?? "default")}" matching ${JSON.stringify(a.filter)} (run with dryRun first to see how many).`
+      : `Delete ${(a.ids as unknown[] | undefined)?.length ?? 0} items from catalog "${String(a.catalog ?? "default")}".`,
+  run: (a, c) =>
+    mgmt(c, "/catalogs/items", {
+      method: "DELETE",
+      body: JSON.stringify({
+        catalog: a.catalog ?? "default",
+        ...(a.ids ? { ids: a.ids } : {}),
+        ...(a.filter ? { filter: a.filter } : {}),
+        ...(a.dryRun ? { dryRun: true } : {}),
+      }),
+    }),
+};

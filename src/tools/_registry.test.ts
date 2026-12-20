@@ -395,6 +395,7 @@ const NAMES = [
   "update_property",
   "update_source",
   "upsert_catalog_items",
+  "usage_by_group",
   "verify_integration",
   "visitor_token_revoke",
   "webhook_deliveries",

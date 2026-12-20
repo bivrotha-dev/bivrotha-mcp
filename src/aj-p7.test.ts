@@ -28,7 +28,7 @@ const call = async (c: Config, name: string, args: object) =>
 const seen = async (name: string, args: object, body: unknown = {}) => {
   const f = vi.fn<typeof fetch>(async () => Response.json(body));
   const r = await call(cfg(f), name, args);
-  const [[url, init]] = f.mock.calls;
+  const [url, init] = f.mock.calls[0] ?? [];
   return { url: String(url), init, r };
 };
 

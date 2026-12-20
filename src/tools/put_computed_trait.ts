@@ -92,10 +92,6 @@ export const tool: Tool = {
         description: "Instead of windowDays: the month so far, since a date trait, or rolling days",
       },
       expr: { type: "string", maxLength: 512, description: "agg expr only: the formula" },
-      aspect: {
-        type: "string",
-        description: "Also write the value to this number, ratio or score aspect",
-      },
       groupBy: {
         type: "string",
         description: "Event field whose value is the key (count, sum, avg, min, max)",

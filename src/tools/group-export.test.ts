@@ -6,7 +6,7 @@ const FILE =
   '{"manifest":{"format":"bivrotha.group-export.v1","groupId":"store-9"}}\n' +
   '{"table":"events","row":{"event_id":"e1"}}\n{"table":"events","row":{"event_id":"e2"}}\n' +
   '{"table":"profile_groups","row":{}}\n{"done":true,"counts":{"events":2},"sha256":"x"}\n';
-const seen: { url: string; method?: string; body?: unknown }[] = [];
+const seen: { url: string; method?: string | undefined; body?: unknown }[] = [];
 const cfg = (text: string) => ({
   apiUrl: "https://app",
   edgeUrl: "https://edge",

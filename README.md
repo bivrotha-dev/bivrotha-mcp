@@ -388,6 +388,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `import_list` | next release |
 | `import_resume` | next release |
 | `import_status` | next release |
+| `install_computed_trait_set` | next release |
 | `install_vocabulary` | 0.5.0 |
 | `integrations_status` | next release |
 | `journey_activate` | next release |
@@ -426,6 +427,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_campaign_links` | ? |
 | `list_catalog_changes` | next release |
 | `list_catalog_items` | 0.5.0 |
+| `list_computed_trait_sets` | next release |
 | `list_computed_traits` | next release |
 | `list_connectors` | next release |
 | `list_consent_region_groups` | next release |
@@ -724,6 +726,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `store_audience_membership` | next release |
 | `suggest_aspects` | next release |
 | `suggest_mappings` | next release |
+| `suggestions_report` | next release |
 | `sync_destination` | next release |
 | `test_connector_source` | next release |
 | `test_consent_webhook` | 0.5.0 |

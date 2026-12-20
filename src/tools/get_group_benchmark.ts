@@ -5,6 +5,7 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_group_benchmark",
   access: "read",
+  toolset: "people",
   op: "GET /profiles/groups/benchmarks/results",
   description:
     "Where a group stands among the groups of its kind on a benchmark (GET /profiles/groups/benchmarks/results): its cohort, the cohort's quartiles, its own value and its percentile. status is ok, cohort_too_small (under the floor: no quartiles, no percentile), no_value or opted_out (the group's benchmarks trait is false). Without group, the cohorts of the day with their group counts (rounded down to a multiple of 5) and quartiles.",

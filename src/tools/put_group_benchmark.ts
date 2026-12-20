@@ -5,6 +5,7 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "put_group_benchmark",
   access: "write",
+  toolset: "people",
   op: "PUT /profiles/groups/benchmarks",
   preview: (a) =>
     `rank the ${String(a.kind)} groups on ${String(a.metric)} as ${String(a.name)} (floor ${String(a.minGroups ?? 20)} groups)`,

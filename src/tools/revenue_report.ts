@@ -9,7 +9,9 @@ export const tool: Tool = {
   op: "GET /events/revenue",
   description:
     "Gross, refunded and net revenue per currency in [from, to); subject (any identifier) " +
-    "gives one person's lifetime value.",
+    "gives one person's lifetime value. by answers per coupon, offer_id, channel, " +
+    "payment_method, owner (the seller of an order's lines) or group (the store) instead, " +
+    "as rows of {key, currency, orders, gross, refunded, net}.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -17,6 +19,10 @@ export const tool: Tool = {
       to: { type: "string", format: "date-time" },
       propertyId: S.property,
       subject: S.str,
+      by: {
+        type: "string",
+        enum: ["coupon", "offer_id", "channel", "payment_method", "owner", "group"],
+      },
     },
     ["from", "to"],
   ),
@@ -28,6 +34,7 @@ export const tool: Tool = {
         to: str(a, "to"),
         propertyId: opt(a, "propertyId"),
         subject: opt(a, "subject"),
+        by: opt(a, "by"),
       })}`,
     ),
 };

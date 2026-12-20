@@ -814,6 +814,7 @@ describe("explain and doctor", () => {
       "edge.stored",
       "edge.profile",
       "deprecations",
+      "sdk.versions",
       "readiness:api_reachable",
       "readiness:dpa_signed",
     ]);

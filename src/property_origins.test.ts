@@ -15,6 +15,12 @@ const call = async (args: unknown, f: typeof fetch) =>
       { ...base, fetch: f },
     )) ?? "null",
   );
+/** The agent's two steps (the plan item of the confirmation token): ask, then repeat with the token issued. */
+const confirmed = async (args: Record<string, unknown>, f: typeof fetch) => {
+  const first = await call(args, f);
+  const { confirmationToken } = JSON.parse(first.result.content[0].text);
+  return call({ ...args, confirmationToken }, f);
+};
 const ok = () => vi.fn<typeof fetch>(async () => Response.json({ ok: true }));
 
 describe("update_property origins (F-P31)", () => {
@@ -33,7 +39,7 @@ describe("update_property origins (F-P31)", () => {
 
   it("a prod change sends x-confirm-environment when confirmed", async () => {
     const f = ok();
-    await call({ propertyId: P, origins: { remove: ["native"] }, confirm: true }, f);
+    await confirmed({ propertyId: P, origins: { remove: ["native"] }, confirm: true }, f);
     const headers = f.mock.calls[0]?.[1]?.headers as Record<string, string>;
     expect(headers["x-confirm-environment"]).toBe("prod");
   });

@@ -12,7 +12,7 @@ const call = async (name: string, args: object, f: typeof fetch, c: Partial<Conf
         method: "tools/call",
         params: { name, arguments: args },
       }),
-      { apiUrl: "http://a", edgeUrl: "http://e", apiKey: "t", ...c, fetch: f },
+      { apiUrl: "http://a", edgeUrl: "http://e", token: "t", ...c, fetch: f },
     )) ?? "null",
   );
 const view = { source: "default", property: null, rules: {}, stored: {} };

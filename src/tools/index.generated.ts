@@ -271,6 +271,7 @@ import { tool as revoke_key } from "./revoke_key.ts";
 import { tool as rotate_destination_secret } from "./rotate_destination_secret.ts";
 import { tool as rotate_key } from "./rotate_key.ts";
 import { tool as rotate_source } from "./rotate_source.ts";
+import { tool as run_collaboration } from "./run_collaboration.ts";
 import { tool as sandbox_status } from "./sandbox_status.ts";
 import { tool as save_flag } from "./save_flag.ts";
 import { tool as schema_impact } from "./schema_impact.ts";
@@ -605,6 +606,7 @@ export const TOOLS: Tool[] = [
   rotate_destination_secret,
   rotate_key,
   rotate_source,
+  run_collaboration,
   sandbox_status,
   save_flag,
   schema_impact,

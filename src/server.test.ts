@@ -749,10 +749,11 @@ describe("calls", () => {
     );
     expect(f.mock.calls[0]?.[0]).toBe("http://a/api/v1/assistant/drafts");
     const all = names(await rpc("tools/list", {}));
-    // operator_access_approve approves an operator's grant, not an audience
-    expect(all.some((n: string) => /approve/.test(n) && !n.startsWith("operator_access_"))).toBe(
-      false,
-    );
+    // operator_access_approve approves an operator's grant and approve_learned_schema a learned
+    // schema: neither approves an audience
+    const approves = (n: string) =>
+      /approve/.test(n) && !n.startsWith("operator_access_") && n !== "approve_learned_schema";
+    expect(all.some(approves)).toBe(false);
   });
 });
 
@@ -825,6 +826,7 @@ describe("explain and doctor", () => {
       "edge.profile",
       "deprecations",
       "sdk.versions",
+      "profile.limits",
       "readiness:api_reachable",
       "readiness:dpa_signed",
     ]);

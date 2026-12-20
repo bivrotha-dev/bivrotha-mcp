@@ -37,14 +37,17 @@ describe("audience waits and emit (AJ-16, AJ-17)", () => {
     }
   });
 
-  it("both write tools take kind and webhook, and a list needs no definition (AJ-26, AJ-30)", () => {
+  it("create takes kind, both take webhook, and a list needs no definition (AJ-26, AJ-30)", () => {
     for (const n of ["create_audience", "update_audience"]) {
       const t = TOOLS.find((x) => x.name === n);
       const sc = t?.inputSchema as {
         properties: Record<string, Record<string, unknown>>;
         required: string[];
       };
-      expect(sc.properties.kind?.enum, n).toEqual(["dynamic", "static"]);
+      // the kind is fixed at creation: PATCH /audiences/{id} (AJ-21) has no kind to change
+      if (n === "create_audience")
+        expect(sc.properties.kind?.enum, n).toEqual(["dynamic", "static"]);
+      else expect(sc.properties.kind, n).toBeUndefined();
       expect(sc.properties.webhook, n).toMatchObject({ type: "object" });
       expect(sc.required, n).not.toContain("definition");
     }

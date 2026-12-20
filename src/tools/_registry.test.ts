@@ -643,7 +643,9 @@ describe("tool registry (one file per tool)", () => {
     );
     const listed = (JSON.parse(out ?? "{}") as { result: { tools: { name: string }[] } }).result
       .tools;
-    expect(listed.map((t) => t.name).sort()).toEqual(NAMES);
+    // MK-97: a group-only tool is served to a group token only
+    const groupOnly = new Set(TOOLS.filter((t) => t.groupOnly).map((t) => t.name));
+    expect(listed.map((t) => t.name).sort()).toEqual(NAMES.filter((n) => !groupOnly.has(n)));
   });
 
   it("every tool file is named after its tool and the index is up to date", () => {

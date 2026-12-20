@@ -5,7 +5,7 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "delete_profile_fixture",
   access: "write",
-  toolset: "debug",
+  toolset: "people",
   destructive: true,
   op: "DELETE /profiles/fixtures",
   preview: (a) =>

@@ -53,7 +53,7 @@ describe("group mode (MK-97)", () => {
   it("a tool that is not a store tool is unknown, and nothing but the group token is sent", async () => {
     const f = vi.fn<typeof fetch>(async () => me());
     const r = await rpc("tools/call", { name: "list_orgs", arguments: {} }, cfg(f));
-    expect(r.result.isError ?? r.error).toBeTruthy();
+    expect(r.result?.isError ?? r.error).toBeTruthy();
     expect(JSON.stringify(r)).toMatch(/unknown tool/i);
     for (const [, init] of f.mock.calls) {
       const h = new Headers((init as RequestInit).headers);

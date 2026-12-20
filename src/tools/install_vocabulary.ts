@@ -17,7 +17,7 @@ export const tool: Tool = {
     mgmt(
       c,
       `/schemas/vocabulary?${orgQuery(orgOf(a, c), {
-        version: opt(a, "version"),
+        version: opt(a, "version") ?? "v1",
         merge: a.merge === undefined ? undefined : String(a.merge),
         pack: opt(a, "pack"),
       })}`,

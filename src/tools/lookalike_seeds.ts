@@ -1,4 +1,4 @@
-import { enc, mgmt, obj, orgOf, orgQuery, post, put, S, str } from "./_lib.ts";
+import { enc, mgmt, obj, opt, orgOf, orgQuery, post, put, S, str } from "./_lib.ts";
 import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
@@ -48,7 +48,8 @@ export const tool: Tool = {
     const q = orgQuery(orgOf(a, c));
     const action = str(a, "action");
     const seed = () => ({
-      name: str(a, "name"),
+      // a preview names nothing: it is never stored
+      name: action === "preview" ? (opt(a, "name") ?? "preview") : str(a, "name"),
       source: str(a, "source"),
       ...(a.definition ? { definition: a.definition } : { ref: str(a, "ref") }),
       ...(a.exclude ? { exclude: a.exclude } : {}),
@@ -57,12 +58,7 @@ export const tool: Tool = {
     });
     if (action === "list") return mgmt(c, `/lookalike/seeds?${q}`);
     if (action === "add") return mgmt(c, `/lookalike/seeds?${q}`, post(seed()));
-    if (action === "preview")
-      return mgmt(
-        c,
-        `/lookalike/seeds/preview?${q}`,
-        post({ ...seed(), name: str(a, "name") ?? "preview" }),
-      );
+    if (action === "preview") return mgmt(c, `/lookalike/seeds/preview?${q}`, post(seed()));
     if (action === "set_best")
       return mgmt(c, `/lookalike/seeds/best_customers?${q}`, put({ definition: a.definition }));
     if (action === "remove")

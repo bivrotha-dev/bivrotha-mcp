@@ -109,7 +109,10 @@ describe("audience management tools", () => {
     const f = vi.fn<typeof fetch>(async (u) =>
       String(u).includes("/agents/me")
         ? Response.json({ capabilities: { dryRun: true } })
-        : Response.json({ wouldDelete: true, usedBy: [], blocked: false }),
+        : Response.json(
+            { wouldDelete: true, usedBy: [], blocked: false },
+            { headers: { "preference-applied": "dry-run" } },
+          ),
     );
     const r = await call(cfg(f), "delete_audience", { id: UUID, force: true, dryRun: true });
     const [url, init] =

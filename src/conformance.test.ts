@@ -217,6 +217,76 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["lookup_profiles_at", { ...a, at: new Date(String(a.at)).toISOString() }];
     case "integration.verify":
       return ["verify_integration", { ...a }];
+    case "regionMoves.plan":
+      return ["region_move_plan", a];
+    case "sandbox.seed":
+      return ["seed_sandbox", a];
+    case "sandbox.clear":
+      return ["clear_sandbox", a];
+    case "legal.networkAgreement":
+      return ["network_agreement_status", a];
+    case "network.report":
+      return ["network_report", { ...(a.subject as object), reason: a.reason }];
+    case "network.reports":
+      return ["network_reports", a];
+    case "market.activate":
+      return ["license_activate", a];
+    case "market.exportLicense":
+      return ["license_export", a];
+    case "market.insight":
+      return ["license_insight", a];
+    case "market.deliveries":
+      return ["license_deliveries", a];
+    case "market.listingLicenses":
+      return ["listing_licenses", a];
+    case "market.ledger":
+      return ["market_ledger", a];
+    case "market.statements":
+      return ["market_statements", a];
+    case "billing.portal":
+      return ["get_billing_portal", a];
+    case "billing.estimate":
+      return ["estimate_cost", a];
+    case "billing.usageExport":
+      return ["get_usage_export", a];
+    case "requests.deprecated":
+      return ["list_requests", { ...a, deprecated: true }];
+    case "alertKinds.list":
+      return ["alert_kinds_list", a];
+    case "logDrains.replay":
+      return ["replay_audit_stream", a];
+    case "moves.accept":
+      return ["accept_property_move", { ...a, decision: "accept", confirm: true }];
+    case "properties.regionMove":
+      return ["move_property_region", { ...a, propertyId: a.id, confirm: true }];
+    case "orgs.regionMigrationReport":
+      return ["region_migration_report", a];
+    case "properties.promote":
+      return ["promote_property", { ...a, propertyId: a.id }];
+    case "propertyGroups.create":
+      return ["property_group_create", a];
+    case "propertyGroups.update":
+      return ["property_group_update", a];
+    case "interests.settings.get":
+      return ["get_interest_settings", a];
+    case "interests.settings.set":
+      return ["set_interest_settings", a];
+    case "aspects.usage":
+      return ["aspect_usage", a];
+    case "aspects.suggest":
+      return ["suggest_aspects", a.req as Record<string, unknown>];
+    case "aspects.setMapping":
+      return ["map_aspect", a.mapping as Record<string, unknown>];
+    case "aspects.coverage":
+      return ["aspect_coverage", a];
+    case "computedTraits.update":
+      return ["put_computed_trait", a];
+    case "predictions.create":
+      return ["create_prediction", a.model as Record<string, unknown>];
+    case "recommend.bulk.create":
+      return ["recommend_bulk_create", a];
+    case "recommend.bulk.get":
+      return ["recommend_bulk_status", { runId: a.id }];
   }
   throw new Error(`unmapped op ${op}`);
 }
@@ -230,6 +300,25 @@ const NOT_ON_MCP: Record<string, string> = {
   "profiles.export": "one page per call",
   // set_catalog_complements deletes a category with a null in merge mode (RC-63), so it has no delete tool
   "catalogs.complements.delete": "set_catalog_complements with mode merge and null deletes",
+  // the tool and the case write different resources (a later package), or send different bodies
+  "profileChangeSettings.set":
+    "set_profile_change_settings writes /profiles/changes/settings; the case is PUT /profiles/change-settings",
+  // no tool sends these calls; the typed SDKs and the CLI do
+  "regionMoves.cancel": "region_move_status reads a move; cancelling one is not a tool",
+  "legal.signNetworkAgreement": "signing the agreement is a person's act",
+  "audiences.update": "update_audience is PATCH; the case is the PUT replace",
+  "billing.profile": "no billing profile tool (get_billing_identity reads another resource)",
+  "billing.setProfile": "no billing profile tool",
+  "billing.changePlan": "preview_plan_change is a dry run; a plan change is not a tool",
+  "properties.move": "move_property is a dry run unless asked and always sends dryRun",
+  "propertyGroups.properties": "property_groups_list lists the groups, not their members",
+  "aspects.scanUsage": "no tool starts a usage scan",
+  "aspects.refreshCoverage": "no tool queues a coverage refresh",
+  "orgs.get": "no tool reads one org",
+  "orgs.update": "update_org does not take environmentIsolation",
+  "recommend.bulk.list": "recommend_bulk_status lists without a limit",
+  "recommend.bulk.cancel": "no tool cancels a bulk run",
+  "recommend.bulk.download": "the result link is opened by the client, not a tool",
 };
 
 describe("shared conformance suite: management (MCP)", () => {
@@ -327,7 +416,8 @@ describe("shared conformance suite: tool metadata", () => {
       token: "t",
       orgId: "o1",
     } satisfies Config);
-    expect(own).toHaveLength(TOOLS.filter((t) => !t.groupOnly).length);
+    // no edge key here, so the tools that call the edge are left out too
+    expect(own).toHaveLength(TOOLS.filter((t) => !t.groupOnly && !t.edge).length);
     expect(own.filter((t) => t.groupOnly).map((t) => t.name)).toEqual([]);
     expect(TOOLS.filter((t) => t.groupOnly && !t.group).map((t) => t.name)).toEqual([]);
     expect(TOOLS.filter((t) => t.groupOnly && !t.groupScope).map((t) => t.name)).toEqual([]);

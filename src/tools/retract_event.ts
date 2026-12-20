@@ -26,7 +26,8 @@ export const tool: Tool = {
     replacedBy: { ...S.uuid, description: "The id of the event that takes this one's place" },
     reason: { type: "string", maxLength: 200, description: "Why; kept on the deletion record" },
   }),
-  run: (a, c) => {
+  // async: a refusal is a rejected promise, as with every tool that calls the API
+  run: async (a, c) => {
     const id = opt(a, "eventId");
     const reason = opt(a, "reason");
     if (a.eventIds !== undefined) {

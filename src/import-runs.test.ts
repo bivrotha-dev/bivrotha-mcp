@@ -100,7 +100,12 @@ describe("import-run tools", () => {
   it("delete_events takes importId alone as a selector", async () => {
     const f = ok({ matched: 3 });
     await call("delete_events", { orgId: org, importId: run, dryRun: true }, f);
-    expect(new URL(String(f.mock.calls[0]?.[0])).searchParams.get("importId")).toBe(run);
+    // an importId goes through POST /events/delete with the other body selectors (EV-102, EV-103)
+    expect(new URL(String(f.mock.calls[0]?.[0])).pathname).toBe("/api/v1/events/delete");
+    expect(JSON.parse(String(f.mock.calls[0]?.[1]?.body))).toMatchObject({
+      importId: run,
+      dryRun: true,
+    });
   });
 
   it("the analytics tool passes source to the series route", async () => {

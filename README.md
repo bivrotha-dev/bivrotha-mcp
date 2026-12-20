@@ -306,6 +306,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_aspect` | 0.5.0 |
 | `get_billing_identity` | 0.5.0 |
 | `get_billing_limits` | next release |
+| `get_catalog_complements` | next release |
 | `get_catalog_import` | next release |
 | `get_catalog_sensitivity` | next release |
 | `get_catalog_stats` | next release |
@@ -340,6 +341,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_preferences` | 0.5.0 |
 | `get_probe_windows` | 0.5.0 |
 | `get_profile_change_settings` | next release |
+| `get_profile_context` | ? |
 | `get_profile_panel` | next release |
 | `get_profile_panel_layout` | next release |
 | `get_profile_state_rules` | next release |
@@ -488,6 +490,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `lookalike_query` | 0.5.0 |
 | `lookalike_score` | 0.5.0 |
 | `lookalike_seeds` | 0.5.0 |
+| `lookalike_url_map` | ? |
 | `lookup_customer_relationships` | next release |
 | `lookup_group_subjects` | next release |
 | `lookup_profile` | 0.5.0 |
@@ -653,6 +656,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `set_aspect_domain` | next release |
 | `set_audience_destination_enabled` | next release |
 | `set_billing_limits` | next release |
+| `set_catalog_complements` | next release |
 | `set_catalog_synonyms` | next release |
 | `set_catalog_triggers` | next release |
 | `set_category_map` | next release |

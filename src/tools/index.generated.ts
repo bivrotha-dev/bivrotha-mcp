@@ -183,6 +183,7 @@ import { tool as get_prediction_score } from "./get_prediction_score.ts";
 import { tool as get_preferences } from "./get_preferences.ts";
 import { tool as get_probe_windows } from "./get_probe_windows.ts";
 import { tool as get_profile_change_settings } from "./get_profile_change_settings.ts";
+import { tool as get_profile_context } from "./get_profile_context.ts";
 import { tool as get_profile_panel } from "./get_profile_panel.ts";
 import { tool as get_profile_panel_layout } from "./get_profile_panel_layout.ts";
 import { tool as get_profile_state_rules } from "./get_profile_state_rules.ts";
@@ -331,6 +332,7 @@ import { tool as lookalike_item_audience } from "./lookalike_item_audience.ts";
 import { tool as lookalike_query } from "./lookalike_query.ts";
 import { tool as lookalike_score } from "./lookalike_score.ts";
 import { tool as lookalike_seeds } from "./lookalike_seeds.ts";
+import { tool as lookalike_url_map } from "./lookalike_url_map.ts";
 import { tool as lookup_customer_relationships } from "./lookup_customer_relationships.ts";
 import { tool as lookup_group_subjects } from "./lookup_group_subjects.ts";
 import { tool as lookup_profile } from "./lookup_profile.ts";
@@ -755,6 +757,7 @@ export const TOOLS: Tool[] = [
   get_preferences,
   get_probe_windows,
   get_profile_change_settings,
+  get_profile_context,
   get_profile_panel,
   get_profile_panel_layout,
   get_profile_state_rules,
@@ -903,6 +906,7 @@ export const TOOLS: Tool[] = [
   lookalike_query,
   lookalike_score,
   lookalike_seeds,
+  lookalike_url_map,
   lookup_customer_relationships,
   lookup_group_subjects,
   lookup_profile,

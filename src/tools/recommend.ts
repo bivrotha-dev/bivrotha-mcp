@@ -68,6 +68,16 @@ export const tool: Tool = {
         purchased: { type: "array", items: { type: "string" }, maxItems: 100 },
       },
     },
+    similarity: {
+      type: "object",
+      description:
+        "Tunes the similar strategy (RC-61): weights {field: -1..5} (taxonomy, category, brand, owner, price, attributes, department, gender, size, condition, color, material, attributes.<key>; negative is a penalty; unnamed fields keep their defaults), mustMatch [fields a candidate must share with the anchor; size compares through the size conversion table], priceScale (default 2). A request's own similarity wins. The answer's similarityIgnored lists the mustMatch fields the anchor lacks; reason.matched names the weighted fields that matched.",
+      properties: {
+        weights: { type: "object", additionalProperties: { type: "number", minimum: -1, maximum: 5 } },
+        mustMatch: { type: "array", maxItems: 10, items: { type: "string" } },
+        priceScale: { type: "number", exclusiveMinimum: 1, maximum: 1000 },
+      },
+    },
     sponsored: {
       type: "object",
       description:

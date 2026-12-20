@@ -19,7 +19,7 @@ export const tool: Tool = {
   toolset: "catalog",
   output: OUT.catalog_slots,
   description:
-    "Recommendation slots: named placements with a catalog, default strategy, filters, rules and an experiment binding. list shows each slot with its preference rules; put creates or replaces one (name, catalog, strategy, filters, rules, limit, timeoutMs (default deadline in ms, 20-5000, null for none), fallbacks / minItems / topUp (slot defaults for the fallback chain, RC-51), paging (store the ranked list so nextCursor pages past 100, RC-50), mix (2 to 5 {strategy, share} entries blended into one list instead of strategy, RC-58; a flag variant that names a strategy replaces it), flagKey + variants (per flag variant: {strategy, filters, rules, preferences, weights, limit}, a variant sets only what it changes; strategy none shows nothing, a holdout; variantStrategies {variant: strategy} is the deprecated form), preferences: {<key>: {mode off|lift|filter, weight}} for stated preference keys: brand and size lift 0.5 by default, category, condition, price_band and locale are off, a custom key needs `match` on its definition; 422 preference_key_unbound otherwise; attribution: {clickWindowDays 1-30 default 7, viewWindowDays 0-30 default 1}, how long after a click or a view a purchase still counts for the slot without a recommendation_converted event; goals: up to 10 {event, match item|owner} events that count as a conversion besides a purchase, each reported as its own rate; primaryGoal: click (default), purchase or one goal's event, the goal the report's lift is computed on, 400 naming primaryGoal otherwise; rules.fatigue {after, withinDays, weight, exclude}: demote or leave out an item shown too often without a click, RC-68; sponsored {positions, minRelevance, max}: where a request's sponsored candidates are placed, RC-69); delete removes by name.",
+    "Recommendation slots: named placements with a catalog, default strategy, filters, rules and an experiment binding. list shows each slot with its preference rules; put creates or replaces one (name, catalog, strategy, filters, rules, limit, timeoutMs (default deadline in ms, 20-5000, null for none), fallbacks / minItems / topUp (slot defaults for the fallback chain, RC-51), paging (store the ranked list so nextCursor pages past 100, RC-50), mix (2 to 5 {strategy, share} entries blended into one list instead of strategy, RC-58; a flag variant that names a strategy replaces it), flagKey + variants (per flag variant: {strategy, filters, rules, preferences, weights, limit}, a variant sets only what it changes; strategy none shows nothing, a holdout; variantStrategies {variant: strategy} is the deprecated form), preferences: {<key>: {mode off|lift|filter, weight}} for stated preference keys: brand and size lift 0.5 by default, category, condition, price_band and locale are off, a custom key needs `match` on its definition; 422 preference_key_unbound otherwise; attribution: {clickWindowDays 1-30 default 7, viewWindowDays 0-30 default 1}, how long after a click or a view a purchase still counts for the slot without a recommendation_converted event; goals: up to 10 {event, match item|owner} events that count as a conversion besides a purchase, each reported as its own rate; primaryGoal: click (default), purchase or one goal's event, the goal the report's lift is computed on, 400 naming primaryGoal otherwise; rules.fatigue {after, withinDays, weight, exclude}: demote or leave out an item shown too often without a click, RC-68; sponsored {positions, minRelevance, max}: where a request's sponsored candidates are placed, RC-69; similarity {weights, mustMatch, priceScale}: tunes the similar strategy, RC-61); delete removes by name.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -102,6 +102,15 @@ export const tool: Tool = {
         },
       },
       primaryGoal: { type: "string", maxLength: 120 },
+      similarity: {
+        type: "object",
+        description: "Tunes the similar strategy (RC-61): weights {field: -1..5} (taxonomy, category, brand, owner, price, attributes, department, gender, size, condition, color, material, attributes.<key>; negative is a penalty; unnamed fields keep their defaults), mustMatch [fields a candidate must share with the anchor; size compares through the size conversion table], priceScale (default 2). A request's own similarity wins. {} clears it.",
+        properties: {
+          weights: { type: "object", additionalProperties: { type: "number", minimum: -1, maximum: 5 } },
+          mustMatch: { type: "array", maxItems: 10, items: { type: "string" } },
+          priceScale: { type: "number", exclusiveMinimum: 1, maximum: 1000 },
+        },
+      },
       sponsored: {
         type: "object",
         description:

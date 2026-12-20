@@ -39,6 +39,8 @@ const NAMES = [
   "cancel_account_import",
   "catalog_feeds",
   "catalog_slots",
+  "catalog_triggers_get",
+  "catalog_triggers_set",
   "changelog",
   "check_sensitivity",
   "claim_sla",

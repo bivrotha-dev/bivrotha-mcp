@@ -341,6 +341,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `monitor_create` | ? |
 | `mrr_report` | next release |
 | `network_status` | 0.5.0 |
+| `next_questions` | next release |
 | `normalize_interest_values` | 0.5.0 |
 | `operator_access_decide` | ? |
 | `operator_access_list` | ? |

@@ -42,10 +42,11 @@ export const tool: Tool = {
             "affinities",
             "state",
             "freshness",
+            "completeness",
           ],
         },
         description:
-          "Sections to return; default all except freshness (when each part was last computed and when the next run is due; ask for it by name). An unknown name is a 400 that lists the valid ones.",
+          "Sections to return; default all except freshness (when each part was last computed and when the next run is due; ask for it by name) and completeness (the share of each named completeness set the person has answered). An unknown name is a 400 that lists the valid ones.",
       },
       keys: {
         ...strs,
@@ -123,6 +124,13 @@ export const tool: Tool = {
         maximum: 50,
         description: "How many recent events (default 10)",
       },
+      minConfidence: {
+        type: "number",
+        minimum: 0,
+        maximum: 1,
+        description:
+          "Leave out every trait, aspect, preference, interest and affinity held below this confidence now, after decay (PF-121). A stated value is 1 and never decays; an observed one halves every half-life. The answer echoes minConfidence.",
+      },
       afterEvent: {
         type: "string",
         description:
@@ -158,6 +166,7 @@ export const tool: Tool = {
         "interests.minScore": num(a, "interestsMinScore"),
         "interests.prefix": list(a, "interestsPrefix"),
         "lastEvents.limit": num(a, "lastEventsLimit"),
+        minConfidence: num(a, "minConfidence"),
         afterEvent: opt(a, "afterEvent"),
         waitMs: opt(a, "afterEvent") ? num(a, "waitMs") : undefined,
       })}`,

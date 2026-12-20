@@ -201,6 +201,7 @@ import { tool as metrics_get } from "./metrics_get.ts";
 import { tool as monitor_create } from "./monitor_create.ts";
 import { tool as mrr_report } from "./mrr_report.ts";
 import { tool as network_status } from "./network_status.ts";
+import { tool as next_questions } from "./next_questions.ts";
 import { tool as normalize_interest_values } from "./normalize_interest_values.ts";
 import { tool as operator_access_decide } from "./operator_access_decide.ts";
 import { tool as operator_access_list } from "./operator_access_list.ts";
@@ -535,6 +536,7 @@ export const TOOLS: Tool[] = [
   monitor_create,
   mrr_report,
   network_status,
+  next_questions,
   normalize_interest_values,
   operator_access_decide,
   operator_access_list,

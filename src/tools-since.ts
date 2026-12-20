@@ -144,6 +144,7 @@ export const TOOL_SINCE: Record<string, string> = {
   mrr_report: "unreleased",
   metrics_get: "unreleased",
   network_status: "0.5.0",
+  next_questions: "unreleased",
   normalize_interest_values: "0.5.0",
   override_aspect: "0.5.0",
   patch_consent_settings: "unreleased",

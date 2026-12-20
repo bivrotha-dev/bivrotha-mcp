@@ -15,6 +15,11 @@ export const tool: Tool = {
       orgId: S.org,
       subject: S.str,
       propertyId: S.property,
+      aspect: {
+        type: "string",
+        description:
+          "Remove one entry of the aspects preference (a correction, or an unknown mark), back to letting the data decide; nothing else is cleared (PF-122)",
+      },
       source: {
         type: "string",
         description:
@@ -30,6 +35,7 @@ export const tool: Tool = {
         subject: str(a, "subject"),
         property: opt(a, "propertyId") ?? c.propertyId,
         source: opt(a, "source"),
+        aspect: opt(a, "aspect"),
       })}`,
       { method: "DELETE" },
     ),

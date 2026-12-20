@@ -285,6 +285,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `query_analytics` | 0.5.0 |
 | `recent_events` | 0.5.0 |
 | `recommend` | 0.5.0 |
+| `recommend_batch` | ? |
 | `recommend_catalog` | ? |
 | `recommend_evaluation_get` | ? |
 | `recommend_evaluation_start` | ? |

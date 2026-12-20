@@ -121,6 +121,7 @@ const NAMES = [
   "list_jobs",
   "list_keys",
   "list_limit_increase_requests",
+  "list_member_tokens",
   "list_milestones",
   "list_orgs",
   "list_preference_topics",

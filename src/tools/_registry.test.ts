@@ -143,6 +143,8 @@ const NAMES = [
   "mrr_report",
   "network_status",
   "normalize_interest_values",
+  "operator_access_decide",
+  "operator_access_list",
   "override_aspect",
   "patch_catalog_items",
   "patch_consent_settings",

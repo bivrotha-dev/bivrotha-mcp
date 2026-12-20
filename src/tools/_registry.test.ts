@@ -18,6 +18,7 @@ const NAMES = [
   "alerts_list",
   "alias_identities_batch",
   "alias_identity",
+  "annotations_create",
   "apply_interest_aliases",
   "apply_mapping_suggestions",
   "aspect_coverage",

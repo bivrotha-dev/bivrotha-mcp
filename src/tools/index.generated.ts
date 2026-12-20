@@ -18,6 +18,7 @@ import { tool as alert_snooze } from "./alert_snooze.ts";
 import { tool as alerts_list } from "./alerts_list.ts";
 import { tool as alias_identities_batch } from "./alias_identities_batch.ts";
 import { tool as alias_identity } from "./alias_identity.ts";
+import { tool as annotations_create } from "./annotations_create.ts";
 import { tool as apply_interest_aliases } from "./apply_interest_aliases.ts";
 import { tool as apply_mapping_suggestions } from "./apply_mapping_suggestions.ts";
 import { tool as approve_learned_schema } from "./approve_learned_schema.ts";
@@ -624,6 +625,7 @@ export const TOOLS: Tool[] = [
   alerts_list,
   alias_identities_batch,
   alias_identity,
+  annotations_create,
   apply_interest_aliases,
   apply_mapping_suggestions,
   approve_learned_schema,

@@ -17,6 +17,7 @@ export const TOOL_SINCE: Record<string, string> = {
   alerts_list: "unreleased",
   alias_identities_batch: "unreleased",
   alias_identity: "0.5.0",
+  annotations_create: "unreleased",
   apply_interest_aliases: "unreleased",
   apply_mapping_suggestions: "unreleased",
   approve_learned_schema: "unreleased",

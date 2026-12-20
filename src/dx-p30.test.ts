@@ -165,6 +165,13 @@ describe("DX-75: the new tools call the routes they name", () => {
       "/api/v1/requests",
       { status: "error", source: "edge", since: "2026-12-01T00:00:00Z", limit: "5" },
     ],
+    [
+      "list_requests",
+      { deprecated: true, since: "2026-12-01T00:00:00Z" },
+      "GET",
+      "/api/v1/requests",
+      { deprecated: "1", since: "2026-12-01T00:00:00Z" },
+    ],
     ["data_health", { propertyId: ID }, "GET", "/api/v1/data-health", { propertyId: ID }],
     [
       "debug_traces",

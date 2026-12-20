@@ -188,6 +188,7 @@ import { tool as get_store } from "./get_store.ts";
 import { tool as get_support_info } from "./get_support_info.ts";
 import { tool as get_support_ticket } from "./get_support_ticket.ts";
 import { tool as get_tombstone } from "./get_tombstone.ts";
+import { tool as get_unknown_items } from "./get_unknown_items.ts";
 import { tool as get_unmapped_categories } from "./get_unmapped_categories.ts";
 import { tool as get_vault_key } from "./get_vault_key.ts";
 import { tool as get_webhook_delivery } from "./get_webhook_delivery.ts";
@@ -711,6 +712,7 @@ export const TOOLS: Tool[] = [
   get_support_info,
   get_support_ticket,
   get_tombstone,
+  get_unknown_items,
   get_unmapped_categories,
   get_vault_key,
   get_webhook_delivery,

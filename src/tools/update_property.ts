@@ -10,10 +10,15 @@ export const tool: Tool = {
   description:
     "Change a property's niche, environment, time zone, sharing mode, guest retention (guestRetentionDays, 1 to 395) or test mode (testMode: every call to the property, " +
     "its public key included, is a test call; events are kept out of profiles, destinations, billing and " +
-    "the network), and declare the origins that are not websites (origins.add / origins.remove: browser extensions " +
+    "the network), networkSample (dev and staging only: the property reads synthetic network " +
+    "interests, a sample lift and sample benchmarks, each marked sample: true; 409 " +
+    "network_sample_production otherwise), and declare the origins that are not websites (origins.add / origins.remove: browser extensions " +
     "like chrome-extension://<id>, desktop webviews like tauri://localhost, `native` for apps that send no Origin, " +
     "`null` on dev properties). Changing sharing mode needs the user's confirmation (confirmationToken). " +
-    "Origin changes on a prod property need confirm: true (sent as x-confirm-environment: prod).",
+    "Origin changes on a prod property need confirm: true (sent as x-confirm-environment: prod). " +
+    "A sharing mode change in network or collab lists the property's domains publicly (GET /network/members, " +
+    "the /network page) when it is a production property; the answer's effect says exactly what, and " +
+    "dryRun: true shows it without saving.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -33,6 +38,11 @@ export const tool: Tool = {
         maximum: 395,
         description:
           "Days an anonymous (guest) profile of this property is kept after its last event; above 30 only while the visitor's consent receipt is live; cannot exceed the org's event retention; null = the org default (30)",
+      },
+      networkSample: {
+        type: "boolean",
+        description:
+          "true: a dev or staging property reads synthetic network interests, lift and benchmarks marked sample: true",
       },
       origins: obj({
         add: { type: "array", items: S.str, maxItems: 50 },

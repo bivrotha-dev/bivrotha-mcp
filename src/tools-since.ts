@@ -37,6 +37,7 @@ export const TOOL_SINCE: Record<string, string> = {
   create_source: "0.5.0",
   data_health: "unreleased",
   debug_traces: "unreleased",
+  delete_audience: "unreleased",
   delete_events: "0.5.0",
   delete_group: "0.5.0",
   delete_source: "0.5.0",

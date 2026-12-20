@@ -46,6 +46,7 @@ const NAMES = [
   "create_template_destination",
   "data_health",
   "debug_traces",
+  "delete_audience",
   "delete_events",
   "delete_group",
   "delete_source",

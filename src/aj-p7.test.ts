@@ -16,7 +16,12 @@ const cfg = (fetch: typeof globalThis.fetch): Config => ({
 const call = async (c: Config, name: string, args: object) =>
   JSON.parse(
     (await handleLine(
-      JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
+      JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "tools/call",
+        params: { name, arguments: args },
+      }),
       c,
     )) ?? "null",
   );
@@ -37,8 +42,12 @@ describe("audience management tools", () => {
       "explain_audience_membership",
       "list_audience_templates",
       "audience_from_template",
+      "delete_audience",
     ])
-      expect(TOOLS.some((t) => t.name === n), n).toBe(true);
+      expect(
+        TOOLS.some((t) => t.name === n),
+        n,
+      ).toBe(true);
   });
 
   it("update_audience sends a PATCH with only the fields given", async () => {
@@ -66,7 +75,11 @@ describe("audience management tools", () => {
   });
 
   it("history returns the history array and sends the window", async () => {
-    const { url, r } = await seen("audience_history", { id: UUID, from: "2025-01-01", to: "2025-02-01" }, { history: [{ day: "2025-01-01" }] });
+    const { url, r } = await seen(
+      "audience_history",
+      { id: UUID, from: "2025-01-01", to: "2025-02-01" },
+      { history: [{ day: "2025-01-01" }] },
+    );
     expect(url).toMatch(/from=2025-01-01/);
     expect(JSON.parse(r.result.content[0].text)).toEqual([{ day: "2025-01-01" }]);
   });
@@ -85,6 +98,32 @@ describe("audience management tools", () => {
       save: true,
     });
     expect(url).toContain("/audiences/templates/slipping_away");
-    expect(JSON.parse(String(init?.body))).toEqual({ params: { keyEvent: "login" }, name: "Slipping", save: true });
+    expect(JSON.parse(String(init?.body))).toEqual({
+      params: { keyEvent: "login" },
+      name: "Slipping",
+      save: true,
+    });
+  });
+
+  it("delete_audience previews with dryRun and asks for the force flag", async () => {
+    const f = vi.fn<typeof fetch>(async (u) =>
+      String(u).includes("/agents/me")
+        ? Response.json({ capabilities: { dryRun: true } })
+        : Response.json({ wouldDelete: true, usedBy: [], blocked: false }),
+    );
+    const r = await call(cfg(f), "delete_audience", { id: UUID, force: true, dryRun: true });
+    const [url, init] =
+      f.mock.calls
+        .map(([u, i]) => [String(u), i] as const)
+        .filter(([, i]) => i?.method === "DELETE")[0] ?? [];
+    expect(url).toMatch(new RegExp(`/audiences/${UUID}\\?.*dryRun=1`));
+    expect(url).toContain("force=1");
+    expect(init?.method).toBe("DELETE");
+    expect(JSON.parse(r.result.content[0].text)).toMatchObject({ wouldDelete: true, usedBy: [] });
+  });
+
+  it("list_audience_templates sends vertical", async () => {
+    const { url } = await seen("list_audience_templates", { vertical: "saas" }, { templates: [] });
+    expect(url).toContain("vertical=saas");
   });
 });

@@ -31,7 +31,7 @@ describe("batch tool (DX-88)", () => {
     expect(res.error).toBeUndefined();
     const [url, init] = f.mock.calls[0] ?? [];
     expect(String(url)).toBe("http://a/api/v1/batch");
-    expect((init?.headers as Record<string, string>)["idempotency-key"]).toBe("k1");
+    expect((init?.headers as Record<string, string>)?.["idempotency-key"]).toBe("k1");
     expect(JSON.parse(String(init?.body))).toEqual({
       requests: [{ method: "PUT", path: "/flags/a?orgId=o", body: { key: "a" } }],
       atomic: true,

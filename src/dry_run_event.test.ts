@@ -46,7 +46,7 @@ describe("dry_run_event (EV-24)", () => {
     const out = JSON.parse(r.result.content[0]?.text ?? "{}");
     expect(out.identity).toContain("server key");
     expect(out.mergesPeople).toBeUndefined();
-    const body = JSON.parse((f.mock.calls[0]?.[1] as RequestInit).body as string);
+    const body = JSON.parse((f.mock.calls[0]?.[1] as RequestInit)?.body as string);
     expect(body.purposes).toEqual(["PURPOSE_ANALYTICS", "PURPOSE_ADVERTISING"]);
   });
 });

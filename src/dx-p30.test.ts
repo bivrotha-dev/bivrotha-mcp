@@ -14,6 +14,9 @@ import {
 } from "./server.ts";
 
 const base: Config = { apiUrl: "http://a", edgeUrl: "http://e", token: "t", orgId: "o1" };
+// the tools that read or write the edge are listed only with an edge key (apiKey + propertyId)
+const edgeKey = { apiKey: "bvk_test", propertyId: "p1" };
+const withEdge: Config = { ...base, ...edgeKey };
 const rpc = async (m: string, params: unknown, f?: typeof fetch, extra: Partial<Config> = {}) =>
   JSON.parse(
     (await handleLine(JSON.stringify({ jsonrpc: "2.0", id: 1, method: m, params }), {
@@ -97,8 +100,8 @@ describe("DX-75: toolsets", () => {
     ).toEqual(["doctor", "list_all", "list_orgs", "search_docs", "whoami"]);
   });
   it("serves every tool when no toolset is asked for", () => {
-    expect(visibleTools(base)).toHaveLength(TOOLS.length);
-    expect(visibleTools({ ...base, toolsets: [] })).toHaveLength(TOOLS.length);
+    expect(visibleTools(withEdge)).toHaveLength(TOOLS.length);
+    expect(visibleTools({ ...withEdge, toolsets: [] })).toHaveLength(TOOLS.length);
   });
   it("?toolsets=debug serves core and debug only, under 15 tools", () => {
     const names = visibleTools({ ...base, toolsets: ["debug"] }).map((t) => t.name);
@@ -380,7 +383,7 @@ describe("DX-75: the new tools call the routes they name", () => {
 
 describe("DX-76: typed results", () => {
   it("every tool lists an outputSchema with an object at the root", async () => {
-    const r = await rpc("tools/list", {});
+    const r = await rpc("tools/list", {}, undefined, edgeKey);
     expect(r.result.tools).toHaveLength(TOOLS.length);
     for (const t of r.result.tools) expect(t.outputSchema.type, t.name).toBe("object");
   });
@@ -425,7 +428,20 @@ describe("DX-76: typed results", () => {
     ["list_properties", {}, { items: [{ id: ID, name: "web" }], nextCursor: null }],
     ["event_id_from", { namespace: "orders", parts: ["1"] }, undefined],
     ["explain_code", { code: "schema:unknown_schema" }, undefined],
-    ["whoami", {}, { user: { id: "u" }, orgs: [], readOnly: false }],
+    [
+      "whoami",
+      {},
+      {
+        userId: "u",
+        email: "a@b.c",
+        agent: null,
+        readOnly: false,
+        sandboxOrgId: null,
+        orgs: [],
+        grants: [],
+        capabilities: {},
+      },
+    ],
     ["list_all", { path: "/flags", all: true }, { items: [] }],
   ];
   for (const [name, args, body] of answers)
@@ -450,13 +466,19 @@ describe("DX-76: typed results", () => {
       "clear_aspect_override",
       "clear_catalog_vectors",
       "clear_preferences",
+      "clear_profile_state_rules",
       "clear_test_data",
       "delete_audience",
+      "delete_custom_aspect",
       "delete_events",
       "delete_group",
+      "delete_property",
       "delete_source",
+      "delete_wearer",
+      "purge_property",
       "put_group",
       "remove_identity_contact",
+      "remove_interest_alias",
       "remove_trait",
       "replace_catalog_items",
       "reset_sandbox",

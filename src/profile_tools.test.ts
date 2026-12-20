@@ -57,7 +57,7 @@ describe("lookup_profile (PF-5, PF-6)", () => {
     const tool = TOOLS.find((t) => t.name === "lookup_profile");
     const include = (
       tool?.inputSchema as { properties: { include: { items: { enum: string[] } } } }
-    ).properties.include;
+    )?.properties.include;
     expect(include.items.enum).toEqual(fx.sections.map((s) => s.name));
   });
 });

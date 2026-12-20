@@ -51,7 +51,11 @@ describe("destination OAuth tools (IN-18)", () => {
     const f = vi.fn<typeof fetch>(async () =>
       Response.json({ authorizeUrl: "https://v/a", state: "s", expiresAt: "x" }),
     );
-    const first = await call("start_destination_oauth", { orgId: "o", id: "d1" }, f);
+    const first = await call(
+      "start_destination_oauth",
+      { orgId: "o", id: "d1", redirectAfter: "/integrations" },
+      f,
+    );
     expect(f).not.toHaveBeenCalled();
     const { confirmationToken } = JSON.parse(first.result.content[0].text);
     await call(

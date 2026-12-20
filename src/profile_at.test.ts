@@ -34,7 +34,7 @@ describe("lookup_profile at (PF-14)", () => {
 
   it("offers `at` as a text field", () => {
     const tool = TOOLS.find((t) => t.name === "lookup_profile");
-    const props = (tool?.inputSchema as { properties: { at: { type: string } } }).properties;
+    const props = (tool?.inputSchema as { properties: { at: { type: string } } })?.properties;
     expect(props.at.type).toBe("string");
   });
 });

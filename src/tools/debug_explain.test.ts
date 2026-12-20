@@ -45,6 +45,6 @@ describe("the event debugger over MCP (DX-95, DX-96)", () => {
     expect(url).toContain("propertyId=p1");
     expect(url).toContain("limit=20");
     expect(url).not.toContain("scrub");
-    await expect(record.run({}, cfg(f))).rejects.toThrow("subject");
+    expect(() => record.run({}, cfg(f))).toThrow("subject");
   });
 });

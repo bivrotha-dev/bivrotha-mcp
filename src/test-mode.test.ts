@@ -28,7 +28,7 @@ describe("test mode (DX-94, DX-7)", () => {
   it("send_test_event and get_features list `test` and send X-Bivrotha-Test only when it is true", async () => {
     for (const n of ["send_test_event", "get_features"]) {
       const t = TOOLS.find((x) => x.name === n);
-      expect(Object.keys((t?.inputSchema as { properties: object }).properties)).toContain("test");
+      expect(Object.keys((t?.inputSchema as { properties: object })?.properties)).toContain("test");
     }
     const f = vi.fn<typeof fetch>(async () => Response.json({}));
     await call("send_test_event", { event: "x", test: true }, f);
@@ -44,7 +44,7 @@ describe("test mode (DX-94, DX-7)", () => {
   it("update_property and update_key take testMode and send it", async () => {
     for (const n of ["update_property", "update_key"]) {
       const t = TOOLS.find((x) => x.name === n);
-      expect(Object.keys((t?.inputSchema as { properties: object }).properties)).toContain(
+      expect(Object.keys((t?.inputSchema as { properties: object })?.properties)).toContain(
         "testMode",
       );
     }

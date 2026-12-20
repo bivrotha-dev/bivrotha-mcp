@@ -23,7 +23,7 @@ const call = (args: object, f: typeof fetch) =>
 describe("edge read deadline (OP-63)", () => {
   it("get_features lists timeoutMs (20..3000) and passes it to the edge", async () => {
     const t = TOOLS.find((x) => x.name === "get_features");
-    const p = (t?.inputSchema as { properties: Record<string, { minimum?: number }> }).properties;
+    const p = (t?.inputSchema as { properties: Record<string, { minimum?: number }> })?.properties;
     expect([p.timeoutMs?.minimum]).toEqual([20]);
     const f = vi.fn<typeof fetch>(async () =>
       Response.json({ features: [], fallback: "deadline", personalized: false }),

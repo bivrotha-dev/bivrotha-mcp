@@ -30,7 +30,7 @@ describe("audience waits and emit (AJ-16, AJ-17)", () => {
     for (const n of ["create_audience", "update_audience"]) {
       const t = TOOLS.find((x) => x.name === n);
       const p = (t?.inputSchema as { properties: Record<string, Record<string, unknown>> })
-        .properties;
+        ?.properties;
       expect(p.enterAfterSecs, n).toMatchObject({ type: "integer", minimum: 0, maximum: 604800 });
       expect(p.exitGraceSecs, n).toMatchObject({ type: "integer", maximum: 604800 });
       expect(p.emit?.enum, n).toEqual(["all", "none"]);
@@ -72,7 +72,7 @@ describe("audience waits and emit (AJ-16, AJ-17)", () => {
       dryRun: true,
     });
     expect(JSON.parse(r.result.content[0].text)).toMatchObject({ wouldEnter: 40, wouldExit: 0 });
-    const [[url, init]] = f.mock.calls.filter(([, i]) => (i?.method ?? "GET") !== "GET");
+    const [url, init] = f.mock.calls.filter(([, i]) => (i?.method ?? "GET") !== "GET")[0] ?? [];
     expect(String(url)).toMatch(/\/audiences\/.+\?.*dryRun=1/);
     expect(init?.method).toBe("PATCH");
     expect(JSON.parse(String(init?.body))).toMatchObject({

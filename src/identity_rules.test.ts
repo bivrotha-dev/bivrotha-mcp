@@ -25,7 +25,7 @@ const ok = () => vi.fn<typeof fetch>(async () => Response.json({}));
 describe("set_identity_rules (PF-22)", () => {
   it("lists sharedDeviceWeight as a number from 0 to 1", () => {
     const t = TOOLS.find((x) => x.name === "set_identity_rules");
-    const p = (t?.inputSchema as { properties: Record<string, unknown> }).properties;
+    const p = (t?.inputSchema as { properties: Record<string, unknown> })?.properties;
     expect(p.sharedDeviceWeight).toMatchObject({ type: "number", minimum: 0, maximum: 1 });
   });
   it("asks for confirmation, then saves the rules with the weight", async () => {
@@ -54,7 +54,7 @@ describe("set_identity_rules (PF-22)", () => {
 describe("update_property guestRetentionDays (PF-21)", () => {
   it("is listed as 1..395 or null and sent in the body", async () => {
     const t = TOOLS.find((x) => x.name === "update_property");
-    const p = (t?.inputSchema as { properties: Record<string, unknown> }).properties;
+    const p = (t?.inputSchema as { properties: Record<string, unknown> })?.properties;
     expect(p.guestRetentionDays).toMatchObject({
       type: ["integer", "null"],
       minimum: 1,

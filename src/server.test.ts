@@ -199,7 +199,8 @@ describe("tools and modes", () => {
   it("every non-read tool that mentions confirm is sensitive or conditionally so", () => {
     for (const t of TOOLS) {
       const props = (t.inputSchema as { properties: Record<string, unknown> }).properties;
-      if (t.access === "sensitive") expect(props.confirm).toBeDefined();
+      // a tool with a `preview` is confirmed by token (DX-P30), the rest by `confirm`
+      if (t.access === "sensitive") expect(props.confirm ?? t.preview, t.name).toBeDefined();
     }
   });
 });
@@ -671,20 +672,20 @@ describe("calls", () => {
     const f = vi.fn<typeof fetch>(async () => new Response('{"accepted":1}'));
     const args = { event: "e", country: "US", subdivision: "CA", gpc: true };
     await rpc("tools/call", { name: "send_test_event", arguments: args }, f);
-    const b = JSON.parse((f.mock.calls[0]?.[1] as RequestInit).body as string);
+    const b = JSON.parse((f.mock.calls[0]?.[1] as RequestInit)?.body as string);
     expect(b.context).toEqual({ country: "US", subdivision: "CA", gpc: true });
     // a subdivision without a country is dropped, and no context is sent when nothing is set
     const bare = { event: "e", subdivision: "CA" };
     await rpc("tools/call", { name: "send_test_event", arguments: bare }, f);
-    const b2 = JSON.parse((f.mock.calls[1]?.[1] as RequestInit).body as string);
+    const b2 = JSON.parse((f.mock.calls[1]?.[1] as RequestInit)?.body as string);
     expect(b2.context).toBeUndefined();
   });
   it("send_test_event carries the sender's seq and refuses a negative one (EV-26)", async () => {
     const f = vi.fn<typeof fetch>(async () => new Response('{"accepted":1}'));
     await rpc("tools/call", { name: "send_test_event", arguments: { event: "e", seq: 5 } }, f);
-    expect(JSON.parse((f.mock.calls[0]?.[1] as RequestInit).body as string).seq).toBe(5);
+    expect(JSON.parse((f.mock.calls[0]?.[1] as RequestInit)?.body as string).seq).toBe(5);
     await rpc("tools/call", { name: "send_test_event", arguments: { event: "e" } }, f);
-    expect(JSON.parse((f.mock.calls[1]?.[1] as RequestInit).body as string)).not.toHaveProperty(
+    expect(JSON.parse((f.mock.calls[1]?.[1] as RequestInit)?.body as string)).not.toHaveProperty(
       "seq",
     );
     const bad = await rpc(
@@ -698,11 +699,11 @@ describe("calls", () => {
   it("register_property and update_property send the time zone (EV-30)", async () => {
     const f = ok();
     await call("register_property", { orgId: "o", timezone: "Europe/Oslo" }, f);
-    expect(JSON.parse((f.mock.calls[0]?.[1] as RequestInit).body as string).timezone).toBe(
+    expect(JSON.parse((f.mock.calls[0]?.[1] as RequestInit)?.body as string).timezone).toBe(
       "Europe/Oslo",
     );
     await call("update_property", { orgId: "o", propertyId: "p", timezone: "UTC" }, f);
-    expect(JSON.parse((f.mock.calls[1]?.[1] as RequestInit).body as string)).toEqual({
+    expect(JSON.parse((f.mock.calls[1]?.[1] as RequestInit)?.body as string)).toEqual({
       timezone: "UTC",
     });
   });
@@ -748,7 +749,10 @@ describe("calls", () => {
     );
     expect(f.mock.calls[0]?.[0]).toBe("http://a/api/v1/assistant/drafts");
     const all = names(await rpc("tools/list", {}));
-    expect(all.some((n: string) => /approve/.test(n))).toBe(false);
+    // operator_access_approve approves an operator's grant, not an audience
+    expect(all.some((n: string) => /approve/.test(n) && !n.startsWith("operator_access_"))).toBe(
+      false,
+    );
   });
 });
 

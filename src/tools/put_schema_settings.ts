@@ -80,6 +80,7 @@ export const tool: Tool = {
     mgmt(
       c,
       `/schemas/settings?${orgQuery(orgOf(a, c))}`,
+      // only what was given: the API fills the rest (major, none sensitive, normal) and keeps what it holds
       put({
         eventName: str(a, "eventName"),
         ...(a.propertyId ? { propertyId: a.propertyId } : {}),

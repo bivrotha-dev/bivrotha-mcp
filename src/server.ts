@@ -465,7 +465,10 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
               next: "Describe this change to the user. Only if they agree, call the tool again with the same arguments plus this confirmationToken. It works once, for these arguments only.",
             }),
           });
-        runArgs = { ...boundArgs(args), confirm: true };
+        runArgs = {
+          ...boundArgs(args),
+          ...(typeof args.confirm === "string" ? {} : { confirm: true }),
+        };
       } else if ("confirmationToken" in args) runArgs = boundArgs(args);
       try {
         const out = await runWithApproval(tool, runArgs, c);

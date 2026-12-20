@@ -35,7 +35,7 @@ describe("restore tools", () => {
   it("events_restore with dryRun counts without asking", async () => {
     const f = ok({ restored: 3 });
     await rpc("events_restore", { deletionId: DEL, dryRun: true }, f);
-    expect(JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit).body))).toEqual({
+    expect(JSON.parse(String((f.mock.calls[0]?.[1] as RequestInit)?.body))).toEqual({
       deletionId: DEL,
       dryRun: true,
     });

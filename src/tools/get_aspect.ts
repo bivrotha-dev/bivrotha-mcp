@@ -14,7 +14,8 @@ export const tool: Tool = {
     "for types without one), origin (hand or generated) and rule; graph.truncated says the list " +
     "was cut. " +
     "filledBy says who fills it: sent (only what you send), derived (from other aspects) or " +
-    "counted (the platform counts it from standard events).",
+    "counted (the platform counts it from standard events). An aspect the org defined itself, " +
+    "x.<name>, answers with origin: org.",
   inputSchema: obj(
     {
       orgId: S.org,

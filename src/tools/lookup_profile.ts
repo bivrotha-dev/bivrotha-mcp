@@ -7,9 +7,11 @@ export const tool: Tool = {
   name: "lookup_profile",
   access: "read",
   description:
-    "Everything known about one subject (account id or anonymous id) in an org: traits, interests, segments, scores, groups. Every active model is under predictions with a status (scored, or not_scored and why). " +
+    "Everything known about one subject (account id or anonymous id) in an org: traits, interests, segments, scores, groups; ask for include aspects (each value with source, confidence and expiry) or affinities (aspects the person probably has, with via and relation) when you need them. Every active model is under predictions with a status (scored, or not_scored and why). " +
     "Narrow it with include (sections) and keys (globs); interests are the 50 strongest unless interestsLimit says more, " +
-    "and `truncated` says when a list was cut. Use consent_status for consent.",
+    "and `truncated` says when a list was cut. With at (an RFC 3339 time) it is the profile as it was then: traits, audiences, scores, " +
+    "preferences, consent, interests and activity as of that time, inside the org's event retention window; flags, identities and " +
+    "groups are left out and the answer carries `at`, `asOf` and `historical`. Use consent_status for consent.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -34,10 +36,14 @@ export const tool: Tool = {
             "behavior",
             "milestones",
             "automation",
+            "aspects",
+            "affinities",
+            "state",
+            "freshness",
           ],
         },
         description:
-          "Sections to return; default all. An unknown name is a 400 that lists the valid ones.",
+          "Sections to return; default all except freshness (when each part was last computed and when the next run is due; ask for it by name). An unknown name is a 400 that lists the valid ones.",
       },
       keys: {
         ...strs,
@@ -56,6 +62,11 @@ export const tool: Tool = {
           "Property id. Resolves anonymous ids as that property's, applies its network allow/block lists and evaluates its flags; it does not filter (use scope=property for that).",
       },
       explain: { type: "boolean", description: "Add why each value is there (PRO-4)" },
+      at: {
+        type: "string",
+        description:
+          "RFC 3339 time: read the profile as it was then (not in the future, inside the retention window). Cannot be combined with explain.",
+      },
       interestsLimit: {
         type: "integer",
         minimum: 1,
@@ -79,6 +90,17 @@ export const tool: Tool = {
         maximum: 50,
         description: "How many recent events (default 10)",
       },
+      afterEvent: {
+        type: "string",
+        description:
+          "An event id from a track call: wait until it is processed, so the profile includes it (read your own write, PF-7)",
+      },
+      waitMs: {
+        type: "integer",
+        minimum: 0,
+        maximum: 2000,
+        description: "With afterEvent: the longest wait in ms (default 500)",
+      },
     },
     ["subject"],
   ),
@@ -93,10 +115,13 @@ export const tool: Tool = {
         explain: a.explain === true ? "1" : undefined,
         scope: opt(a, "scope"),
         property: opt(a, "property"),
+        at: opt(a, "at"),
         "interests.limit": num(a, "interestsLimit"),
         "interests.minScore": num(a, "interestsMinScore"),
         "interests.prefix": list(a, "interestsPrefix"),
         "lastEvents.limit": num(a, "lastEventsLimit"),
+        afterEvent: opt(a, "afterEvent"),
+        waitMs: opt(a, "afterEvent") ? num(a, "waitMs") : undefined,
       })}`,
     ),
 };

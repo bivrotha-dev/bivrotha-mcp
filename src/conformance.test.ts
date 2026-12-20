@@ -19,12 +19,16 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["list_aspects", a];
     case "aspects.all":
       return ["list_aspects", { ...a, all: true }, true];
+    case "aspects.search":
+      return ["search_aspects", a];
     case "aspects.changes":
       return ["list_aspect_changes", a];
     case "aspects.allChanges":
       return ["list_aspect_changes", { ...a, all: true }, true];
     case "aspects.get":
       return ["get_aspect", a];
+    case "aspects.custom.put":
+      return ["put_custom_aspect", { key: a.key, ...(a.aspect as object) }];
     case "aspects.setOverride":
       // the cases never touch purposes/explicitConsent, so no confirmation is involved
       return ["override_aspect", { key: a.key, ...(a.override as object) }];
@@ -61,6 +65,12 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["lift_tombstone", a];
     case "preferences.setBatch":
       return ["set_preferences_batch", a];
+    case "profile.stateRules.get":
+      return ["get_profile_state_rules", a];
+    case "profile.stateRules.set":
+      return ["put_profile_state_rules", a];
+    case "profile.stateRules.clear":
+      return ["clear_profile_state_rules", a];
     case "integration.verify":
       return ["verify_integration", { ...a, confirm: true }];
   }

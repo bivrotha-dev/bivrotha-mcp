@@ -368,6 +368,10 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `preview_warehouse_model` | 0.5.0 |
 | `profile_changes` | 0.5.0 |
 | `property_app_clients_set` | next release |
+| `property_group_create` | next release |
+| `property_group_delete` | next release |
+| `property_group_update` | next release |
+| `property_groups_list` | next release |
 | `propose_aspect_change` | next release |
 | `propose_taxonomy_nodes` | next release |
 | `purge_property` | next release |

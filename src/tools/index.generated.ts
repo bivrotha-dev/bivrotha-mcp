@@ -228,6 +228,10 @@ import { tool as preview_plan_change } from "./preview_plan_change.ts";
 import { tool as preview_warehouse_model } from "./preview_warehouse_model.ts";
 import { tool as profile_changes } from "./profile_changes.ts";
 import { tool as property_app_clients_set } from "./property_app_clients_set.ts";
+import { tool as property_group_create } from "./property_group_create.ts";
+import { tool as property_group_delete } from "./property_group_delete.ts";
+import { tool as property_group_update } from "./property_group_update.ts";
+import { tool as property_groups_list } from "./property_groups_list.ts";
 import { tool as propose_aspect_change } from "./propose_aspect_change.ts";
 import { tool as propose_taxonomy_nodes } from "./propose_taxonomy_nodes.ts";
 import { tool as purge_property } from "./purge_property.ts";
@@ -578,6 +582,10 @@ export const TOOLS: Tool[] = [
   preview_warehouse_model,
   profile_changes,
   property_app_clients_set,
+  property_group_create,
+  property_group_delete,
+  property_group_update,
+  property_groups_list,
   propose_aspect_change,
   propose_taxonomy_nodes,
   purge_property,

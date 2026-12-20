@@ -96,11 +96,13 @@ import { tool as delete_custom_aspect } from "./delete_custom_aspect.ts";
 import { tool as delete_events } from "./delete_events.ts";
 import { tool as delete_explain_templates } from "./delete_explain_templates.ts";
 import { tool as delete_group } from "./delete_group.ts";
+import { tool as delete_identity_relation } from "./delete_identity_relation.ts";
 import { tool as delete_preference_definition } from "./delete_preference_definition.ts";
 import { tool as delete_profile_fixture } from "./delete_profile_fixture.ts";
 import { tool as delete_property } from "./delete_property.ts";
 import { tool as delete_pull_source } from "./delete_pull_source.ts";
 import { tool as delete_refund } from "./delete_refund.ts";
+import { tool as delete_risk_flag_key } from "./delete_risk_flag_key.ts";
 import { tool as delete_sandbox } from "./delete_sandbox.ts";
 import { tool as delete_source } from "./delete_source.ts";
 import { tool as delete_standing_query } from "./delete_standing_query.ts";
@@ -275,6 +277,7 @@ import { tool as list_identity_conflicts } from "./list_identity_conflicts.ts";
 import { tool as list_identity_contacts } from "./list_identity_contacts.ts";
 import { tool as list_identity_kinds } from "./list_identity_kinds.ts";
 import { tool as list_identity_merges } from "./list_identity_merges.ts";
+import { tool as list_identity_relations } from "./list_identity_relations.ts";
 import { tool as list_interest_aliases } from "./list_interest_aliases.ts";
 import { tool as list_invoices } from "./list_invoices.ts";
 import { tool as list_jobs } from "./list_jobs.ts";
@@ -298,6 +301,7 @@ import { tool as list_pull_sources } from "./list_pull_sources.ts";
 import { tool as list_push_tokens } from "./list_push_tokens.ts";
 import { tool as list_refunds } from "./list_refunds.ts";
 import { tool as list_requests } from "./list_requests.ts";
+import { tool as list_risk_flag_keys } from "./list_risk_flag_keys.ts";
 import { tool as list_sandboxes } from "./list_sandboxes.ts";
 import { tool as list_schema_settings } from "./list_schema_settings.ts";
 import { tool as list_schemas } from "./list_schemas.ts";
@@ -402,10 +406,12 @@ import { tool as put_group_subject_traits } from "./put_group_subject_traits.ts"
 import { tool as put_group_token_policy } from "./put_group_token_policy.ts";
 import { tool as put_groups_batch } from "./put_groups_batch.ts";
 import { tool as put_identity_kind } from "./put_identity_kind.ts";
+import { tool as put_identity_relation } from "./put_identity_relation.ts";
 import { tool as put_preference_definition } from "./put_preference_definition.ts";
 import { tool as put_profile_fixture } from "./put_profile_fixture.ts";
 import { tool as put_profile_state_rules } from "./put_profile_state_rules.ts";
 import { tool as put_rights_policy } from "./put_rights_policy.ts";
+import { tool as put_risk_flag_key } from "./put_risk_flag_key.ts";
 import { tool as put_schema } from "./put_schema.ts";
 import { tool as put_schema_settings } from "./put_schema_settings.ts";
 import { tool as put_standing_query } from "./put_standing_query.ts";
@@ -670,11 +676,13 @@ export const TOOLS: Tool[] = [
   delete_events,
   delete_explain_templates,
   delete_group,
+  delete_identity_relation,
   delete_preference_definition,
   delete_profile_fixture,
   delete_property,
   delete_pull_source,
   delete_refund,
+  delete_risk_flag_key,
   delete_sandbox,
   delete_source,
   delete_standing_query,
@@ -849,6 +857,7 @@ export const TOOLS: Tool[] = [
   list_identity_contacts,
   list_identity_kinds,
   list_identity_merges,
+  list_identity_relations,
   list_interest_aliases,
   list_invoices,
   list_jobs,
@@ -872,6 +881,7 @@ export const TOOLS: Tool[] = [
   list_push_tokens,
   list_refunds,
   list_requests,
+  list_risk_flag_keys,
   list_sandboxes,
   list_schema_settings,
   list_schemas,
@@ -976,10 +986,12 @@ export const TOOLS: Tool[] = [
   put_group_token_policy,
   put_groups_batch,
   put_identity_kind,
+  put_identity_relation,
   put_preference_definition,
   put_profile_fixture,
   put_profile_state_rules,
   put_rights_policy,
+  put_risk_flag_key,
   put_schema,
   put_schema_settings,
   put_standing_query,

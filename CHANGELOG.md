@@ -7,6 +7,7 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 ### Added
 
 - Tool `list_approvals` (read): config approval requests with their expiry, approvals so far of the required number (quorum), each decision, and for emergency writes the reason, review date and reviewer (OP-29).
+- Tools `consent_lookup` (read: up to 1000 people's consent at once), `set_consent_batch` (sensitive, needs confirmation: at most 100 consent rows, `dryRun` stores nothing) and `consent_proof` (read: the signed proof of one person's consent history) (CS-17, CS-20).
 - Tools `prediction_scores`, `prediction_score_history`, `profile_change_settings` (read) and `set_profile_change_settings` (write): every score of a model with its model version, one person's score history, and the per-model `score_moved` rules (AJ-64, AJ-65).
 - `query_analytics` takes `cursor` (breakdown, and query of kind events) and answers `nextCursor` when more rows exist (AJ-102).
 - `set_traits_bulk` (EV-75): traits for up to 1000 accounts in one call through `POST /v1/traits/batch`. `set_traits` takes `scope` and `lookup_profile` takes `traitProperty` (EV-76).

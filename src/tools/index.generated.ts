@@ -78,6 +78,7 @@ import { tool as create_catalog_entry } from "./create_catalog_entry.ts";
 import { tool as create_destination } from "./create_destination.ts";
 import { tool as create_dsr } from "./create_dsr.ts";
 import { tool as create_function_destination } from "./create_function_destination.ts";
+import { tool as create_journey } from "./create_journey.ts";
 import { tool as create_key } from "./create_key.ts";
 import { tool as create_source } from "./create_source.ts";
 import { tool as create_template_destination } from "./create_template_destination.ts";
@@ -259,6 +260,7 @@ import { tool as list_interest_aliases } from "./list_interest_aliases.ts";
 import { tool as list_invoices } from "./list_invoices.ts";
 import { tool as list_jobs } from "./list_jobs.ts";
 import { tool as list_journey_enrolments } from "./list_journey_enrolments.ts";
+import { tool as list_journey_templates } from "./list_journey_templates.ts";
 import { tool as list_journeys } from "./list_journeys.ts";
 import { tool as list_keys } from "./list_keys.ts";
 import { tool as list_learned_schemas } from "./list_learned_schemas.ts";
@@ -605,6 +607,7 @@ export const TOOLS: Tool[] = [
   create_destination,
   create_dsr,
   create_function_destination,
+  create_journey,
   create_key,
   create_source,
   create_template_destination,
@@ -786,6 +789,7 @@ export const TOOLS: Tool[] = [
   list_invoices,
   list_jobs,
   list_journey_enrolments,
+  list_journey_templates,
   list_journeys,
   list_keys,
   list_learned_schemas,

@@ -236,6 +236,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `create_destination` | 0.5.0 |
 | `create_dsr` | next release |
 | `create_function_destination` | next release |
+| `create_journey` | next release |
 | `create_key` | 0.5.0 |
 | `create_source` | 0.5.0 |
 | `create_template_destination` | next release |
@@ -416,6 +417,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_invoices` | 0.5.0 |
 | `list_jobs` | 0.5.0 |
 | `list_journey_enrolments` | next release |
+| `list_journey_templates` | next release |
 | `list_journeys` | next release |
 | `list_keys` | 0.5.0 |
 | `list_learned_schemas` | next release |

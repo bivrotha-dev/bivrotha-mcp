@@ -15,6 +15,7 @@ import { tool as alerts_list } from "./alerts_list.ts";
 import { tool as alias_identities_batch } from "./alias_identities_batch.ts";
 import { tool as alias_identity } from "./alias_identity.ts";
 import { tool as apply_mapping_suggestions } from "./apply_mapping_suggestions.ts";
+import { tool as approve_learned_schema } from "./approve_learned_schema.ts";
 import { tool as aspect_question } from "./aspect_question.ts";
 import { tool as batch } from "./batch.ts";
 import { tool as billing_entitlements } from "./billing_entitlements.ts";
@@ -167,6 +168,7 @@ import { tool as list_interest_aliases } from "./list_interest_aliases.ts";
 import { tool as list_invoices } from "./list_invoices.ts";
 import { tool as list_jobs } from "./list_jobs.ts";
 import { tool as list_keys } from "./list_keys.ts";
+import { tool as list_learned_schemas } from "./list_learned_schemas.ts";
 import { tool as list_limit_increase_requests } from "./list_limit_increase_requests.ts";
 import { tool as list_member_tokens } from "./list_member_tokens.ts";
 import { tool as list_milestones } from "./list_milestones.ts";
@@ -206,6 +208,7 @@ import { tool as mrr_report } from "./mrr_report.ts";
 import { tool as network_status } from "./network_status.ts";
 import { tool as normalize_interest_values } from "./normalize_interest_values.ts";
 import { tool as operator_access_approve } from "./operator_access_approve.ts";
+import { tool as operator_access_decide } from "./operator_access_decide.ts";
 import { tool as operator_access_deny } from "./operator_access_deny.ts";
 import { tool as operator_access_list } from "./operator_access_list.ts";
 import { tool as operator_access_revoke } from "./operator_access_revoke.ts";
@@ -355,6 +358,7 @@ export const TOOLS: Tool[] = [
   alias_identities_batch,
   alias_identity,
   apply_mapping_suggestions,
+  approve_learned_schema,
   aspect_question,
   batch,
   billing_entitlements,
@@ -507,6 +511,7 @@ export const TOOLS: Tool[] = [
   list_invoices,
   list_jobs,
   list_keys,
+  list_learned_schemas,
   list_limit_increase_requests,
   list_member_tokens,
   list_milestones,
@@ -546,6 +551,7 @@ export const TOOLS: Tool[] = [
   network_status,
   normalize_interest_values,
   operator_access_approve,
+  operator_access_decide,
   operator_access_deny,
   operator_access_list,
   operator_access_revoke,

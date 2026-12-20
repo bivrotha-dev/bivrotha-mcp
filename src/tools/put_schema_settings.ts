@@ -17,7 +17,13 @@ export const tool: Tool = {
     "property's own and replaces the org-wide one for it. interestSignal (none, weak, normal, " +
     "strong; default normal) sets how much the event builds interest: none keeps the event and " +
     "builds no interest, session or action; interestSignalByRole overrides it per context.role " +
-    "(staff and support build none unless set). Replaces the whole row.",
+    "(staff and support build none unless set). Renames and deprecations (EV-60): aliases are " +
+    "old event names that now mean this event (the edge stores them under this name and warns " +
+    "renamed:use_<name>, 409 alias_conflict when a name is taken), fieldAliases maps an old " +
+    "attribute to its new one, deprecated ({since, sunset, replacement}; null clears) marks the " +
+    "event on its way out and deprecatedFields does the same per attribute: senders get a " +
+    "deprecated warning, and after the sunset the use follows the schema mode. Omitted renames " +
+    "and deprecations keep their saved value; the rest of the row is replaced.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -37,6 +43,23 @@ export const tool: Tool = {
         description: "context.role (a lower-case slug) -> none, weak, normal or strong",
         additionalProperties: { enum: ["none", "weak", "normal", "strong"] },
       },
+      deprecated: {
+        type: ["object", "null"],
+        description: "The event is on its way out: { since, sunset?, replacement? } (ISO date-times); null clears",
+        properties: { since: S.str, sunset: S.str, replacement: S.str },
+        required: ["since"],
+      },
+      aliases: { type: "array", maxItems: 20, items: S.str, description: "Old event names that now mean this event" },
+      fieldAliases: {
+        type: "object",
+        description: "Old top-level attribute -> new attribute (at most 50)",
+        additionalProperties: S.str,
+      },
+      deprecatedFields: {
+        type: "object",
+        description: "Attribute -> { since, sunset?, replacement? } (at most 50)",
+        additionalProperties: { type: "object", properties: { since: S.str, sunset: S.str, replacement: S.str }, required: ["since"] },
+      },
     },
     ["eventName"],
   ),
@@ -52,6 +75,11 @@ export const tool: Tool = {
         subjectMatter: a.subjectMatter ?? {},
         interestSignal: opt(a, "interestSignal") ?? "normal",
         interestSignalByRole: a.interestSignalByRole ?? {},
+        // EV-60: left out, the saved value stays
+        ...(a.deprecated !== undefined ? { deprecated: a.deprecated } : {}),
+        ...(a.aliases !== undefined ? { aliases: a.aliases } : {}),
+        ...(a.fieldAliases !== undefined ? { fieldAliases: a.fieldAliases } : {}),
+        ...(a.deprecatedFields !== undefined ? { deprecatedFields: a.deprecatedFields } : {}),
       }),
     ),
 };

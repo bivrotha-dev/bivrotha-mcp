@@ -306,6 +306,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_aspect` | 0.5.0 |
 | `get_billing_identity` | 0.5.0 |
 | `get_billing_limits` | next release |
+| `get_billing_portal` | next release |
 | `get_catalog_import` | next release |
 | `get_catalog_sensitivity` | next release |
 | `get_catalog_stats` | next release |

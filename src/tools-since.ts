@@ -170,6 +170,7 @@ export const TOOL_SINCE: Record<string, string> = {
   redeliver_webhook: "0.5.0",
   refund_event: "0.5.0",
   register_property: "0.5.0",
+  rekey_identity: "unreleased",
   remove_identity_contact: "0.5.0",
   remove_trait: "unreleased",
   replace_catalog_items: "0.5.0",

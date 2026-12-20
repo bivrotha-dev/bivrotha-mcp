@@ -213,6 +213,7 @@ import { tool as get_support_ticket } from "./get_support_ticket.ts";
 import { tool as get_tombstone } from "./get_tombstone.ts";
 import { tool as get_unknown_items } from "./get_unknown_items.ts";
 import { tool as get_unmapped_categories } from "./get_unmapped_categories.ts";
+import { tool as get_usage_export } from "./get_usage_export.ts";
 import { tool as get_vault_key } from "./get_vault_key.ts";
 import { tool as get_webhook_delivery } from "./get_webhook_delivery.ts";
 import { tool as gmv_report } from "./gmv_report.ts";
@@ -270,6 +271,7 @@ import { tool as list_connectors } from "./list_connectors.ts";
 import { tool as list_consent_region_groups } from "./list_consent_region_groups.ts";
 import { tool as list_consent_settings_versions } from "./list_consent_settings_versions.ts";
 import { tool as list_consent_subjects } from "./list_consent_subjects.ts";
+import { tool as list_dashboard_embeds } from "./list_dashboard_embeds.ts";
 import { tool as list_deprecations } from "./list_deprecations.ts";
 import { tool as list_destinations } from "./list_destinations.ts";
 import { tool as list_dsr } from "./list_dsr.ts";
@@ -282,6 +284,7 @@ import { tool as list_frozen_profiles } from "./list_frozen_profiles.ts";
 import { tool as list_group_proposals } from "./list_group_proposals.ts";
 import { tool as list_groups } from "./list_groups.ts";
 import { tool as list_held_events } from "./list_held_events.ts";
+import { tool as list_hostnames } from "./list_hostnames.ts";
 import { tool as list_identity_conflicts } from "./list_identity_conflicts.ts";
 import { tool as list_identity_contacts } from "./list_identity_contacts.ts";
 import { tool as list_identity_kinds } from "./list_identity_kinds.ts";
@@ -315,6 +318,7 @@ import { tool as list_sandboxes } from "./list_sandboxes.ts";
 import { tool as list_schema_settings } from "./list_schema_settings.ts";
 import { tool as list_schemas } from "./list_schemas.ts";
 import { tool as list_sdk_versions } from "./list_sdk_versions.ts";
+import { tool as list_sender_domains } from "./list_sender_domains.ts";
 import { tool as list_sensitive_terms } from "./list_sensitive_terms.ts";
 import { tool as list_sources } from "./list_sources.ts";
 import { tool as list_standing_queries } from "./list_standing_queries.ts";
@@ -809,6 +813,7 @@ export const TOOLS: Tool[] = [
   get_tombstone,
   get_unknown_items,
   get_unmapped_categories,
+  get_usage_export,
   get_vault_key,
   get_webhook_delivery,
   gmv_report,
@@ -866,6 +871,7 @@ export const TOOLS: Tool[] = [
   list_consent_region_groups,
   list_consent_settings_versions,
   list_consent_subjects,
+  list_dashboard_embeds,
   list_deprecations,
   list_destinations,
   list_dsr,
@@ -878,6 +884,7 @@ export const TOOLS: Tool[] = [
   list_group_proposals,
   list_groups,
   list_held_events,
+  list_hostnames,
   list_identity_conflicts,
   list_identity_contacts,
   list_identity_kinds,
@@ -911,6 +918,7 @@ export const TOOLS: Tool[] = [
   list_schema_settings,
   list_schemas,
   list_sdk_versions,
+  list_sender_domains,
   list_sensitive_terms,
   list_sources,
   list_standing_queries,

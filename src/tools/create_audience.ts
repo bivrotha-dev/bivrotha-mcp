@@ -8,7 +8,7 @@ export const tool: Tool = {
   toolset: "audiences",
   op: "POST /audiences",
   description:
-    "Create an audience from a definition ({version:2, root}; GET /audiences/schema is its JSON Schema). Windows are in days (window_days, within_days) or exact seconds (window_secs, within_secs, 60 s to 31 days). A rule true for everyone or no one is refused. Rules include {type:'consent', purpose} and {type:'reachable', channel: email|sms|push|in_app, purpose} (a reachable rule without a purpose takes the audience's). The answer carries warnings for names that match nothing, each with the closest real name; a save is never refused for one. A preference rule's key is a standard key (size, brand, category, price_band, price_bands, condition, locale, channel_email, channel_sms, channel_push, channel_in_app, not_interested, hidden_brands, topics, paused_until) or a custom key declared with PUT /preferences/definitions, optionally followed by a path into the value (price_band.max); an unknown key is a 422. Prefer draft_audience when a human should review it.",
+    "Create an audience from a definition ({version:2, root}; GET /audiences/schema is its JSON Schema). Windows are in days (window_days, within_days) or exact seconds (window_secs, within_secs, 60 s to 31 days). A rule true for everyone or no one is refused. Rules include {type:'consent', purpose} and {type:'reachable', channel: email|sms|push|in_app, purpose} (a reachable rule without a purpose takes the audience's). A {type:'prediction', model, min_percentile} rule takes the top of a model's scores (90 is the top 10%); {type:'prediction', model, op, value} compares the raw score. The answer carries warnings for names that match nothing, each with the closest real name; a save is never refused for one. The audience fills from everyone already known within seconds, announcing them unless emit is none; dryRun: true says how many first (wouldEnter). A preference rule's key is a standard key (size, brand, category, price_band, price_bands, condition, locale, channel_email, channel_sms, channel_push, channel_in_app, not_interested, hidden_brands, topics, paused_until) or a custom key declared with PUT /preferences/definitions, optionally followed by a path into the value (price_band.max); an unknown key is a 422. Prefer draft_audience when a human should review it.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -19,6 +19,26 @@ export const tool: Tool = {
       unit: { enum: ["person", "group"] },
       groupKind: { type: "string", pattern: "^[a-z][a-z0-9_]{0,31}$" },
       activationRole: { type: "string", pattern: "^[a-z][a-z0-9_]{0,31}$" },
+      enterAfterSecs: {
+        type: "integer",
+        minimum: 0,
+        maximum: 604800,
+        description:
+          "Seconds a person must match before entering (0 = at once). Someone who stops matching sooner never enters and no audience_entered is sent. Delivery is within about 15 s of the time.",
+      },
+      exitGraceSecs: {
+        type: "integer",
+        minimum: 0,
+        maximum: 604800,
+        description:
+          "Seconds a person must stop matching before leaving (0 = at once). Someone who matches again sooner never leaves and no audience_exited is sent.",
+      },
+      emit: {
+        type: "string",
+        enum: ["all", "none"],
+        description:
+          "Whether the people a new or changed definition moves are announced (audience_entered / audience_exited, destinations, journeys). Default all; none applies the change to everyone silently.",
+      },
     },
     ["name", "definition"],
   ),

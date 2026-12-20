@@ -78,6 +78,25 @@ export const tool: Tool = {
           "Rollout guardrails of a flag with no running experiment: a breach kills the flag. Each watches a metric before vs after the rollout for a drop (default) or a rise.",
       },
       guardrailBaselineDays: { type: "integer", minimum: 1, maximum: 28 },
+      prerequisites: {
+        type: "array",
+        maxItems: 5,
+        description:
+          "Flags of the property that must serve the variant to the same person first, else this flag serves its default (no cycles).",
+        items: obj({ flag: S.str, variant: S.str }, ["flag", "variant"]),
+      },
+      exclusionGroup: {
+        type: ["string", "null"],
+        description:
+          "Exclusion group: flags of one group split the population so nobody is in two of them. Needs exclusionShare.",
+      },
+      exclusionShare: {
+        type: ["number", "null"],
+        exclusiveMinimum: 0,
+        maximum: 100,
+        description:
+          "Percent of the exclusion group this flag owns; the server allocates the range.",
+      },
       confirm: S.confirm,
     },
     ["propertyId", "key", "enabled", "defaultVariant", "variants", "rolloutPct"],

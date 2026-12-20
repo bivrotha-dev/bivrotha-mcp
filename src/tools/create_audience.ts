@@ -8,12 +8,34 @@ export const tool: Tool = {
   toolset: "audiences",
   op: "POST /audiences",
   description:
-    "Create an audience from a definition ({version:2, root}; GET /audiences/schema is its JSON Schema). Windows are in days (window_days, within_days) or exact seconds (window_secs, within_secs, 60 s to 31 days). A rule true for everyone or no one is refused. Rules include {type:'consent', purpose} and {type:'reachable', channel: email|sms|push|in_app, purpose} (a reachable rule without a purpose takes the audience's). A {type:'prediction', model, min_percentile} rule takes the top of a model's scores (90 is the top 10%); {type:'prediction', model, op, value} compares the raw score. The answer carries warnings for names that match nothing, each with the closest real name; a save is never refused for one. The audience fills from everyone already known within seconds, announcing them unless emit is none; dryRun: true says how many first (wouldEnter). A preference rule's key is a standard key (size, brand, category, price_band, price_bands, condition, locale, channel_email, channel_sms, channel_push, channel_in_app, not_interested, hidden_brands, topics, paused_until) or a custom key declared with PUT /preferences/definitions, optionally followed by a path into the value (price_band.max); an unknown key is a 422. Prefer draft_audience when a human should review it.",
+    "Create an audience from a definition ({version:2, root}; or, with kind static, a list of people added by hand or by file and no definition; GET /audiences/schema is its JSON Schema). Windows are in days (window_days, within_days) or exact seconds (window_secs, within_secs, 60 s to 31 days). A rule true for everyone or no one is refused. Rules include {type:'consent', purpose} and {type:'reachable', channel: email|sms|push|in_app, purpose} (a reachable rule without a purpose takes the audience's). A {type:'prediction', model, min_percentile} rule takes the top of a model's scores (90 is the top 10%); {type:'prediction', model, op, value} compares the raw score. The answer carries warnings for names that match nothing, each with the closest real name; a save is never refused for one. The audience fills from everyone already known within seconds, announcing them unless emit is none; dryRun: true says how many first (wouldEnter). A preference rule's key is a standard key (size, brand, category, price_band, price_bands, condition, locale, channel_email, channel_sms, channel_push, channel_in_app, not_interested, hidden_brands, topics, paused_until) or a custom key declared with PUT /preferences/definitions, optionally followed by a path into the value (price_band.max); an unknown key is a 422. Prefer draft_audience when a human should review it.",
   inputSchema: obj(
     {
       orgId: S.org,
       name: S.str,
-      definition: { type: "object" },
+      definition: {
+        type: "object",
+        description: "Required unless kind is static (a list has no definition)",
+      },
+      kind: {
+        type: "string",
+        enum: ["dynamic", "static"],
+        description:
+          "dynamic (default: members come from definition) or static (a list: members are added by hand or by file with add_audience_members, never evaluated; send no definition). Fixed at creation.",
+      },
+      webhook: {
+        type: "object",
+        description:
+          "What the audience_entered / audience_exited webhooks carry: features ('all', 'none' or an array of feature keys), traits (up to 50 trait paths put in profile.traits; only values the audience's purpose may read are sent) and event (whether the event that caused the change is included, default true).",
+        properties: {
+          features: {
+            anyOf: [{ enum: ["all", "none"] }, { type: "array", items: { type: "string" }, maxItems: 50 }],
+          },
+          traits: { type: "array", items: { type: "string" }, maxItems: 50 },
+          event: { type: "boolean" },
+        },
+        additionalProperties: false,
+      },
       purpose: S.str,
       kMin: { type: "integer", minimum: 1 },
       unit: { enum: ["person", "group"] },
@@ -40,7 +62,7 @@ export const tool: Tool = {
           "Whether the people a new or changed definition moves are announced (audience_entered / audience_exited, destinations, journeys). Default all; none applies the change to everyone silently.",
       },
     },
-    ["name", "definition"],
+    ["name"],
   ),
   run: (a, c) => {
     const { orgId: _o, ...body } = a;

@@ -3,6 +3,7 @@
 export const TOOL_SINCE: Record<string, string> = {
   account_export_schema: "0.5.0",
   activate_consent_settings_version: "unreleased",
+  add_audience_members: "unreleased",
   add_preference_entries: "unreleased",
   alert_ack: "unreleased",
   alert_channel_test: "unreleased",
@@ -248,6 +249,7 @@ export const TOOL_SINCE: Record<string, string> = {
   refund_event: "0.5.0",
   register_property: "0.5.0",
   release_quarantined_events: "unreleased",
+  remove_audience_members: "unreleased",
   remove_identity_contact: "0.5.0",
   remove_preference_entries: "unreleased",
   remove_trait: "unreleased",

@@ -24,6 +24,7 @@ const NAMES = [
   "clear_catalog_vectors",
   "clear_preferences",
   "clear_test_data",
+  "config_drift",
   "connect_destination_session",
   "connectors_backfill",
   "consent_change_status",

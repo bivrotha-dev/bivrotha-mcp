@@ -205,6 +205,7 @@ const NAMES = [
   "sdk_status",
   "search_aspects",
   "send_test_event",
+  "set_consent",
   "set_consent_category_map",
   "set_consent_region_group",
   "set_consent_settings",

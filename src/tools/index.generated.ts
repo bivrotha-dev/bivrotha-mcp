@@ -116,6 +116,7 @@ import { tool as discard_events } from "./discard_events.ts";
 import { tool as disconnect_destination_oauth } from "./disconnect_destination_oauth.ts";
 import { tool as doctor } from "./doctor.ts";
 import { tool as draft_audience } from "./draft_audience.ts";
+import { tool as draft_report } from "./draft_report.ts";
 import { tool as dry_run_event } from "./dry_run_event.ts";
 import { tool as dsr_bulk } from "./dsr_bulk.ts";
 import { tool as dsr_bulk_status } from "./dsr_bulk_status.ts";
@@ -134,6 +135,7 @@ import { tool as events_counts } from "./events_counts.ts";
 import { tool as events_restore } from "./events_restore.ts";
 import { tool as experiment_results } from "./experiment_results.ts";
 import { tool as explain_audience_membership } from "./explain_audience_membership.ts";
+import { tool as explain_change } from "./explain_change.ts";
 import { tool as explain_code } from "./explain_code.ts";
 import { tool as explain_event } from "./explain_event.ts";
 import { tool as export_audience } from "./export_audience.ts";
@@ -687,6 +689,7 @@ export const TOOLS: Tool[] = [
   disconnect_destination_oauth,
   doctor,
   draft_audience,
+  draft_report,
   dry_run_event,
   dsr_bulk,
   dsr_bulk_status,
@@ -705,6 +708,7 @@ export const TOOLS: Tool[] = [
   events_restore,
   experiment_results,
   explain_audience_membership,
+  explain_change,
   explain_code,
   explain_event,
   export_audience,

@@ -36,7 +36,11 @@ export const tool: Tool = {
       seenIds: LIST(1000),
       limit: { type: "integer", minimum: 1, maximum: 1000 },
       filters: { type: "object", description: "priceMin, priceMax, owners, brands, strict, ..." },
-      rules: { type: "object", description: "pin, boost, bury, diversity" },
+      rules: {
+        type: "object",
+        description:
+          "pin, boost, bury, diversity (one {field, max, minGap} or a list of up to 5), explore, fatigue",
+      },
       scope: {
         type: "object",
         properties: { owner: { type: "string", minLength: 1, maxLength: 256 } },

@@ -307,6 +307,7 @@ const NAMES = [
   "recommend_catalog",
   "recommend_evaluation_get",
   "recommend_evaluation_start",
+  "recommend_exposure_report",
   "recommend_monitors",
   "recommend_query",
   "recommend_report",

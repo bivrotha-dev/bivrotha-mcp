@@ -363,6 +363,7 @@ export const TOOL_SINCE: Record<string, string> = {
   recommend_evaluation_get: "unreleased",
   recommend_evaluation_start: "unreleased",
   recommend_in_store: "unreleased",
+  recommend_exposure_report: "unreleased",
   recommend_monitors: "unreleased",
   recommend_query: "unreleased",
   recommend_report: "unreleased",

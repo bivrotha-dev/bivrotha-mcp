@@ -10,7 +10,7 @@ export const tool: Tool = {
   op: "GET /profiles",
   description:
     "Everything known about one subject (account id or anonymous id) in an org: traits, interests, segments, scores, groups; ask for include aspects (each value with source, confidence and expiry) or affinities (aspects the person probably has, with via and relation) when you need them. Every active model is under predictions with a status (scored, or not_scored and why). " +
-    "Narrow it with include (sections) and keys (globs); interests are the 50 strongest unless interestsLimit says more, " +
+    "Narrow it with include (sections) and keys (globs); include computed.meta adds computedMeta: per computed trait its type, when it was computed, the window start and the first and last event it read; interests are the 50 strongest unless interestsLimit says more, " +
     "and `truncated` says when a list was cut. With at (an RFC 3339 time) it is the profile as it was then: traits, audiences, scores, " +
     "preferences, consent, interests and activity as of that time, inside the org's event retention window; flags, identities and " +
     "groups are left out and the answer carries `at`, `asOf` and `historical`. Use consent_status for consent.",
@@ -34,6 +34,7 @@ export const tool: Tool = {
             "activity",
             "identities",
             "computed",
+            "computed.meta",
             "groups",
             "behavior",
             "milestones",

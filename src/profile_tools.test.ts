@@ -58,7 +58,11 @@ describe("lookup_profile (PF-5, PF-6)", () => {
     const include = (
       tool?.inputSchema as { properties: { include: { items: { enum: string[] } } } }
     )?.properties.include;
-    expect(include.items.enum).toEqual(fx.sections.map((s) => s.name));
+    // computed.meta (PF-89) is a token beside the sections, not a section of the registry
+    expect(include.items.enum.filter((n) => n !== "computed.meta")).toEqual(
+      fx.sections.map((s) => s.name),
+    );
+    expect(include.items.enum).toContain("computed.meta");
   });
 });
 

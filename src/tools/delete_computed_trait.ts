@@ -11,7 +11,7 @@ export const tool: Tool = {
   preview: (a) =>
     `Delete the computed trait "${String(a.name)}": profiles stop returning it and audiences that use it stop matching.`,
   description:
-    "Remove a computed trait (DELETE /computed-traits?name). Audiences that read it stop matching and the value disappears from every profile. Needs the user's confirmation (confirmationToken).",
+    "Remove a computed trait (DELETE /computed-traits?name). Audiences that read it stop matching and the value disappears from every profile. A trait that a formula trait reads cannot be deleted: the answer is 409 in_use naming the formula. Needs the user's confirmation (confirmationToken).",
   inputSchema: obj({ orgId: S.org, name: S.str, confirm: S.confirm }, ["name"]),
   run: (a, c) =>
     mgmt(c, `/computed-traits?${orgQuery(orgOf(a, c), { name: str(a, "name") })}`, {

@@ -10,7 +10,8 @@ export const tool: Tool = {
   op: "GET /predictions/{name}/scores",
   description:
     "Every score of one prediction model (GET /predictions/{name}/scores): subject, score, band, " +
-    "percentile, scoredAt, modelVersion (the version of the model that wrote it) and modelTrainedAt. " +
+    "percentile, scoredAt, modelVersion (the version of the model that wrote it) and modelTrainedAt, " +
+    "and by the model's kind (binary, value, next_event, uplift) value, topClass and classes. " +
     "Highest first; sort is -score (default), score or subject. minScore (0 to 1) and minPercentile " +
     "(0 to 100) cut the set; limit is 1 to 1,000 (default 100). Page with after (the previous nextCursor), " +
     "or all: true for every page. For one person use get_prediction_score; for many named people " +

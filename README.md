@@ -512,8 +512,10 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `move_property_region` | next release |
 | `mrr_report` | next release |
 | `network_agreement_status` | next release |
+| `network_benchmarks` | next release |
 | `network_contributions` | next release |
 | `network_ledger` | next release |
+| `network_metrics` | next release |
 | `network_received` | next release |
 | `network_report` | next release |
 | `network_reports` | next release |

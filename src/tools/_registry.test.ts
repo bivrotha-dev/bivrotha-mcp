@@ -193,6 +193,7 @@ const NAMES = [
   "preview_plan_change",
   "preview_warehouse_model",
   "profile_changes",
+  "profile_why_not",
   "property_app_clients_set",
   "propose_taxonomy_nodes",
   "put_catalog",

@@ -89,6 +89,22 @@ export const tool: Tool = {
         description:
           "With explain display: the language of reasonText (en, es, fr, de, it, pt, nl, ja; default en)",
       },
+      explainLocale: {
+        type: "string",
+        description:
+          "With explain true: also reasonText and reasonKind on each explained value, in this locale (PF-103)",
+      },
+      explainAfter: {
+        type: "string",
+        description:
+          "With explain true and keys naming exactly one interest (interest.<node>): the evidence rows after this cursor (explainMath.next of the last page, PF-101)",
+      },
+      explainLimit: {
+        type: "integer",
+        minimum: 1,
+        maximum: 100,
+        description: "With explain true and one interest in keys: rows of one page of evidence (default 20)",
+      },
       at: {
         type: "string",
         description:
@@ -147,6 +163,9 @@ export const tool: Tool = {
         keys: list(a, "keys"),
         explain: a.explain === "display" ? "display" : a.explain === true ? "1" : undefined,
         locale: opt(a, "locale"),
+        explainLocale: opt(a, "explainLocale"),
+        explainAfter: opt(a, "explainAfter"),
+        explainLimit: num(a, "explainLimit"),
         scope: opt(a, "scope"),
         property: opt(a, "property"),
         at: opt(a, "at"),

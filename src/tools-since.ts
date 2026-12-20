@@ -152,6 +152,7 @@ export const TOOL_SINCE: Record<string, string> = {
   preview_explain_template: "0.5.0",
   preview_warehouse_model: "0.5.0",
   profile_changes: "0.5.0",
+  profile_why_not: "unreleased",
   propose_taxonomy_nodes: "unreleased",
   put_catalog: "0.5.0",
   put_consent_keys: "0.5.0",

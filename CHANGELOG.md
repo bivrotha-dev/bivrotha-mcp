@@ -6,6 +6,7 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- `query_analytics` takes `cursor` (breakdown, and query of kind events) and answers `nextCursor` when more rows exist (AJ-102).
 - `set_traits_bulk` (EV-75): traits for up to 1000 accounts in one call through `POST /v1/traits/batch`. `set_traits` takes `scope` and `lookup_profile` takes `traitProperty` (EV-76).
 - Tool `consent_notice_impact` (read): what a consent notice list would do before it is saved, per material version (CS-18).
 - Toolsets (DX-75): every tool is in one of `core`, `people`, `events`, `debug`, `config`, `analytics`, `audiences`, `catalog`, `keys`, `billing`. `BIVROTHA_MCP_TOOLSETS=debug,config` (hosted: `?toolsets=`) serves only those and `core`; the default is all, and an unknown name is an error that lists the valid ones. `initialize` says which toolsets are served.

@@ -13,7 +13,12 @@ export const tool: Tool = {
     "Without definition the latest published version is walked; pass definition to try a draft. " +
     "subject is {ref?, purposes?, segments?, features?, events?: [{name, atSecs, attributes}], " +
     "withdrawn?}: ref loads the person's current consent, events simulate what they do after " +
-    "entry. horizonSecs bounds the simulated time (up to 366 days).",
+    "entry. horizonSecs bounds the simulated time (up to 366 days). The trace is typed: every row " +
+    "has kind and at (ISO time); a wait has a reason code, releaseAt and, for waitEvent, the event; " +
+    "a branch has the condition it evaluated; a send has heldSecs (time held by quiet hours), " +
+    "releasedAt and its resolved data; a suppressed row has a reason code (consent, holdout, " +
+    "frequency_cap, ...) and a detail; an exit row has a reason code (exit_step, exit_on, horizon, " +
+    "...) and a detail. With subject.ref the member policy and a withdrawn grant are applied too.",
   inputSchema: obj(
     {
       orgId: S.org,

@@ -25,6 +25,7 @@ export const tool: Tool = {
             "read:features",
             "read:recommend",
             "read:segments",
+            "read:audiences",
             "consent:write",
             "consent:read",
             "erase",

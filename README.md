@@ -479,6 +479,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `verify_integration` | 0.5.0 |
 | `visitor_token_revoke` | next release |
 | `webhook_deliveries` | next release |
+| `webhook_rotate` | next release |
 | `webhook_rotate_secret` | next release |
 | `whoami` | 0.5.0 |
 <!-- since:tools:end -->

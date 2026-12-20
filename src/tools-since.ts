@@ -358,6 +358,7 @@ export const TOOL_SINCE: Record<string, string> = {
   verify_integration: "0.5.0",
   visitor_token_revoke: "unreleased",
   webhook_deliveries: "unreleased",
+  webhook_rotate: "unreleased",
   webhook_rotate_secret: "unreleased",
   whoami: "0.5.0",
 };

@@ -62,6 +62,25 @@ export const tool: Tool = {
         purchased: { type: "array", items: { type: "string" }, maxItems: 100 },
       },
     },
+    sponsored: {
+      type: "object",
+      description:
+        "Paid candidates placed at fixed positions among the organic items (RC-69): {candidates: [{id, bid}] (at most 200), positions: [1-based, at most 10], minRelevance (default 0.3), max}. A candidate passes the filters and reaches minRelevance (its score over the best organic score); placed items have sponsored true and reason code sponsored. The answer's sponsored block says what was placed and why others were dropped. rules.fatigue {after, withinDays, weight, exclude} demotes or leaves out items shown too often without a click (needs impression memory; else warnings has fatigue_inactive).",
+      properties: {
+        candidates: {
+          type: "array",
+          maxItems: 200,
+          items: {
+            type: "object",
+            required: ["id"],
+            properties: { id: { type: "string" }, bid: { type: "number", minimum: 0 } },
+          },
+        },
+        positions: { type: "array", maxItems: 10, items: { type: "integer", minimum: 1 } },
+        minRelevance: { type: "number", minimum: 0, maximum: 1 },
+        max: { type: "integer", minimum: 1, maximum: 10 },
+      },
+    },
     links: {
       description:
         "true, or {onUnavailable: similar|original, fallbackUrl (https), ttlDays 1-90, image}: every item gets a clickUrl (and imageUrl) for an email or message; followed, it records the click and goes to the item, or to a similar one when it has sold (RC-91). limit at most 100.",

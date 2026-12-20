@@ -147,6 +147,7 @@ export const TOOL_SINCE: Record<string, string> = {
   get_aspect: "0.5.0",
   get_billing_identity: "0.5.0",
   get_billing_limits: "unreleased",
+  get_billing_portal: "unreleased",
   get_catalog_import: "unreleased",
   get_catalog_sensitivity: "unreleased",
   get_catalog_stats: "unreleased",

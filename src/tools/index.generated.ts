@@ -148,6 +148,7 @@ import { tool as get_account_import } from "./get_account_import.ts";
 import { tool as get_aspect } from "./get_aspect.ts";
 import { tool as get_billing_identity } from "./get_billing_identity.ts";
 import { tool as get_billing_limits } from "./get_billing_limits.ts";
+import { tool as get_billing_portal } from "./get_billing_portal.ts";
 import { tool as get_catalog_import } from "./get_catalog_import.ts";
 import { tool as get_catalog_sensitivity } from "./get_catalog_sensitivity.ts";
 import { tool as get_catalog_stats } from "./get_catalog_stats.ts";
@@ -716,6 +717,7 @@ export const TOOLS: Tool[] = [
   get_aspect,
   get_billing_identity,
   get_billing_limits,
+  get_billing_portal,
   get_catalog_import,
   get_catalog_sensitivity,
   get_catalog_stats,

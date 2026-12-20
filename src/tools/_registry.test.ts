@@ -19,6 +19,7 @@ const NAMES = [
   "alias_identity",
   "apply_interest_aliases",
   "apply_mapping_suggestions",
+  "aspect_coverage",
   "aspect_question",
   "aspect_usage",
   "audience_from_template",

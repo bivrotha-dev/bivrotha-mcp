@@ -20,6 +20,14 @@ export const tool: Tool = {
       },
       dedupeKey: S.str,
       groupId: { type: "string", description: "The group (store, team, account) the event is about" },
+      groups: {
+        type: "object",
+        description:
+          "Every group the event is about, one per kind: {store: '981', business: '12'}. At most 8 kinds (a lower-case word each); an id is 1 to 256 characters. Analytics group by group:<kind>.",
+        maxProperties: 8,
+        propertyNames: { pattern: "^[a-z][a-z0-9_]{0,31}$" },
+        additionalProperties: { type: "string", minLength: 1, maxLength: 256 },
+      },
       country: S.str,
       subdivision: S.str,
       gpc: { type: "boolean" },
@@ -57,6 +65,7 @@ export const tool: Tool = {
     }
     if (a.dedupeKey) (env as Record<string, unknown>).dedupeKey = str(a, "dedupeKey");
     if (a.groupId) (env as Record<string, unknown>).groupId = a.groupId;
+    if (a.groups !== undefined) (env as Record<string, unknown>).groups = a.groups;
     (env as Record<string, unknown>).actor = { kind: "agent", id: "mcp" };
     // CS-3, CS-4: where the person is and their GPC signal, for the region's consent default
     const country = str(a, "country");

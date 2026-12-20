@@ -29,7 +29,7 @@ export const tool: Tool = {
       orgId: S.org,
       preset: {
         type: "string",
-        description: "Catalog id of a webhook preset, for example postmark",
+        description: "Catalog id of a webhook preset, from the integrations catalog",
       },
       propertyId: { ...S.property, description: "The property the events land in" },
       sourceKey: {

@@ -309,6 +309,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_catalog_import` | next release |
 | `get_catalog_sensitivity` | next release |
 | `get_catalog_stats` | next release |
+| `get_catalog_triggers` | next release |
 | `get_consent_keys` | 0.5.0 |
 | `get_consent_settings` | 0.5.0 |
 | `get_conversions` | next release |
@@ -653,6 +654,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `set_audience_destination_enabled` | next release |
 | `set_billing_limits` | next release |
 | `set_catalog_synonyms` | next release |
+| `set_catalog_triggers` | next release |
 | `set_category_map` | next release |
 | `set_consent` | next release |
 | `set_consent_batch` | next release |

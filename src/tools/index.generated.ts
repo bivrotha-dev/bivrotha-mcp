@@ -152,6 +152,7 @@ import { tool as get_catalog_complements } from "./get_catalog_complements.ts";
 import { tool as get_catalog_import } from "./get_catalog_import.ts";
 import { tool as get_catalog_sensitivity } from "./get_catalog_sensitivity.ts";
 import { tool as get_catalog_stats } from "./get_catalog_stats.ts";
+import { tool as get_catalog_triggers } from "./get_catalog_triggers.ts";
 import { tool as get_consent_keys } from "./get_consent_keys.ts";
 import { tool as get_consent_settings } from "./get_consent_settings.ts";
 import { tool as get_conversions } from "./get_conversions.ts";
@@ -497,6 +498,7 @@ import { tool as set_audience_destination_enabled } from "./set_audience_destina
 import { tool as set_billing_limits } from "./set_billing_limits.ts";
 import { tool as set_catalog_complements } from "./set_catalog_complements.ts";
 import { tool as set_catalog_synonyms } from "./set_catalog_synonyms.ts";
+import { tool as set_catalog_triggers } from "./set_catalog_triggers.ts";
 import { tool as set_category_map } from "./set_category_map.ts";
 import { tool as set_consent } from "./set_consent.ts";
 import { tool as set_consent_batch } from "./set_consent_batch.ts";
@@ -722,6 +724,7 @@ export const TOOLS: Tool[] = [
   get_catalog_import,
   get_catalog_sensitivity,
   get_catalog_stats,
+  get_catalog_triggers,
   get_consent_keys,
   get_consent_settings,
   get_conversions,
@@ -1067,6 +1070,7 @@ export const TOOLS: Tool[] = [
   set_billing_limits,
   set_catalog_complements,
   set_catalog_synonyms,
+  set_catalog_triggers,
   set_category_map,
   set_consent,
   set_consent_batch,

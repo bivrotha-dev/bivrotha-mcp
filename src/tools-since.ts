@@ -306,6 +306,7 @@ export const TOOL_SINCE: Record<string, string> = {
   rotate_destination_secret: "unreleased",
   rotate_key: "0.5.0",
   rotate_source: "0.5.0",
+  run_collaboration: "unreleased",
   sandbox_status: "unreleased",
   save_flag: "0.5.0",
   schema_impact: "unreleased",

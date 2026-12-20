@@ -430,6 +430,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `rotate_destination_secret` | next release |
 | `rotate_key` | 0.5.0 |
 | `rotate_source` | 0.5.0 |
+| `run_collaboration` | next release |
 | `sandbox_status` | next release |
 | `save_flag` | 0.5.0 |
 | `schema_impact` | next release |

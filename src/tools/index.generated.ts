@@ -75,6 +75,7 @@ import { tool as copy_flag } from "./copy_flag.ts";
 import { tool as create_account_export } from "./create_account_export.ts";
 import { tool as create_account_import } from "./create_account_import.ts";
 import { tool as create_audience } from "./create_audience.ts";
+import { tool as create_audience_from_report } from "./create_audience_from_report.ts";
 import { tool as create_catalog_entry } from "./create_catalog_entry.ts";
 import { tool as create_destination } from "./create_destination.ts";
 import { tool as create_dsr } from "./create_dsr.ts";
@@ -150,6 +151,7 @@ import { tool as get_account_export } from "./get_account_export.ts";
 import { tool as get_account_import } from "./get_account_import.ts";
 import { tool as get_analytics_dimensions } from "./get_analytics_dimensions.ts";
 import { tool as get_aspect } from "./get_aspect.ts";
+import { tool as get_attribution_settings } from "./get_attribution_settings.ts";
 import { tool as get_billing_identity } from "./get_billing_identity.ts";
 import { tool as get_billing_limits } from "./get_billing_limits.ts";
 import { tool as get_catalog_import } from "./get_catalog_import.ts";
@@ -392,6 +394,7 @@ import { tool as propose_aspect_change } from "./propose_aspect_change.ts";
 import { tool as propose_taxonomy_nodes } from "./propose_taxonomy_nodes.ts";
 import { tool as purge_property } from "./purge_property.ts";
 import { tool as put_analytics_dimensions } from "./put_analytics_dimensions.ts";
+import { tool as put_attribution_settings } from "./put_attribution_settings.ts";
 import { tool as put_catalog } from "./put_catalog.ts";
 import { tool as put_computed_trait } from "./put_computed_trait.ts";
 import { tool as put_consent_keys } from "./put_consent_keys.ts";
@@ -648,6 +651,7 @@ export const TOOLS: Tool[] = [
   create_account_export,
   create_account_import,
   create_audience,
+  create_audience_from_report,
   create_catalog_entry,
   create_destination,
   create_dsr,
@@ -723,6 +727,7 @@ export const TOOLS: Tool[] = [
   get_account_import,
   get_analytics_dimensions,
   get_aspect,
+  get_attribution_settings,
   get_billing_identity,
   get_billing_limits,
   get_catalog_import,
@@ -965,6 +970,7 @@ export const TOOLS: Tool[] = [
   propose_taxonomy_nodes,
   purge_property,
   put_analytics_dimensions,
+  put_attribution_settings,
   put_catalog,
   put_computed_trait,
   put_consent_keys,

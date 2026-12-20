@@ -553,6 +553,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `propose_taxonomy_nodes` | next release |
 | `purge_property` | next release |
 | `put_catalog` | 0.5.0 |
+| `put_catalog_signals` | next release |
 | `put_computed_trait` | next release |
 | `put_consent_keys` | 0.5.0 |
 | `put_conversions` | next release |
@@ -659,6 +660,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `set_aspect_domain` | next release |
 | `set_audience_destination_enabled` | next release |
 | `set_billing_limits` | next release |
+| `set_catalog_availability` | next release |
 | `set_catalog_complements` | next release |
 | `set_catalog_synonyms` | next release |
 | `set_catalog_triggers` | next release |

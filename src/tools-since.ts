@@ -61,6 +61,7 @@ export const TOOL_SINCE: Record<string, string> = {
   config_plan: "unreleased",
   config_state: "unreleased",
   connect_destination_session: "unreleased",
+  connect_webhook_source: "unreleased",
   connector_catalog: "unreleased",
   connector_source_stats: "unreleased",
   connectors_backfill: "unreleased",

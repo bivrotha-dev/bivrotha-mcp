@@ -14,7 +14,7 @@ export const tool: Tool = {
     context: {
       type: "object",
       description:
-        'First request and session, e.g. {"utm":{"source":"tiktok","medium":"paid"},"landingUrl":"https://shop/dresses","localHour":21,"events":[{"type":"viewed","itemId":"sku1"}]}',
+        'First request and session, e.g. {"utm":{"source":"tiktok","medium":"paid"},"landingUrl":"https://shop/dresses","localHour":21,"events":[{"type":"viewed","itemId":"sku1"}]}. What the landing page is about: landingItemId, landingCategory or landingOwner (resolved in that order, else landingUrl through the org URL map). Events: viewed, searched, added_to_cart, saved, offer_made, followed_owner (owner), filtered (category, priceMin, priceMax), each with optional brand and size',
     },
     anonymousId: S.str,
     accountId: S.str,

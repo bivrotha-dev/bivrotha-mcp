@@ -41,6 +41,11 @@ export const tool: Tool = {
         type: "string",
         description: "Only events that name this group (the event's groupId)",
       },
+      source: {
+        enum: ["any", "live", "backfill"],
+        description:
+          "Whether imported history counts: live leaves it out, backfill keeps only it, any (default) counts both",
+      },
     },
     ["kind"],
   ),
@@ -59,7 +64,8 @@ export const tool: Tool = {
     const range = { from: opt(a, "from"), to: opt(a, "to") };
     // Every analysis is asked for as { rows, meta }, narrowed by the same scope.
     const groupId = opt(a, "groupId");
-    const scope = { propertyId, group: groupId, audienceId: opt(a, "audienceId"), envelope: "1" };
+    const source = opt(a, "source");
+    const scope = { propertyId, group: groupId, audienceId: opt(a, "audienceId"), source, envelope: "1" };
     if (kind === "series")
       return mgmt(
         c,
@@ -93,6 +99,7 @@ export const tool: Tool = {
           ...(propertyId ? { propertyId: propertyId.split(",") } : {}),
           ...(scope.audienceId ? { audienceId: scope.audienceId } : {}),
           ...(groupId ? { groupId } : {}),
+          ...(source ? { source } : {}),
           ...(opt(a, "cursor") ? { cursor: opt(a, "cursor") } : {}),
           ...q,
         }),

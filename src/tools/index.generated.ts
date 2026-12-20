@@ -348,8 +348,10 @@ import { tool as move_property } from "./move_property.ts";
 import { tool as move_property_region } from "./move_property_region.ts";
 import { tool as mrr_report } from "./mrr_report.ts";
 import { tool as network_agreement_status } from "./network_agreement_status.ts";
+import { tool as network_benchmarks } from "./network_benchmarks.ts";
 import { tool as network_contributions } from "./network_contributions.ts";
 import { tool as network_ledger } from "./network_ledger.ts";
+import { tool as network_metrics } from "./network_metrics.ts";
 import { tool as network_received } from "./network_received.ts";
 import { tool as network_report } from "./network_report.ts";
 import { tool as network_reports } from "./network_reports.ts";
@@ -916,8 +918,10 @@ export const TOOLS: Tool[] = [
   move_property_region,
   mrr_report,
   network_agreement_status,
+  network_benchmarks,
   network_contributions,
   network_ledger,
+  network_metrics,
   network_received,
   network_report,
   network_reports,

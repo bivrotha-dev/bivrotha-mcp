@@ -18,6 +18,11 @@ export const tool: Tool = {
       type: "string",
       description: "Taxonomy node id from GET /api/v1/network/taxonomy, e.g. commerce.fashion",
     },
+    secondaryNicheNode: {
+      type: "string",
+      description:
+        "A second taxonomy node when the property spans two niches; network block lists match a property by either niche",
+    },
     sharingMode: {
       enum: ["private", "network", "collab"],
       description:
@@ -38,6 +43,7 @@ export const tool: Tool = {
       post({
         orgId: orgOf(a, c),
         ...(a.nicheNode ? { nicheNode: a.nicheNode } : {}),
+        ...(a.secondaryNicheNode ? { secondaryNicheNode: a.secondaryNicheNode } : {}),
         ...(a.sharingMode ? { sharingMode: a.sharingMode } : {}),
         ...(a.environment ? { environment: a.environment } : {}),
         ...(a.timezone ? { timezone: a.timezone } : {}),

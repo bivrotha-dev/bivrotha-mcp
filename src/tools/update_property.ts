@@ -32,6 +32,10 @@ export const tool: Tool = {
       orgId: S.org,
       propertyId: S.property,
       nicheNode: { type: ["string", "null"] },
+      secondaryNicheNode: {
+        type: ["string", "null"],
+        description: "A second taxonomy node for a property that spans two niches; null clears it",
+      },
       sharingMode: { enum: ["private", "network", "collab"] },
       environment: { enum: ["dev", "staging", "prod"] },
       timezone: {

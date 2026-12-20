@@ -201,6 +201,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `delete_events` | 0.5.0 |
 | `delete_explain_templates` | 0.5.0 |
 | `delete_group` | 0.5.0 |
+| `delete_profile_fixture` | next release |
 | `delete_source` | 0.5.0 |
 | `delete_wearer` | ? |
 | `destination_data_flow` | ? |
@@ -363,6 +364,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `put_custom_aspect` | ? |
 | `put_group` | 0.5.0 |
 | `put_identity_kind` | 0.5.0 |
+| `put_profile_fixture` | next release |
 | `put_profile_state_rules` | ? |
 | `put_schema` | 0.5.0 |
 | `put_schema_settings` | 0.5.0 |

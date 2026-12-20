@@ -61,6 +61,7 @@ import { tool as delete_custom_aspect } from "./delete_custom_aspect.ts";
 import { tool as delete_events } from "./delete_events.ts";
 import { tool as delete_explain_templates } from "./delete_explain_templates.ts";
 import { tool as delete_group } from "./delete_group.ts";
+import { tool as delete_profile_fixture } from "./delete_profile_fixture.ts";
 import { tool as delete_source } from "./delete_source.ts";
 import { tool as delete_wearer } from "./delete_wearer.ts";
 import { tool as destination_data_flow } from "./destination_data_flow.ts";
@@ -223,6 +224,7 @@ import { tool as put_consent_keys } from "./put_consent_keys.ts";
 import { tool as put_custom_aspect } from "./put_custom_aspect.ts";
 import { tool as put_group } from "./put_group.ts";
 import { tool as put_identity_kind } from "./put_identity_kind.ts";
+import { tool as put_profile_fixture } from "./put_profile_fixture.ts";
 import { tool as put_profile_state_rules } from "./put_profile_state_rules.ts";
 import { tool as put_schema } from "./put_schema.ts";
 import { tool as put_schema_settings } from "./put_schema_settings.ts";
@@ -395,6 +397,7 @@ export const TOOLS: Tool[] = [
   delete_events,
   delete_explain_templates,
   delete_group,
+  delete_profile_fixture,
   delete_source,
   delete_wearer,
   destination_data_flow,
@@ -557,6 +560,7 @@ export const TOOLS: Tool[] = [
   put_custom_aspect,
   put_group,
   put_identity_kind,
+  put_profile_fixture,
   put_profile_state_rules,
   put_schema,
   put_schema_settings,

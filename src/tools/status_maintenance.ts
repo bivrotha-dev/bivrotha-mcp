@@ -1,4 +1,4 @@
-import { mgmt, obj, opt } from "./_lib.ts";
+import { call, obj, opt } from "./_lib.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: observability (docs/status.md, Scheduled maintenance). */
@@ -20,6 +20,7 @@ export const tool: Tool = {
       const v = opt(a, k);
       if (v) q.set(k, v);
     }
-    return mgmt(c, `/status/maintenance${q.size ? `?${q}` : ""}`);
+    // public route: no token needed
+    return call(c, `${c.apiUrl}/api/v1/status/maintenance${q.size ? `?${q}` : ""}`, {});
   },
 };

@@ -5,7 +5,7 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "remove_audience_members",
   access: "write",
-  toolset: "config",
+  toolset: "audiences",
   op: "POST /audiences/{id}/members",
   preview: (a) =>
     `Remove ${Array.isArray(a.subjects) ? a.subjects.length : 0} people from audience ${String(a.audienceId)} and keep them out of its rule until added again. Each gets an audience_exited with cause manual.`,

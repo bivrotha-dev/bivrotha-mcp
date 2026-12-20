@@ -5,7 +5,7 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "add_audience_members",
   access: "write",
-  toolset: "config",
+  toolset: "audiences",
   op: "POST /audiences/{id}/members",
   preview: (a) =>
     `Add ${Array.isArray(a.subjects) ? a.subjects.length : 0} people to audience ${String(a.audienceId)} by hand` +

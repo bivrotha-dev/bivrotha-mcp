@@ -145,6 +145,7 @@ import { tool as list_audience_drafts } from "./list_audience_drafts.ts";
 import { tool as list_audiences } from "./list_audiences.ts";
 import { tool as list_audit } from "./list_audit.ts";
 import { tool as list_audit_actions } from "./list_audit_actions.ts";
+import { tool as list_audit_streams } from "./list_audit_streams.ts";
 import { tool as list_catalog_items } from "./list_catalog_items.ts";
 import { tool as list_connectors } from "./list_connectors.ts";
 import { tool as list_consent_region_groups } from "./list_consent_region_groups.ts";
@@ -257,6 +258,7 @@ import { tool as remove_preference_entries } from "./remove_preference_entries.t
 import { tool as remove_trait } from "./remove_trait.ts";
 import { tool as replace_catalog_items } from "./replace_catalog_items.ts";
 import { tool as replace_event } from "./replace_event.ts";
+import { tool as replay_audit_stream } from "./replay_audit_stream.ts";
 import { tool as replay_destination } from "./replay_destination.ts";
 import { tool as replay_events } from "./replay_events.ts";
 import { tool as replay_transformation_failures } from "./replay_transformation_failures.ts";
@@ -488,6 +490,7 @@ export const TOOLS: Tool[] = [
   list_audiences,
   list_audit,
   list_audit_actions,
+  list_audit_streams,
   list_catalog_items,
   list_connectors,
   list_consent_region_groups,
@@ -600,6 +603,7 @@ export const TOOLS: Tool[] = [
   remove_trait,
   replace_catalog_items,
   replace_event,
+  replay_audit_stream,
   replay_destination,
   replay_events,
   replay_transformation_failures,

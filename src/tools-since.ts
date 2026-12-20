@@ -403,4 +403,6 @@ export const TOOL_SINCE: Record<string, string> = {
   consent_lookup: "unreleased",
   consent_proof: "unreleased",
   set_consent_batch: "unreleased",
+  consent_timeline: "unreleased",
+  legal_processing_record: "unreleased",
 };

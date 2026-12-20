@@ -14,7 +14,7 @@ export const tool: Tool = {
     `${a.eventName ? ` (event ${String(a.eventName)})` : ""} into the live pipeline: up to ${String(a.limit ?? 10000)} are stored and billed now. ` +
     "Run with dryRun: true first to count.",
   description:
-    "Release the events the edge held because a rule with onOverBudget \"quarantine\" was over its daily budget (reason policy:over_budget) back into the live pipeline, " +
+    'Release the events the edge held because a rule with onOverBudget "quarantine" was over its daily budget (reason policy:over_budget) back into the live pipeline, ' +
     "where they are stored and billed. Narrow by eventName and by the time the edge accepted them (from, to); limit is 1..100000 (default 10000). " +
     "Each event keeps its id, so nothing is stored twice. Returns {released, remaining}. dryRun: true counts only; a real release needs the user's confirmation (confirmationToken).",
   inputSchema: obj(

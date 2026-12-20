@@ -39,11 +39,7 @@ const at = (r: SdkVersionRow) => `${r.sdk}@${r.version || "unknown"} (${pct(r.sh
  * below `recommended`, fail naming each below `minSupported` or disabled. `skip` when the server
  * has no such route, so an older server never fails doctor.
  */
-export async function sdkVersionCheck(
-  c: Config,
-  org: string,
-  propertyId?: string,
-): Promise<Check> {
+export async function sdkVersionCheck(c: Config, org: string, propertyId?: string): Promise<Check> {
   const name = "sdk.versions";
   let r: SdkVersionReport;
   try {

@@ -64,11 +64,7 @@ export function osSecret(dir: string, platform: string): (account: string) => st
     if (platform === "win32") {
       const blob = readJson<Record<string, string>>(`${dir}/credentials.dpapi.json`)?.[a];
       const plain = blob
-        ? run(
-            "powershell.exe",
-            ["-NoProfile", "-NonInteractive", "-Command", PS_UNPROTECT],
-            blob,
-          )
+        ? run("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", PS_UNPROTECT], blob)
         : undefined;
       return plain ?? file()[a];
     }

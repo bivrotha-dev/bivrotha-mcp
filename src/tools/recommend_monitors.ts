@@ -21,13 +21,29 @@ export const tool: Tool = {
       name: S.str,
       metric: { type: "string", enum: METRICS },
       params: { type: "object", description: "The metric's settings (see the description)" },
-      sourceId: { type: "string", format: "uuid", description: "With silentMinutes: a source to watch for silence" },
-      keyId: { type: "string", format: "uuid", description: "With silentMinutes: an API key to watch for silence" },
-      silentMinutes: { type: "integer", minimum: 5, maximum: 1440, description: "Also alert when the sourceId or keyId had no event for this long" },
+      sourceId: {
+        type: "string",
+        format: "uuid",
+        description: "With silentMinutes: a source to watch for silence",
+      },
+      keyId: {
+        type: "string",
+        format: "uuid",
+        description: "With silentMinutes: an API key to watch for silence",
+      },
+      silentMinutes: {
+        type: "integer",
+        minimum: 5,
+        maximum: 1440,
+        description: "Also alert when the sourceId or keyId had no event for this long",
+      },
       activeHours: {
         type: "object",
         description: "UTC hours inside which the monitor is checked",
-        properties: { fromHour: { type: "integer", minimum: 0, maximum: 23 }, toHour: { type: "integer", minimum: 0, maximum: 23 } },
+        properties: {
+          fromHour: { type: "integer", minimum: 0, maximum: 23 },
+          toHour: { type: "integer", minimum: 0, maximum: 23 },
+        },
         required: ["fromHour", "toHour"],
       },
       channels: { type: "array", items: { type: "object" }, minItems: 1, maxItems: 10 },

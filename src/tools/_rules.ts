@@ -3,7 +3,10 @@ import { RULES, type RuleEntry } from "./rules.generated.ts";
 export type { RuleEntry };
 
 const byCode = new Map(
-  RULES.flatMap((r) => [[r.code, r] as const, ...(r.deprecatedAliases ?? []).map((a) => [a, r] as const)]),
+  RULES.flatMap((r) => [
+    [r.code, r] as const,
+    ...(r.deprecatedAliases ?? []).map((a) => [a, r] as const),
+  ]),
 );
 const patterns = RULES.filter((r) => r.pattern).map(
   (r) => [new RegExp(r.pattern as string), r] as const,

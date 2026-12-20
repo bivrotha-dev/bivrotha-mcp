@@ -28,7 +28,10 @@ export const tool: Tool = {
         additionalProperties: { type: "string" },
         description: "Request headers the connector reads (event type, timestamp, signature)",
       },
-      contentType: { type: "string", description: "The body's type; application/json for an object" },
+      contentType: {
+        type: "string",
+        description: "The body's type; application/json for an object",
+      },
       checkSignature: { type: "boolean", description: "Also verify the signature (default false)" },
       mapping: {
         type: "object",

@@ -39,7 +39,11 @@ describe("identity merges tools (EV-84)", () => {
 
   it("unmerge_identities is a dry run by default and runs at once", async () => {
     const f = ok({ dryRun: true, matched: 3, reversed: 0 });
-    await rpc("unmerge_identities", { from: "2026-12-01", to: "2026-12-02", method: "account_id" }, f);
+    await rpc(
+      "unmerge_identities",
+      { from: "2026-12-01", to: "2026-12-02", method: "account_id" },
+      f,
+    );
     const [url, init] = f.mock.calls[0] ?? [];
     expect(new URL(String(url)).pathname).toBe("/api/v1/identity/unmerge");
     expect((init as RequestInit).method).toBe("POST");

@@ -16,7 +16,11 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       subject: { type: "string", description: "The subject id, e.g. account:u1 or a bare id" },
-      grant: { type: "array", items: { type: "string" }, description: "Purposes the person grants" },
+      grant: {
+        type: "array",
+        items: { type: "string" },
+        description: "Purposes the person grants",
+      },
       deny: { type: "array", items: { type: "string" }, description: "Purposes the person denies" },
       noticeVersion: { type: "string" },
       region: { type: "string", description: "Where the person answered: US or CA-QC" },
@@ -29,8 +33,14 @@ export const tool: Tool = {
         type: "object",
         description: "A parent or guardian answering for a person below the age of consent",
         properties: {
-          ref: { type: "string", description: "Your reference for the guardian (an id, never an email)" },
-          method: { type: "string", description: "How the guardian was verified: email, card, id_check" },
+          ref: {
+            type: "string",
+            description: "Your reference for the guardian (an id, never an email)",
+          },
+          method: {
+            type: "string",
+            description: "How the guardian was verified: email, card, id_check",
+          },
         },
         required: ["ref", "method"],
       },

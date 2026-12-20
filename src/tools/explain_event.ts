@@ -36,14 +36,16 @@ export const tool: Tool = {
         : Promise.resolve(null);
     const nameOf = async (id: string) =>
       c.apiKey && c.propertyId
-        ? ((await edge(c, `/v1/events/${enc(id)}`).catch(() => null)) as {
-            event?: Fate;
-          } | null)?.event?.eventName
+        ? (
+            (await edge(c, `/v1/events/${enc(id)}`).catch(() => null)) as {
+              event?: Fate;
+            } | null
+          )?.event?.eventName
         : undefined;
     // DX-95: the trace the edge and the engine wrote, folded into a verdict, the reason and the fix
     if (eventId) {
-      const x = await mgmt(c, `/debug/explain?${orgQuery(org, { eventId })}`).catch(
-        (e: unknown) => (e instanceof HttpError && e.status === 404 ? null : Promise.reject(e)),
+      const x = await mgmt(c, `/debug/explain?${orgQuery(org, { eventId })}`).catch((e: unknown) =>
+        e instanceof HttpError && e.status === 404 ? null : Promise.reject(e),
       );
       const v = x as { verdict?: string; stage?: string } | null;
       if (v?.verdict)

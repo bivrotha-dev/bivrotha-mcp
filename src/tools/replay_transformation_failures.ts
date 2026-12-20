@@ -22,9 +22,8 @@ export const tool: Tool = {
     ["name", "ids"],
   ),
   run: (a, c) =>
-    mgmt(
-      c,
-      `/transformations/${enc(str(a, "name"))}/failures/replay?${orgQuery(orgOf(a, c))}`,
-      { method: "POST", body: JSON.stringify({ ids: a.ids }) },
-    ),
+    mgmt(c, `/transformations/${enc(str(a, "name"))}/failures/replay?${orgQuery(orgOf(a, c))}`, {
+      method: "POST",
+      body: JSON.stringify({ ids: a.ids }),
+    }),
 };

@@ -73,10 +73,7 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
     case "operatorAccess.approve":
     case "operatorAccess.deny":
     case "operatorAccess.revoke":
-      return [
-        "operator_access_decide",
-        { id: a.id, decision: op.split(".")[1], confirm: true },
-      ];
+      return ["operator_access_decide", { id: a.id, decision: op.split(".")[1], confirm: true }];
     case "properties.reset":
       return ["reset_property", { propertyId: a.id, confirm: a.confirm }];
     case "properties.seed":

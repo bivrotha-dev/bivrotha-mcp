@@ -5,7 +5,12 @@ const base: Config = { apiUrl: "http://a", edgeUrl: "http://e", token: "t", orgI
 const run = async (name: string, args: unknown) => {
   const f = vi.fn<typeof fetch>(async () => Response.json({ ok: true }));
   await handleLine(
-    JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/call",
+      params: { name, arguments: args },
+    }),
     { ...base, fetch: f },
   );
   const [url, init] = f.mock.calls[0] ?? [];
@@ -38,7 +43,11 @@ describe("alert tools (OP-77, OP-78, OP-80, OP-82)", () => {
     });
   });
   it("alert_channel_update patches only what was given", async () => {
-    const r = await run("alert_channel_update", { id, filter: { environments: ["prod"] }, active: false });
+    const r = await run("alert_channel_update", {
+      id,
+      filter: { environments: ["prod"] },
+      active: false,
+    });
     expect(r).toMatchObject({ path: `/api/v1/observability/channels/${id}`, method: "PATCH" });
     expect(r.body).toEqual({ active: false, filter: { environments: ["prod"] } });
   });
@@ -48,7 +57,12 @@ describe("alert tools (OP-77, OP-78, OP-80, OP-82)", () => {
     expect(r.body).toEqual({ kind: "volume_zero", severity: "critical" });
   });
   it("alerts_list sends the filters and the cursor", async () => {
-    const r = await run("alerts_list", { state: "all", kind: "volume_zero", limit: 5, cursor: "c" });
+    const r = await run("alerts_list", {
+      state: "all",
+      kind: "volume_zero",
+      limit: 5,
+      cursor: "c",
+    });
     expect(r).toMatchObject({
       path: "/api/v1/observability/alerts",
       method: "GET",

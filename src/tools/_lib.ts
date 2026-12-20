@@ -5,9 +5,10 @@
  * server.ts and the files here import each other with ".ts": the app's bundler imports server.ts
  * from source and does not map ".js" to a .ts file.
  */
+
+import { apiVersionHeader } from "../version.ts";
 import { quotaLine } from "./_quota.ts";
 import { hintFor } from "./_rules.ts";
-import { apiVersionHeader } from "../version.ts";
 import type { Args, Config } from "./_types.ts";
 
 export const str = (a: Args, k: string): string => {
@@ -243,7 +244,10 @@ export async function listPages(
   const items: unknown[] = [];
   let total: unknown;
   for (;;) {
-    const j = (await mgmt(c, `${path}?${q}`, {}, asList)) as Record<string, unknown> | unknown[] | null;
+    const j = (await mgmt(c, `${path}?${q}`, {}, asList)) as
+      | Record<string, unknown>
+      | unknown[]
+      | null;
     const page = Array.isArray(j)
       ? j
       : ((["items", "rows", "members", "nodes"].map((k) => j?.[k]).find(Array.isArray) ??

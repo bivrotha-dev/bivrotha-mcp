@@ -42,7 +42,10 @@ export const tool: Tool = {
       description:
         "A made-up person instead of a stored one: {interests: {<taxonomy node>: weight 0..1}, preferences: {brand, size, hidden_brands, not_interested: string[]}, viewed: ids, purchased: ids}. {} is a consented person with no signal (cold start). Answer has simulated true and a recId starting sim_. Dev and test-mode properties only; not with session.persist or wearer.",
       properties: {
-        interests: { type: "object", additionalProperties: { type: "number", minimum: 0, maximum: 1 } },
+        interests: {
+          type: "object",
+          additionalProperties: { type: "number", minimum: 0, maximum: 1 },
+        },
         preferences: { type: "object" },
         viewed: { type: "array", items: { type: "string" }, maxItems: 100 },
         purchased: { type: "array", items: { type: "string" }, maxItems: 100 },
@@ -52,7 +55,8 @@ export const tool: Tool = {
       {
         kind: {
           enum: ["person", "staff", "system", "automation", "agent"],
-          description: "Who is asking; any kind but person is answered without the subject's recently viewed items",
+          description:
+            "Who is asking; any kind but person is answered without the subject's recently viewed items",
         },
         id: { type: "string", description: "e.g. the agent's name" },
       },

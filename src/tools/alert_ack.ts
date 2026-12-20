@@ -15,7 +15,10 @@ export const tool: Tool = {
       orgId: S.org,
       id: { ...S.uuid, description: "Alert id" },
       note: { type: "string", maxLength: 500 },
-      unack: { type: "boolean", description: "Take the acknowledgement (or a snooze) back instead" },
+      unack: {
+        type: "boolean",
+        description: "Take the acknowledgement (or a snooze) back instead",
+      },
     },
     ["id"],
   ),

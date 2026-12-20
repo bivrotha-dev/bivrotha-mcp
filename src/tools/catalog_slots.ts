@@ -36,12 +36,24 @@ export const tool: Tool = {
         maxItems: 5,
         items: {
           type: "string",
-          enum: ["trending", "popular", "newest", "popular_in_segment", "back_in_stock", "price_dropped"],
+          enum: [
+            "trending",
+            "popular",
+            "newest",
+            "popular_in_segment",
+            "back_in_stock",
+            "price_dropped",
+          ],
         },
         description:
           "Default fallback chain when the strategy finds nothing; [] means none. A request's own fallbacks win.",
       },
-      minItems: { type: "integer", minimum: 0, maximum: 100, description: "Default minimum; at most limit" },
+      minItems: {
+        type: "integer",
+        minimum: 0,
+        maximum: 100,
+        description: "Default minimum; at most limit",
+      },
       topUp: { type: "boolean", description: "Default: fill a short list from the fallbacks" },
       timeoutMs: { type: ["integer", "null"], minimum: 20, maximum: 5000 },
       flagKey: { type: ["string", "null"] },

@@ -82,7 +82,7 @@ export const tool: Tool = {
       explain: {
         anyOf: [{ type: "boolean" }, { const: "display" }],
         description:
-          "true adds why each value is there (PRO-4). \"display\" returns one sentence per value (reasonText, reasonCode) and no evidence: text safe to show to the person (MK-98).",
+          'true adds why each value is there (PRO-4). "display" returns one sentence per value (reasonText, reasonCode) and no evidence: text safe to show to the person (MK-98).',
       },
       locale: {
         type: "string",

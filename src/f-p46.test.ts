@@ -72,6 +72,9 @@ describe("explanations a person can be shown (MK-98)", () => {
     await call("preview_explain_template", { code: "interest_events", params: { count: 3 } }, f);
     const [url, init] = f.mock.calls[0] ?? [];
     expect(new URL(String(url)).pathname).toBe("/api/v1/explain-templates/preview");
-    expect(JSON.parse(String(init?.body))).toEqual({ code: "interest_events", params: { count: 3 } });
+    expect(JSON.parse(String(init?.body))).toEqual({
+      code: "interest_events",
+      params: { count: 3 },
+    });
   });
 });

@@ -13,6 +13,5 @@ export const tool: Tool = {
     "deliveries, `affected`, and sample request ids to look up. The answer of a resolved " +
     "incident is stored; 410 impact_expired for an older incident with none.",
   inputSchema: obj({ orgId: S.org, id: S.str }, ["id"]),
-  run: (a, c) =>
-    mgmt(c, `/status/incidents/${enc(str(a, "id"))}/impact?${orgQuery(orgOf(a, c))}`),
+  run: (a, c) => mgmt(c, `/status/incidents/${enc(str(a, "id"))}/impact?${orgQuery(orgOf(a, c))}`),
 };

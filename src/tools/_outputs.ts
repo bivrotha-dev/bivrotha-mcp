@@ -149,9 +149,13 @@ export const OUT = {
   query_analytics: open("{ rows, meta } for series, funnel and breakdown; the usage document"),
   replace_catalog_items: open("The replacement: staged, committed or deleted, by step"),
   retention_preview: open("What a retention policy would delete, or the policy as stored"),
-  recommend_monitors: open("The monitors, the created monitor or the monitor after the change, by action"),
+  recommend_monitors: open(
+    "The monitors, the created monitor or the monitor after the change, by action",
+  ),
   transformation_shadow: open("The shadow run's status and counts, by action"),
-  transformation_failures: open("A page of failed events: { items, nextCursor }, or all pages with all: true"),
+  transformation_failures: open(
+    "A page of failed events: { items, nextCursor }, or all pages with all: true",
+  ),
   destination_data_flow: open("What flows to one destination, or to all of them"),
   get_catalog_import: open("The import's status, or its rejected rows"),
   edge_limits: open("The limits the edge enforces for the key (GET /v1/limits), or the plan's"),

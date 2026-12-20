@@ -16,9 +16,7 @@ export const tool: Tool = {
     "then the published defaults. Answers the rules now in force and `deleted`.",
   inputSchema: obj({ orgId: S.org, property: S.property }),
   run: (a, c) =>
-    mgmt(
-      c,
-      `/profiles/state-rules?${orgQuery(orgOf(a, c), { property: opt(a, "property") })}`,
-      { method: "DELETE" },
-    ),
+    mgmt(c, `/profiles/state-rules?${orgQuery(orgOf(a, c), { property: opt(a, "property") })}`, {
+      method: "DELETE",
+    }),
 };

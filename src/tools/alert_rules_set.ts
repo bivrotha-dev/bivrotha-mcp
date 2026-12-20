@@ -17,7 +17,10 @@ export const tool: Tool = {
   inputSchema: obj(
     {
       orgId: S.org,
-      propertyId: { ...S.property, description: "Change this property's rules instead of the org's" },
+      propertyId: {
+        ...S.property,
+        description: "Change this property's rules instead of the org's",
+      },
       rules: {
         type: "array",
         minItems: 1,

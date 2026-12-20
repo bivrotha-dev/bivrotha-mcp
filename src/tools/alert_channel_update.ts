@@ -9,7 +9,7 @@ export const tool: Tool = {
   op: "PATCH /observability/channels/{id}",
   description:
     "Change an alert channel (PATCH /observability/channels/{id}): its name, target, on/off, or the filter that decides " +
-    "which alerts it receives. filter keys propertyIds, environments (e.g. [\"prod\"]), kinds and minSeverity " +
+    'which alerts it receives. filter keys propertyIds, environments (e.g. ["prod"]), kinds and minSeverity ' +
     "(info, warning, critical); a key left out matches everything. A filter that is too narrow silently drops alerts: " +
     "check with alert_channel_test after changing it, and alert_rules_get warns when critical alerts of a property reach no channel.",
   inputSchema: obj(
@@ -36,7 +36,9 @@ export const tool: Tool = {
       method: "PATCH",
       ...json(
         Object.fromEntries(
-          ["name", "target", "active", "filter"].filter((k) => a[k] !== undefined).map((k) => [k, a[k]]),
+          ["name", "target", "active", "filter"]
+            .filter((k) => a[k] !== undefined)
+            .map((k) => [k, a[k]]),
         ),
       ),
     }),

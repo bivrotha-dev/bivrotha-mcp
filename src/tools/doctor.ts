@@ -3,6 +3,7 @@ import { deprecationCheck } from "./_deprecations.ts";
 import { issuesFor } from "./_known_issues.ts";
 import { type Check, doctor, edge, obj, opt, S, summarize } from "./_lib.ts";
 import { OUT } from "./_outputs.ts";
+import { profileLimitsCheck } from "./_profile_limits.ts";
 import { sdkVersionCheck } from "./_sdk_versions.ts";
 import type { Args, Config, Tool } from "./_types.ts";
 import { readinessOf } from "./get_readiness.ts";
@@ -69,7 +70,7 @@ export const tool: Tool = {
   toolset: "core",
   output: OUT.doctor,
   description:
-    "Checks the whole setup and says what is wrong: token, org, property and domains, server keys, clock skew, and (with an edge key) what the edge itself says about the key (id, scopes, environment, test mode, plan, blocked meters, clock; also returned as whoami), a test event round trip and a profile read-back. With a property (propertyId or BIVROTHA_PROPERTY_ID) it ends with the readiness steps (readiness:<id>, a warn while open, with the dashboard page that fixes it). It lists the SDK versions that sent events in the last day against the version guidance (warns below the recommended version, fails below the minimum supported or when disabled). It lists the deprecated routes, parameters, fields and event names the org still uses, and fails when one goes in under 30 days. Sends one test event to the edge unless roundTrip is false. knownIssues lists the open known issues that affect this server version or the area of a failed check, each with its workaround.",
+    "Checks the whole setup and says what is wrong: token, org, property and domains, server keys, clock skew, and (with an edge key) what the edge itself says about the key (id, scopes, environment, test mode, plan, blocked meters, clock; also returned as whoami), a test event round trip and a profile read-back. With a property (propertyId or BIVROTHA_PROPERTY_ID) it ends with the readiness steps (readiness:<id>, a warn while open, with the dashboard page that fixes it). It lists the SDK versions that sent events in the last day against the version guidance (warns below the recommended version, fails below the minimum supported or when disabled). It lists the subjects at a profile limit (profile.limits: the count, per limit, and the newest; a warn). It lists the deprecated routes, parameters, fields and event names the org still uses, and fails when one goes in under 30 days. Sends one test event to the edge unless roundTrip is false. knownIssues lists the open known issues that affect this server version or the area of a failed check, each with its workaround.",
   inputSchema: obj({ orgId: S.org, propertyId: S.property, roundTrip: { type: "boolean" } }),
   run: async (a, c) => {
     const base = (await doctor(a, c)) as { ok: boolean; checks: Check[] };
@@ -93,6 +94,8 @@ export const tool: Tool = {
       const sv = await sdkVersionCheck(c, org.detail, pid);
       report.checks.push(sv);
       if (sv.status === "fail") report.ok = false;
+      // PF-112: the subjects at a profile limit
+      report.checks.push(await profileLimitsCheck(a, c, org.detail));
     }
     report.checks.push(...(await readinessChecks(a, c)));
     const failed = report.checks.filter((k) => k.status === "fail").map((k) => k.name);

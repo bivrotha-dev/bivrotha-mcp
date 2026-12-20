@@ -156,6 +156,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `alias_identity` | 0.5.0 |
 | `apply_mapping_suggestions` | next release |
 | `aspect_question` | next release |
+| `backfill_warehouse_export` | next release |
 | `batch` | next release |
 | `billing_entitlements` | next release |
 | `billing_summary` | 0.5.0 |
@@ -333,6 +334,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_taxonomy_proposals` | next release |
 | `list_teams` | ? |
 | `list_versions` | 0.5.0 |
+| `list_warehouse_export_backfills` | next release |
 | `list_wearers` | next release |
 | `list_webhook_event_types` | 0.5.0 |
 | `list_webhook_events` | next release |
@@ -422,6 +424,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `requests_stats` | next release |
 | `reset_property` | next release |
 | `reset_sandbox` | next release |
+| `reset_warehouse_export` | next release |
 | `resolve_consent_policy` | next release |
 | `restore_property` | next release |
 | `resume_destination` | next release |

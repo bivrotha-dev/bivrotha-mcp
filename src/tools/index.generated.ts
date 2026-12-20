@@ -247,6 +247,9 @@ import { tool as put_profile_state_rules } from "./put_profile_state_rules.ts";
 import { tool as put_schema } from "./put_schema.ts";
 import { tool as put_schema_settings } from "./put_schema_settings.ts";
 import { tool as put_wearer } from "./put_wearer.ts";
+import { tool as get_group_benchmark } from "./get_group_benchmark.ts";
+import { tool as put_group_benchmark } from "./put_group_benchmark.ts";
+import { tool as seasonality } from "./seasonality.ts";
 import { tool as query_analytics } from "./query_analytics.ts";
 import { tool as recent_events } from "./recent_events.ts";
 import { tool as recommend } from "./recommend.ts";
@@ -608,6 +611,9 @@ export const TOOLS: Tool[] = [
   put_schema_settings,
   put_wearer,
   query_analytics,
+  get_group_benchmark,
+  put_group_benchmark,
+  seasonality,
   recent_events,
   recommend,
   recommend_batch,

@@ -16,7 +16,7 @@ export const tool: Tool = {
     "comma list = any of): domain, sensitivity (standard, personal, sensitive, special), type " +
     "(enum, multi_enum, boolean, ...), sources (declared, observed, inferred, derived, third_party, " +
     "system, measured), purposes (what this org may use it for after overrides, e.g. advertising), " +
-    "pii (none, indirect, direct), origin (standard or org: keeps one side); booleans explicitConsent, overridden, enabled. search is a plain " +
+    "pii (none, indirect, direct), subjectKind (group keeps the aspects a group can hold as a trait; person or group), origin (standard or org: keeps one side); booleans explicitConsent, overridden, enabled. search is a plain " +
     "substring over key, label, description, aliases, synonyms and enum values. sort is key, domain, " +
     "label, type, cardinality, pii, sensitivity, category or halfLifeDays (- for descending). " +
     "fields keeps only some fields of each item (comma list); compact: true keeps the ones that " +
@@ -33,6 +33,7 @@ export const tool: Tool = {
     sources: S.str,
     purposes: S.str,
     pii: S.str,
+    subjectKind: { type: "string", enum: ["person", "group"] },
     explicitConsent: { type: "boolean" },
     overridden: { type: "boolean" },
     enabled: { type: "boolean" },
@@ -58,6 +59,7 @@ export const tool: Tool = {
         sources: opt(a, "sources"),
         purposes: opt(a, "purposes"),
         pii: opt(a, "pii"),
+        subjectKind: opt(a, "subjectKind"),
         explicitConsent: flag("explicitConsent"),
         overridden: flag("overridden"),
         enabled: flag("enabled"),

@@ -12,9 +12,11 @@ export const tool: Tool = {
     "One subject's score from a predictive model (GET /predictions/scores): `status` is scored, or " +
     "not_scored with a `reason` (model_untrained, opted_out, no_consent, not_in_population, " +
     "too_few_events, pending), plus the percentile `band` and `percentile`. By the model's kind " +
-    "(binary, value, next_event, uplift) it also has `value` (the predicted amount, days or uplift), " +
-    "`topClass` and `classes` (the probability of each event of a next_event model); `score` is 0..1 " +
-    "for every kind. history=true adds the " +
+    "(binary, value, next_event, uplift, time_to_event, category) it also has `value` (the predicted " +
+    "amount, days or uplift), `currency` (a value model of revenue), `pWithin` and `date` (a " +
+    "time_to_event model: the chance of the event within 7, 14, 30, 60 and 90 days, and the day it " +
+    "is expected), `topClass`, `classes` and `top` (the likeliest values of a next_event or category " +
+    "model); `score` is 0..1 for every kind. history=true adds the " +
     "score history, newest first, and the 30-day trend. An unknown model is 404 model_not_found. " +
     "For many subjects use the bulk route POST /predictions/scores/lookup (1,000 per call).",
   inputSchema: obj(

@@ -44,6 +44,7 @@ export const tool: Tool = {
             "freshness",
             "completeness",
             "follows",
+            "value",
           ],
         },
         description:

@@ -16,7 +16,7 @@ export const tool: Tool = {
     "comma list = any of): domain, sensitivity (standard, personal, sensitive, special), type " +
     "(enum, multi_enum, boolean, ...), sources (declared, observed, inferred, derived, third_party, " +
     "system, measured), purposes (what this org may use it for after overrides, e.g. advertising), " +
-    "pii (none, indirect, direct), origin (standard or org: keeps one side); booleans explicitConsent, overridden, enabled. search is a plain " +
+    "pii (none, indirect, direct), origin (standard or org: keeps one side); booleans explicitConsent, overridden, enabled; fedBy=interest keeps the affinity aspects that are read-only projections of the interests. search is a plain " +
     "substring over key, label, description, aliases, synonyms and enum values. sort is key, domain, " +
     "label, type, cardinality, pii, sensitivity, category or halfLifeDays (- for descending). " +
     "fields keeps only some fields of each item (comma list); compact: true keeps the ones that " +
@@ -36,6 +36,7 @@ export const tool: Tool = {
     explicitConsent: { type: "boolean" },
     overridden: { type: "boolean" },
     enabled: { type: "boolean" },
+    fedBy: { type: "string", enum: ["interest"] },
     fields: S.str,
     compact: { type: "boolean" },
     relations: { type: "boolean" },
@@ -61,6 +62,7 @@ export const tool: Tool = {
         explicitConsent: flag("explicitConsent"),
         overridden: flag("overridden"),
         enabled: flag("enabled"),
+        fedBy: opt(a, "fedBy"),
         fields: opt(a, "fields") ?? (a.compact === true ? COMPACT : undefined),
         relations: a.relations === true ? "1" : undefined,
         sort: opt(a, "sort"),

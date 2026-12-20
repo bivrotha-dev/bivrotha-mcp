@@ -230,6 +230,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_account_import` | ? |
 | `get_aspect` | 0.5.0 |
 | `get_billing_identity` | 0.5.0 |
+| `get_billing_limits` | ? |
 | `get_catalog_import` | ? |
 | `get_consent_keys` | 0.5.0 |
 | `get_consent_settings` | 0.5.0 |
@@ -422,6 +423,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `seed_property` | ? |
 | `send_test_event` | 0.5.0 |
 | `set_aspect_domain` | ? |
+| `set_billing_limits` | ? |
 | `set_consent` | next release |
 | `set_consent_category_map` | 0.5.0 |
 | `set_consent_region_group` | next release |

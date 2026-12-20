@@ -179,6 +179,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `apply_interest_aliases` | next release |
 | `apply_mapping_suggestions` | next release |
 | `approve_learned_schema` | next release |
+| `archive_experiment` | next release |
 | `aspect_coverage` | next release |
 | `aspect_question` | next release |
 | `aspect_usage` | next release |
@@ -212,6 +213,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `clear_profile_state_rules` | next release |
 | `clear_sandbox` | next release |
 | `clear_test_data` | next release |
+| `clone_experiment` | next release |
 | `clone_property` | next release |
 | `config_drift` | next release |
 | `config_plan` | next release |
@@ -521,6 +523,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `override_aspect` | 0.5.0 |
 | `patch_catalog_items` | next release |
 | `patch_consent_settings` | next release |
+| `pause_experiment` | next release |
 | `prediction_score_history` | next release |
 | `prediction_scores` | next release |
 | `preference_definitions` | next release |
@@ -621,6 +624,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `resolve_consent_policy` | next release |
 | `restore_property` | next release |
 | `resume_destination` | next release |
+| `resume_experiment` | next release |
 | `retention_preview` | 0.5.0 |
 | `retention_stores_get` | 0.5.0 |
 | `retention_stores_set` | 0.5.0 |
@@ -705,6 +709,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `transformation_shadow` | next release |
 | `transformation_stats` | next release |
 | `trash_list` | next release |
+| `unarchive_experiment` | next release |
 | `unmap_aspect` | next release |
 | `unmerge_identities` | next release |
 | `unmerge_identity` | next release |

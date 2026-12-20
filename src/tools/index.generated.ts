@@ -21,6 +21,7 @@ import { tool as alias_identity } from "./alias_identity.ts";
 import { tool as apply_interest_aliases } from "./apply_interest_aliases.ts";
 import { tool as apply_mapping_suggestions } from "./apply_mapping_suggestions.ts";
 import { tool as approve_learned_schema } from "./approve_learned_schema.ts";
+import { tool as archive_experiment } from "./archive_experiment.ts";
 import { tool as aspect_coverage } from "./aspect_coverage.ts";
 import { tool as aspect_question } from "./aspect_question.ts";
 import { tool as aspect_usage } from "./aspect_usage.ts";
@@ -54,6 +55,7 @@ import { tool as clear_preferences } from "./clear_preferences.ts";
 import { tool as clear_profile_state_rules } from "./clear_profile_state_rules.ts";
 import { tool as clear_sandbox } from "./clear_sandbox.ts";
 import { tool as clear_test_data } from "./clear_test_data.ts";
+import { tool as clone_experiment } from "./clone_experiment.ts";
 import { tool as clone_property } from "./clone_property.ts";
 import { tool as config_drift } from "./config_drift.ts";
 import { tool as config_plan } from "./config_plan.ts";
@@ -363,6 +365,7 @@ import { tool as operator_access_revoke } from "./operator_access_revoke.ts";
 import { tool as override_aspect } from "./override_aspect.ts";
 import { tool as patch_catalog_items } from "./patch_catalog_items.ts";
 import { tool as patch_consent_settings } from "./patch_consent_settings.ts";
+import { tool as pause_experiment } from "./pause_experiment.ts";
 import { tool as prediction_score_history } from "./prediction_score_history.ts";
 import { tool as prediction_scores } from "./prediction_scores.ts";
 import { tool as preference_definitions } from "./preference_definitions.ts";
@@ -463,6 +466,7 @@ import { tool as reset_warehouse_export } from "./reset_warehouse_export.ts";
 import { tool as resolve_consent_policy } from "./resolve_consent_policy.ts";
 import { tool as restore_property } from "./restore_property.ts";
 import { tool as resume_destination } from "./resume_destination.ts";
+import { tool as resume_experiment } from "./resume_experiment.ts";
 import { tool as retention_preview } from "./retention_preview.ts";
 import { tool as retention_stores_get } from "./retention_stores_get.ts";
 import { tool as retention_stores_set } from "./retention_stores_set.ts";
@@ -547,6 +551,7 @@ import { tool as transformation_failures } from "./transformation_failures.ts";
 import { tool as transformation_shadow } from "./transformation_shadow.ts";
 import { tool as transformation_stats } from "./transformation_stats.ts";
 import { tool as trash_list } from "./trash_list.ts";
+import { tool as unarchive_experiment } from "./unarchive_experiment.ts";
 import { tool as unmap_aspect } from "./unmap_aspect.ts";
 import { tool as unmerge_identities } from "./unmerge_identities.ts";
 import { tool as unmerge_identity } from "./unmerge_identity.ts";
@@ -589,6 +594,7 @@ export const TOOLS: Tool[] = [
   apply_interest_aliases,
   apply_mapping_suggestions,
   approve_learned_schema,
+  archive_experiment,
   aspect_coverage,
   aspect_question,
   aspect_usage,
@@ -622,6 +628,7 @@ export const TOOLS: Tool[] = [
   clear_profile_state_rules,
   clear_sandbox,
   clear_test_data,
+  clone_experiment,
   clone_property,
   config_drift,
   config_plan,
@@ -931,6 +938,7 @@ export const TOOLS: Tool[] = [
   override_aspect,
   patch_catalog_items,
   patch_consent_settings,
+  pause_experiment,
   prediction_score_history,
   prediction_scores,
   preference_definitions,
@@ -1031,6 +1039,7 @@ export const TOOLS: Tool[] = [
   resolve_consent_policy,
   restore_property,
   resume_destination,
+  resume_experiment,
   retention_preview,
   retention_stores_get,
   retention_stores_set,
@@ -1115,6 +1124,7 @@ export const TOOLS: Tool[] = [
   transformation_shadow,
   transformation_stats,
   trash_list,
+  unarchive_experiment,
   unmap_aspect,
   unmerge_identities,
   unmerge_identity,

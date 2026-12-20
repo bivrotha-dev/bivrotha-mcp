@@ -7,8 +7,9 @@ export const tool: Tool = {
   access: "read",
   toolset: "events",
   op: "GET /events/refunds",
-  description: "Refunds recorded against purchases with their status (applied, pending, ...).",
-  inputSchema: obj({ orgId: S.org, eventId: S.uuid }),
+  description:
+    "Refunds recorded against purchases with their status (applied, pending, ...), kind, date, lines and fullyRefunded; eventId or orderId narrows them.",
+  inputSchema: obj({ orgId: S.org, eventId: S.uuid, orderId: S.str }),
   run: (a, c) =>
-    mgmt(c, `/events/refunds?${orgQuery(orgOf(a, c), { eventId: opt(a, "eventId") })}`),
+    mgmt(c, `/events/refunds?${orgQuery(orgOf(a, c), { eventId: opt(a, "eventId"), orderId: opt(a, "orderId") })}`),
 };

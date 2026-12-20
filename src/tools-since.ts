@@ -70,6 +70,7 @@ export const TOOL_SINCE: Record<string, string> = {
   delete_explain_templates: "0.5.0",
   delete_group: "0.5.0",
   delete_property: "unreleased",
+  delete_refund: "unreleased",
   delete_profile_fixture: "unreleased",
   delete_source: "0.5.0",
   delete_wearer: "unreleased",

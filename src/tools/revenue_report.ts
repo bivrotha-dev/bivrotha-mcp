@@ -9,7 +9,10 @@ export const tool: Tool = {
   op: "GET /events/revenue",
   description:
     "Gross, refunded and net revenue per currency in [from, to); subject (any identifier) " +
-    "gives one person's lifetime value.",
+    "gives one person's lifetime value. refundsBy purchase (default) puts a refund in the period of " +
+    "its purchase, refund in the period of its own date; kind (comma list of refund, cancellation, " +
+    "return, chargeback) narrows the refunds; the answer splits refunded byKind and counts " +
+    "fullyRefundedOrders.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -17,6 +20,8 @@ export const tool: Tool = {
       to: { type: "string", format: "date-time" },
       propertyId: S.property,
       subject: S.str,
+      refundsBy: { type: "string", enum: ["purchase", "refund"] },
+      kind: { type: "string", description: "comma list: refund, cancellation, return, chargeback" },
     },
     ["from", "to"],
   ),
@@ -28,6 +33,8 @@ export const tool: Tool = {
         to: str(a, "to"),
         propertyId: opt(a, "propertyId"),
         subject: opt(a, "subject"),
+        refundsBy: opt(a, "refundsBy"),
+        kind: opt(a, "kind"),
       })}`,
     ),
 };

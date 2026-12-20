@@ -198,6 +198,7 @@ const NAMES = [
   "lookalike_backtest",
   "lookalike_budget",
   "lookalike_index",
+  "lookalike_item_audience",
   "lookalike_query",
   "lookalike_score",
   "lookalike_seeds",

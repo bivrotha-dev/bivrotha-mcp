@@ -20,11 +20,17 @@ export const tool: Tool = {
         type: "object",
         description: "First request and session, as for lookalike_query",
       },
+      explain: {
+        type: "boolean",
+        description:
+          "Also answer `explain` (the closest dimensions) and `explainValues` (values the asker shares with 50 or more of the seed's members); site seeds only",
+      },
     },
     ["seed"],
   ),
   run: (a, c) => {
     const { subject, context } = lookalikeQuery(a);
-    return edge(c, "/v1/lookalike/score", post({ seed: str(a, "seed"), subject, context }));
+    const explain = a.explain === true ? { explain: true } : {};
+    return edge(c, "/v1/lookalike/score", post({ seed: str(a, "seed"), subject, context, ...explain }));
   },
 };

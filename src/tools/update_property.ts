@@ -13,7 +13,9 @@ export const tool: Tool = {
   description:
     "Change a property's niche, environment, time zone, sharing mode, guest retention (guestRetentionDays, 1 to 395) or test mode (testMode: every call to the property, " +
     "its public key included, is a test call; events are kept out of profiles, destinations, billing and " +
-    "the network), networkSample (dev and staging only: the property reads synthetic network " +
+    "the network), interestAttributes (the event attributes that become this property's private interests: " +
+    "[{attribute, kind?, bands?, weight?}], at most 12; null follows the org's list from set_interest_settings; " +
+    "422 for size or a sensitive term), networkSample (dev and staging only: the property reads synthetic network " +
     "interests, a sample lift and sample benchmarks, each marked sample: true; 409 " +
     "network_sample_production otherwise), and declare the origins that are not websites (origins.add / origins.remove: browser extensions " +
     "like chrome-extension://<id>, desktop webviews like tauri://localhost, `native` for apps that send no Origin, " +
@@ -41,6 +43,23 @@ export const tool: Tool = {
         maximum: 395,
         description:
           "Days an anonymous (guest) profile of this property is kept after its last event; above 30 only while the visitor's consent receipt is live; cannot exceed the org's event retention; null = the org default (30)",
+      },
+      interestAttributes: {
+        type: ["array", "null"],
+        maxItems: 12,
+        items: {
+          type: "object",
+          additionalProperties: false,
+          required: ["attribute"],
+          properties: {
+            attribute: S.str,
+            kind: { type: "string", pattern: "^[a-z][a-z0-9_]{0,31}$" },
+            bands: { type: "array", minItems: 1, maxItems: 10, items: { type: "number" } },
+            weight: { type: "number", minimum: 0, maximum: 20 },
+          },
+        },
+        description:
+          "Event attributes that become this property's private interests; null = the org's list",
       },
       networkSample: {
         type: "boolean",

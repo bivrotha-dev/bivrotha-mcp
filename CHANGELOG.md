@@ -6,6 +6,7 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- Tools `get_interest_settings` (read) and `set_interest_settings` (write): event weights, half-lives, after-purchase rules and interest attributes (PF-33, PF-34, PF-37). `set_profile_change_settings` takes `interestRules`, `scoreDeltas` and `kindsDisabled` (PF-106); `update_property` takes `interestAttributes`.
 - Tools `prediction_scores`, `prediction_score_history`, `profile_change_settings` (read) and `set_profile_change_settings` (write): every score of a model with its model version, one person's score history, and the per-model `score_moved` rules (AJ-64, AJ-65).
 - `query_analytics` takes `cursor` (breakdown, and query of kind events) and answers `nextCursor` when more rows exist (AJ-102).
 - `set_traits_bulk` (EV-75): traits for up to 1000 accounts in one call through `POST /v1/traits/batch`. `set_traits` takes `scope` and `lookup_profile` takes `traitProperty` (EV-76).

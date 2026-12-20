@@ -211,6 +211,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_tombstone` | 0.5.0 |
 | `get_vault_key` | ? |
 | `import_catalog_items` | ? |
+| `import_status` | ? |
 | `install_vocabulary` | 0.5.0 |
 | `known_issues` | 0.5.0 |
 | `lift_tombstone` | 0.5.0 |

@@ -146,6 +146,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `activate_consent_settings_version` | next release |
 | `add_preference_entries` | next release |
 | `alert_ack` | next release |
+| `alert_kinds_list` | next release |
 | `alert_channel_test` | next release |
 | `alert_channel_update` | next release |
 | `alert_rules_get` | next release |

@@ -9,6 +9,7 @@ const NAMES = [
   "activate_consent_settings_version",
   "add_preference_entries",
   "alert_ack",
+  "alert_kinds_list",
   "alert_channel_test",
   "alert_channel_update",
   "alert_rules_get",

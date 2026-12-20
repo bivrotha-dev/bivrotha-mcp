@@ -59,10 +59,10 @@ export const tool: Tool = {
     if (a.groupId) (env as Record<string, unknown>).groupId = a.groupId;
     (env as Record<string, unknown>).actor = { kind: "agent", id: "mcp" };
     // CS-3, CS-4: where the person is and their GPC signal, for the region's consent default
-    const country = str(a, "country");
+    const country = opt(a, "country");
     const where = {
       ...(country ? { country } : {}),
-      ...(country && str(a, "subdivision") ? { subdivision: str(a, "subdivision") } : {}),
+      ...(country && opt(a, "subdivision") ? { subdivision: opt(a, "subdivision") } : {}),
       ...(a.gpc === true ? { gpc: true } : {}),
       ...(opt(a, "role") ? { role: opt(a, "role") } : {}),
       ...(typeof a.forSelf === "boolean" ? { forSelf: a.forSelf } : {}),

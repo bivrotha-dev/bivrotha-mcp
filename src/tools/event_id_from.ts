@@ -12,7 +12,7 @@ export const tool: Tool = {
     { namespace: S.str, parts: { type: "array", items: { type: "string" }, minItems: 1 } },
     ["namespace", "parts"],
   ),
-  run: (a) => {
+  run: async (a) => {
     const parts = a.parts;
     if (!Array.isArray(parts) || !parts.length || parts.some((p) => typeof p !== "string"))
       throw new Error("parts must be a non-empty array of strings");

@@ -91,7 +91,7 @@ describe("dryRun on every write tool (DX-74)", () => {
     expect(JSON.parse(body.text)).toMatchObject({ dryRun: true, status: 200 });
     expect(hint.text).toBe("To apply: call again without dryRun");
     expect(r.result.isError).toBeUndefined();
-    const [[url, init]] = writes(f);
+    const [url, init] = writes(f)[0] ?? [];
     expect(String(url)).toMatch(/\/keys\/.+\/rotate\?.*dryRun=1/);
     expect(init?.method).toBe("POST");
   });

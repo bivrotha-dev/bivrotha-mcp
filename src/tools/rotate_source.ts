@@ -5,6 +5,9 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "rotate_source",
   access: "sensitive",
+  toolset: "events",
+  op: "POST /sources/{id}/rotate",
+  destructive: true,
   preview: (a) =>
     `Rotate the key of source ${String(a.id)}: its clients must switch to the new key before the old one expires.`,
   description:

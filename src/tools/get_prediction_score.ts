@@ -6,6 +6,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_prediction_score",
   access: "read",
+  toolset: "people",
+  op: "GET /predictions/scores",
   description:
     "One subject's score from a predictive model (GET /predictions/scores): `status` is scored, or " +
     "not_scored with a `reason` (model_untrained, opted_out, no_consent, not_in_population, " +

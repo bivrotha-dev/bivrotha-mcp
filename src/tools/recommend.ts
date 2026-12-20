@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "recommend",
   access: "read",
+  toolset: "audiences",
+  op: "POST /audiences/recommend",
   description:
     "Rank catalog items for a subject: POST /recommend, the one recommend body (docs/recommendations.md). Name a slot, or a catalog and a strategy; candidateIds re-ranks ids you already have. Strategies: for_you, similar, bought_together, viewed_together, trending, new_for_you, recently_viewed, popular_in_segment, back_in_stock, price_dropped, popular, newest, lookalike. Any other field of the body (filters, rules, weights, personalWeight, seenIds, candidates, fields, ...) is passed through. An agent caller (actor.kind agent, staff, system or automation) is answered without the subject's recently viewed items. Returns items with reason codes, a recId and the strategy used.",
   inputSchema: obj({

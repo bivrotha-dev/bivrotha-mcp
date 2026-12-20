@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_schemas",
   access: "read",
+  toolset: "events",
+  op: "GET /schemas",
   description:
     "List event schemas in the registry, or fetch one by event name. With propertyId the " +
     "property's own schemas are listed beside the org-wide ones, and a single schema is the one " +

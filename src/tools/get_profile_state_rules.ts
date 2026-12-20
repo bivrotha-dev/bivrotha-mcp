@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_profile_state_rules",
   access: "read",
+  toolset: "people",
+  op: "GET /profiles/state-rules",
   description:
     "The rules behind a profile's intent (browse, research, compare, purchase_ready) and " +
     "lifecycle (new, returning, engaged, lapsing) (GET /profiles/state-rules): the window, the " +

@@ -1,10 +1,13 @@
 import { listPages, obj, opt, orgOf, orgQuery, S, str } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: orientation. */
 export const tool: Tool = {
   name: "list_all",
   access: "read",
+  toolset: "core",
+  output: OUT.list_all,
   description:
     "Any management list (path like /audiences, /flags, /schemas, /aspects), keyset-paged: one page with " +
     "cursor, or all: true to follow nextCursor to the end (capped at maxItems, default 1000). query takes " +

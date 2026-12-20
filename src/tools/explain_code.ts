@@ -1,4 +1,5 @@
 import { obj, S } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import { lookupRule, searchRules } from "./_rules.ts";
 import type { Tool } from "./_types.ts";
 
@@ -6,6 +7,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "explain_code",
   access: "read",
+  toolset: "debug",
+  output: OUT.explain_code,
   description:
     "What a rule or reason code means and what to do about it: every `rule` of fields[] and warnings[] on a receipt and every `reason` of a receipt or fate (for example schema:unknown_schema, consent:no_consent_signal, bot:empty_user_agent, uuid_v7). Answers origin (edge or engine), whether a retry can help, the action (retry, fix_sender, fix_config, none) and one sentence of advice. Works offline from the registry bundled with this server (GET /v1/rules on the edge is the same list); a code it does not know gets the entries that contain it, or action none.",
   inputSchema: obj(

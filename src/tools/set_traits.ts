@@ -28,6 +28,8 @@ export function operatorFields(a: Record<string, unknown>): Record<string, unkno
 export const tool: Tool = {
   name: "set_traits",
   access: "write",
+  toolset: "people",
+  op: "POST /v1/traits",
   edge: true,
   description:
     "Write a person's customer traits through the edge (POST /v1/traits, property secret). `traits` holds plain values (null removes one). " +

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "connectors_backfill",
   access: "write",
+  toolset: "config",
+  op: "POST /connectors/{connector}/{sourceKey}/backfill",
   description:
     "Read an inbound connector source's history with its API token and map it like the webhooks " +
     "(POST /connectors/{connector}/{sourceKey}/backfill). Answers a job id; call get_job to follow it " +

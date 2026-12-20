@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "import_catalog_items",
   access: "write",
+  toolset: "catalog",
+  op: "POST /catalogs/items/import",
   description:
     "Queue a background import of a catalog file at an https url (NDJSON by default, or json, csv, product_xml; gzip is detected). Answers {id, status, statusUrl} at once; follow it with get_catalog_import. mode `upsert` (default) keeps items not in the file; `replace` deletes them once the whole file was read and at most maxRejects lines (default 0) were rejected.",
   inputSchema: obj(

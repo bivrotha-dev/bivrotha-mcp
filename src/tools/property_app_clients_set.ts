@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "property_app_clients_set",
   access: "write",
+  toolset: "config",
+  op: "PUT /properties/{id}/app-clients",
+  idempotent: true,
   preview: (a) =>
     `Set the property's native apps to ${Array.isArray(a.clients) ? a.clients.length : 0} and its app write mode to "${String(a.mode)}".`,
   description:

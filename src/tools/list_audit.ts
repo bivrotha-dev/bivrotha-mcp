@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "list_audit",
   access: "read",
+  toolset: "config",
+  op: "GET /audit",
   description:
     "The org's audit log, oldest first (GET /audit). log=admin (default) lists changes made in the app or API; " +
     "log=data lists what the engine did with personal data: every profile read, lookup, preference write and " +

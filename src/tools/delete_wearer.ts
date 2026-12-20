@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "delete_wearer",
   access: "write",
+  toolset: "people",
+  destructive: true,
+  op: "DELETE /profiles/wearers",
   description:
     "Remove one wearer of a person; the other wearers stay. 404 when the person has no wearer with this id.",
   inputSchema: obj(

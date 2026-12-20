@@ -1,0 +1,39 @@
+import { mgmt, obj, orgOf, orgQuery, post, S, str } from "./_lib.ts";
+import type { Tool } from "./_types.ts";
+
+const KINDS = ["access", "delete", "opt_out", "rectify", "restrict", "object", "portability"];
+
+/** Group: data subject requests (DX-75). */
+export const tool: Tool = {
+  name: "create_dsr",
+  access: "sensitive",
+  toolset: "people",
+  op: "POST /dsr",
+  openWorld: true,
+  preview: (a) =>
+    `File a ${String(a.kind)} data subject request for ${String(a.subject)}: it runs now and may erase or export the person's data.`,
+  description:
+    "File a data subject request for any subject reference (POST /dsr): the caller is the " +
+    "controller and has verified the person, so nobody is contacted and the request runs. " +
+    "`kind` is access (export), delete (erasure), opt_out, rectify, restrict, object or " +
+    "portability. `subject` is an id as sent on events, or account:, anon:, email:, phone:, " +
+    "hashed_email:, a profile id or ext:<namespace>:<id>. Needs the user's confirmation " +
+    "(confirmationToken). A delete cannot be undone. Read the result with get_dsr.",
+  inputSchema: obj(
+    {
+      orgId: S.org,
+      kind: { enum: KINDS },
+      subject: { ...S.str, description: "Any reference to the person" },
+      propertyId: { ...S.property, description: "Omit to act on every property the person is on" },
+      jurisdiction: { type: "string", description: "A code of GET /dsr/jurisdictions, e.g. gdpr" },
+      hold: { type: "boolean", description: "File it on hold: nothing runs until released" },
+      confirm: S.confirm,
+    },
+    ["kind", "subject"],
+  ),
+  run: (a, c) => {
+    if (!KINDS.includes(str(a, "kind"))) throw new Error(`kind is one of ${KINDS.join(", ")}`);
+    const { orgId: _o, confirm: _c, dryRun: _d, ...body } = a;
+    return mgmt(c, `/dsr?${orgQuery(orgOf(a, c))}`, post({ ...body, orgId: orgOf(a, c) }));
+  },
+};

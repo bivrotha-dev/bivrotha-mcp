@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "create_destination",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /destinations",
+  openWorld: true,
   preview: (a) =>
     `Create destination "${String(a.name)}" (${String(a.catalogId)}): data will be sent to it.`,
   description:

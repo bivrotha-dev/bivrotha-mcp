@@ -6,6 +6,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_features",
   access: "read",
+  toolset: "people",
+  op: "GET /v1/profiles/{subject}/features",
   edge: true,
   description:
     "Read profile features for a subject under a purpose, from the edge (what your app would see).",

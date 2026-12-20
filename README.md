@@ -38,6 +38,7 @@ Narrow a connection in the URL: `?read_only=1`, `?tools=whoami,lookup_profile`, 
 | `BIVROTHA_API_KEY`, `BIVROTHA_PROPERTY_ID` | Edge server key and property: enable `send_test_event`, `get_features` and the doctor round trip                                                                                        |
 | `BIVROTHA_MCP_READ_ONLY=1`                 | Only read tools are listed and callable                                                                                                                                                 |
 | `BIVROTHA_MCP_TOOLS=a,b`                   | Tool allowlist                                                                                                                                                                          |
+| `BIVROTHA_MCP_TOOLSETS=debug,config`       | Serve only these toolsets, and `core` (always); unset = all                                                                                                                             |
 | `BIVROTHA_API_URL`, `BIVROTHA_EDGE_URL`    | Override `https://app.bivrotha.com` and `https://edge.bivrotha.com`                                                                                                                     |
 
 `npx @bivrotha/mcp --version` prints the version; `--postman openapi.json` turns the OpenAPI document into a Postman collection.
@@ -97,6 +98,18 @@ Give the agent its own short-lived token (`POST /api/v1/tokens` with `expiresInD
 
 A test event that returns 202 is only processed if your organization's member policy and a consent receipt allow it ([purposes](https://bivrotha.com/docs/concepts/purposes)).
 
+## Toolsets
+
+Every tool is in one toolset: `core`, `people`, `events`, `debug`, `config`, `analytics`, `audiences`, `catalog`, `keys` or `billing`. A connection serves all of them by default; narrow it with `BIVROTHA_MCP_TOOLSETS=debug,config` (hosted: `?toolsets=debug,config` on the URL). `core` (`whoami`, `doctor`, `list_orgs`, `list_all`, `search_docs`) is always served, an unknown name is an error that lists the valid ones, and `initialize` says which toolsets are served. `BIVROTHA_MCP_TOOLSETS=debug` serves fewer than 15 tools: `get_request`, `list_requests`, `data_health`, `debug_traces`, `event_fate`, `explain_event`, `recent_events`, `explain_code`, `known_issues` and the core ones. The other new tools: `config_state`, `config_plan` (what a change would need approved), `list_connectors`, `connector_catalog`, `list_webhooks`, `webhook_deliveries`, `test_webhook`, `start_experiment`, `stop_experiment`, `journey_dry_run`, `journey_stats`, `test_transformation`, `list_dsr`, `get_dsr`, `create_dsr` and `search_docs`.
+
+## Typed results
+
+`tools/list` gives every tool an `outputSchema`; `tools/call` answers with the JSON as text and the same value as `structuredContent` (an array becomes `{"items": [...]}`). Schemas of tools that call one route come from the OpenAPI documents (`src/outputs.generated.ts`, written by `tools/sdk-gen/mcp-outputs.mjs`); tools that compose calls have their own. Annotations: `readOnlyHint` for read tools, `destructiveHint` only for a tool that deletes or overwrites, `openWorldHint` for a tool that reaches a system outside the platform, `idempotentHint` for the PUT-style tools.
+
+## Docs as resources and prompts
+
+`resources/list` returns one `bivrotha://docs/<slug>` per page of `<apiUrl>/llms.txt`, `resources/templates/list` the template `bivrotha://docs/{slug}`, and `resources/read` the page as Markdown from `<apiUrl>/md/<slug>.md`; the server keeps no copy of the docs. `prompts/list` and `prompts/get` serve `integrate_web_app` (`framework`), `integrate_server` (`language`), `debug_missing_event` (`eventId`, `eventName`, `subject`), `build_audience` (`goal`), `review_consent_setup` and `rotate_key_safely` (`keyId`).
+
 ## Documentation
 
 - [AI agents guide](https://bivrotha.com/docs/ai-agents)
@@ -148,7 +161,10 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `clear_catalog_vectors` | 0.5.0 |
 | `clear_preferences` | 0.5.0 |
 | `clear_test_data` | ? |
+| `config_plan` | next release |
+| `config_state` | next release |
 | `connect_destination_session` | ? |
+| `connector_catalog` | next release |
 | `connectors_backfill` | ? |
 | `consent_change_status` | ? |
 | `consent_coverage` | 0.5.0 |
@@ -157,9 +173,12 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `create_account_import` | ? |
 | `create_audience` | 0.5.0 |
 | `create_destination` | 0.5.0 |
+| `create_dsr` | next release |
 | `create_key` | 0.5.0 |
 | `create_source` | 0.5.0 |
 | `create_template_destination` | ? |
+| `data_health` | next release |
+| `debug_traces` | next release |
 | `delete_events` | 0.5.0 |
 | `delete_group` | 0.5.0 |
 | `delete_source` | 0.5.0 |
@@ -188,6 +207,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_consent_keys` | 0.5.0 |
 | `get_consent_settings` | 0.5.0 |
 | `get_destination_delivery` | 0.5.0 |
+| `get_dsr` | next release |
 | `get_event_fates` | 0.5.0 |
 | `get_event_policy` | 0.5.0 |
 | `get_features` | 0.5.0 |
@@ -203,6 +223,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_profile_panel_layout` | ? |
 | `get_readiness` | ? |
 | `get_recommend_settings` | 0.5.0 |
+| `get_request` | next release |
 | `get_sensitive_terms` | 0.5.0 |
 | `get_sla` | 0.5.0 |
 | `get_slo_history` | 0.5.0 |
@@ -211,6 +232,8 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_vault_key` | ? |
 | `import_catalog_items` | ? |
 | `install_vocabulary` | 0.5.0 |
+| `journey_dry_run` | next release |
+| `journey_stats` | next release |
 | `known_issues` | 0.5.0 |
 | `lift_tombstone` | 0.5.0 |
 | `list_account_exports` | 0.5.0 |
@@ -224,11 +247,13 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_audit` | ? |
 | `list_audit_actions` | ? |
 | `list_catalog_items` | 0.5.0 |
+| `list_connectors` | next release |
 | `list_consent_region_groups` | ? |
 | `list_consent_settings_versions` | ? |
 | `list_consent_subjects` | ? |
 | `list_deprecations` | 0.5.0 |
 | `list_destinations` | 0.5.0 |
+| `list_dsr` | next release |
 | `list_events` | 0.5.0 |
 | `list_export_schemas` | 0.5.0 |
 | `list_flags` | 0.5.0 |
@@ -246,6 +271,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_preference_topics` | 0.5.0 |
 | `list_properties` | 0.5.0 |
 | `list_refunds` | 0.5.0 |
+| `list_requests` | next release |
 | `list_schema_settings` | 0.5.0 |
 | `list_schemas` | 0.5.0 |
 | `list_sdk_versions` | ? |
@@ -256,6 +282,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_versions` | 0.5.0 |
 | `list_webhook_event_types` | 0.5.0 |
 | `list_webhook_events` | ? |
+| `list_webhooks` | next release |
 | `lookalike_backtest` | 0.5.0 |
 | `lookalike_query` | 0.5.0 |
 | `lookalike_score` | 0.5.0 |
@@ -324,6 +351,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `schema_violations` | 0.5.0 |
 | `score_catalog_items` | ? |
 | `sdk_status` | 0.5.0 |
+| `search_docs` | next release |
 | `send_test_event` | 0.5.0 |
 | `set_consent_category_map` | 0.5.0 |
 | `set_consent_region_group` | ? |
@@ -341,10 +369,13 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `set_recommend_settings` | 0.5.0 |
 | `set_traits` | ? |
 | `source_stats` | 0.5.0 |
+| `start_experiment` | next release |
+| `stop_experiment` | next release |
 | `test_consent_webhook` | 0.5.0 |
 | `test_destination` | ? |
 | `test_transformation` | ? |
 | `test_warehouse_connection` | 0.5.0 |
+| `test_webhook` | next release |
 | `trait_history` | ? |
 | `transformation_failures` | ? |
 | `transformation_shadow` | ? |
@@ -358,6 +389,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `upsert_catalog_items` | 0.5.0 |
 | `verify_integration` | 0.5.0 |
 | `visitor_token_revoke` | ? |
+| `webhook_deliveries` | next release |
 | `webhook_rotate_secret` | ? |
 | `whoami` | 0.5.0 |
 <!-- since:tools:end -->

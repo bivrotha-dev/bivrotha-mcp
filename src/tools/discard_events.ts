@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "discard_events",
   access: "write",
+  toolset: "events",
+  op: "POST /events/discard",
   // A dry run only counts; a discard cannot be undone.
   sensitiveWhen: (a) => a.dryRun !== true,
   preview: (a) =>

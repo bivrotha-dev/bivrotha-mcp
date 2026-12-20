@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "get_tombstone",
   access: "read",
+  toolset: "people",
+  op: "GET /consent/tombstones",
   description:
     "Whether a subject was erased and whether that still applies: tombstoned, active, since, " +
     "source (api_revoke, webhook, dsr), the property, consent change or rights request behind " +

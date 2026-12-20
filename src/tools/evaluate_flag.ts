@@ -1,5 +1,6 @@
-import { edge, enc, obj, opt, S, str } from "./_lib.ts";
 import { evaluateFlag, type FlagDoc } from "./_flag_eval.ts";
+import { edge, enc, obj, opt, S, str } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 interface Doc {
@@ -15,6 +16,8 @@ interface Doc {
 export const tool: Tool = {
   name: "evaluate_flag",
   access: "read",
+  toolset: "analytics",
+  output: OUT.evaluate_flag,
   edge: true,
   description:
     "Which variant of a flag one subject gets, and why: looks the subject up on the edge (the audiences they are in, the traits and preferences the rules read, their first seen id) and evaluates the flag the way an SDK does, under the subject's stored consent. A flag marked necessary is served without personalization consent. Needs a server key (bvk_ secret). Writes nothing and records no exposure.",

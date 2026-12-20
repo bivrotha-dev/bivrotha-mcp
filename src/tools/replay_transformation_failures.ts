@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "replay_transformation_failures",
   access: "write",
+  toolset: "events",
+  op: "POST /transformations/{id}/failures/replay",
   description:
     "Put the events of failed transformation runs back on the intake queue " +
     "(POST /transformations/{name}/failures/replay), so they run through the chain again. Do it " +

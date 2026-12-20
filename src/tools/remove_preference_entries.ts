@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "remove_preference_entries",
   access: "write",
+  toolset: "people",
+  op: "PATCH /profiles/preferences",
   description:
     "Remove values from list preferences of a subject without sending the whole list (PATCH). remove maps a key to the values to take out; a value that is not in the list is ignored. Remove from hidden_items to let an item be recommended again.",
   inputSchema: obj(

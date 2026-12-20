@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "create_account_import",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /account/imports",
   preview: (a) => {
     const from = a.connectionId
       ? `the bucket of connection ${String(a.connectionId)} (${String(a.prefix ?? "")})`

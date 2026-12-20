@@ -8,6 +8,8 @@ export const tool: Tool = {
   name: "preview_plan_change",
   // A dry run (POST /billing?dryRun=1): the payment provider is not called and nothing is stored.
   access: "read",
+  toolset: "billing",
+  op: "POST /billing",
   description:
     "What moving the org to another plan would do, with nothing changed (POST /billing?dryRun=1): " +
     "`gated` lists the features it would lose with the stored resources under each and whether they were " +

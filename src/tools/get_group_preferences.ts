@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_group_preferences",
   access: "read",
+  toolset: "people",
+  op: "GET /profiles/preferences",
   description:
     "One group's stored preferences of a subject (a store, a brand, a business account). group * lists every group the subject has answers for.",
   inputSchema: obj(

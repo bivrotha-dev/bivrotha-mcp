@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "schema_impact",
   access: "read",
+  toolset: "events",
+  op: "POST /schemas/impact",
   description:
     "Before editing an event schema: which audiences, journeys, destination mappings and filters, " +
     "computed traits, transformations, flags and experiments read the events or fields you are about " +

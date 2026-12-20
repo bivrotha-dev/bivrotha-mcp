@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_aspect_changes",
   access: "read",
+  toolset: "events",
+  op: "GET /aspects/changes",
   description:
     "What each release of the standard aspect map changed (GET /aspects/changes): added, removed, " +
     "merged (the key is now an alias of mergedInto), retyped, reclassified (sensitivity, category, " +

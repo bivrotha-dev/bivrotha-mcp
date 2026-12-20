@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "update_source",
   access: "write",
+  toolset: "events",
+  op: "PATCH /sources/{id}",
   description:
     "Change a source: its name (the id stays, history follows), tags, silentAfterMinutes (alert when it sends nothing for that long; null turns it off), a public source's allowedOrigins and appIds, or the controls the edge enforces within about 30 seconds: paused (403 source_paused), allowedEvents (names or `prefix*`; others get event_not_allowed), schemaMode, ratePerSecond, dailyBudget, allowedIps (server sources), testMode and skewCorrection. Each list replaces the stored one; null clears schemaMode, ratePerSecond and dailyBudget. The kind cannot change; the built-in `default` source cannot be edited.",
   inputSchema: obj(

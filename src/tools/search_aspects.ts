@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "search_aspects",
   access: "read",
+  toolset: "events",
+  op: "GET /aspects/search",
   description:
     "Find standard aspects (what a profile can say about a person) for a word, a phrase or a whole " +
     "sentence, e.g. 'how often someone sells used clothes' (GET /aspects/search). Ranked: every item " +

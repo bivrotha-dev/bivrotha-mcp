@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "recommend_query",
   access: "read",
+  toolset: "audiences",
+  op: "POST /recommend",
   description:
     "Recommend items for a search (POST /api/v1/recommend with query). Without candidateIds the " +
     "catalog rows whose title, brand or category match the text are the candidates, ordered by text " +

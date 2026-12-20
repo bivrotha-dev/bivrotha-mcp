@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_destination_delivery",
   access: "sensitive",
+  toolset: "config",
+  op: "GET /destinations/{id}/deliveries/{deliveryId}",
   preview: (a) =>
     `Read the captured request and reply of delivery ${String(a.deliveryId)} of destination ${String(a.id)}: they hold event data and the read is written to the audit log.`,
   description:

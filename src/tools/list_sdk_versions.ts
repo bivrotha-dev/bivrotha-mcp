@@ -6,6 +6,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_sdk_versions",
   access: "read",
+  toolset: "config",
+  op: "GET /sdk-versions",
   description:
     "The SDK versions that sent events (GET /sdk-versions): SDK name, version, events, share of " +
     "all events, last seen, and a status against the version guidance in force: ok, " +

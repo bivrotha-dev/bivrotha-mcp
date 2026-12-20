@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "put_schema",
   access: "write",
+  toolset: "events",
+  op: "PUT /schemas",
+  idempotent: true,
   sensitiveWhen: (a) => a.defaultSharing === "network",
   preview: () =>
     "Register the schema with default sharing network: matching events are shared on the network.",

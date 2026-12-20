@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_sla",
   access: "read",
+  toolset: "billing",
+  op: "GET /billing/sla",
   description:
     "The org's SLA month (GET /billing/sla): attainment per covered SLO measured by the external " +
     "prober (lookup, flags and destinations availability, delivery delay), the credit tier it " +

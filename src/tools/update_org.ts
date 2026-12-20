@@ -12,6 +12,8 @@ const emails = {
 export const tool: Tool = {
   name: "update_org",
   access: "write",
+  toolset: "config",
+  op: "PATCH /orgs/{id}",
   description:
     "Change the org's legal name, display name, jurisdictions or notice contacts (PATCH /orgs/{id}). " +
     "`contacts` says who Bivrotha emails: technical (deprecations, incidents, key expiry), billing " +

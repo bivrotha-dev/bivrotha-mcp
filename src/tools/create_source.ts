@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "create_source",
   access: "write",
+  toolset: "events",
+  op: "POST /sources",
   description:
     "Create a source. kind public (needs propertyId): one shipped client with a public key of its own (bvp_, safe to ship), optional allowedOrigins and appIds. kind server (default): a backend write key; its secret is returned once: store it in a secret manager, never in code or chat logs.",
   inputSchema: obj(

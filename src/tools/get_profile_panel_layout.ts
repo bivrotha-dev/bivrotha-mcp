@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_profile_panel_layout",
   access: "read",
+  toolset: "people",
+  op: "GET /profiles/panel/layout",
   description:
     "The org's saved support panel layout: include, traits and top. Used by get_profile_panel and GET /profiles/panel when a call names none of its own.",
   inputSchema: obj({ orgId: S.org }, []),

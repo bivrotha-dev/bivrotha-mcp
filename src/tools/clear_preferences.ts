@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "clear_preferences",
   access: "write",
+  toolset: "people",
+  op: "DELETE /profiles/preferences",
+  destructive: true,
   description:
     "Clear a subject's stored preferences. By default only stated values go; inferred and network values stay and are shown afterwards. source chooses stated, inferred, network or all (or a list such as inferred,network). Interests and the read-time inferred category are never touched. Answers cleared and bySource.",
   inputSchema: obj(

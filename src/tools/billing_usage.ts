@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "billing_usage",
   access: "read",
+  toolset: "billing",
+  op: "GET /billing/usage",
   description:
     "Where a meter's usage came from (GET /billing/usage): one meter by up to two of property, key, " +
     "route, environment, day or label:<key>, with the total over the range. Lookups " +

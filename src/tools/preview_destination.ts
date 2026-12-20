@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "preview_destination",
   access: "read",
+  toolset: "config",
+  op: "POST /destinations/{id}/preview",
   description:
     "Preview the request a destination would send for a sample event (POST /destinations/{id}/preview): the " +
     "event filter, sensitive-field policy, event_map, fieldMap rules and the driver or template run as for a " +

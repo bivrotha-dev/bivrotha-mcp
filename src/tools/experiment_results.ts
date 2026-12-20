@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "experiment_results",
   access: "read",
+  toolset: "analytics",
+  op: "GET /experiments/{id}/results",
   description:
     "The readout of an experiment (GET /experiments/{id}/results): per variant the exposed " +
     "subjects (for an item experiment the items and exposures), the primary metric, lift, p-value " +

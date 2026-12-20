@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "override_aspect",
   access: "write",
+  toolset: "events",
+  op: "PUT /aspects/{key}/override",
+  idempotent: true,
   sensitiveWhen: (a) => a.purposes !== undefined || a.explicitConsent !== undefined,
   preview: (a) =>
     `replace the override of aspect ${String(a.key)}: purposes ${JSON.stringify(a.purposes ?? "standard")}, ` +

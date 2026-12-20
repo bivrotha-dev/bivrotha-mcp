@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "create_account_export",
   access: "sensitive",
+  toolset: "config",
+  op: "POST /account/exports",
   preview: (a) => {
     const what = Array.isArray(a.tables)
       ? `the tables ${a.tables.join(", ")}`

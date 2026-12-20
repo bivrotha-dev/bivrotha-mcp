@@ -5,6 +5,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "redeliver_webhook",
   access: "write",
+  toolset: "config",
+  op: "POST /webhooks/{id}/deliveries/{deliveryId}/redeliver",
   description:
     "Send one webhook delivery again: same event and same x-bivrotha-delivery id (receivers de-duplicate on it), with a fresh run of attempts. Fails with conflict while the webhook is disabled.",
   inputSchema: obj(

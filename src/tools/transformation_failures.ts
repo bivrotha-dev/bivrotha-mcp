@@ -1,10 +1,13 @@
 import { enc, listPages, obj, opt, orgOf, orgQuery, S, str } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: transformations (IN-60). */
 export const tool: Tool = {
   name: "transformation_failures",
   access: "read",
+  toolset: "events",
+  output: OUT.transformation_failures,
   description:
     "Events one transformation failed on, newest first (GET /transformations/{name}/failures): " +
     "each row has its id, eventId, eventName, the version that failed, the error and the attributes " +

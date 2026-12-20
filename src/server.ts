@@ -4,6 +4,10 @@
  * import it. It holds the protocol, the modes and the dispatch; each tool is one file in tools/ that
  * exports `tool`, listed in tools/index.generated.ts by scripts/gen-tools.mjs (no edit here to add one).
  */
+
+import { OUTPUTS } from "./outputs.generated.ts";
+import { getPrompt, PROMPTS } from "./prompts.ts";
+import { DOCS_URI, listDocResources, readDocResource } from "./resources.ts";
 import {
   argsHash,
   boundArgs,
@@ -14,7 +18,7 @@ import {
   runWithApproval,
 } from "./tools/_confirm.ts";
 import { type HttpError, mgmt } from "./tools/_lib.ts";
-import type { Args, Config, Tool } from "./tools/_types.ts";
+import { type Args, type Config, TOOLSETS, type Tool, type Toolset } from "./tools/_types.ts";
 import { TOOLS } from "./tools/index.generated.ts";
 import { TOOL_SINCE } from "./tools-since.ts";
 import { VERSION } from "./version.ts";
@@ -55,7 +59,7 @@ export type {
   ElicitResult,
   Tool,
 } from "./tools/_types.ts";
-export { TOOLS };
+export { TOOLS, TOOLSETS };
 
 // ---------- modes ----------
 
@@ -82,15 +86,36 @@ export function wantsConfirmation(msg: unknown, c: Config): boolean {
   return !!tool && isSensitive(tool, a) && typeof a.confirmationToken !== "string";
 }
 
-/** Tools this configuration exposes: read-only mode, allowlist, and edge credentials. */
+/** The toolset a tool is served in; a tool that names none is core, which is always served. */
+export const toolsetOf = (t: Tool): Toolset => t.toolset ?? "core";
+
+/** The names in `names` that are not a toolset (DX-75); the transports refuse a connection that names one. */
+export const unknownToolsets = (names: readonly string[]): string[] =>
+  names.filter((n) => !(TOOLSETS as readonly string[]).includes(n));
+
+/** A comma list of toolsets (BIVROTHA_MCP_TOOLSETS, ?toolsets=) as names; empty when none is given. */
+export const parseToolsets = (v: string | null | undefined): string[] =>
+  (v ?? "")
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
+
+/** Tools this configuration exposes: read-only mode, allowlist, toolsets (core always), and edge credentials. */
 export function visibleTools(c: Config): Tool[] {
   return TOOLS.filter(
     (t) =>
       (!c.readOnly || t.access === "read") &&
       (!c.tools?.length || c.tools.includes(t.name)) &&
+      (!c.toolsets?.length || toolsetOf(t) === "core" || c.toolsets.includes(toolsetOf(t))) &&
       (!t.edge || (c.apiKey && c.propertyId)),
   );
 }
+
+/** The toolsets this configuration serves: core, and the ones asked for, or every one when none is. */
+const servedToolsets = (c: Config): string[] =>
+  c.toolsets?.length
+    ? TOOLSETS.filter((n) => n === "core" || c.toolsets?.includes(n))
+    : [...TOOLSETS];
 
 const CONFIRMATION_TOKEN = {
   type: "string",
@@ -138,13 +163,76 @@ async function dryRunRefusal(c: Config): Promise<string | undefined> {
   return undefined;
 }
 
-/** `since` (DX-101) is the release that added the tool, from tools-since.ts; "unreleased" is the next one. */
-const annotations = (t: Tool) => ({
+/**
+ * The MCP hints (DX-76). destructiveHint is true only for a tool that deletes or overwrites; it is
+ * not the same as access: sensitive, which asks for confirmation. openWorldHint: the tool reaches a
+ * system outside the platform. idempotentHint: a PUT-style tool, the same call has the same effect.
+ * `since` (DX-101) is the release that added the tool, from tools-since.ts; "unreleased" is the next one.
+ */
+export const annotations = (t: Tool) => ({
   readOnlyHint: t.access === "read",
-  destructiveHint: t.access === "sensitive",
-  openWorldHint: false,
+  destructiveHint: t.destructive === true,
+  idempotentHint: t.idempotent === true,
+  openWorldHint: t.openWorld === true,
   ...(TOOL_SINCE[t.name] ? { since: TOOL_SINCE[t.name] } : {}),
 });
+
+// ---------- typed results (DX-76) ----------
+
+/** What a tool without a generated or hand-written schema still promises: an object. */
+const OPEN_OUTPUT = { type: "object", additionalProperties: true };
+const CONFIRMATION_REPLY = {
+  type: "object",
+  description: "The call needs the user's confirmation first: nothing was changed",
+  properties: {
+    confirmationRequired: { const: true },
+    tool: { type: "string" },
+    change: { type: "string" },
+    confirmationToken: { type: "string" },
+    expiresInSeconds: { type: "number" },
+    next: { type: "string" },
+  },
+  required: ["confirmationRequired", "confirmationToken"],
+};
+const APPROVAL_REPLY = {
+  type: "object",
+  description: "The org requires a second member's approval first: nothing was changed",
+  properties: {
+    approvalRequired: { const: true },
+    approvalId: { type: "string" },
+    status: { type: "string" },
+    change: { type: "string" },
+    next: { type: "string" },
+  },
+  required: ["approvalRequired"],
+};
+const DRY_RUN_REPLY = {
+  type: "object",
+  description: "With dryRun: true, the API's answer for the change it would have made",
+};
+
+/**
+ * The outputSchema of a tool: its result (the generated schema of its `op`, or its hand-written
+ * `output`), and for a tool that can write also the three replies that are not that result: the
+ * confirmation question, the approval request and a dry run. The root is an object, as clients
+ * require; the alternatives are anyOf because a dry run's answer can also fit the result schema.
+ */
+export function outputSchemaOf(t: Tool): Record<string, unknown> {
+  const result = t.output ?? OUTPUTS[t.name] ?? OPEN_OUTPUT;
+  return t.access === "read"
+    ? result
+    : { type: "object", anyOf: [result, CONFIRMATION_REPLY, APPROVAL_REPLY, DRY_RUN_REPLY] };
+}
+
+/** structuredContent of a result: an object as is, an array as {items}, anything else as {value}. */
+export const structured = (v: unknown): Record<string, unknown> =>
+  Array.isArray(v)
+    ? { items: v }
+    : v !== null && typeof v === "object"
+      ? (v as Record<string, unknown>)
+      : v === null || v === undefined
+        ? {}
+        : { value: v };
 
 // ---------- JSON-RPC ----------
 
@@ -164,6 +252,11 @@ const reply = (
 const text = (s: string, isError = false) => ({
   ...(isError ? { isError: true } : {}),
   content: [{ type: "text", text: s }],
+});
+/** A tool's answer: the JSON as text, and the same value as structuredContent (DX-76). */
+const answer = (v: unknown) => ({
+  ...text(JSON.stringify(v, null, 2)),
+  structuredContent: structured(v),
 });
 
 /**
@@ -192,7 +285,18 @@ const failure = (e: unknown) => {
 };
 
 const INSTRUCTIONS =
-  "Bivrotha is a consent-first customer data platform. Start with whoami (and doctor when something does not work). Most tools take orgId; it defaults to BIVROTHA_ORG. Tools marked destructive change sharing, consent, destinations or keys: describe the change to the user and only call again with the confirmationToken from the answer after they agree (a bare confirm: true is refused). Never print bvk_ secrets or tokens back to the user unless they asked for them. Docs: https://bivrotha.com/llms.txt";
+  "Bivrotha is a consent-first customer data platform. Start with whoami (and doctor when something does not work). Most tools take orgId; it defaults to BIVROTHA_ORG. Tools that change sharing, consent, destinations or keys return confirmationRequired first: describe the change to the user and only call again with the confirmationToken from the answer after they agree (a bare confirm: true is refused). Never print bvk_ secrets or tokens back to the user unless they asked for them. Results come as text and as structuredContent that matches the tool's outputSchema. Docs: search_docs, the resources bivrotha://docs/<slug> (resources/list), or https://bivrotha.com/llms.txt. Prompts (prompts/list) walk through integrating, debugging a missing event, building an audience, reviewing consent and rotating a key.";
+
+/** The instructions of a connection: the fixed text, and which toolsets it serves and which it can add. */
+function instructions(c: Config): string {
+  const served = servedToolsets(c);
+  const more = TOOLSETS.filter((n) => !served.includes(n));
+  return `${INSTRUCTIONS} Toolsets served: ${served.join(", ")}.${
+    more.length
+      ? ` Not served: ${more.join(", ")} (add ?toolsets=a,b to the server URL, or set BIVROTHA_MCP_TOOLSETS; core is always served).`
+      : ""
+  }`;
+}
 
 /** Asks the user through the client; undefined when the client cannot be asked right now (timeout, transport error). */
 async function ask(tool: Tool, a: Args, c: Config): Promise<"accepted" | "declined" | undefined> {
@@ -223,6 +327,7 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
     name?: string;
     arguments?: Args;
     protocolVersion?: string;
+    uri?: string;
   };
   switch (req.method) {
     case "initialize": {
@@ -230,9 +335,9 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
       return reply(req.id, {
         result: {
           protocolVersion: PROTOCOL_VERSIONS.includes(want) ? want : PROTOCOL_VERSIONS[0],
-          capabilities: { tools: { listChanged: false } },
+          capabilities: { tools: { listChanged: false }, resources: {}, prompts: {} },
           serverInfo: { name: c.name ?? "bivrotha", version: VERSION },
-          instructions: INSTRUCTIONS,
+          instructions: instructions(c),
         },
       });
     }
@@ -245,10 +350,63 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
             name: t.name,
             description: t.description,
             inputSchema: withDryRun(t, withToken(t)),
+            outputSchema: outputSchemaOf(t),
             annotations: annotations(t),
           })),
         },
       });
+    case "resources/list":
+      try {
+        return reply(req.id, { result: { resources: await listDocResources(c) } });
+      } catch (e) {
+        return reply(req.id, { error: { code: -32603, message: (e as Error).message } });
+      }
+    case "resources/templates/list":
+      return reply(req.id, {
+        result: {
+          resourceTemplates: [
+            {
+              uriTemplate: `${DOCS_URI}{slug}`,
+              name: "Bivrotha docs page",
+              description:
+                "A docs page as Markdown, e.g. bivrotha://docs/ai-agents; resources/list names the pages",
+              mimeType: "text/markdown",
+            },
+          ],
+        },
+      });
+    case "resources/read": {
+      const uri = typeof p.uri === "string" ? p.uri : "";
+      try {
+        const page = await readDocResource(c, uri);
+        if (page === "invalid")
+          return reply(req.id, {
+            error: { code: -32602, message: `Unknown resource ${uri}: use ${DOCS_URI}<slug>` },
+          });
+        if (!page)
+          return reply(req.id, { error: { code: -32002, message: `Resource not found: ${uri}` } });
+        return reply(req.id, { result: { contents: [page] } });
+      } catch (e) {
+        return reply(req.id, { error: { code: -32603, message: (e as Error).message } });
+      }
+    }
+    case "prompts/list":
+      return reply(req.id, {
+        result: {
+          prompts: PROMPTS.map((x) => ({
+            name: x.name,
+            description: x.description,
+            arguments: x.arguments,
+          })),
+        },
+      });
+    case "prompts/get": {
+      const got = getPrompt(p.name ?? "", p.arguments ?? {});
+      return reply(
+        req.id,
+        "error" in got ? { error: { code: -32602, message: got.error } } : { result: got },
+      );
+    }
     case "tools/call": {
       const tool = visibleTools(c).find((t) => t.name === p.name);
       if (!tool) {
@@ -257,7 +415,7 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
           error: {
             code: -32602,
             message: hidden
-              ? `Tool ${p.name} is not available in this mode (read-only, allowlist or missing edge key)`
+              ? `Tool ${p.name} is not available in this mode (read-only, allowlist, toolsets or missing edge key)`
               : `Unknown tool ${p.name}`,
           },
         });
@@ -275,6 +433,7 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
                 { type: "text", text: JSON.stringify(out, null, 2) },
                 { type: "text", text: "To apply: call again without dryRun" },
               ],
+              structuredContent: structured(out),
             },
           });
         } catch (e) {
@@ -297,26 +456,20 @@ export async function handleMessage(req: Req, c: Config): Promise<Res | undefine
         }
         if (!confirmed)
           return reply(req.id, {
-            result: text(
-              JSON.stringify(
-                {
-                  confirmationRequired: true,
-                  tool: tool.name,
-                  change: tool.preview?.(args) ?? `Run ${tool.name}.`,
-                  confirmationToken: await issueToken(c, tool.name, args),
-                  expiresInSeconds: CONFIRMATION_TTL_S,
-                  next: "Describe this change to the user. Only if they agree, call the tool again with the same arguments plus this confirmationToken. It works once, for these arguments only.",
-                },
-                null,
-                2,
-              ),
-            ),
+            result: answer({
+              confirmationRequired: true,
+              tool: tool.name,
+              change: tool.preview?.(args) ?? `Run ${tool.name}.`,
+              confirmationToken: await issueToken(c, tool.name, args),
+              expiresInSeconds: CONFIRMATION_TTL_S,
+              next: "Describe this change to the user. Only if they agree, call the tool again with the same arguments plus this confirmationToken. It works once, for these arguments only.",
+            }),
           });
         runArgs = { ...boundArgs(args), confirm: true };
       } else if ("confirmationToken" in args) runArgs = boundArgs(args);
       try {
         const out = await runWithApproval(tool, runArgs, c);
-        return reply(req.id, { result: text(JSON.stringify(out, null, 2)) });
+        return reply(req.id, { result: answer(out) });
       } catch (e) {
         return reply(req.id, { result: failure(e) });
       }

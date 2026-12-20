@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "propose_taxonomy_nodes",
   access: "write",
+  toolset: "events",
+  op: "POST /taxonomy/proposals",
   preview: (a) =>
     `propose ${Array.isArray(a.nodes) ? a.nodes.length : 0} taxonomy node(s) for review by the platform owner`,
   description:

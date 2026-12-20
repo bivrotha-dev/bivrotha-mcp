@@ -15,6 +15,8 @@ interface MgmtEvent {
 export const tool: Tool = {
   name: "list_webhook_events",
   access: "read",
+  toolset: "config",
+  op: "GET /webhooks/events",
   description:
     "List the management events a webhook subscription can name (`events` of a webhook): flag.kill, flag.guardrail_breach, experiment.rollback, experiment.decision_change, journey.pause, audience.size_below_min, prediction.drift and every other audit action, with when each is sent and the keys of its `detail`. Use it to set up on-call alerts; pass `prefix` (e.g. `flag.`) to narrow the list. `list_webhook_event_types` adds sample bodies and JSON Schemas.",
   inputSchema: obj({

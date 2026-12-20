@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_schema_settings",
   access: "read",
+  toolset: "events",
+  op: "GET /schemas/settings",
   description:
     "Per event name: allowed schema changes (none, minor, major) and sensitive attributes " +
     "with the purposes allowed to keep each. Rows with source vocabulary are the default " +

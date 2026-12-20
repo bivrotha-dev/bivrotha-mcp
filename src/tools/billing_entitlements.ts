@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "billing_entitlements",
   access: "read",
+  toolset: "billing",
+  op: "GET /billing/entitlements",
   description:
     "Every plan feature with whether the org's plan includes it, the routes it gates, whether it was " +
     "used in the last 30 days and how many stored resources depend on it (GET /billing/entitlements). " +

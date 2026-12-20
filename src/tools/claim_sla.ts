@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "claim_sla",
   access: "sensitive",
+  toolset: "billing",
+  op: "POST /billing/sla/claims",
   preview: (a) =>
     `Claim the SLA credit for ${String(a.period)}: a negative line on the org's next open invoice.`,
   description:

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "recommend_strategies",
   access: "read",
+  toolset: "analytics",
+  op: "GET /recommend/strategies",
   description:
     "Model cards of the recommendation strategies: what each uses and needs, its refresh, 30-day live quality and the daily offline replay on one catalog (`catalog`; default the org's only catalog, else default). offline has hitRate (the held-out item itself in the top k), mrr, attributeHitRate (share of people whose top k held an item sharing the held-out item's brand, category, size, priceBand, owner or productKey), coverage, ownerTop10Share, ownerGini and novelty; offlineByCatalog has every catalog's. Compare with the popular baseline; on one-of-a-kind items read attributeHitRate, not hitRate.",
   inputSchema: obj({

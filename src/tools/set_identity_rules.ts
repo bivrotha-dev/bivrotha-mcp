@@ -7,6 +7,9 @@ const METHODS = ["network_handoff", "contact_token", "account_id", "property_id"
 export const tool: Tool = {
   name: "set_identity_rules",
   access: "sensitive",
+  toolset: "people",
+  op: "PUT /identity/rules",
+  idempotent: true,
   preview: (a) =>
     `Save new identity rules (priority ${JSON.stringify(a.priority)})` +
     (a.sharedDeviceWeight !== undefined

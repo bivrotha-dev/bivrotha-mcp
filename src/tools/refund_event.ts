@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "refund_event",
   access: "write",
+  toolset: "events",
+  op: "POST /events/refunds",
+  openWorld: true,
   description:
     "Refund a purchase event in full (omit amount) or in part. A purchase not stored yet gets " +
     "a pending refund that applies when it arrives; 422 when it exceeds what is left.",

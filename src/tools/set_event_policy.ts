@@ -7,6 +7,9 @@ const PII_ACTION = { type: "string", enum: ["off", "flag", "redact", "block"] };
 export const tool: Tool = {
   name: "set_event_policy",
   access: "sensitive",
+  toolset: "events",
+  op: "PUT /events/policy",
+  idempotent: true,
   preview: (a) =>
     `Replace the event policy of property ${String(a.propertyId)}: schemaMode=${String(a.schemaMode ?? "warn")}, ` +
     `piiMode=${String(a.piiMode ?? "redact")}, ${Object.keys((a.rules as object) ?? {}).length} rule(s). The edge applies it within ~30 seconds.`,

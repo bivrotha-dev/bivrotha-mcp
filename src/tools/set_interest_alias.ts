@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "set_interest_alias",
   access: "write",
+  toolset: "people",
+  op: "PUT /interests/aliases",
+  idempotent: true,
   preview: (a) =>
     `fold ${JSON.stringify(a.from)} onto "${String(a.to)}" for ${String(a.kind)} interests`,
   description:

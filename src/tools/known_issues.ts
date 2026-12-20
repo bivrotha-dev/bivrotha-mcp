@@ -6,6 +6,8 @@ import type { Tool } from "./_types.js";
 export const tool: Tool = {
   name: "known_issues",
   access: "read",
+  toolset: "debug",
+  op: "GET /known-issues",
   description:
     "What does not work yet, and the workaround for each: the open known issues, optionally of one area or one package (with version, only those that affect it). Public data, needs no token. Read it before debugging a failure; doctor includes the ones that affect this setup.",
   inputSchema: obj({

@@ -5,6 +5,9 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "put_wearer",
   access: "write",
+  toolset: "people",
+  op: "PUT /profiles/wearers",
+  idempotent: true,
   description:
     "Set one wearer of a person (create or replace; the person's other wearers are not touched). A wearer is a named sub-profile with its own sizes, e.g. a child with {\"footwear.size_kids\": [\"3Y\"]}. relation self means the person; any other relation is someone else, so an event for that wearer never moves the person's own sizes. At most 20 wearers per person.",
   inputSchema: obj(

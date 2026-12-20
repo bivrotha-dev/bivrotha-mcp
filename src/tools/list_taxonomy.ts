@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "list_taxonomy",
   access: "read",
+  toolset: "events",
+  op: "GET /taxonomy",
   description:
     "The network taxonomy this org maps events to (GET /taxonomy): id (parent, a dot, the label as a " +
     "slug), parent, label, halfLifeDays and sensitive. Version 1 has 171 nodes with a commerce " +

@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "get_aspect",
   access: "read",
+  toolset: "events",
+  op: "GET /aspects/{key}",
   description:
     "One aspect with its value schema (JSON Schema of the value: the shape to send), range, unit, " +
     "consent rules (requiresConsent), outgoing/incoming relations (derived_from, implies, " +

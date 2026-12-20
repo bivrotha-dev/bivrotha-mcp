@@ -1,10 +1,14 @@
 import { edge, obj, opt, post, S, str, testEnvelope, testFlag } from "./_lib.ts";
+import { OUT } from "./_outputs.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: events. */
 export const tool: Tool = {
   name: "send_test_event",
   access: "write",
+  toolset: "events",
+  output: OUT.send_test_event,
+  openWorld: true,
   edge: true,
   description:
     "Send one test event through the edge (fresh UUID id, analytics purpose) to validate a schema and key. The edge normalises the event name to lower-case snake/dot case ('Order Completed' is stored as order_completed, with a name_normalised warning). Then call explain_event with the returned eventId. dedupeKey (1 to 256 characters) makes the event a natural-key send: a later event of the same name with the same key is a duplicate of this one. The response carries replayed, payloadMismatches and, on a duplicate, duplicateOf, firstReceivedAt and payloadMatches as the edge answered.",
@@ -19,7 +23,10 @@ export const tool: Tool = {
           "Your sequence number for this event within one subject (a non-negative whole number; a decimal string beyond 2^53). When two writes of one trait carry one, the higher wins whatever their occurredAt. Omit it to order by occurredAt.",
       },
       dedupeKey: S.str,
-      groupId: { type: "string", description: "The group (store, team, account) the event is about" },
+      groupId: {
+        type: "string",
+        description: "The group (store, team, account) the event is about",
+      },
       country: S.str,
       subdivision: S.str,
       gpc: { type: "boolean" },

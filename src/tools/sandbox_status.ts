@@ -5,6 +5,8 @@ import type { Tool } from "./_types.ts";
 export const tool: Tool = {
   name: "sandbox_status",
   access: "read",
+  toolset: "config",
+  op: "GET /agents/sandbox",
   description:
     "The seed of a seeded sandbox (GET /agents/sandbox): dataset (commerce or saas), status " +
     "(running, ready, failed, retired), the counts it holds now and what a finished seed holds " +

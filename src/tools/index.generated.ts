@@ -181,6 +181,7 @@ import { tool as list_sources } from "./list_sources.ts";
 import { tool as list_support_tickets } from "./list_support_tickets.ts";
 import { tool as list_taxonomy } from "./list_taxonomy.ts";
 import { tool as list_taxonomy_proposals } from "./list_taxonomy_proposals.ts";
+import { tool as list_teams } from "./list_teams.ts";
 import { tool as list_versions } from "./list_versions.ts";
 import { tool as list_wearers } from "./list_wearers.ts";
 import { tool as list_webhook_event_types } from "./list_webhook_event_types.ts";
@@ -515,6 +516,7 @@ export const TOOLS: Tool[] = [
   list_support_tickets,
   list_taxonomy,
   list_taxonomy_proposals,
+  list_teams,
   list_versions,
   list_wearers,
   list_webhook_event_types,

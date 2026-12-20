@@ -159,6 +159,7 @@ const NAMES = [
   "list_support_tickets",
   "list_taxonomy",
   "list_taxonomy_proposals",
+  "list_teams",
   "list_versions",
   "list_wearers",
   "list_webhook_event_types",

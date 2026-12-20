@@ -36,7 +36,11 @@ export const tool: Tool = {
       seenIds: LIST(1000),
       limit: { type: "integer", minimum: 1, maximum: 1000 },
       filters: { type: "object", description: "priceMin, priceMax, owners, brands, strict, ..." },
-      rules: { type: "object", description: "pin, boost, bury, diversity" },
+      rules: {
+        type: "object",
+        description:
+          "pin, boost, bury, diversity, affinity {price, condition}, statedPreference {weight, perField}, networkInterests. A boost or bury entry is {field, weight} with one matcher: value, values, range {gte, gt, lte, lt} or decay (e.g. 14d), e.g. boost [{field: priceVsReference, range: {lte: 0.8}, weight: 0.5}]. networkInterests: false keeps the network's interests out of the ranking. Sending rules replaces the slot's rules, so repeat the ones to keep.",
+      },
       scope: {
         type: "object",
         properties: { owner: { type: "string", minLength: 1, maxLength: 256 } },

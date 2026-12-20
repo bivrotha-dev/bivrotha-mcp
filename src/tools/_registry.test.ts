@@ -93,6 +93,7 @@ const NAMES = [
   "get_job",
   "get_labels",
   "get_limits",
+  "get_org_policy",
   "get_prediction_score",
   "get_preferences",
   "get_probe_windows",

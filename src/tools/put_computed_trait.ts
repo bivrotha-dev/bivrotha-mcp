@@ -15,6 +15,7 @@ const AGGS = [
   "completeness",
   "top_k",
   "ratio",
+  "expr",
 ];
 
 /** Group: profiles (PF-118). */
@@ -30,7 +31,9 @@ export const tool: Tool = {
     "groupBy makes count, sum, avg, min or max per value of an event field (read as `<name>.<key>`, at most maxKeys, default 20); agg top_k lists the k most frequent values of property; agg ratio takes ratio {numerator, denominator}, two other traits, and no event. " +
     "A sum, avg, min, max, first or last over a money amount never adds two currencies: with several in the window it has no value unless currency pins one (convert: true also converts the others, approximately). " +
     "A new definition is backfilled from the events already stored: profiles show its value once the engine has loaded the definition on its next sync and the backfill has run, not at the moment of the call. " +
-    "Changing a definition recounts it the same way. Audiences read it with a `computed` leaf.",
+    "Changing a definition recounts it the same way. Audiences read it with a `computed` leaf. " +
+    "window replaces windowDays: {type: calendar_month} counts the month so far, {type: period, start_trait} counts since the date a trait holds (a billing period start), {type: rolling, days}; counted in UTC day buckets, so at most 366 days back. " +
+    "agg expr takes expr, a formula over other computed traits and `trait:<path>` values (`used / trait:limits.crossposts`, days_until(trait:billing.period_end), min, max) and no event; a missing operand or a zero divisor gives no value, never 0. aspect also writes the value to a number, ratio or score aspect.",
   inputSchema: obj(
     {
       orgId: S.org,
@@ -45,6 +48,19 @@ export const tool: Tool = {
       property: { type: "string", description: "Attribute path to aggregate (not for count or last_at)" },
       agg: { type: "string", enum: AGGS },
       windowDays: { type: "integer", minimum: 0, maximum: 366, description: "0 = lifetime total" },
+      window: {
+        type: "object",
+        properties: {
+          type: { type: "string", enum: ["rolling", "calendar_month", "period"] },
+          days: { type: "integer", minimum: 1, maximum: 366 },
+          utc_offset_minutes: { type: "integer", minimum: -840, maximum: 840 },
+          start_trait: { type: "string", description: "period: the trait holding the start date" },
+        },
+        required: ["type"],
+        description: "Instead of windowDays: the month so far, since a date trait, or rolling days",
+      },
+      expr: { type: "string", maxLength: 512, description: "agg expr only: the formula" },
+      aspect: { type: "string", description: "Also write the value to this number, ratio or score aspect" },
       groupBy: { type: "string", description: "Event field whose value is the key (count, sum, avg, min, max)" },
       maxKeys: { type: "integer", minimum: 1, maximum: 50, description: "Keys kept with groupBy, default 20" },
       k: { type: "integer", minimum: 1, maximum: 20, description: "top_k: values reported, default 5" },

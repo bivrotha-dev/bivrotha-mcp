@@ -176,6 +176,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `alerts_list` | next release |
 | `alias_identities_batch` | next release |
 | `alias_identity` | 0.5.0 |
+| `annotations_create` | next release |
 | `apply_interest_aliases` | next release |
 | `apply_mapping_suggestions` | next release |
 | `approve_learned_schema` | next release |

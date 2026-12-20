@@ -24,6 +24,8 @@ import { tool as approve_learned_schema } from "./approve_learned_schema.ts";
 import { tool as aspect_coverage } from "./aspect_coverage.ts";
 import { tool as aspect_question } from "./aspect_question.ts";
 import { tool as aspect_usage } from "./aspect_usage.ts";
+import { tool as attach_audience_destination } from "./attach_audience_destination.ts";
+import { tool as audience_destination_status } from "./audience_destination_status.ts";
 import { tool as audience_from_template } from "./audience_from_template.ts";
 import { tool as audience_history } from "./audience_history.ts";
 import { tool as audience_overlap } from "./audience_overlap.ts";
@@ -432,6 +434,7 @@ import { tool as seasonality } from "./seasonality.ts";
 import { tool as seed_property } from "./seed_property.ts";
 import { tool as send_test_event } from "./send_test_event.ts";
 import { tool as set_aspect_domain } from "./set_aspect_domain.ts";
+import { tool as set_audience_destination_enabled } from "./set_audience_destination_enabled.ts";
 import { tool as set_billing_limits } from "./set_billing_limits.ts";
 import { tool as set_catalog_synonyms } from "./set_catalog_synonyms.ts";
 import { tool as set_category_map } from "./set_category_map.ts";
@@ -526,6 +529,8 @@ export const TOOLS: Tool[] = [
   aspect_coverage,
   aspect_question,
   aspect_usage,
+  attach_audience_destination,
+  audience_destination_status,
   audience_from_template,
   audience_history,
   audience_overlap,
@@ -934,6 +939,7 @@ export const TOOLS: Tool[] = [
   seed_property,
   send_test_event,
   set_aspect_domain,
+  set_audience_destination_enabled,
   set_billing_limits,
   set_catalog_synonyms,
   set_category_map,

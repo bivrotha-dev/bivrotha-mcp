@@ -153,6 +153,7 @@ const NAMES = [
   "list_webhooks",
   "lookalike_backtest",
   "lookalike_budget",
+  "lookalike_item_audience",
   "lookalike_query",
   "lookalike_score",
   "lookalike_seeds",

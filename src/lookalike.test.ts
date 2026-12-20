@@ -232,3 +232,32 @@ describe("0.4.0: score, paging, typed errors", () => {
     expect(r403.result.content[0].text).toContain("server_only:");
   });
 });
+
+describe("RC-108, RC-111: explain on score, the audience of an item", () => {
+  it("lookalike_score sends explain only when asked", async () => {
+    const f = ok({ status: "ok", score: 0.7, percentile: 91 });
+    await rpc("lookalike_score", { seed: "s", accountId: "u1", explain: true }, f, {
+      apiKey: "bvk_x",
+      propertyId: "p",
+    });
+    expect(sent(f).body).toMatchObject({ seed: "s", explain: true });
+    const g = ok({ status: "ok", score: 0.7, percentile: 91 });
+    await rpc("lookalike_score", { seed: "s", accountId: "u1" }, g, { apiKey: "bvk_x", propertyId: "p" });
+    expect(sent(g).body).not.toHaveProperty("explain");
+  });
+
+  it("lookalike_item_audience posts the item to the management API, in read-only mode too", async () => {
+    const f = ok({ status: "insufficient_support" });
+    const r = await rpc(
+      "lookalike_item_audience",
+      { orgId: "o1", catalog: "shop", itemId: "sku-1", minCosine: 0.7 },
+      f,
+      { readOnly: true },
+    );
+    expect(r.result.isError).toBeUndefined();
+    const s = sent(f);
+    expect(s.url).toContain("/lookalike/item-audience?");
+    expect(s.method).toBe("POST");
+    expect(s.body).toEqual({ catalog: "shop", itemId: "sku-1", minCosine: 0.7 });
+  });
+});

@@ -27,7 +27,7 @@ export const tool: Tool = {
     outcomes: {
       ...strs,
       description:
-        'Limit the answer, e.g. ["conversion","categories"]. Also next_attributes, price_band, condition, owners, engagement and attribute:attributes.<key> (at most 8 attribute: paths); these are site scope only',
+        'Limit the answer, e.g. ["conversion","categories"]. Also next_attributes, price_band, condition, owners, engagement and attribute:attributes.<key> (at most 8 attribute: paths); these are site scope only. incentive_responsiveness is the use of each incentive type (coupon, cashback, free_shipping, ...) among the visitors that converted, over your base rate',
     },
     explain: { type: "boolean", description: "Top contributing dimensions" },
   }),

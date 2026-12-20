@@ -153,6 +153,7 @@ const NAMES = [
   "list_account_exports",
   "list_account_imports",
   "list_all",
+  "list_approvals",
   "list_aspect_changes",
   "list_aspect_collisions",
   "list_aspect_types",

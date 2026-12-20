@@ -282,6 +282,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_account_exports` | 0.5.0 |
 | `list_account_imports` | next release |
 | `list_all` | 0.5.0 |
+| `list_approvals` | next release |
 | `list_aspect_changes` | 0.5.0 |
 | `list_aspect_collisions` | next release |
 | `list_aspect_types` | next release |

@@ -14,7 +14,7 @@ export const tool: Tool = {
     "newest first. Events and state move back to the profiles they came from. It cannot be undone in bulk: " +
     "the same people join again only on their next observation, if the rules allow it.",
   description:
-    "Split the existing merges the ACTIVE identity rules forbid (POST /identity/rules/reapply, EV-82); saving rules never touches what is already joined. " +
+    "Split the existing merges the ACTIVE identity rules forbid (POST /identity/rules/reapply); saving rules never touches what is already joined. " +
     "dryRun is true by default and answers what preview_identity_rules answers for the active rules (wouldNotMerge and samples). " +
     "dryRun false starts a background job, answers {jobId} and needs the user's confirmation (confirm: true, then the confirmationToken); follow it with jobId, " +
     "which reads GET /identity/rules/reapply/{jobId}: status queued, running, done (result: split, skipped, eventsMoved, remaining), failed or cancelled. " +

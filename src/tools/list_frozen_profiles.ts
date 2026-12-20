@@ -8,7 +8,7 @@ export const tool: Tool = {
   toolset: "people",
   op: "GET /identity/frozen",
   description:
-    "Profiles that hold more identifiers than their cap (GET /identity/frozen, EV-80): profileId, subject, keys, keysByMethod, the cap that applies (the profile's own, else the rules' clusterCap, else 50), when it froze and whether a review kept it frozen (reviewedAt). A frozen profile takes no new keys and no merges (an alias call answers 409 identity_frozen); everything on it keeps working. reviewed=false lists those nobody has looked at. limit is 100 by default, at most 1000; pass nextCursor as cursor. review_identity decides one.",
+    "Profiles that hold more identifiers than their cap (GET /identity/frozen): profileId, subject, keys, keysByMethod, the cap that applies (the profile's own, else the rules' clusterCap, else 50), when it froze and whether a review kept it frozen (reviewedAt). A frozen profile takes no new keys and no merges (an alias call answers 409 identity_frozen); everything on it keeps working. reviewed=false lists those nobody has looked at. limit is 100 by default, at most 1000; pass nextCursor as cursor. review_identity decides one.",
   inputSchema: obj({
     orgId: S.org,
     reviewed: { type: "string", enum: ["true", "false"] },

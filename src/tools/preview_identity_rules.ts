@@ -17,7 +17,7 @@ export const tool: Tool = {
   toolset: "people",
   op: "POST /identity/rules/preview",
   description:
-    "What identity rules would have done to the merges and refused links already stored (POST /identity/rules/preview, EV-82), before they are saved. " +
+    "What identity rules would have done to the merges and refused links already stored (POST /identity/rules/preview), before they are saved. " +
     "Give priority and limits as set_identity_rules takes them, and days (1 to 90, default 30). The answer counts the merges of the window the rules would not have made " +
     "(wouldNotMerge: the method is not in the priority, or a limit is exceeded) and the refused links they would have made (wouldMerge), with up to 20 samples of each. " +
     "Limits are checked against each profile as it stands now. Nothing is saved or changed; the active rules stay as they are.",

@@ -15,7 +15,7 @@ export const tool: Tool = {
     `${String(a.to)}: the profile, its preferences, groups and consent state follow the new id ` +
     "and the old id keeps reaching it.",
   description:
-    "Change an account id, or merge two accounts (POST /identity/rekey, EV-81). from and to are account:<id> subjects. The profile keeps its history under the new id and the old id stays a retired id that still reaches it. A new id that belongs to another profile is a 409 target_exists unless merge is true, which merges the two profiles (unmerge_identities reverses it with the mergeId). dryRun true answers what would move and changes nothing; a real run needs the user's confirmation (confirm: true, then the confirmationToken).",
+    "Change an account id, or merge two accounts (POST /identity/rekey). from and to are account:<id> subjects. The profile keeps its history under the new id and the old id stays a retired id that still reaches it. A new id that belongs to another profile is a 409 target_exists unless merge is true, which merges the two profiles (unmerge_identities reverses it with the mergeId). dryRun true answers what would move and changes nothing; a real run needs the user's confirmation (confirm: true, then the confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,

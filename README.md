@@ -368,6 +368,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_request` | next release |
 | `get_rights_policy` | next release |
 | `get_schema_bundle` | ? |
+| `get_score_value` | ? |
 | `get_sensitive_terms` | 0.5.0 |
 | `get_size_conversions` | next release |
 | `get_sla` | 0.5.0 |
@@ -429,6 +430,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_audit_actions` | next release |
 | `list_audit_streams` | next release |
 | `list_campaign_links` | ? |
+| `list_catalog_actions` | ? |
 | `list_catalog_changes` | next release |
 | `list_catalog_items` | 0.5.0 |
 | `list_computed_trait_sets` | next release |
@@ -481,6 +483,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_sandboxes` | next release |
 | `list_schema_settings` | 0.5.0 |
 | `list_schemas` | 0.5.0 |
+| `list_scores` | ? |
 | `list_sdk_versions` | next release |
 | `list_sensitive_terms` | next release |
 | `list_sources` | 0.5.0 |
@@ -596,6 +599,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `put_risk_flag_key` | next release |
 | `put_schema` | 0.5.0 |
 | `put_schema_settings` | 0.5.0 |
+| `put_score` | ? |
 | `put_standing_query` | next release |
 | `put_touch_type` | next release |
 | `put_wearer` | next release |

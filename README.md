@@ -204,6 +204,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_readiness` | ? |
 | `get_recommend_settings` | 0.5.0 |
 | `get_sensitive_terms` | 0.5.0 |
+| `get_size_conversions` | next release |
 | `get_sla` | 0.5.0 |
 | `get_slo_history` | 0.5.0 |
 | `get_support_info` | ? |

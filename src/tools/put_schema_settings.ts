@@ -17,7 +17,7 @@ export const tool: Tool = {
     "property's own and replaces the org-wide one for it. interestSignal (none, weak, normal, " +
     "strong; default normal) sets how much the event builds interest: none keeps the event and " +
     "builds no interest, session or action; interestSignalByRole overrides it per context.role " +
-    "(staff and support build none unless set). Renames and deprecations (EV-60): aliases are " +
+    "(staff and support build none unless set). Renames and deprecations: aliases are " +
     "old event names that now mean this event (the edge stores them under this name and warns " +
     "renamed:use_<name>, 409 alias_conflict when a name is taken), fieldAliases maps an old " +
     "attribute to its new one, deprecated ({since, sunset, replacement}; null clears) marks the " +

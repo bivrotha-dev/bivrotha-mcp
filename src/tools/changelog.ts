@@ -9,11 +9,7 @@ export const tool: Tool = {
   op: "GET /changelog",
   description:
     "Dated changes to the APIs, SDKs, CLI, MCP server and dashboard, newest first, each with " +
-<<<<<<< HEAD
     "id, kind, releasedAt (when it went live; null = merged but not released), effective, breaking, " +
-=======
-    "id, kind, releasedAt (when it went live; null = merged, not released), effective, breaking, " +
->>>>>>> cx/fix8/ts-tests-b
     "area and the package versions it shipped in (GET /changelog; public, needs no token). " +
     "Check it before upgrading a package: breaking: true lists only the changes that need a " +
     'change in the caller\'s code; kind: "gating,pricing,limits" lists the announced changes ' +
@@ -31,7 +27,7 @@ export const tool: Tool = {
     },
     released: {
       type: "boolean",
-      description: "true: only live entries; false: only entries merged but not released",
+      description: "true: only live entries; false: only entries merged but not live yet",
     },
     area: {
       type: "string",

@@ -2,7 +2,7 @@
 
 All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [semver](https://semver.org/) (see STABILITY.md).
 
-## [Unreleased]
+## [0.5.0] - 2026-12-22
 
 ### Added
 
@@ -33,26 +33,6 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 - Tools `recommend_evaluation_start` and `recommend_evaluation_get` (RC-87): evaluate a recommendation slot configuration offline against the current one before shipping it, and read the two metric sets and their difference. `recommend_strategies` (RC-86): the model cards with the daily offline replay per catalog (attribute hit rates, coverage, owner concentration, novelty).
 - Tool `config_drift` (read): the resources a config file manages that were edited outside the file since the last apply (`GET /config/drift`), with who edited them and how.
 - Tool `catalog_feeds` (list, columns, create, update, run, rotate_token, delete): pull feeds that fill a catalog, changed in place with PATCH, with `fieldMap`, delta runs (`full`) and hook token rotation.
-
-### Changed
-
-- `destructiveHint` is true only for a tool that deletes or overwrites (it was true for every tool that needs confirmation); `openWorldHint` is true for the tools that reach a system outside the platform, `idempotentHint` for the PUT-style tools.
-- The server exits with `not_a_management_token` when `BIVROTHA_TOKEN` starts with `bvk_` or `bvp_`; the message never holds the token.
-- `lookup_profile` `keys` is described as globs over `<section>.<key>`, e.g. `interest.fashion/*, trait.plan`.
-
-## [0.5.0] - 2026-12-19
-
-### Changed
-
-- A sensitive call is confirmed with a single-use `confirmationToken` (`bvc_`, 5 minutes, bound to
-  the tool and the arguments), not by the model setting `confirm: true`. A bare `confirm: true`
-  returns `confirmationRequired` again; `confirm` stays in the schemas for this minor version.
-  Errors: `confirmation_token_invalid`, `confirmation_token_expired`,
-  `confirmation_arguments_changed`.
-- `save_flag` with `confirm: true` (a prod property) needs the token too.
-
-### Added
-
 - Elicitation: when the client declares the capability, the user is asked through the client
   (stdio and the hosted endpoint). `Config.elicit`, `Config.confirmations` and the `stdioServer`
   transport are the seams.
@@ -62,6 +42,23 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
   `approval_digest_mismatch`.
 - `canonicalJson`, `canonicalHash`, `sha256Hex` exports (the CLI's `planDigest` canonicalisation).
 - `test/client-smoke.mjs`, a minimal Streamable HTTP client for checking an endpoint.
+
+### Changed
+
+- `destructiveHint` is true only for a tool that deletes or overwrites (it was true for every tool that needs confirmation); `openWorldHint` is true for the tools that reach a system outside the platform, `idempotentHint` for the PUT-style tools.
+- The server exits with `not_a_management_token` when `BIVROTHA_TOKEN` starts with `bvk_` or `bvp_`; the message never holds the token.
+- `lookup_profile` `keys` is described as globs over `<section>.<key>`, e.g. `interest.fashion/*, trait.plan`.
+- A sensitive call is confirmed with a single-use `confirmationToken` (`bvc_`, 5 minutes, bound to
+  the tool and the arguments), not by the model setting `confirm: true`. A bare `confirm: true`
+  returns `confirmationRequired` again; `confirm` stays in the schemas for this minor version.
+  Errors: `confirmation_token_invalid`, `confirmation_token_expired`,
+  `confirmation_arguments_changed`.
+- `save_flag` with `confirm: true` (a prod property) needs the token too.
+
+### Migration
+
+- Clients that pre-set `confirm: true` must now send the `confirmationToken` returned by the first call.
+- The management token must be a management token: a `bvk_` or `bvp_` value is now refused with `not_a_management_token`.
 
 ## [0.4.0] - 2026-12-18
 

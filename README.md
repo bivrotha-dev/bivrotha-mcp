@@ -161,631 +161,631 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 <!-- since:tools:start -->
 | Tool | Since |
 |---|---|
-| `accept_property_move` | next release |
+| `accept_property_move` | 0.5.0 |
 | `account_export_schema` | 0.5.0 |
-| `activate_consent_settings_version` | next release |
-| `add_audience_members` | next release |
-| `add_preference_entries` | next release |
-| `add_suppression` | next release |
-| `alert_ack` | next release |
-| `alert_channel_test` | next release |
-| `alert_channel_update` | next release |
-| `alert_kinds_list` | next release |
-| `alert_rules_get` | next release |
-| `alert_rules_set` | next release |
-| `alert_snooze` | next release |
-| `alerts_list` | next release |
-| `alias_identities_batch` | next release |
+| `activate_consent_settings_version` | 0.5.0 |
+| `add_audience_members` | 0.5.0 |
+| `add_preference_entries` | 0.5.0 |
+| `add_suppression` | 0.5.0 |
+| `alert_ack` | 0.5.0 |
+| `alert_channel_test` | 0.5.0 |
+| `alert_channel_update` | 0.5.0 |
+| `alert_kinds_list` | 0.5.0 |
+| `alert_rules_get` | 0.5.0 |
+| `alert_rules_set` | 0.5.0 |
+| `alert_snooze` | 0.5.0 |
+| `alerts_list` | 0.5.0 |
+| `alias_identities_batch` | 0.5.0 |
 | `alias_identity` | 0.5.0 |
-| `annotations_create` | next release |
-| `apply_interest_aliases` | next release |
-| `apply_mapping_suggestions` | next release |
-| `approve_learned_schema` | next release |
-| `archive_experiment` | next release |
-| `aspect_coverage` | next release |
-| `aspect_domain_override` | next release |
-| `aspect_question` | next release |
-| `aspect_usage` | next release |
-| `attach_audience_destination` | next release |
-| `audience_destination_status` | next release |
-| `audience_from_template` | next release |
-| `audience_history` | next release |
-| `audience_overlap` | next release |
-| `audience_similar_interests` | next release |
-| `backfill_analytics_dimension` | next release |
-| `backfill_warehouse_export` | next release |
-| `batch` | next release |
-| `billing_entitlements` | next release |
+| `annotations_create` | 0.5.0 |
+| `apply_interest_aliases` | 0.5.0 |
+| `apply_mapping_suggestions` | 0.5.0 |
+| `approve_learned_schema` | 0.5.0 |
+| `archive_experiment` | 0.5.0 |
+| `aspect_coverage` | 0.5.0 |
+| `aspect_domain_override` | 0.5.0 |
+| `aspect_question` | 0.5.0 |
+| `aspect_usage` | 0.5.0 |
+| `attach_audience_destination` | 0.5.0 |
+| `audience_destination_status` | 0.5.0 |
+| `audience_from_template` | 0.5.0 |
+| `audience_history` | 0.5.0 |
+| `audience_overlap` | 0.5.0 |
+| `audience_similar_interests` | 0.5.0 |
+| `backfill_analytics_dimension` | 0.5.0 |
+| `backfill_warehouse_export` | 0.5.0 |
+| `batch` | 0.5.0 |
+| `billing_entitlements` | 0.5.0 |
 | `billing_summary` | 0.5.0 |
-| `billing_usage` | next release |
-| `bind_audience_destination` | next release |
+| `billing_usage` | 0.5.0 |
+| `bind_audience_destination` | 0.5.0 |
 | `cancel_account_export` | 0.5.0 |
-| `cancel_account_import` | next release |
-| `catalog_feeds` | next release |
-| `catalog_offer_list` | next release |
-| `catalog_offer_put` | next release |
-| `catalog_owner_list` | next release |
-| `catalog_owner_put` | next release |
-| `catalog_slots` | next release |
-| `catalog_triggers_get` | next release |
-| `catalog_triggers_set` | next release |
+| `cancel_account_import` | 0.5.0 |
+| `catalog_feeds` | 0.5.0 |
+| `catalog_offer_list` | 0.5.0 |
+| `catalog_offer_put` | 0.5.0 |
+| `catalog_owner_list` | 0.5.0 |
+| `catalog_owner_put` | 0.5.0 |
+| `catalog_slots` | 0.5.0 |
+| `catalog_triggers_get` | 0.5.0 |
+| `catalog_triggers_set` | 0.5.0 |
 | `changelog` | 0.5.0 |
-| `check_audience_members` | next release |
-| `check_sensitivity` | next release |
-| `check_suppression` | next release |
+| `check_audience_members` | 0.5.0 |
+| `check_sensitivity` | 0.5.0 |
+| `check_suppression` | 0.5.0 |
 | `claim_sla` | 0.5.0 |
-| `clear_aspect_domain` | next release |
+| `clear_aspect_domain` | 0.5.0 |
 | `clear_aspect_override` | 0.5.0 |
 | `clear_catalog_vectors` | 0.5.0 |
 | `clear_preferences` | 0.5.0 |
-| `clear_profile_state_rules` | next release |
-| `clear_sandbox` | next release |
-| `clear_test_data` | next release |
-| `clone_experiment` | next release |
-| `clone_property` | next release |
-| `compare_groups` | next release |
-| `config_drift` | next release |
-| `config_plan` | next release |
-| `config_state` | next release |
-| `connect_destination_session` | next release |
-| `connect_webhook_source` | next release |
-| `connector_catalog` | next release |
-| `connector_source_stats` | next release |
-| `connectors_backfill` | next release |
-| `connectors_backfill_status` | next release |
-| `consent_change_status` | next release |
+| `clear_profile_state_rules` | 0.5.0 |
+| `clear_sandbox` | 0.5.0 |
+| `clear_test_data` | 0.5.0 |
+| `clone_experiment` | 0.5.0 |
+| `clone_property` | 0.5.0 |
+| `compare_groups` | 0.5.0 |
+| `config_drift` | 0.5.0 |
+| `config_plan` | 0.5.0 |
+| `config_state` | 0.5.0 |
+| `connect_destination_session` | 0.5.0 |
+| `connect_webhook_source` | 0.5.0 |
+| `connector_catalog` | 0.5.0 |
+| `connector_source_stats` | 0.5.0 |
+| `connectors_backfill` | 0.5.0 |
+| `connectors_backfill_status` | 0.5.0 |
+| `consent_change_status` | 0.5.0 |
 | `consent_coverage` | 0.5.0 |
-| `consent_lookup` | next release |
-| `consent_notice_impact` | next release |
-| `consent_proof` | next release |
+| `consent_lookup` | 0.5.0 |
+| `consent_notice_impact` | 0.5.0 |
+| `consent_proof` | 0.5.0 |
 | `consent_status` | 0.5.0 |
-| `consent_timeline` | next release |
-| `copy_flag` | next release |
+| `consent_timeline` | 0.5.0 |
+| `copy_flag` | 0.5.0 |
 | `create_account_export` | 0.5.0 |
-| `create_account_import` | next release |
+| `create_account_import` | 0.5.0 |
 | `create_audience` | 0.5.0 |
-| `create_audience_from_report` | next release |
-| `create_campaign_link` | next release |
-| `create_catalog_entry` | next release |
+| `create_audience_from_report` | 0.5.0 |
+| `create_campaign_link` | 0.5.0 |
+| `create_catalog_entry` | 0.5.0 |
 | `create_destination` | 0.5.0 |
-| `create_dsr` | next release |
-| `create_function_destination` | next release |
-| `create_journey` | next release |
+| `create_dsr` | 0.5.0 |
+| `create_function_destination` | 0.5.0 |
+| `create_journey` | 0.5.0 |
 | `create_key` | 0.5.0 |
-| `create_prediction` | next release |
-| `create_pull_source` | next release |
+| `create_prediction` | 0.5.0 |
+| `create_pull_source` | 0.5.0 |
 | `create_source` | 0.5.0 |
-| `create_template_destination` | next release |
-| `data_health` | next release |
-| `debug_traces` | next release |
-| `decide_dsr` | next release |
-| `decide_group_proposal` | next release |
-| `decide_rights_case` | next release |
-| `delete_audience` | next release |
-| `delete_catalog_items` | next release |
-| `delete_computed_trait` | next release |
-| `delete_custom_aspect` | next release |
+| `create_template_destination` | 0.5.0 |
+| `data_health` | 0.5.0 |
+| `debug_traces` | 0.5.0 |
+| `decide_dsr` | 0.5.0 |
+| `decide_group_proposal` | 0.5.0 |
+| `decide_rights_case` | 0.5.0 |
+| `delete_audience` | 0.5.0 |
+| `delete_catalog_items` | 0.5.0 |
+| `delete_computed_trait` | 0.5.0 |
+| `delete_custom_aspect` | 0.5.0 |
 | `delete_events` | 0.5.0 |
 | `delete_explain_templates` | 0.5.0 |
 | `delete_group` | 0.5.0 |
-| `delete_identity_relation` | next release |
-| `delete_preference_definition` | next release |
-| `delete_profile_fixture` | next release |
-| `delete_property` | next release |
-| `delete_pull_source` | next release |
-| `delete_refund` | next release |
-| `delete_risk_flag_key` | next release |
-| `delete_sandbox` | next release |
+| `delete_identity_relation` | 0.5.0 |
+| `delete_preference_definition` | 0.5.0 |
+| `delete_profile_fixture` | 0.5.0 |
+| `delete_property` | 0.5.0 |
+| `delete_pull_source` | 0.5.0 |
+| `delete_refund` | 0.5.0 |
+| `delete_risk_flag_key` | 0.5.0 |
+| `delete_sandbox` | 0.5.0 |
 | `delete_source` | 0.5.0 |
-| `delete_standing_query` | next release |
-| `delete_unit` | next release |
-| `delete_wearer` | next release |
-| `delivery_log` | next release |
-| `delivery_log_stats` | next release |
-| `destination_data_flow` | next release |
-| `destination_health` | next release |
+| `delete_standing_query` | 0.5.0 |
+| `delete_unit` | 0.5.0 |
+| `delete_wearer` | 0.5.0 |
+| `delivery_log` | 0.5.0 |
+| `delivery_log_stats` | 0.5.0 |
+| `destination_data_flow` | 0.5.0 |
+| `destination_health` | 0.5.0 |
 | `destination_stats` | 0.5.0 |
-| `discard_events` | next release |
-| `disconnect_destination_oauth` | next release |
+| `discard_events` | 0.5.0 |
+| `disconnect_destination_oauth` | 0.5.0 |
 | `doctor` | 0.5.0 |
 | `draft_audience` | 0.5.0 |
-| `draft_report` | next release |
+| `draft_report` | 0.5.0 |
 | `dry_run_event` | 0.5.0 |
-| `dsr_bulk` | next release |
-| `dsr_bulk_status` | next release |
-| `dsr_export_link` | next release |
-| `dsr_jurisdictions` | next release |
-| `edge_limits` | next release |
-| `enrol_in_journey` | next release |
-| `erase_catalog_owner` | next release |
-| `erase_group` | next release |
-| `erase_subject` | next release |
-| `estimate_cost` | next release |
+| `dsr_bulk` | 0.5.0 |
+| `dsr_bulk_status` | 0.5.0 |
+| `dsr_export_link` | 0.5.0 |
+| `dsr_jurisdictions` | 0.5.0 |
+| `edge_limits` | 0.5.0 |
+| `enrol_in_journey` | 0.5.0 |
+| `erase_catalog_owner` | 0.5.0 |
+| `erase_group` | 0.5.0 |
+| `erase_subject` | 0.5.0 |
+| `estimate_cost` | 0.5.0 |
 | `evaluate_flag` | 0.5.0 |
 | `event_exclude` | 0.5.0 |
 | `event_fate` | 0.5.0 |
-| `event_id_from` | next release |
-| `events_counts` | next release |
-| `events_restore` | next release |
-| `experiment_results` | next release |
-| `explain_audience_membership` | next release |
-| `explain_change` | next release |
-| `explain_code` | next release |
+| `event_id_from` | 0.5.0 |
+| `events_counts` | 0.5.0 |
+| `events_restore` | 0.5.0 |
+| `experiment_results` | 0.5.0 |
+| `explain_audience_membership` | 0.5.0 |
+| `explain_change` | 0.5.0 |
+| `explain_code` | 0.5.0 |
 | `explain_event` | 0.5.0 |
-| `export_audience` | next release |
-| `export_catalog_owner` | next release |
-| `export_group` | next release |
-| `export_profiles` | next release |
-| `extend_dsr` | next release |
+| `export_audience` | 0.5.0 |
+| `export_catalog_owner` | 0.5.0 |
+| `export_group` | 0.5.0 |
+| `export_profiles` | 0.5.0 |
+| `extend_dsr` | 0.5.0 |
 | `find_by_labels` | 0.5.0 |
-| `flag_history` | next release |
-| `flag_stats` | next release |
+| `flag_history` | 0.5.0 |
+| `flag_stats` | 0.5.0 |
 | `get_account_export` | 0.5.0 |
-| `get_account_import` | next release |
-| `get_analytics_dimensions` | next release |
+| `get_account_import` | 0.5.0 |
+| `get_analytics_dimensions` | 0.5.0 |
 | `get_aspect` | 0.5.0 |
-| `get_attribution_settings` | next release |
+| `get_attribution_settings` | 0.5.0 |
 | `get_billing_identity` | 0.5.0 |
-| `get_billing_limits` | next release |
-| `get_billing_portal` | next release |
-| `get_catalog_complements` | next release |
-| `get_catalog_import` | next release |
-| `get_catalog_sensitivity` | next release |
-| `get_catalog_stats` | next release |
-| `get_catalog_triggers` | next release |
-| `get_computed_trait` | next release |
+| `get_billing_limits` | 0.5.0 |
+| `get_billing_portal` | 0.5.0 |
+| `get_catalog_complements` | 0.5.0 |
+| `get_catalog_import` | 0.5.0 |
+| `get_catalog_sensitivity` | 0.5.0 |
+| `get_catalog_stats` | 0.5.0 |
+| `get_catalog_triggers` | 0.5.0 |
+| `get_computed_trait` | 0.5.0 |
 | `get_consent_keys` | 0.5.0 |
 | `get_consent_settings` | 0.5.0 |
-| `get_conversions` | next release |
-| `get_customer_relationship` | next release |
+| `get_conversions` | 0.5.0 |
+| `get_customer_relationship` | 0.5.0 |
 | `get_destination_delivery` | 0.5.0 |
-| `get_destination_job` | next release |
-| `get_dsr` | next release |
+| `get_destination_job` | 0.5.0 |
+| `get_dsr` | 0.5.0 |
 | `get_event_fates` | 0.5.0 |
 | `get_event_policy` | 0.5.0 |
 | `get_explain_templates` | 0.5.0 |
 | `get_features` | 0.5.0 |
 | `get_group` | 0.5.0 |
-| `get_group_benchmark` | next release |
+| `get_group_benchmark` | 0.5.0 |
 | `get_group_preferences` | 0.5.0 |
-| `get_group_subject` | next release |
-| `get_group_token_policy` | next release |
-| `get_interest_alias_apply` | next release |
-| `get_interest_settings` | next release |
+| `get_group_subject` | 0.5.0 |
+| `get_group_token_policy` | 0.5.0 |
+| `get_interest_alias_apply` | 0.5.0 |
+| `get_interest_settings` | 0.5.0 |
 | `get_job` | 0.5.0 |
-| `get_journey_settings` | next release |
+| `get_journey_settings` | 0.5.0 |
 | `get_labels` | 0.5.0 |
-| `get_limits` | next release |
-| `get_org_limits` | next release |
-| `get_org_policy` | next release |
-| `get_outbound_addresses` | next release |
-| `get_prediction` | next release |
-| `get_prediction_score` | next release |
+| `get_limits` | 0.5.0 |
+| `get_org_limits` | 0.5.0 |
+| `get_org_policy` | 0.5.0 |
+| `get_outbound_addresses` | 0.5.0 |
+| `get_prediction` | 0.5.0 |
+| `get_prediction_score` | 0.5.0 |
 | `get_preferences` | 0.5.0 |
 | `get_probe_windows` | 0.5.0 |
-| `get_profile_change_settings` | next release |
-| `get_profile_context` | next release |
-| `get_profile_panel` | next release |
-| `get_profile_panel_layout` | next release |
-| `get_profile_state_rules` | next release |
-| `get_property_job` | next release |
-| `get_property_region_move` | next release |
-| `get_property_reset_job` | next release |
-| `get_readiness` | next release |
+| `get_profile_change_settings` | 0.5.0 |
+| `get_profile_context` | 0.5.0 |
+| `get_profile_panel` | 0.5.0 |
+| `get_profile_panel_layout` | 0.5.0 |
+| `get_profile_state_rules` | 0.5.0 |
+| `get_property_job` | 0.5.0 |
+| `get_property_region_move` | 0.5.0 |
+| `get_property_reset_job` | 0.5.0 |
+| `get_readiness` | 0.5.0 |
 | `get_recommend_settings` | 0.5.0 |
-| `get_request` | next release |
-| `get_rights_policy` | next release |
-| `get_schema_bundle` | next release |
-| `get_score_value` | next release |
+| `get_request` | 0.5.0 |
+| `get_rights_policy` | 0.5.0 |
+| `get_schema_bundle` | 0.5.0 |
+| `get_score_value` | 0.5.0 |
 | `get_sensitive_terms` | 0.5.0 |
-| `get_size_conversions` | next release |
+| `get_size_conversions` | 0.5.0 |
 | `get_sla` | 0.5.0 |
 | `get_slo_history` | 0.5.0 |
-| `get_store` | next release |
-| `get_support_info` | next release |
-| `get_support_ticket` | next release |
+| `get_store` | 0.5.0 |
+| `get_support_info` | 0.5.0 |
+| `get_support_ticket` | 0.5.0 |
 | `get_tombstone` | 0.5.0 |
-| `get_unknown_items` | next release |
-| `get_unmapped_categories` | next release |
-| `get_usage_export` | next release |
-| `get_vault_key` | next release |
-| `get_webhook_delivery` | next release |
-| `gmv_report` | next release |
-| `group_trait_history` | next release |
-| `identity_debug` | next release |
-| `import_cancel` | next release |
-| `import_catalog_items` | next release |
-| `import_create` | next release |
-| `import_delete` | next release |
-| `import_events` | next release |
-| `import_get` | next release |
-| `import_list` | next release |
-| `import_resume` | next release |
-| `import_status` | next release |
-| `install_computed_trait_set` | next release |
+| `get_unknown_items` | 0.5.0 |
+| `get_unmapped_categories` | 0.5.0 |
+| `get_usage_export` | 0.5.0 |
+| `get_vault_key` | 0.5.0 |
+| `get_webhook_delivery` | 0.5.0 |
+| `gmv_report` | 0.5.0 |
+| `group_trait_history` | 0.5.0 |
+| `identity_debug` | 0.5.0 |
+| `import_cancel` | 0.5.0 |
+| `import_catalog_items` | 0.5.0 |
+| `import_create` | 0.5.0 |
+| `import_delete` | 0.5.0 |
+| `import_events` | 0.5.0 |
+| `import_get` | 0.5.0 |
+| `import_list` | 0.5.0 |
+| `import_resume` | 0.5.0 |
+| `import_status` | 0.5.0 |
+| `install_computed_trait_set` | 0.5.0 |
 | `install_vocabulary` | 0.5.0 |
-| `integrations_status` | next release |
-| `journey_activate` | next release |
-| `journey_dry_run` | next release |
-| `journey_holdout_stats` | next release |
-| `journey_stats` | next release |
-| `journey_test_send` | next release |
-| `journey_test_send_state` | next release |
-| `journey_version` | next release |
-| `journey_versions` | next release |
+| `integrations_status` | 0.5.0 |
+| `journey_activate` | 0.5.0 |
+| `journey_dry_run` | 0.5.0 |
+| `journey_holdout_stats` | 0.5.0 |
+| `journey_stats` | 0.5.0 |
+| `journey_test_send` | 0.5.0 |
+| `journey_test_send_state` | 0.5.0 |
+| `journey_version` | 0.5.0 |
+| `journey_versions` | 0.5.0 |
 | `known_issues` | 0.5.0 |
-| `legal_processing_record` | next release |
-| `license_activate` | next release |
-| `license_deliveries` | next release |
-| `license_export` | next release |
-| `license_insight` | next release |
+| `legal_processing_record` | 0.5.0 |
+| `license_activate` | 0.5.0 |
+| `license_deliveries` | 0.5.0 |
+| `license_export` | 0.5.0 |
+| `license_insight` | 0.5.0 |
 | `lift_tombstone` | 0.5.0 |
 | `list_account_exports` | 0.5.0 |
-| `list_account_imports` | next release |
+| `list_account_imports` | 0.5.0 |
 | `list_all` | 0.5.0 |
-| `list_analytics_dimensions` | next release |
-| `list_approvals` | next release |
+| `list_analytics_dimensions` | 0.5.0 |
+| `list_approvals` | 0.5.0 |
 | `list_aspect_changes` | 0.5.0 |
-| `list_aspect_collisions` | next release |
-| `list_aspect_mappings` | next release |
-| `list_aspect_types` | next release |
+| `list_aspect_collisions` | 0.5.0 |
+| `list_aspect_mappings` | 0.5.0 |
+| `list_aspect_types` | 0.5.0 |
 | `list_aspects` | 0.5.0 |
-| `list_attribution_codes` | next release |
+| `list_attribution_codes` | 0.5.0 |
 | `list_audience_drafts` | 0.5.0 |
-| `list_audience_members` | next release |
-| `list_audience_templates` | next release |
-| `list_audience_versions` | next release |
+| `list_audience_members` | 0.5.0 |
+| `list_audience_templates` | 0.5.0 |
+| `list_audience_versions` | 0.5.0 |
 | `list_audiences` | 0.5.0 |
-| `list_audit` | next release |
-| `list_audit_actions` | next release |
-| `list_audit_streams` | next release |
-| `list_campaign_links` | next release |
-| `list_catalog_actions` | next release |
-| `list_catalog_changes` | next release |
+| `list_audit` | 0.5.0 |
+| `list_audit_actions` | 0.5.0 |
+| `list_audit_streams` | 0.5.0 |
+| `list_campaign_links` | 0.5.0 |
+| `list_catalog_actions` | 0.5.0 |
+| `list_catalog_changes` | 0.5.0 |
 | `list_catalog_items` | 0.5.0 |
-| `list_computed_trait_sets` | next release |
-| `list_computed_traits` | next release |
-| `list_connectors` | next release |
-| `list_consent_region_groups` | next release |
-| `list_consent_settings_versions` | next release |
-| `list_consent_subjects` | next release |
-| `list_dashboard_embeds` | next release |
+| `list_computed_trait_sets` | 0.5.0 |
+| `list_computed_traits` | 0.5.0 |
+| `list_connectors` | 0.5.0 |
+| `list_consent_region_groups` | 0.5.0 |
+| `list_consent_settings_versions` | 0.5.0 |
+| `list_consent_subjects` | 0.5.0 |
+| `list_dashboard_embeds` | 0.5.0 |
 | `list_deprecations` | 0.5.0 |
 | `list_destinations` | 0.5.0 |
-| `list_dsr` | next release |
-| `list_event_deletions` | next release |
+| `list_dsr` | 0.5.0 |
+| `list_event_deletions` | 0.5.0 |
 | `list_events` | 0.5.0 |
-| `list_export_contracts` | next release |
+| `list_export_contracts` | 0.5.0 |
 | `list_export_schemas` | 0.5.0 |
 | `list_flags` | 0.5.0 |
-| `list_frozen_profiles` | next release |
-| `list_group_proposals` | next release |
+| `list_frozen_profiles` | 0.5.0 |
+| `list_group_proposals` | 0.5.0 |
 | `list_groups` | 0.5.0 |
-| `list_held_events` | next release |
-| `list_hostnames` | next release |
-| `list_identity_conflicts` | next release |
+| `list_held_events` | 0.5.0 |
+| `list_hostnames` | 0.5.0 |
+| `list_identity_conflicts` | 0.5.0 |
 | `list_identity_contacts` | 0.5.0 |
 | `list_identity_kinds` | 0.5.0 |
-| `list_identity_merges` | next release |
-| `list_identity_relations` | next release |
+| `list_identity_merges` | 0.5.0 |
+| `list_identity_relations` | 0.5.0 |
 | `list_interest_aliases` | 0.5.0 |
 | `list_invoices` | 0.5.0 |
 | `list_jobs` | 0.5.0 |
-| `list_journey_enrolments` | next release |
-| `list_journey_templates` | next release |
-| `list_journeys` | next release |
+| `list_journey_enrolments` | 0.5.0 |
+| `list_journey_templates` | 0.5.0 |
+| `list_journeys` | 0.5.0 |
 | `list_keys` | 0.5.0 |
-| `list_learned_schemas` | next release |
-| `list_limit_increase_requests` | next release |
-| `list_member_tokens` | next release |
-| `list_milestones` | next release |
+| `list_learned_schemas` | 0.5.0 |
+| `list_limit_increase_requests` | 0.5.0 |
+| `list_member_tokens` | 0.5.0 |
+| `list_milestones` | 0.5.0 |
 | `list_orgs` | 0.5.0 |
-| `list_predictions` | next release |
-| `list_preference_definitions` | next release |
+| `list_predictions` | 0.5.0 |
+| `list_preference_definitions` | 0.5.0 |
 | `list_preference_topics` | 0.5.0 |
-| `list_profile_addresses` | next release |
-| `list_profile_changes` | next release |
+| `list_profile_addresses` | 0.5.0 |
+| `list_profile_changes` | 0.5.0 |
 | `list_properties` | 0.5.0 |
-| `list_pull_runs` | next release |
-| `list_pull_sources` | next release |
-| `list_push_tokens` | next release |
+| `list_pull_runs` | 0.5.0 |
+| `list_pull_sources` | 0.5.0 |
+| `list_push_tokens` | 0.5.0 |
 | `list_refunds` | 0.5.0 |
-| `list_requests` | next release |
-| `list_risk_flag_keys` | next release |
-| `list_sandboxes` | next release |
+| `list_requests` | 0.5.0 |
+| `list_risk_flag_keys` | 0.5.0 |
+| `list_sandboxes` | 0.5.0 |
 | `list_schema_settings` | 0.5.0 |
 | `list_schemas` | 0.5.0 |
-| `list_scores` | next release |
-| `list_sdk_versions` | next release |
-| `list_sender_domains` | next release |
-| `list_sensitive_terms` | next release |
+| `list_scores` | 0.5.0 |
+| `list_sdk_versions` | 0.5.0 |
+| `list_sender_domains` | 0.5.0 |
+| `list_sensitive_terms` | 0.5.0 |
 | `list_sources` | 0.5.0 |
-| `list_standing_queries` | next release |
-| `list_store_audiences` | next release |
-| `list_support_tickets` | next release |
-| `list_suppressions` | next release |
-| `list_taxonomy` | next release |
-| `list_taxonomy_proposals` | next release |
-| `list_teams` | next release |
-| `list_touch_types` | next release |
-| `list_units` | next release |
+| `list_standing_queries` | 0.5.0 |
+| `list_store_audiences` | 0.5.0 |
+| `list_support_tickets` | 0.5.0 |
+| `list_suppressions` | 0.5.0 |
+| `list_taxonomy` | 0.5.0 |
+| `list_taxonomy_proposals` | 0.5.0 |
+| `list_teams` | 0.5.0 |
+| `list_touch_types` | 0.5.0 |
+| `list_units` | 0.5.0 |
 | `list_versions` | 0.5.0 |
-| `list_warehouse_export_backfills` | next release |
-| `list_wearers` | next release |
+| `list_warehouse_export_backfills` | 0.5.0 |
+| `list_wearers` | 0.5.0 |
 | `list_webhook_event_types` | 0.5.0 |
-| `list_webhook_events` | next release |
-| `list_webhooks` | next release |
-| `listing_licenses` | next release |
-| `log_drain_create` | next release |
-| `log_drain_delete` | next release |
-| `log_drain_test` | next release |
-| `log_drain_update` | next release |
-| `log_drains_list` | next release |
+| `list_webhook_events` | 0.5.0 |
+| `list_webhooks` | 0.5.0 |
+| `listing_licenses` | 0.5.0 |
+| `log_drain_create` | 0.5.0 |
+| `log_drain_delete` | 0.5.0 |
+| `log_drain_test` | 0.5.0 |
+| `log_drain_update` | 0.5.0 |
+| `log_drains_list` | 0.5.0 |
 | `lookalike_backtest` | 0.5.0 |
-| `lookalike_budget` | next release |
-| `lookalike_index` | next release |
-| `lookalike_item_audience` | next release |
+| `lookalike_budget` | 0.5.0 |
+| `lookalike_index` | 0.5.0 |
+| `lookalike_item_audience` | 0.5.0 |
 | `lookalike_query` | 0.5.0 |
 | `lookalike_score` | 0.5.0 |
 | `lookalike_seeds` | 0.5.0 |
-| `lookalike_url_map` | next release |
-| `lookup_customer_relationships` | next release |
-| `lookup_group_subjects` | next release |
+| `lookalike_url_map` | 0.5.0 |
+| `lookup_customer_relationships` | 0.5.0 |
+| `lookup_group_subjects` | 0.5.0 |
 | `lookup_profile` | 0.5.0 |
-| `lookup_profiles` | next release |
-| `lookup_profiles_at` | next release |
-| `map_aspect` | next release |
-| `mapping_coverage` | next release |
-| `mapping_values_put` | next release |
-| `mappings_unmapped` | next release |
-| `market_ledger` | next release |
-| `market_statements` | next release |
-| `metrics_get` | next release |
-| `mint_embed_token` | next release |
-| `mint_group_token` | next release |
-| `monitor_create` | next release |
-| `move_property` | next release |
-| `move_property_region` | next release |
-| `mrr_report` | next release |
-| `network_agreement_status` | next release |
-| `network_benchmarks` | next release |
-| `network_contributions` | next release |
-| `network_ledger` | next release |
-| `network_metrics` | next release |
-| `network_received` | next release |
-| `network_report` | next release |
-| `network_reports` | next release |
+| `lookup_profiles` | 0.5.0 |
+| `lookup_profiles_at` | 0.5.0 |
+| `map_aspect` | 0.5.0 |
+| `mapping_coverage` | 0.5.0 |
+| `mapping_values_put` | 0.5.0 |
+| `mappings_unmapped` | 0.5.0 |
+| `market_ledger` | 0.5.0 |
+| `market_statements` | 0.5.0 |
+| `metrics_get` | 0.5.0 |
+| `mint_embed_token` | 0.5.0 |
+| `mint_group_token` | 0.5.0 |
+| `monitor_create` | 0.5.0 |
+| `move_property` | 0.5.0 |
+| `move_property_region` | 0.5.0 |
+| `mrr_report` | 0.5.0 |
+| `network_agreement_status` | 0.5.0 |
+| `network_benchmarks` | 0.5.0 |
+| `network_contributions` | 0.5.0 |
+| `network_ledger` | 0.5.0 |
+| `network_metrics` | 0.5.0 |
+| `network_received` | 0.5.0 |
+| `network_report` | 0.5.0 |
+| `network_reports` | 0.5.0 |
 | `network_status` | 0.5.0 |
-| `next_questions` | next release |
+| `next_questions` | 0.5.0 |
 | `normalize_interest_values` | 0.5.0 |
-| `operator_access_approve` | next release |
-| `operator_access_deny` | next release |
-| `operator_access_list` | next release |
-| `operator_access_revoke` | next release |
+| `operator_access_approve` | 0.5.0 |
+| `operator_access_deny` | 0.5.0 |
+| `operator_access_list` | 0.5.0 |
+| `operator_access_revoke` | 0.5.0 |
 | `override_aspect` | 0.5.0 |
-| `patch_catalog_items` | next release |
-| `patch_consent_settings` | next release |
-| `pause_experiment` | next release |
-| `prediction_score_history` | next release |
-| `prediction_scores` | next release |
-| `preference_definitions` | next release |
+| `patch_catalog_items` | 0.5.0 |
+| `patch_consent_settings` | 0.5.0 |
+| `pause_experiment` | 0.5.0 |
+| `prediction_score_history` | 0.5.0 |
+| `prediction_scores` | 0.5.0 |
+| `preference_definitions` | 0.5.0 |
 | `preview_audience` | 0.5.0 |
-| `preview_catalog_mapping` | next release |
-| `preview_computed_trait` | next release |
-| `preview_destination` | next release |
+| `preview_catalog_mapping` | 0.5.0 |
+| `preview_computed_trait` | 0.5.0 |
+| `preview_destination` | 0.5.0 |
 | `preview_explain_template` | 0.5.0 |
-| `preview_function` | next release |
-| `preview_identity_rules` | next release |
-| `preview_plan_change` | next release |
+| `preview_function` | 0.5.0 |
+| `preview_identity_rules` | 0.5.0 |
+| `preview_plan_change` | 0.5.0 |
 | `preview_warehouse_model` | 0.5.0 |
-| `profile_change_settings` | next release |
+| `profile_change_settings` | 0.5.0 |
 | `profile_changes` | 0.5.0 |
-| `profile_journeys` | next release |
-| `profile_why_not` | next release |
-| `promote_property` | next release |
-| `property_app_clients_set` | next release |
-| `property_group_create` | next release |
-| `property_group_delete` | next release |
-| `property_group_update` | next release |
-| `property_groups_list` | next release |
-| `propose_aspect_change` | next release |
-| `propose_taxonomy_nodes` | next release |
-| `purge_property` | next release |
-| `put_analytics_dimensions` | next release |
-| `put_attribution_codes` | next release |
-| `put_attribution_settings` | next release |
+| `profile_journeys` | 0.5.0 |
+| `profile_why_not` | 0.5.0 |
+| `promote_property` | 0.5.0 |
+| `property_app_clients_set` | 0.5.0 |
+| `property_group_create` | 0.5.0 |
+| `property_group_delete` | 0.5.0 |
+| `property_group_update` | 0.5.0 |
+| `property_groups_list` | 0.5.0 |
+| `propose_aspect_change` | 0.5.0 |
+| `propose_taxonomy_nodes` | 0.5.0 |
+| `purge_property` | 0.5.0 |
+| `put_analytics_dimensions` | 0.5.0 |
+| `put_attribution_codes` | 0.5.0 |
+| `put_attribution_settings` | 0.5.0 |
 | `put_catalog` | 0.5.0 |
-| `put_catalog_signals` | next release |
-| `put_computed_trait` | next release |
+| `put_catalog_signals` | 0.5.0 |
+| `put_computed_trait` | 0.5.0 |
 | `put_consent_keys` | 0.5.0 |
-| `put_conversions` | next release |
-| `put_custom_aspect` | next release |
+| `put_conversions` | 0.5.0 |
+| `put_custom_aspect` | 0.5.0 |
 | `put_group` | 0.5.0 |
-| `put_group_benchmark` | next release |
-| `put_group_subject_traits` | next release |
-| `put_group_token_policy` | next release |
-| `put_groups_batch` | next release |
+| `put_group_benchmark` | 0.5.0 |
+| `put_group_subject_traits` | 0.5.0 |
+| `put_group_token_policy` | 0.5.0 |
+| `put_groups_batch` | 0.5.0 |
 | `put_identity_kind` | 0.5.0 |
-| `put_identity_relation` | next release |
-| `put_prediction_scores` | next release |
-| `put_preference_definition` | next release |
-| `put_profile_fixture` | next release |
-| `put_profile_state_rules` | next release |
-| `put_rights_policy` | next release |
-| `put_risk_flag_key` | next release |
+| `put_identity_relation` | 0.5.0 |
+| `put_prediction_scores` | 0.5.0 |
+| `put_preference_definition` | 0.5.0 |
+| `put_profile_fixture` | 0.5.0 |
+| `put_profile_state_rules` | 0.5.0 |
+| `put_rights_policy` | 0.5.0 |
+| `put_risk_flag_key` | 0.5.0 |
 | `put_schema` | 0.5.0 |
 | `put_schema_settings` | 0.5.0 |
-| `put_score` | next release |
-| `put_standing_query` | next release |
-| `put_touch_type` | next release |
-| `put_wearer` | next release |
+| `put_score` | 0.5.0 |
+| `put_standing_query` | 0.5.0 |
+| `put_touch_type` | 0.5.0 |
+| `put_wearer` | 0.5.0 |
 | `query_analytics` | 0.5.0 |
-| `query_store_analytics` | next release |
-| `reapply_identity_rules` | next release |
+| `query_store_analytics` | 0.5.0 |
+| `reapply_identity_rules` | 0.5.0 |
 | `recent_events` | 0.5.0 |
 | `recommend` | 0.5.0 |
-| `recommend_batch` | next release |
-| `recommend_bulk_create` | next release |
-| `recommend_bulk_status` | next release |
-| `recommend_catalog` | next release |
-| `recommend_demand` | next release |
-| `recommend_evaluation_get` | next release |
-| `recommend_evaluation_start` | next release |
-| `recommend_exposure_report` | next release |
-| `recommend_in_store` | next release |
-| `recommend_monitors` | next release |
-| `recommend_query` | next release |
-| `recommend_report` | next release |
-| `recommend_strategies` | next release |
-| `record_fixture` | next release |
+| `recommend_batch` | 0.5.0 |
+| `recommend_bulk_create` | 0.5.0 |
+| `recommend_bulk_status` | 0.5.0 |
+| `recommend_catalog` | 0.5.0 |
+| `recommend_demand` | 0.5.0 |
+| `recommend_evaluation_get` | 0.5.0 |
+| `recommend_evaluation_start` | 0.5.0 |
+| `recommend_exposure_report` | 0.5.0 |
+| `recommend_in_store` | 0.5.0 |
+| `recommend_monitors` | 0.5.0 |
+| `recommend_query` | 0.5.0 |
+| `recommend_report` | 0.5.0 |
+| `recommend_strategies` | 0.5.0 |
+| `record_fixture` | 0.5.0 |
 | `redeliver_webhook` | 0.5.0 |
-| `redeliver_webhook_deliveries` | next release |
+| `redeliver_webhook_deliveries` | 0.5.0 |
 | `refund_event` | 0.5.0 |
-| `region_migration_report` | next release |
-| `region_move_plan` | next release |
-| `region_move_status` | next release |
+| `region_migration_report` | 0.5.0 |
+| `region_move_plan` | 0.5.0 |
+| `region_move_status` | 0.5.0 |
 | `register_property` | 0.5.0 |
-| `rekey_group` | next release |
-| `rekey_identity` | next release |
-| `release_quarantined_events` | next release |
-| `remap_catalog` | next release |
-| `remove_audience_members` | next release |
-| `remove_from_journey` | next release |
+| `rekey_group` | 0.5.0 |
+| `rekey_identity` | 0.5.0 |
+| `release_quarantined_events` | 0.5.0 |
+| `remap_catalog` | 0.5.0 |
+| `remove_audience_members` | 0.5.0 |
+| `remove_from_journey` | 0.5.0 |
 | `remove_identity_contact` | 0.5.0 |
-| `remove_interest_alias` | next release |
-| `remove_preference_entries` | next release |
-| `remove_profile_address` | next release |
-| `remove_suppression` | next release |
-| `remove_trait` | next release |
+| `remove_interest_alias` | 0.5.0 |
+| `remove_preference_entries` | 0.5.0 |
+| `remove_profile_address` | 0.5.0 |
+| `remove_suppression` | 0.5.0 |
+| `remove_trait` | 0.5.0 |
 | `replace_catalog_items` | 0.5.0 |
-| `replace_event` | next release |
-| `replay_audit_stream` | next release |
-| `replay_destination` | next release |
-| `replay_events` | next release |
-| `replay_transformation_failures` | next release |
+| `replace_event` | 0.5.0 |
+| `replay_audit_stream` | 0.5.0 |
+| `replay_destination` | 0.5.0 |
+| `replay_events` | 0.5.0 |
+| `replay_transformation_failures` | 0.5.0 |
 | `replay_webhooks` | 0.5.0 |
-| `report_docs_problem` | next release |
-| `report_problem` | next release |
-| `request_limit_increase` | next release |
-| `requests_search` | next release |
-| `requests_stats` | next release |
-| `reset_property` | next release |
-| `reset_sandbox` | next release |
-| `reset_warehouse_export` | next release |
-| `resolve_consent_policy` | next release |
-| `restore_property` | next release |
-| `resume_destination` | next release |
-| `resume_experiment` | next release |
+| `report_docs_problem` | 0.5.0 |
+| `report_problem` | 0.5.0 |
+| `request_limit_increase` | 0.5.0 |
+| `requests_search` | 0.5.0 |
+| `requests_stats` | 0.5.0 |
+| `reset_property` | 0.5.0 |
+| `reset_sandbox` | 0.5.0 |
+| `reset_warehouse_export` | 0.5.0 |
+| `resolve_consent_policy` | 0.5.0 |
+| `restore_property` | 0.5.0 |
+| `resume_destination` | 0.5.0 |
+| `resume_experiment` | 0.5.0 |
 | `retention_preview` | 0.5.0 |
 | `retention_stores_get` | 0.5.0 |
 | `retention_stores_set` | 0.5.0 |
-| `retire_prediction` | next release |
-| `retract_event` | next release |
+| `retire_prediction` | 0.5.0 |
+| `retract_event` | 0.5.0 |
 | `revenue_report` | 0.5.0 |
-| `revenue_streams` | next release |
+| `revenue_streams` | 0.5.0 |
 | `revert_version` | 0.5.0 |
-| `review_identity` | next release |
+| `review_identity` | 0.5.0 |
 | `revoke_key` | 0.5.0 |
-| `rollback_audience` | next release |
-| `rotate_destination_secret` | next release |
+| `rollback_audience` | 0.5.0 |
+| `rotate_destination_secret` | 0.5.0 |
 | `rotate_key` | 0.5.0 |
 | `rotate_source` | 0.5.0 |
-| `run_collaboration` | next release |
-| `run_pull_source` | next release |
-| `sandbox_status` | next release |
+| `run_collaboration` | 0.5.0 |
+| `run_pull_source` | 0.5.0 |
+| `sandbox_status` | 0.5.0 |
 | `save_flag` | 0.5.0 |
-| `schema_impact` | next release |
+| `schema_impact` | 0.5.0 |
 | `schema_violations` | 0.5.0 |
-| `score_catalog_items` | next release |
+| `score_catalog_items` | 0.5.0 |
 | `sdk_status` | 0.5.0 |
-| `search_aspects` | next release |
-| `search_docs` | next release |
-| `search_gaps` | next release |
-| `seasonality` | next release |
-| `seed_property` | next release |
-| `seed_sandbox` | next release |
+| `search_aspects` | 0.5.0 |
+| `search_docs` | 0.5.0 |
+| `search_gaps` | 0.5.0 |
+| `seasonality` | 0.5.0 |
+| `seed_property` | 0.5.0 |
+| `seed_sandbox` | 0.5.0 |
 | `send_test_event` | 0.5.0 |
-| `set_analytics_dimensions` | next release |
-| `set_aspect_domain` | next release |
-| `set_audience_destination_enabled` | next release |
-| `set_billing_limits` | next release |
-| `set_catalog_availability` | next release |
-| `set_catalog_complements` | next release |
-| `set_catalog_synonyms` | next release |
-| `set_catalog_triggers` | next release |
-| `set_category_map` | next release |
-| `set_consent` | next release |
-| `set_consent_batch` | next release |
+| `set_analytics_dimensions` | 0.5.0 |
+| `set_aspect_domain` | 0.5.0 |
+| `set_audience_destination_enabled` | 0.5.0 |
+| `set_billing_limits` | 0.5.0 |
+| `set_catalog_availability` | 0.5.0 |
+| `set_catalog_complements` | 0.5.0 |
+| `set_catalog_synonyms` | 0.5.0 |
+| `set_catalog_triggers` | 0.5.0 |
+| `set_category_map` | 0.5.0 |
+| `set_consent` | 0.5.0 |
+| `set_consent_batch` | 0.5.0 |
 | `set_consent_category_map` | 0.5.0 |
-| `set_consent_region_group` | next release |
+| `set_consent_region_group` | 0.5.0 |
 | `set_consent_settings` | 0.5.0 |
 | `set_event_policy` | 0.5.0 |
 | `set_explain_templates` | 0.5.0 |
 | `set_group_preferences` | 0.5.0 |
-| `set_identity_rules` | next release |
+| `set_identity_rules` | 0.5.0 |
 | `set_interest_alias` | 0.5.0 |
-| `set_interest_settings` | next release |
-| `set_journey_settings` | next release |
+| `set_interest_settings` | 0.5.0 |
+| `set_journey_settings` | 0.5.0 |
 | `set_labels` | 0.5.0 |
-| `set_milestones` | next release |
+| `set_milestones` | 0.5.0 |
 | `set_preference_topics` | 0.5.0 |
 | `set_preferences` | 0.5.0 |
 | `set_preferences_batch` | 0.5.0 |
-| `set_profile_address` | next release |
-| `set_profile_change_settings` | next release |
-| `set_profile_panel_layout` | next release |
-| `set_property_write_proof` | next release |
+| `set_profile_address` | 0.5.0 |
+| `set_profile_change_settings` | 0.5.0 |
+| `set_profile_panel_layout` | 0.5.0 |
+| `set_property_write_proof` | 0.5.0 |
 | `set_recommend_settings` | 0.5.0 |
-| `set_risk_flag` | next release |
-| `set_traits` | next release |
-| `set_traits_bulk` | next release |
-| `set_unit` | next release |
+| `set_risk_flag` | 0.5.0 |
+| `set_traits` | 0.5.0 |
+| `set_traits_bulk` | 0.5.0 |
+| `set_unit` | 0.5.0 |
 | `source_stats` | 0.5.0 |
-| `start_destination_oauth` | next release |
-| `start_experiment` | next release |
-| `status_incident_impact` | next release |
-| `status_maintenance` | next release |
-| `stop_experiment` | next release |
-| `store_analytics_breakdown` | next release |
-| `store_analytics_funnel` | next release |
-| `store_analytics_retention` | next release |
-| `store_analytics_series` | next release |
-| `store_audience_members` | next release |
-| `store_audience_membership` | next release |
-| `suggest_aspects` | next release |
-| `suggest_mappings` | next release |
-| `suggestions_report` | next release |
-| `sync_destination` | next release |
-| `test_connector_source` | next release |
+| `start_destination_oauth` | 0.5.0 |
+| `start_experiment` | 0.5.0 |
+| `status_incident_impact` | 0.5.0 |
+| `status_maintenance` | 0.5.0 |
+| `stop_experiment` | 0.5.0 |
+| `store_analytics_breakdown` | 0.5.0 |
+| `store_analytics_funnel` | 0.5.0 |
+| `store_analytics_retention` | 0.5.0 |
+| `store_analytics_series` | 0.5.0 |
+| `store_audience_members` | 0.5.0 |
+| `store_audience_membership` | 0.5.0 |
+| `suggest_aspects` | 0.5.0 |
+| `suggest_mappings` | 0.5.0 |
+| `suggestions_report` | 0.5.0 |
+| `sync_destination` | 0.5.0 |
+| `test_connector_source` | 0.5.0 |
 | `test_consent_webhook` | 0.5.0 |
-| `test_destination` | next release |
-| `test_transformation` | next release |
+| `test_destination` | 0.5.0 |
+| `test_transformation` | 0.5.0 |
 | `test_warehouse_connection` | 0.5.0 |
-| `test_webhook` | next release |
-| `trait_history` | next release |
-| `transformation_failures` | next release |
-| `transformation_shadow` | next release |
-| `transformation_stats` | next release |
-| `trash_list` | next release |
-| `unarchive_experiment` | next release |
-| `unmap_aspect` | next release |
-| `unmerge_identities` | next release |
-| `unmerge_identity` | next release |
+| `test_webhook` | 0.5.0 |
+| `trait_history` | 0.5.0 |
+| `transformation_failures` | 0.5.0 |
+| `transformation_shadow` | 0.5.0 |
+| `transformation_stats` | 0.5.0 |
+| `trash_list` | 0.5.0 |
+| `unarchive_experiment` | 0.5.0 |
+| `unmap_aspect` | 0.5.0 |
+| `unmerge_identities` | 0.5.0 |
+| `unmerge_identity` | 0.5.0 |
 | `update_audience` | 0.5.0 |
-| `update_connector_source` | next release |
+| `update_connector_source` | 0.5.0 |
 | `update_destination` | 0.5.0 |
 | `update_key` | 0.5.0 |
-| `update_org` | next release |
-| `update_prediction` | next release |
+| `update_org` | 0.5.0 |
+| `update_prediction` | 0.5.0 |
 | `update_property` | 0.5.0 |
-| `update_pull_source` | next release |
+| `update_pull_source` | 0.5.0 |
 | `update_source` | 0.5.0 |
 | `upsert_catalog_items` | 0.5.0 |
-| `usage_by_group` | next release |
+| `usage_by_group` | 0.5.0 |
 | `verify_integration` | 0.5.0 |
-| `visitor_token_revoke` | next release |
-| `webhook_deliveries` | next release |
-| `webhook_rotate` | next release |
-| `webhook_rotate_secret` | next release |
+| `visitor_token_revoke` | 0.5.0 |
+| `webhook_deliveries` | 0.5.0 |
+| `webhook_rotate` | 0.5.0 |
+| `webhook_rotate_secret` | 0.5.0 |
 | `whoami` | 0.5.0 |
 <!-- since:tools:end -->

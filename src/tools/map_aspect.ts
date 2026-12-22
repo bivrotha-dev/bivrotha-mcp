@@ -1,4 +1,4 @@
-import { json, mgmt, obj, opt, orgOf, orgQuery, S, str } from "./_lib.ts";
+import { json, mgmt, obj, orgOf, orgQuery, S, str } from "./_lib.ts";
 import type { Tool } from "./_types.ts";
 
 /** Group: orientation. */

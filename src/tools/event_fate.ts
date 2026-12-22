@@ -29,7 +29,10 @@ export const tool: Tool = {
       return edge(c, `/v1/events/${enc(id)}${wait}`);
     }
     const q = new URLSearchParams();
-    for (const k of ["status", "subject", "traceId"]) if (opt(a, k)) q.set(k, opt(a, k)!);
+    for (const k of ["status", "subject", "traceId"]) {
+      const v = opt(a, k);
+      if (v) q.set(k, v);
+    }
     if (a.limit !== undefined) q.set("limit", String(a.limit));
     return edge(c, `/v1/events${q.size ? `?${q}` : ""}`);
   },

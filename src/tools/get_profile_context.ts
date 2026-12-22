@@ -48,7 +48,10 @@ export const tool: Tool = {
   ),
   run: (a, c) => {
     const q = new URLSearchParams();
-    for (const k of ["purpose", "locale", "format"]) if (opt(a, k)) q.set(k, opt(a, k)!);
+    for (const k of ["purpose", "locale", "format"]) {
+      const v = opt(a, k);
+      if (v) q.set(k, v);
+    }
     if (a.maxTokens !== undefined) q.set("maxTokens", String(a.maxTokens));
     if (Array.isArray(a.topics) && a.topics.length)
       q.set("topics", (a.topics as string[]).join(","));

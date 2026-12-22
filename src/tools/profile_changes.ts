@@ -20,7 +20,10 @@ export const tool: Tool = {
   }),
   run: (a, c) => {
     const q = new URLSearchParams();
-    for (const k of ["after", "subject", "names"]) if (opt(a, k)) q.set(k, opt(a, k)!);
+    for (const k of ["after", "subject", "names"]) {
+      const v = opt(a, k);
+      if (v) q.set(k, v);
+    }
     if (Array.isArray(a.kinds) && a.kinds.length) q.set("kinds", a.kinds.join(","));
     if (a.limit !== undefined) q.set("limit", String(a.limit));
     return edge(c, `/v1/profiles/changes?${q}`).catch((e: unknown) => {

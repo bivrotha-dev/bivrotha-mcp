@@ -36,7 +36,7 @@ export const tool: Tool = {
       c,
       `/identity/rules/reapply?${org}`,
       post({
-        dryRun: a.dryRun === false ? false : true,
+        dryRun: a.dryRun !== false,
         ...(a.days !== undefined ? { days: a.days } : {}),
         ...(a.limit !== undefined ? { limit: a.limit } : {}),
       }),

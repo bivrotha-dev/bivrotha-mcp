@@ -31,7 +31,8 @@ export const tool: Tool = {
   ),
   run: (a, c) => {
     const q = new URLSearchParams({ key: String(a.key) });
-    if (opt(a, "purpose")) q.set("purpose", opt(a, "purpose")!);
+    const purpose = opt(a, "purpose");
+    if (purpose) q.set("purpose", purpose);
     return edge(c, `/v1/profiles/${encodeURIComponent(String(a.subject))}/why-not?${q}`);
   },
 };

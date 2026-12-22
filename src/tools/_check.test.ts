@@ -3,6 +3,8 @@ import { settled } from "./_check.ts";
 import { tool as preview } from "./preview_warehouse_model.ts";
 import { tool as test } from "./test_warehouse_connection.ts";
 
+const defined = <T>(v: T | null | undefined): T => v as T;
+
 const cfg = (f: typeof fetch) => ({
   apiUrl: "http://a",
   edgeUrl: "http://e",
@@ -58,7 +60,7 @@ describe("test_warehouse_connection and preview_warehouse_model", () => {
       Response.json({ checkId: id, status: "running" }, { status: 202 }),
       Response.json({ status: "ok", result: { ok: true, checks: [], latencyMs: 4 } }),
     ];
-    const f = vi.fn<typeof fetch>(async () => answers.shift()!);
+    const f = vi.fn<typeof fetch>(async () => defined(answers.shift()));
     const r = await test.run({ connectionId: id, uses: ["pull"] }, cfg(f));
     expect(r).toEqual({ ok: true, checks: [], latencyMs: 4 });
     expect(String(f.mock.calls[0]?.[0])).toContain(`/warehouse/connections/${id}/test?`);

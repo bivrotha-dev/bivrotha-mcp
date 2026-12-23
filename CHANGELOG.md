@@ -4,6 +4,8 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ## [0.5.0] - 2026-12-22
 
+The deprecation-notice period and the release-candidate week were waived for this pre-1.0 release; see Migration.
+
 ### Added
 
 - Tools `lookup_profiles` (read: up to 100 people, 1,000 when only `segments`, `predictions`, `computed`, `preferences`, `consent` or `state` are asked), `list_profile_changes`, `list_preference_definitions`, `put_preference_definition`, `delete_preference_definition` (confirmation), `list_computed_traits`, `put_computed_trait`, `delete_computed_trait` (confirmation), `list_predictions`, `get_prediction`, `create_prediction`, `update_prediction` (`ifMatch` is sent as `If-Match`), `retire_prediction` (confirmation), `identity_debug` and `unmerge_identity` (confirmation unless `dryRun`) (PF-118). `clear_preferences`, and `set_preferences` when it only removes values, now need the user's confirmation (`confirmationToken`).

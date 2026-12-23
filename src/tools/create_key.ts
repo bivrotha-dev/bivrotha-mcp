@@ -36,7 +36,7 @@ export const tool: Tool = {
           ],
         },
         description:
-          'Permission scopes (at least one); default ["ingest"]. ingest covers consent:write, consent:read and identity:write; read covers consent:read and profiles:lookup. events:correct (replace a stored event in place) is never implied by ingest, full covers it. write:catalog (change item availability and report engagement counts: POST /v1/catalogs/availability, PUT /v1/catalogs/signals) is never implied by ingest or read, full covers it. erase (delete a person\'s events and profile) is never implied by another scope, full included: add it only for a key that handles deletion requests.',
+          'Permission scopes (at least one); default ["ingest"]. ingest covers consent:read and identity:write (not consent:write); read covers consent:read and profiles:lookup. events:correct (replace a stored event in place) is never implied by ingest, full covers it. write:catalog (change item availability and report engagement counts: POST /v1/catalogs/availability, PUT /v1/catalogs/signals) is never implied by ingest or read, full covers it. erase (delete a person\'s events and profile) is never implied by another scope, full included: add it only for a key that handles deletion requests.',
       },
       eraseLimitPerHour: {
         type: "integer",

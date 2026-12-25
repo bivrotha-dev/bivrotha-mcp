@@ -31,13 +31,13 @@ describe("clone_property, promote_property (OP-16)", () => {
     const [r] = await call("clone_property", {
       propertyId: P,
       environment: "staging",
-      include: ["flags"],
+      include: ["consent"],
     });
     expect(new URL(r?.url ?? "").pathname).toBe(`/api/v1/properties/${P}/clone`);
     expect(r?.init.method).toBe("POST");
     expect(JSON.parse(String(r?.init.body))).toEqual({
       environment: "staging",
-      include: ["flags"],
+      include: ["consent"],
     });
   });
 

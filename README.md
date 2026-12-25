@@ -1,6 +1,6 @@
 # @bivrotha/mcp
 
-[Model Context Protocol](https://modelcontextprotocol.io) server that lets AI agents use Bivrotha, the consent-first customer data platform: look people up, recommend, query analytics, see whether events arrived and why not, and manage audiences, flags, schemas, destinations and keys.
+[Model Context Protocol](https://modelcontextprotocol.io) server that lets AI agents use Bivrotha, the consent-first customer data platform: look people up, recommend, query analytics, see whether events arrived and why not, and manage audiences, schemas, destinations and keys.
 
 ## Hosted: nothing to install
 
@@ -73,7 +73,6 @@ Start with `whoami`; run `doctor` when something does not work.
 - **Stored events**: `delete_events` (a real deletion needs confirmation; `dryRun` counts), `refund_event`, `list_refunds`, `revenue_report`
 - **Audiences**: `list_audiences`, `preview_audience`, `create_audience`, `create_audience_from_report` (the people in one cell of a report), `update_audience`, `draft_audience`, `list_audience_drafts`
 - **Analytics**: `query_analytics` (`series`, `funnel`, `time_to_convert`, `usage`, `subscriptions`; `unit` counts groups or items), `search_gaps` (unmet demand), `compare_groups` (two groups side by side), `explain_change` (why a number changed), `draft_report` (a report from a plain-language description)
-- **Flags**: `list_flags`, `save_flag`
 - **Catalog items**: `list_catalog_items`, `upsert_catalog_items`, `patch_catalog_items` (change fields in place), `import_catalog_items` (file import, confirmation for replace) and `get_catalog_import`, `replace_catalog_items` (whole-catalog swap, needs confirmation), `put_catalog` (declare the item vector space)
 - **Destinations**: `list_destinations`, `create_destination`, `update_destination`, `test_destination`
 - **Keys**: `list_keys`, `create_key`, `rotate_key`, `revoke_key`
@@ -101,7 +100,7 @@ A test event that returns 202 is only processed if your organization's member po
 
 ## Toolsets
 
-Every tool is in one toolset: `core`, `people`, `events`, `debug`, `config`, `analytics`, `audiences`, `catalog`, `keys` or `billing`. A connection serves all of them by default; narrow it with `BIVROTHA_MCP_TOOLSETS=debug,config` (hosted: `?toolsets=debug,config` on the URL). `core` (`whoami`, `doctor`, `list_orgs`, `list_all`, `search_docs`) is always served, an unknown name is an error that lists the valid ones, and `initialize` says which toolsets are served. `BIVROTHA_MCP_TOOLSETS=debug` serves fewer than 15 tools: `get_request`, `list_requests`, `data_health`, `debug_traces`, `event_fate`, `explain_event`, `recent_events`, `explain_code`, `known_issues` and the core ones. The other new tools: `config_state`, `config_plan` (what a change would need approved), `list_connectors`, `connector_catalog`, `list_webhooks`, `webhook_deliveries`, `test_webhook`, `start_experiment`, `stop_experiment`, `journey_dry_run`, `journey_stats`, `test_transformation`, `list_dsr`, `get_dsr`, `create_dsr` and `search_docs`.
+Every tool is in one toolset: `core`, `people`, `events`, `debug`, `config`, `analytics`, `audiences`, `catalog`, `keys` or `billing`. A connection serves all of them by default; narrow it with `BIVROTHA_MCP_TOOLSETS=debug,config` (hosted: `?toolsets=debug,config` on the URL). `core` (`whoami`, `doctor`, `list_orgs`, `list_all`, `search_docs`) is always served, an unknown name is an error that lists the valid ones, and `initialize` says which toolsets are served. `BIVROTHA_MCP_TOOLSETS=debug` serves fewer than 15 tools: `get_request`, `list_requests`, `data_health`, `debug_traces`, `event_fate`, `explain_event`, `recent_events`, `explain_code`, `known_issues` and the core ones. The other new tools: `config_state`, `config_plan` (what a change would need approved), `list_connectors`, `connector_catalog`, `list_webhooks`, `webhook_deliveries`, `test_webhook`, `journey_dry_run`, `journey_stats`, `test_transformation`, `list_dsr`, `get_dsr`, `create_dsr` and `search_docs`.
 
 ## Group mode: one store
 
@@ -181,7 +180,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `apply_interest_aliases` | 0.5.0 |
 | `apply_mapping_suggestions` | 0.5.0 |
 | `approve_learned_schema` | 0.5.0 |
-| `archive_experiment` | 0.5.0 |
 | `aspect_coverage` | 0.5.0 |
 | `aspect_domain_override` | 0.5.0 |
 | `aspect_question` | 0.5.0 |
@@ -221,7 +219,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `clear_profile_state_rules` | 0.5.0 |
 | `clear_sandbox` | 0.5.0 |
 | `clear_test_data` | 0.5.0 |
-| `clone_experiment` | 0.5.0 |
 | `clone_property` | 0.5.0 |
 | `compare_groups` | 0.5.0 |
 | `config_drift` | 0.5.0 |
@@ -240,7 +237,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `consent_proof` | 0.5.0 |
 | `consent_status` | 0.5.0 |
 | `consent_timeline` | 0.5.0 |
-| `copy_flag` | 0.5.0 |
 | `create_account_export` | 0.5.0 |
 | `create_account_import` | 0.5.0 |
 | `create_audience` | 0.5.0 |
@@ -301,13 +297,11 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `erase_group` | 0.5.0 |
 | `erase_subject` | 0.5.0 |
 | `estimate_cost` | 0.5.0 |
-| `evaluate_flag` | 0.5.0 |
 | `event_exclude` | 0.5.0 |
 | `event_fate` | 0.5.0 |
 | `event_id_from` | 0.5.0 |
 | `events_counts` | 0.5.0 |
 | `events_restore` | 0.5.0 |
-| `experiment_results` | 0.5.0 |
 | `explain_audience_membership` | 0.5.0 |
 | `explain_change` | 0.5.0 |
 | `explain_code` | 0.5.0 |
@@ -318,8 +312,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `export_profiles` | 0.5.0 |
 | `extend_dsr` | 0.5.0 |
 | `find_by_labels` | 0.5.0 |
-| `flag_history` | 0.5.0 |
-| `flag_stats` | 0.5.0 |
 | `get_account_export` | 0.5.0 |
 | `get_account_import` | 0.5.0 |
 | `get_analytics_dimensions` | 0.5.0 |
@@ -457,7 +449,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_events` | 0.5.0 |
 | `list_export_contracts` | 0.5.0 |
 | `list_export_schemas` | 0.5.0 |
-| `list_flags` | 0.5.0 |
 | `list_frozen_profiles` | 0.5.0 |
 | `list_group_proposals` | 0.5.0 |
 | `list_groups` | 0.5.0 |
@@ -565,7 +556,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `override_aspect` | 0.5.0 |
 | `patch_catalog_items` | 0.5.0 |
 | `patch_consent_settings` | 0.5.0 |
-| `pause_experiment` | 0.5.0 |
 | `prediction_score_history` | 0.5.0 |
 | `prediction_scores` | 0.5.0 |
 | `preference_definitions` | 0.5.0 |
@@ -675,7 +665,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `resolve_consent_policy` | 0.5.0 |
 | `restore_property` | 0.5.0 |
 | `resume_destination` | 0.5.0 |
-| `resume_experiment` | 0.5.0 |
 | `retention_preview` | 0.5.0 |
 | `retention_stores_get` | 0.5.0 |
 | `retention_stores_set` | 0.5.0 |
@@ -693,7 +682,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `run_collaboration` | 0.5.0 |
 | `run_pull_source` | 0.5.0 |
 | `sandbox_status` | 0.5.0 |
-| `save_flag` | 0.5.0 |
 | `schema_impact` | 0.5.0 |
 | `schema_violations` | 0.5.0 |
 | `score_catalog_items` | 0.5.0 |
@@ -742,10 +730,8 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `set_unit` | 0.5.0 |
 | `source_stats` | 0.5.0 |
 | `start_destination_oauth` | 0.5.0 |
-| `start_experiment` | 0.5.0 |
 | `status_incident_impact` | 0.5.0 |
 | `status_maintenance` | 0.5.0 |
-| `stop_experiment` | 0.5.0 |
 | `store_analytics_breakdown` | 0.5.0 |
 | `store_analytics_funnel` | 0.5.0 |
 | `store_analytics_retention` | 0.5.0 |
@@ -767,7 +753,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `transformation_shadow` | 0.5.0 |
 | `transformation_stats` | 0.5.0 |
 | `trash_list` | 0.5.0 |
-| `unarchive_experiment` | 0.5.0 |
 | `unmap_aspect` | 0.5.0 |
 | `unmerge_identities` | 0.5.0 |
 | `unmerge_identity` | 0.5.0 |

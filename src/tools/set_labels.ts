@@ -9,7 +9,7 @@ export const tool: Tool = {
   op: "PATCH /labels/{kind}/{id}",
   idempotent: true,
   description:
-    "Set the name (flags, connectors, properties, api-keys, alert-channels), description and/or " +
+    "Set the name (connectors, properties, api-keys, alert-channels), description and/or " +
     "replace the labels of one resource (PATCH /labels/{kind}/{id}; send labels {} to clear).",
   inputSchema: obj(
     {

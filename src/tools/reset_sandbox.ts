@@ -10,7 +10,7 @@ export const tool: Tool = {
   destructive: true,
   preview: (a) =>
     `Remove everything in the seeded sandbox${a.orgId ? ` ${String(a.orgId)}` : ""} (events, profiles, ` +
-    `catalog, audiences, flags, experiments, schemas) and seed it again${a.seed ? ` with the ${String(a.seed)} dataset` : ""}.`,
+    `catalog, audiences, schemas) and seed it again${a.seed ? ` with the ${String(a.seed)} dataset` : ""}.`,
   description:
     "Reset a seeded sandbox (POST /agents/sandbox/reset): all of its data is removed and the dataset " +
     "is seeded again in the background; poll sandbox_status until ready. seed switches dataset " +

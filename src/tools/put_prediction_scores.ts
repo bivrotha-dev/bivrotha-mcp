@@ -12,7 +12,7 @@ export const tool: Tool = {
     "Upload scores you computed yourself to an external model (PUT /predictions/{name}/scores): up to 1,000 rows {subject, score 0..1, scoredAt?, value?} in one call. " +
     "The model is defined first with update_prediction and {source: external, purpose, card: {target}}; it is never trained. " +
     "Each row is checked on its own: the answer is {accepted, rejected: [{index, subject, error}]} with error no_consent (no consent for the model's purpose), opted_out (the person objected to automated scoring), stale (older than the stored score), future or duplicate. " +
-    "Stored scores work like native ones in audiences, flags, bands and score_moved. Sending the same rows again changes nothing. 404 model_not_found; 409 not_external for a model that scores people itself.",
+    "Stored scores work like native ones in audiences, bands and score_moved. Sending the same rows again changes nothing. 404 model_not_found; 409 not_external for a model that scores people itself.",
   inputSchema: obj(
     {
       orgId: S.org,

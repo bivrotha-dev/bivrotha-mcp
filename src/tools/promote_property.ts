@@ -1,7 +1,7 @@
 import { enc, mgmt, obj, opt, orgOf, orgQuery, post, S, str } from "./_lib.ts";
 import type { Tool } from "./_types.ts";
 
-const SECTIONS = ["flags", "sdkConfig", "eventPolicy", "consent", "network"];
+const SECTIONS = ["sdkConfig", "eventPolicy", "consent", "network"];
 
 /** Group: properties (OP-16). */
 export const tool: Tool = {
@@ -10,7 +10,7 @@ export const tool: Tool = {
   toolset: "config",
   op: "POST /properties/{id}/promote",
   description:
-    "Set the settings of one property down on another property of the org (for example staging onto prod). dryRun defaults to TRUE and answers the plan: {changes, planDigest, kept}; changes is the list of {op, kind, name, fields} a real run would make, planDigest is 64 hex characters that a config approval (POST /config/approvals with summary = changes and planDigest) binds to. Send dryRun: false to write; pass planDigest of the plan you showed the user (409 promote_plan_changed when the target moved on), approval when the org requires a second approver for a sensitive kind (consent, networkControls), and confirmEnvironment: prod when the target is a production property. Creates and updates only; the target's own SDK config endpoint is kept; flag kills and rollout steps are not copied; experiments arrive as drafts. `only` limits the sections (flags, sdkConfig, eventPolicy, consent, network).",
+    "Set the settings of one property down on another property of the org (for example staging onto prod). dryRun defaults to TRUE and answers the plan: {changes, planDigest, kept}; changes is the list of {op, kind, name, fields} a real run would make, planDigest is 64 hex characters that a config approval (POST /config/approvals with summary = changes and planDigest) binds to. Send dryRun: false to write; pass planDigest of the plan you showed the user (409 promote_plan_changed when the target moved on), approval when the org requires a second approver for a sensitive kind (consent, networkControls), and confirmEnvironment: prod when the target is a production property. Creates and updates only; the target's own SDK config endpoint is kept; `only` limits the sections (sdkConfig, eventPolicy, consent, network).",
   inputSchema: obj(
     {
       orgId: S.org,

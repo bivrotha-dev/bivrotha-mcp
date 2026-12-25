@@ -9,7 +9,7 @@ export const tool: Tool = {
   op: "GET /trash",
   description:
     "Configuration deleted in the last 7 days (GET /trash), newest first: id, kind (audiences, " +
-    "flags, schemas, ...), name, deletedAt and restorableUntil. Pass id to read one entry as the " +
+    "schemas, ...), name, deletedAt and restorableUntil. Pass id to read one entry as the " +
     "config file writes the resource (GET /trash/{id}). To create it again the user runs " +
     "`bivrotha restore <id>`, which uses the create path of the kind.",
   inputSchema: obj({

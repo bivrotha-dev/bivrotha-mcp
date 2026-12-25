@@ -10,7 +10,7 @@ export const tool: Tool = {
   preview: (a) =>
     `Retire the model "${String(a.name)}": it stops training and scoring, and audiences that read predicted.${String(a.name)} stop matching. Its score and drift history are kept.`,
   description:
-    "Retire a predictive model (DELETE /predictions/{name}): it stops training and scoring and leaves the profile's predictions; the history is kept. Audiences and flags that read its score stop matching. Needs the user's confirmation (confirmationToken).",
+    "Retire a predictive model (DELETE /predictions/{name}): it stops training and scoring and leaves the profile's predictions; the history is kept. Audiences that read its score stop matching. Needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     { orgId: S.org, name: { ...S.str, description: "The model's name" }, confirm: S.confirm },
     ["name"],

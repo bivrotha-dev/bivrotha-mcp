@@ -18,12 +18,12 @@ export const tool: Tool = {
   toolset: "config",
   op: "GET /webhooks/events",
   description:
-    "List the management events a webhook subscription can name (`events` of a webhook): flag.kill, flag.guardrail_breach, experiment.rollback, experiment.decision_change, journey.pause, audience.size_below_min, prediction.drift and every other audit action, with when each is sent and the keys of its `detail`. Use it to set up on-call alerts; pass `prefix` (e.g. `flag.`) to narrow the list. `list_webhook_event_types` adds sample bodies and JSON Schemas.",
+    "List the management events a webhook subscription can name (`events` of a webhook): journey.pause, audience.size_below_min, prediction.drift and every other audit action, with when each is sent and the keys of its `detail`. Use it to set up on-call alerts; pass `prefix` (e.g. `audience.`) to narrow the list. `list_webhook_event_types` adds sample bodies and JSON Schemas.",
   inputSchema: obj({
-    prefix: { type: "string", description: "Only types starting with this, e.g. `experiment.`" },
+    prefix: { type: "string", description: "Only types starting with this, e.g. `journey.`" },
     automatic: {
       type: "boolean",
-      description: "true: only events the platform can raise itself (guardrails, alerts job)",
+      description: "true: only events the platform can raise itself (alerts job)",
     },
   }),
   run: async (a, c) => {

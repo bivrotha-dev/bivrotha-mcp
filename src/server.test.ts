@@ -142,8 +142,6 @@ describe("tools and modes", () => {
       "list_audiences",
       "create_audience",
       "update_audience",
-      "list_flags",
-      "save_flag",
       "list_schemas",
       "put_schema",
       "list_schema_settings",
@@ -311,29 +309,6 @@ describe("confirmation", () => {
     await call("register_property", { orgId: "o" }, f);
     expect(f).toHaveBeenCalledOnce();
   });
-  it("save_flag sends the prod confirmation header only once the user confirmed", async () => {
-    const f = ok();
-    const args = {
-      orgId: "o",
-      propertyId: "p",
-      key: "k",
-      enabled: true,
-      default_variant: "a",
-      variants: [],
-      rollout_pct: 10,
-    };
-    await call("save_flag", args, f);
-    await call("save_flag", { ...args, confirm: true }, f); // asks, does not send
-    expect(f).toHaveBeenCalledOnce();
-    await confirmed("save_flag", { ...args, confirm: true }, f);
-    const h = (i: number) =>
-      (f.mock.calls[i]?.[1] as RequestInit)?.headers as Record<string, string>;
-    expect(h(0)["x-confirm-environment"]).toBeUndefined();
-    expect(h(1)["x-confirm-environment"]).toBe("prod");
-    const sent = JSON.parse((f.mock.calls[1]?.[1] as RequestInit)?.body as string);
-    expect(sent).not.toHaveProperty("confirm");
-    expect(sent).not.toHaveProperty("confirmationToken");
-  });
   it("override_aspect sends half-life, extra values, aliases and inferable (PF-46)", async () => {
     const f = ok({ key: "k" });
     await rpc(
@@ -362,7 +337,7 @@ describe("confirmation", () => {
   });
   it("tools that can be sensitive list the token property", async () => {
     const r = await rpc("tools/list", {});
-    for (const n of ["rotate_key", "override_aspect", "save_flag", "put_group"]) {
+    for (const n of ["rotate_key", "override_aspect", "put_group"]) {
       const t = r.result.tools.find((x: { name: string }) => x.name === n);
       expect(t.inputSchema.properties.confirmationToken.type).toBe("string");
     }

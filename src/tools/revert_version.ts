@@ -29,7 +29,7 @@ export const tool: Tool = {
       approval: { type: "string", format: "uuid" },
       confirmEnvironment: {
         type: "string",
-        description: "Send prod when the resource belongs to a prod property (flags, SDK config)",
+        description: "Send prod when the resource belongs to a prod property (SDK config)",
       },
       confirm: S.confirm,
     },

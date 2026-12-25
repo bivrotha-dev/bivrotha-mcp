@@ -84,22 +84,6 @@ export const OUT = {
     },
     ["managed", "policy", "pendingApprovals", "needsApproval"],
   ),
-  evaluate_flag: shape(
-    {
-      key: string,
-      found: boolean,
-      subject: string,
-      variant: nullable(string),
-      value: {},
-      wouldExpose: boolean,
-      purpose: string,
-      bucketBy: string,
-      personalizationConsent: boolean,
-      segments: array(string),
-      bucketId: nullable(string),
-    },
-    ["key", "found"],
-  ),
   event_id_from: shape({ eventId: string }, ["eventId"]),
   explain_code: shape(
     {

@@ -186,7 +186,6 @@ describe("DX-75: the new tools call the routes they name", () => {
       { subject: "u1", limit: "20" },
     ],
     ["config_state", {}, "GET", "/api/v1/config/state", { orgId: "o1" }],
-    ["experiment_results", { id: ID }, "GET", `/api/v1/experiments/${ID}/results`, { orgId: "o1" }],
     [
       "journey_stats",
       { id: ID, goal: "purchase" },
@@ -257,24 +256,6 @@ describe("DX-75: the new tools call the routes they name", () => {
     expect(new URL(String(f.mock.calls[0]?.[0])).searchParams.get("limit")).toBe("1000");
   });
 
-  it("start_experiment and stop_experiment need the user's confirmation, then post", async () => {
-    for (const [name, args, ship] of [
-      ["start_experiment", { id: ID }, undefined],
-      ["stop_experiment", { id: ID, ship: "b" }, "b"],
-    ] as const) {
-      const { calls, f } = seen();
-      const first = await rpc("tools/call", { name, arguments: args }, f);
-      expect(JSON.parse(first.result.content[0].text).confirmationRequired).toBe(true);
-      expect(calls).toHaveLength(0);
-      await confirmed(name, args, f);
-      expect(calls.at(-1)).toMatchObject({
-        method: "POST",
-        path: `/api/v1/experiments/${ID}/${name.slice(0, -11)}`,
-      });
-      if (ship) expect(calls.at(-1)?.body).toEqual({ ship });
-    }
-  });
-
   it("create_dsr needs confirmation, then files the request with the org in the body", async () => {
     const { calls, f } = seen();
     const args = { kind: "delete", subject: "email:a@b.co" };
@@ -303,7 +284,7 @@ describe("DX-75: the new tools call the routes they name", () => {
       "/api/v1/config/state": [{ kind: "destinations", name: "crm", digest: "d", locked: true }],
       "/api/v1/config/policy": {
         requireApproval: true,
-        sensitiveKinds: ["destinations", "flags.rollout"],
+        sensitiveKinds: ["destinations", "audiences.rollout"],
       },
       "/api/v1/config/approvals": { items: [{ id: "ap1", status: "pending" }] },
     };
@@ -320,8 +301,8 @@ describe("DX-75: the new tools call the routes they name", () => {
         arguments: {
           changes: [
             { op: "update", kind: "destinations", name: "crm", fields: { url: "x" } },
-            { kind: "flags", name: "f1", fields: { rollout: 50 } },
-            { kind: "flags", name: "f2", fields: { description: "d" } },
+            { kind: "audiences", name: "f1", fields: { rollout: 50 } },
+            { kind: "audiences", name: "f2", fields: { description: "d" } },
           ],
         },
       },
@@ -336,7 +317,7 @@ describe("DX-75: the new tools call the routes they name", () => {
     expect(out.pendingApprovals).toEqual([{ id: "ap1", status: "pending" }]);
     expect(out.needsApproval).toEqual([
       { op: "update", kind: "destinations", name: "crm", field: "destinations" },
-      { op: "update", kind: "flags", name: "f1", field: "flags.rollout" },
+      { op: "update", kind: "audiences", name: "f1", field: "audiences.rollout" },
     ]);
     expect(
       valid(outputSchemaOf(TOOLS.find((t) => t.name === "config_plan") as never), out),
@@ -344,12 +325,14 @@ describe("DX-75: the new tools call the routes they name", () => {
     const off = seen();
     off.f.mockImplementation(async (u) =>
       Response.json(
-        String(u).includes("/policy") ? { requireApproval: false, sensitiveKinds: ["flags"] } : [],
+        String(u).includes("/policy")
+          ? { requireApproval: false, sensitiveKinds: ["audiences"] }
+          : [],
       ),
     );
     const free = await rpc(
       "tools/call",
-      { name: "config_plan", arguments: { changes: [{ kind: "flags", name: "f" }] } },
+      { name: "config_plan", arguments: { changes: [{ kind: "audiences", name: "f" }] } },
       off.f,
     );
     expect(free.result.structuredContent.needsApproval).toEqual([]);
@@ -444,7 +427,7 @@ describe("DX-76: typed results", () => {
         capabilities: {},
       },
     ],
-    ["list_all", { path: "/flags", all: true }, { items: [] }],
+    ["list_all", { path: "/audiences", all: true }, { items: [] }],
   ];
   for (const [name, args, body] of answers)
     it(`${name}: structuredContent validates against its outputSchema`, async () => {
@@ -528,7 +511,6 @@ describe("DX-76: typed results", () => {
         "set_event_policy",
         "set_preferences",
         "set_labels",
-        "save_flag",
         "put_group",
         "upsert_catalog_items",
         "update_property",

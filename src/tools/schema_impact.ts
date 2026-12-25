@@ -9,7 +9,7 @@ export const tool: Tool = {
   op: "POST /schemas/impact",
   description:
     "Before editing an event schema: which audiences, journeys, destination mappings and filters, " +
-    "computed traits, transformations, flags and experiments read the events or fields you are about " +
+    "computed traits and transformations read the events or fields you are about " +
     "to remove, retype or rename. Give changes [{event, field?, change}]: change is removed, " +
     "type_changed, added or renamed; field is a dot path under the event's properties (items.price), " +
     "absent for the whole event. Each answer item lists references by kind with the object's id, name " +

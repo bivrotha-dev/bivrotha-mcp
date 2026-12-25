@@ -12,10 +12,10 @@ export const tool: Tool = {
     "Version history of one configurable resource, newest first (GET /versions/{kind}/{id}): " +
     "for each version who changed it, when, the request id, which top-level fields changed and " +
     "whether it is a revert (revertedTo). With version: that version's full value, and with " +
-    "diffAgainst the fields that changed since another version. kind is flags, audiences, " +
+    "diffAgainst the fields that changed since another version. kind is audiences, " +
     "destinations, consent, eventPolicy, sdkConfig, memberPolicy, recommendationSlots, " +
     "computedTraits, connectors, handoff, journeys, schemas, identityRules or transformations; " +
-    "id is the resource's config-as-code key (a flag is `<propertyId>/<key>`, the per-property " +
+    "id is the resource's config-as-code key (the per-property " +
     "documents their property id, identity rules `default`, the others their name). Version 1 is " +
     "the state before the first recorded edit. Use revert_version to put one back.",
   inputSchema: obj(

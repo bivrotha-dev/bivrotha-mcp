@@ -27,7 +27,7 @@ export const tool: Tool = {
     include: {
       ...strs,
       description:
-        "Sections of each document (traits, aspects, preferences, interests, segments, predictions, computed, state, consent, activity, identities, flags, groups); default all",
+        "Sections of each document (traits, aspects, preferences, interests, segments, predictions, computed, state, consent, activity, identities, groups); default all",
     },
     purpose: S.str,
     source: {

@@ -9,7 +9,7 @@ export const tool: Tool = {
   toolset: "core",
   output: OUT.list_all,
   description:
-    "Any management list (path like /audiences, /flags, /schemas, /aspects), keyset-paged: one page with " +
+    "Any management list (path like /audiences, /schemas, /aspects), keyset-paged: one page with " +
     "cursor, or all: true to follow nextCursor to the end (capped at maxItems, default 1000). query takes " +
     "sort (e.g. -createdAt,name), search, limit and filter[field]; the same sort is kept across pages.",
   inputSchema: obj(

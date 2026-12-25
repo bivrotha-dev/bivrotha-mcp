@@ -9,7 +9,7 @@ export const tool: Tool = {
   op: "GET /labels",
   description:
     "Resources of any kind whose labels match a selector like team=growth,tier!=gold,owner,!legacy " +
-    "(GET /labels). kind limits the kinds (comma list, e.g. flags,journeys).",
+    "(GET /labels). kind limits the kinds (comma list, e.g. audiences,journeys).",
   inputSchema: obj({ orgId: S.org, selector: S.str, kind: S.str }, ["selector"]),
   run: (a, c) => {
     const q = new URLSearchParams({ selector: str(a, "selector") });

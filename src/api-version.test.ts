@@ -35,7 +35,7 @@ describe("API-Version (DX-85)", () => {
 
   it("a management tool and an edge tool both send it", async () => {
     const m = vi.fn<typeof fetch>(async () => Response.json({ items: [], nextCursor: null }));
-    await call("list_versions", { kind: "flags", id: "p1/checkout" }, m);
+    await call("list_versions", { kind: "audiences", id: "p1/checkout" }, m);
     expect(headersOf(m)["api-version"]).toBe(CONTRACT_DATE);
     const e = vi.fn<typeof fetch>(async () => Response.json({}));
     await call("send_test_event", { event: "x", test: true }, e);

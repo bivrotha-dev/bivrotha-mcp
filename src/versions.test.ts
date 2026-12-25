@@ -34,20 +34,20 @@ describe("configuration history tools", () => {
 
   it("list_versions reads GET /versions/{kind}/{id} and one version with its diff", async () => {
     const f = ok({ items: [], nextCursor: null });
-    const listed = await call("list_versions", { kind: "flags", id: "p1/checkout" }, f);
+    const listed = await call("list_versions", { kind: "audiences", id: "p1/checkout" }, f);
     expect(listed.result.isError).toBeFalsy();
     const u = new URL(String(f.mock.calls[0]?.[0]));
-    expect(u.pathname).toBe("/api/v1/versions/flags/p1%2Fcheckout");
+    expect(u.pathname).toBe("/api/v1/versions/audiences/p1%2Fcheckout");
     expect(u.searchParams.get("orgId")).toBe("o");
 
     const g = ok({ version: 3 });
-    const args = { kind: "flags", id: "p1/checkout", version: 3, diffAgainst: 2 };
+    const args = { kind: "audiences", id: "p1/checkout", version: 3, diffAgainst: 2 };
     await call("list_versions", args, g);
     const v = new URL(String(g.mock.calls[0]?.[0]));
-    expect(v.pathname).toBe("/api/v1/versions/flags/p1%2Fcheckout/3");
+    expect(v.pathname).toBe("/api/v1/versions/audiences/p1%2Fcheckout/3");
     expect(v.searchParams.get("diff")).toBe("2");
 
-    const missing = await call("list_versions", { kind: "flags" }, g);
+    const missing = await call("list_versions", { kind: "audiences" }, g);
     expect(missing.result?.isError ?? missing.error).toBeTruthy();
   });
 
@@ -56,7 +56,7 @@ describe("configuration history tools", () => {
     const r = await call(
       "revert_version",
       {
-        kind: "flags",
+        kind: "audiences",
         id: "p1/checkout",
         version: 2,
         approval: "018f3c1e-7b2a-7c4d-9e1f-2a3b4c5d6e7f",
@@ -66,7 +66,7 @@ describe("configuration history tools", () => {
     );
     expect(r.result.isError).toBeFalsy();
     const [url, init] = f.mock.calls[0] ?? [];
-    expect(new URL(String(url)).pathname).toBe("/api/v1/versions/flags/p1%2Fcheckout/2/revert");
+    expect(new URL(String(url)).pathname).toBe("/api/v1/versions/audiences/p1%2Fcheckout/2/revert");
     expect(init?.method).toBe("POST");
     const h = new Headers(init?.headers);
     expect(h.get("x-config-approval")).toBe("018f3c1e-7b2a-7c4d-9e1f-2a3b4c5d6e7f");

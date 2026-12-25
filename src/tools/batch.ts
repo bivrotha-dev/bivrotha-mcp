@@ -23,7 +23,7 @@ export const tool: Tool = {
   description:
     "POST /batch: run up to 50 management API requests in order with your credentials, each " +
     "{id?, method, path below /api/v1, body?}. atomic: true runs them all in one database " +
-    "transaction, all or nothing: later requests see earlier writes (a flag, the experiment that " +
+    "transaction, all or nothing: later requests see earlier writes (a catalog, the slot that " +
     "uses it and the SDK config that goes with them), and the first non-2xx rolls everything back " +
     "(committed: false, the requests that had succeeded carry rolledBack: true, the rest status 0). " +
     "A request that writes outside the database (an engine write such as PUT /schemas, a " +
@@ -45,7 +45,7 @@ export const tool: Tool = {
             method: { type: "string", enum: ["GET", "POST", "PUT", "PATCH", "DELETE"] },
             path: {
               type: "string",
-              description: "Below /api/v1, with its query: /flags/new-nav?orgId=...&propertyId=...",
+              description: "Below /api/v1, with its query: /audiences/{id}?orgId=...&propertyId=...",
             },
             body: { description: "JSON body of the request" },
           },

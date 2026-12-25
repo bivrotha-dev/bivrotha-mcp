@@ -12,7 +12,7 @@ export const tool: Tool = {
     "Everything known about one subject (account id, anonymous id, or `ext:<namespace>:<id>` / `ext:<namespace>:<group>:<id>` for a person known only by an id of another system, answered with kind external) in an org: traits, interests, segments, scores, groups; ask for include aspects (each value with source, confidence and expiry) or affinities (aspects the person probably has, with via and relation) when you need them. Every active model is under predictions with a status (scored, or not_scored and why). " +
     "Narrow it with include (sections) and keys (globs); include computed.meta adds computedMeta: per computed trait its type, when it was computed, the window start and the first and last event it read; interests are the 50 strongest unless interestsLimit says more, " +
     "and `truncated` says when a list was cut. With at (an RFC 3339 time) it is the profile as it was then: traits, audiences, scores, " +
-    "preferences, consent, interests and activity as of that time, inside the org's event retention window; flags, identities and " +
+    "preferences, consent, interests and activity as of that time, inside the org's event retention window; identities and " +
     "groups are left out and the answer carries `at`, `asOf` and `historical`. Use consent_status for consent.",
   inputSchema: obj(
     {
@@ -29,7 +29,6 @@ export const tool: Tool = {
             "interests",
             "segments",
             "predictions",
-            "flags",
             "consent",
             "activity",
             "identities",
@@ -63,12 +62,12 @@ export const tool: Tool = {
         type: "string",
         enum: ["merged", "property"],
         description:
-          "merged (default) reads the person as one profile; property reads only what one property's events built (needs property). Audiences, consent and flags do not change.",
+          "merged (default) reads the person as one profile; property reads only what one property's events built (needs property). Audiences and consent do not change.",
       },
       property: {
         ...S.str,
         description:
-          "Property id. Resolves anonymous ids as that property's, applies its network allow/block lists and evaluates its flags; it does not filter (use scope=property for that).",
+          "Property id. Resolves anonymous ids as that property's and applies its network allow/block lists; it does not filter (use scope=property for that).",
       },
       traitProperty: {
         ...S.str,

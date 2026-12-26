@@ -142,14 +142,8 @@ export const OUT = {
   lookalike_seeds: open("The seed set, or the list of seed sets, by action"),
   lookalike_backtest: open("The backtest, its series or the tuning result, by action"),
   preference_definitions: open("The preference definitions after the change, or the list"),
-  query_analytics: open(
-    "{ rows, meta, nextCursor? } for series, funnel, breakdown and query; the usage document",
-  ),
   replace_catalog_items: open("The replacement: staged, committed or deleted, by step"),
   retention_preview: open("What a retention policy would delete, or the policy as stored"),
-  recommend_monitors: open(
-    "The monitors, the created monitor or the monitor after the change, by action",
-  ),
   transformation_shadow: open("The shadow run's status and counts, by action"),
   transformation_failures: open(
     "A page of failed events: { items, nextCursor }, or all pages with all: true",

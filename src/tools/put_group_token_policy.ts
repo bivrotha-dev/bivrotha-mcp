@@ -20,7 +20,6 @@ export const tool: Tool = {
       groupTraits: { type: "array", items: { type: "string" } },
       relationshipFields: { type: "array", items: { type: "string" } },
       relationshipTraits: { type: "array", items: { type: "string" } },
-      analyticsAttrs: { type: "array", items: { type: "string" } },
       minCount: { type: "integer", minimum: 1, maximum: 1000 },
       maxTtlSeconds: { type: "integer", minimum: 60, maximum: 86400 },
       revokedBefore: { type: ["string", "null"], description: "RFC 3339 time, or null" },

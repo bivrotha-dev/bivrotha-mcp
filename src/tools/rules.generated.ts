@@ -1882,7 +1882,7 @@ export const RULES: RuleEntry[] = [
     ],
     "retryable": false,
     "action": "fix_sender",
-    "fix": "The envelope failed validation: eventId must be a UUID (any version), purposes non-empty, occurredAt an RFC 3339 time."
+    "fix": "The envelope failed validation: eventId must be a UUID (any version), purposes non-empty after the edge has filled them from stored consent or the region default (a sender may omit them), occurredAt an RFC 3339 time."
   },
   {
     "code": "order_cancelled",

@@ -53,7 +53,7 @@ export const PROMPTS: Prompt[] = [
         "1. Call whoami and list_properties; pick the property with me.",
         `2. search_docs for "${a.language} sdk" and read the page it finds as the resource bivrotha://docs/<slug>; follow it for the install command and the client setup.`,
         "3. The server uses a property id and a bvk_ secret from the environment; create_key issues one. Keep the secret out of the code, the logs and this chat.",
-        "4. Every event needs a UUID eventId (event_id_from derives a stable one from the facts) and at least one purpose.",
+        "4. Every event needs a UUID eventId (event_id_from derives a stable one from the facts); `purposes` is optional (omitted, the edge uses the consent stored for the person).",
         "5. Send one event with send_test_event (test: true), then call event_fate with its eventId. Finish with doctor.",
         NEVER_PRINT,
       ].join("\n"),

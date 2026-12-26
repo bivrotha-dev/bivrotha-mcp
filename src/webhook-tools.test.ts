@@ -79,7 +79,11 @@ describe("webhook tools", () => {
       deprecated: false,
     });
     const f = ok({
-      items: [row("audience.pause", true), row("audience.save", false), row("destination.pause", true)],
+      items: [
+        row("audience.pause", true),
+        row("audience.save", false),
+        row("destination.pause", true),
+      ],
     });
     const all = JSON.parse((await call("list_webhook_events", {}, f)).text);
     expect(String(f.mock.calls[0]?.[0])).toBe("http://a/api/v1/webhooks/events");

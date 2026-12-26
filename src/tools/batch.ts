@@ -45,7 +45,8 @@ export const tool: Tool = {
             method: { type: "string", enum: ["GET", "POST", "PUT", "PATCH", "DELETE"] },
             path: {
               type: "string",
-              description: "Below /api/v1, with its query: /audiences/{id}?orgId=...&propertyId=...",
+              description:
+                "Below /api/v1, with its query: /audiences/{id}?orgId=...&propertyId=...",
             },
             body: { description: "JSON body of the request" },
           },

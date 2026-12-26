@@ -163,14 +163,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `add_audience_members` | 0.5.0 |
 | `add_preference_entries` | 0.5.0 |
 | `add_suppression` | 0.5.0 |
-| `alert_ack` | 0.5.0 |
-| `alert_channel_test` | 0.5.0 |
-| `alert_channel_update` | 0.5.0 |
-| `alert_kinds_list` | 0.5.0 |
-| `alert_rules_get` | 0.5.0 |
-| `alert_rules_set` | 0.5.0 |
-| `alert_snooze` | 0.5.0 |
-| `alerts_list` | 0.5.0 |
 | `alias_identities_batch` | 0.5.0 |
 | `alias_identity` | 0.5.0 |
 | `apply_interest_aliases` | 0.5.0 |
@@ -401,7 +393,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_audiences` | 0.5.0 |
 | `list_audit` | 0.5.0 |
 | `list_audit_actions` | 0.5.0 |
-| `list_audit_streams` | 0.5.0 |
 | `list_catalog_actions` | 0.5.0 |
 | `list_catalog_changes` | 0.5.0 |
 | `list_catalog_items` | 0.5.0 |
@@ -468,11 +459,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_webhook_events` | 0.5.0 |
 | `list_webhooks` | 0.5.0 |
 | `listing_licenses` | 0.5.0 |
-| `log_drain_create` | 0.5.0 |
-| `log_drain_delete` | 0.5.0 |
-| `log_drain_test` | 0.5.0 |
-| `log_drain_update` | 0.5.0 |
-| `log_drains_list` | 0.5.0 |
 | `lookalike_backtest` | 0.5.0 |
 | `lookalike_budget` | 0.5.0 |
 | `lookalike_index` | 0.5.0 |
@@ -597,7 +583,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `remove_trait` | 0.5.0 |
 | `replace_catalog_items` | 0.5.0 |
 | `replace_event` | 0.5.0 |
-| `replay_audit_stream` | 0.5.0 |
 | `replay_destination` | 0.5.0 |
 | `replay_events` | 0.5.0 |
 | `replay_transformation_failures` | 0.5.0 |

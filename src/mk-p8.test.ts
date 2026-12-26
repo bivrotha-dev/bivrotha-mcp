@@ -31,12 +31,7 @@ describe("group mode (MK-97)", () => {
     const f = vi.fn<typeof fetch>(async () => me());
     const r = await rpc("tools/list", {}, cfg(f));
     const names = r.result.tools.map((t: { name: string }) => t.name);
-    expect(names).toEqual(
-      expect.arrayContaining([
-        "whoami",
-        "get_store",
-      ]),
-    );
+    expect(names).toEqual(expect.arrayContaining(["whoami", "get_store"]));
     expect(names).not.toContain("get_customer_relationship"); // group:relationship not held
     expect(names).not.toContain("put_group");
     expect(names).not.toContain("list_orgs");
@@ -86,5 +81,4 @@ describe("group mode (MK-97)", () => {
     expect(r.result.isError).toBe(true);
     expect(JSON.stringify(r)).toContain("the store token expired; ask the platform for a new one");
   });
-
 });

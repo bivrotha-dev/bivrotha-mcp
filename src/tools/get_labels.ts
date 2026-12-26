@@ -7,8 +7,7 @@ export const tool: Tool = {
   access: "read",
   toolset: "people",
   op: "GET /labels/{kind}/{id}",
-  description:
-    "Name, description and labels of one resource (GET /labels/{kind}/{id}).",
+  description: "Name, description and labels of one resource (GET /labels/{kind}/{id}).",
   inputSchema: obj({ orgId: S.org, kind: S.str, id: S.str }, ["kind", "id"]),
   run: (a, c) =>
     mgmt(

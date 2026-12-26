@@ -45,5 +45,4 @@ describe("request log and metrics tools (OP-84, OP-83)", () => {
     expect(m.pathname).toBe("/api/v1/observability/metrics");
     expect(m.searchParams.get("format")).toBe("json");
   });
-
 });

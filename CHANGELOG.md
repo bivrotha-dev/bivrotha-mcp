@@ -8,7 +8,6 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 - **Breaking** The feature flag and experiment tools (`list_flags`, `save_flag`, `evaluate_flag`, `copy_flag`, `flag_history`, `flag_stats`, `*_experiment`, `experiment_results`), the `flags` profile section, the `flags` clone and promote section, and `variantStrategies` on recommendation slots.
 
-
 ## [0.5.0] - 2026-12-22
 
 The deprecation-notice period and the release-candidate week were waived for this pre-1.0 release; see Migration.

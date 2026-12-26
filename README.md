@@ -70,9 +70,8 @@ Start with `whoami`; run `doctor` when something does not work.
 - **Schemas**: `list_schemas`, `put_schema`, `list_schema_settings`, `put_schema_settings` (also the fields that describe an item, `subjectMatter`, and `interestSignal` per event and role)
 - **Sensitive terms**: `get_sensitive_terms` (the list the scanner uses, with its version, languages and strengths; public)
 - **Dry runs**: every write and sensitive tool takes `dryRun: true` and returns the diff, what the write needs and the audit events without changing anything or asking for confirmation (the API must report `capabilities.dryRun`; the answer must carry `Preference-Applied: dry-run`); `delete_events` and `event_exclude` keep their own `dryRun`, which counts
-- **Stored events**: `delete_events` (a real deletion needs confirmation; `dryRun` counts), `refund_event`, `list_refunds`, `revenue_report`
-- **Audiences**: `list_audiences`, `preview_audience`, `create_audience`, `create_audience_from_report` (the people in one cell of a report), `update_audience`, `draft_audience`, `list_audience_drafts`
-- **Analytics**: `query_analytics` (`series`, `funnel`, `time_to_convert`, `usage`, `subscriptions`; `unit` counts groups or items), `search_gaps` (unmet demand), `compare_groups` (two groups side by side), `explain_change` (why a number changed), `draft_report` (a report from a plain-language description)
+- **Stored events**: `delete_events` (a real deletion needs confirmation; `dryRun` counts), `refund_event`, `list_refunds`
+- **Audiences**: `list_audiences`, `preview_audience`, `create_audience`, `update_audience`, `draft_audience`, `list_audience_drafts`
 - **Catalog items**: `list_catalog_items`, `upsert_catalog_items`, `patch_catalog_items` (change fields in place), `import_catalog_items` (file import, confirmation for replace) and `get_catalog_import`, `replace_catalog_items` (whole-catalog swap, needs confirmation), `put_catalog` (declare the item vector space)
 - **Destinations**: `list_destinations`, `create_destination`, `update_destination`, `test_destination`
 - **Keys**: `list_keys`, `create_key`, `rotate_key`, `revoke_key`
@@ -110,12 +109,10 @@ Group mode is exclusive. `BIVROTHA_TOKEN`, `BIVROTHA_API_KEY`, `BIVROTHA_PROPERT
 
 | Tool | Route | Scope |
 | --- | --- | --- |
-| `search_gaps` | next release |
 | `whoami` | the token itself: store, scopes, expiry | any |
 | `get_store` | `GET /v1/groups/{group}` | `group:read` |
 | `get_customer_relationship`, `lookup_customer_relationships` | `GET .../subjects/{subject}`, `POST .../subjects/lookup` | `group:relationship` |
 | `list_store_audiences`, `store_audience_members`, `store_audience_membership` | `GET .../audiences`, `.../{id}/members`, `.../{id}/membership/{subject}` | `group:audiences` |
-| `query_store_analytics`, `store_analytics_series`, `store_analytics_breakdown`, `store_analytics_funnel`, `store_analytics_retention` | `POST .../analytics/query`, `GET .../analytics/{kind}` | `group:analytics` |
 | `recommend_in_store` | `POST /v1/recommend` (the edge limits it to the store's own items) | `group:recommend` |
 
 Small counts arrive banded (under the organisation's minimum a count is `null`), an answer about too few people is `insufficientData`, and a token that has expired (or was revoked) answers "the store token expired; ask the platform for a new one": tokens are short-lived, so a long session needs the platform to mint a new one (and restart the server, or proxy the hosted URL and re-mint).
@@ -176,7 +173,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `alerts_list` | 0.5.0 |
 | `alias_identities_batch` | 0.5.0 |
 | `alias_identity` | 0.5.0 |
-| `annotations_create` | 0.5.0 |
 | `apply_interest_aliases` | 0.5.0 |
 | `apply_mapping_suggestions` | 0.5.0 |
 | `approve_learned_schema` | 0.5.0 |
@@ -190,7 +186,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `audience_history` | 0.5.0 |
 | `audience_overlap` | 0.5.0 |
 | `audience_similar_interests` | 0.5.0 |
-| `backfill_analytics_dimension` | 0.5.0 |
 | `backfill_warehouse_export` | 0.5.0 |
 | `batch` | 0.5.0 |
 | `billing_entitlements` | 0.5.0 |
@@ -220,7 +215,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `clear_sandbox` | 0.5.0 |
 | `clear_test_data` | 0.5.0 |
 | `clone_property` | 0.5.0 |
-| `compare_groups` | 0.5.0 |
 | `config_drift` | 0.5.0 |
 | `config_plan` | 0.5.0 |
 | `config_state` | 0.5.0 |
@@ -240,7 +234,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `create_account_export` | 0.5.0 |
 | `create_account_import` | 0.5.0 |
 | `create_audience` | 0.5.0 |
-| `create_audience_from_report` | 0.5.0 |
 | `create_catalog_entry` | 0.5.0 |
 | `create_destination` | 0.5.0 |
 | `create_dsr` | 0.5.0 |
@@ -283,7 +276,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `disconnect_destination_oauth` | 0.5.0 |
 | `doctor` | 0.5.0 |
 | `draft_audience` | 0.5.0 |
-| `draft_report` | 0.5.0 |
 | `dry_run_event` | 0.5.0 |
 | `dsr_bulk` | 0.5.0 |
 | `dsr_bulk_status` | 0.5.0 |
@@ -300,7 +292,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `events_counts` | 0.5.0 |
 | `events_restore` | 0.5.0 |
 | `explain_audience_membership` | 0.5.0 |
-| `explain_change` | 0.5.0 |
 | `explain_code` | 0.5.0 |
 | `explain_event` | 0.5.0 |
 | `export_audience` | 0.5.0 |
@@ -311,9 +302,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `find_by_labels` | 0.5.0 |
 | `get_account_export` | 0.5.0 |
 | `get_account_import` | 0.5.0 |
-| `get_analytics_dimensions` | 0.5.0 |
 | `get_aspect` | 0.5.0 |
-| `get_attribution_settings` | 0.5.0 |
 | `get_billing_identity` | 0.5.0 |
 | `get_billing_limits` | 0.5.0 |
 | `get_billing_portal` | 0.5.0 |
@@ -325,7 +314,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_computed_trait` | 0.5.0 |
 | `get_consent_keys` | 0.5.0 |
 | `get_consent_settings` | 0.5.0 |
-| `get_conversions` | 0.5.0 |
 | `get_customer_relationship` | 0.5.0 |
 | `get_destination_delivery` | 0.5.0 |
 | `get_destination_job` | 0.5.0 |
@@ -376,7 +364,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_usage_export` | 0.5.0 |
 | `get_vault_key` | 0.5.0 |
 | `get_webhook_delivery` | 0.5.0 |
-| `gmv_report` | 0.5.0 |
 | `group_trait_history` | 0.5.0 |
 | `identity_debug` | 0.5.0 |
 | `import_cancel` | 0.5.0 |
@@ -401,7 +388,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_account_exports` | 0.5.0 |
 | `list_account_imports` | 0.5.0 |
 | `list_all` | 0.5.0 |
-| `list_analytics_dimensions` | 0.5.0 |
 | `list_approvals` | 0.5.0 |
 | `list_aspect_changes` | 0.5.0 |
 | `list_aspect_collisions` | 0.5.0 |
@@ -425,7 +411,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_consent_region_groups` | 0.5.0 |
 | `list_consent_settings_versions` | 0.5.0 |
 | `list_consent_subjects` | 0.5.0 |
-| `list_dashboard_embeds` | 0.5.0 |
 | `list_deprecations` | 0.5.0 |
 | `list_destinations` | 0.5.0 |
 | `list_dsr` | 0.5.0 |
@@ -475,7 +460,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_taxonomy` | 0.5.0 |
 | `list_taxonomy_proposals` | 0.5.0 |
 | `list_teams` | 0.5.0 |
-| `list_touch_types` | 0.5.0 |
 | `list_units` | 0.5.0 |
 | `list_versions` | 0.5.0 |
 | `list_warehouse_export_backfills` | 0.5.0 |
@@ -511,10 +495,8 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `metrics_get` | 0.5.0 |
 | `mint_embed_token` | 0.5.0 |
 | `mint_group_token` | 0.5.0 |
-| `monitor_create` | 0.5.0 |
 | `move_property` | 0.5.0 |
 | `move_property_region` | 0.5.0 |
-| `mrr_report` | 0.5.0 |
 | `network_agreement_status` | 0.5.0 |
 | `network_benchmarks` | 0.5.0 |
 | `network_contributions` | 0.5.0 |
@@ -557,13 +539,10 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `propose_aspect_change` | 0.5.0 |
 | `propose_taxonomy_nodes` | 0.5.0 |
 | `purge_property` | 0.5.0 |
-| `put_analytics_dimensions` | 0.5.0 |
-| `put_attribution_settings` | 0.5.0 |
 | `put_catalog` | 0.5.0 |
 | `put_catalog_signals` | 0.5.0 |
 | `put_computed_trait` | 0.5.0 |
 | `put_consent_keys` | 0.5.0 |
-| `put_conversions` | 0.5.0 |
 | `put_custom_aspect` | 0.5.0 |
 | `put_group` | 0.5.0 |
 | `put_group_benchmark` | 0.5.0 |
@@ -582,10 +561,7 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `put_schema_settings` | 0.5.0 |
 | `put_score` | 0.5.0 |
 | `put_standing_query` | 0.5.0 |
-| `put_touch_type` | 0.5.0 |
 | `put_wearer` | 0.5.0 |
-| `query_analytics` | 0.5.0 |
-| `query_store_analytics` | 0.5.0 |
 | `reapply_identity_rules` | 0.5.0 |
 | `recent_events` | 0.5.0 |
 | `recommend` | 0.5.0 |
@@ -598,7 +574,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `recommend_evaluation_start` | 0.5.0 |
 | `recommend_exposure_report` | 0.5.0 |
 | `recommend_in_store` | 0.5.0 |
-| `recommend_monitors` | 0.5.0 |
 | `recommend_query` | 0.5.0 |
 | `recommend_report` | 0.5.0 |
 | `recommend_strategies` | 0.5.0 |
@@ -642,8 +617,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `retention_stores_set` | 0.5.0 |
 | `retire_prediction` | 0.5.0 |
 | `retract_event` | 0.5.0 |
-| `revenue_report` | 0.5.0 |
-| `revenue_streams` | 0.5.0 |
 | `revert_version` | 0.5.0 |
 | `review_identity` | 0.5.0 |
 | `revoke_key` | 0.5.0 |
@@ -660,12 +633,9 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `sdk_status` | 0.5.0 |
 | `search_aspects` | 0.5.0 |
 | `search_docs` | 0.5.0 |
-| `search_gaps` | 0.5.0 |
-| `seasonality` | 0.5.0 |
 | `seed_property` | 0.5.0 |
 | `seed_sandbox` | 0.5.0 |
 | `send_test_event` | 0.5.0 |
-| `set_analytics_dimensions` | 0.5.0 |
 | `set_aspect_domain` | 0.5.0 |
 | `set_audience_destination_enabled` | 0.5.0 |
 | `set_billing_limits` | 0.5.0 |
@@ -702,10 +672,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `start_destination_oauth` | 0.5.0 |
 | `status_incident_impact` | 0.5.0 |
 | `status_maintenance` | 0.5.0 |
-| `store_analytics_breakdown` | 0.5.0 |
-| `store_analytics_funnel` | 0.5.0 |
-| `store_analytics_retention` | 0.5.0 |
-| `store_analytics_series` | 0.5.0 |
 | `store_audience_members` | 0.5.0 |
 | `store_audience_membership` | 0.5.0 |
 | `suggest_aspects` | 0.5.0 |

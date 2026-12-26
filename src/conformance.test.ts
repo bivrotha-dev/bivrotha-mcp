@@ -186,12 +186,6 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["requests_search", a];
     case "requests.stats":
       return ["requests_stats", a];
-    case "logDrains.create":
-      return ["log_drain_create", { ...a }];
-    case "logDrains.test":
-      return ["log_drain_test", a];
-    case "logDrains.update":
-      return ["log_drain_update", a];
     case "interests.aliases.set":
       return ["set_interest_alias", a];
     case "interests.aliases.list":
@@ -247,10 +241,6 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["get_usage_export", a];
     case "requests.deprecated":
       return ["list_requests", { ...a, deprecated: true }];
-    case "alertKinds.list":
-      return ["alert_kinds_list", a];
-    case "logDrains.replay":
-      return ["replay_audit_stream", a];
     case "moves.accept":
       return ["accept_property_move", { ...a, decision: "accept", confirm: true }];
     case "properties.regionMove":

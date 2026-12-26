@@ -108,9 +108,4 @@ describe("import-run tools", () => {
     });
   });
 
-  it("the analytics tool passes source to the series route", async () => {
-    const f = ok({ rows: [] });
-    await call("query_analytics", { orgId: org, kind: "series", event: "buy", source: "live" }, f);
-    expect(new URL(String(f.mock.calls[0]?.[0])).searchParams.get("source")).toBe("live");
-  });
 });

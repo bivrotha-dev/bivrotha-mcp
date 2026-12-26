@@ -35,8 +35,6 @@ describe("group mode (MK-97)", () => {
       expect.arrayContaining([
         "whoami",
         "get_store",
-        "query_store_analytics",
-        "store_analytics_series",
       ]),
     );
     expect(names).not.toContain("get_customer_relationship"); // group:relationship not held
@@ -89,20 +87,4 @@ describe("group mode (MK-97)", () => {
     expect(JSON.stringify(r)).toContain("the store token expired; ask the platform for a new one");
   });
 
-  it("filters are sent as repeated filter parameters", async () => {
-    const f = vi.fn<typeof fetch>(async (u) =>
-      String(u).endsWith("/me") ? me() : Response.json({ points: [] }),
-    );
-    await rpc(
-      "tools/call",
-      {
-        name: "store_analytics_series",
-        arguments: { event: "view", filters: ["country:eq:DE", "device:eq:ios"] },
-      },
-      cfg(f),
-    );
-    const url =
-      f.mock.calls.map((c) => String(c[0])).find((u) => u.includes("/analytics/series")) ?? "";
-    expect(new URL(url).searchParams.getAll("filter")).toEqual(["country:eq:DE", "device:eq:ios"]);
-  });
 });

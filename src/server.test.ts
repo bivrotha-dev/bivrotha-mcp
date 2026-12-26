@@ -130,7 +130,6 @@ describe("tools and modes", () => {
       "list_groups",
       "delete_group",
       "recommend",
-      "query_analytics",
       "recent_events",
       "explain_event",
       "preview_audience",
@@ -149,7 +148,6 @@ describe("tools and modes", () => {
       "delete_events",
       "refund_event",
       "list_refunds",
-      "revenue_report",
       "list_catalog_items",
       "upsert_catalog_items",
       "replace_catalog_items",
@@ -571,64 +569,6 @@ describe("calls", () => {
       filters: { inStock: true },
     });
   });
-  it("routes query_analytics by kind", async () => {
-    const f = ok();
-    const range = { from: "2026-12-01T00:00:00Z", to: "2026-12-02T00:00:00Z" };
-    await rpc(
-      "tools/call",
-      {
-        name: "query_analytics",
-        arguments: { orgId: "o", kind: "funnel", steps: ["a", "b"], ...range },
-      },
-      f,
-    );
-    expect(String(f.mock.calls[0]?.[0])).toContain("/analytics/funnel?");
-    expect(String(f.mock.calls[0]?.[0])).toContain("steps=a%2Cb");
-    expect(String(f.mock.calls[0]?.[0])).toContain("envelope=1");
-    const r = await rpc(
-      "tools/call",
-      {
-        name: "query_analytics",
-        arguments: { orgId: "o", kind: "funnel", steps: ["a"], ...range },
-      },
-      f,
-    );
-    expect(r.result.isError).toBe(true);
-  });
-  it("routes query_analytics breakdown and query", async () => {
-    const f = ok();
-    await rpc(
-      "tools/call",
-      {
-        name: "query_analytics",
-        arguments: { orgId: "o", kind: "breakdown", event: "buy", by: "country" },
-      },
-      f,
-    );
-    expect(String(f.mock.calls[0]?.[0])).toMatch(/\/analytics\/breakdown\?.*by=country/);
-    await rpc(
-      "tools/call",
-      {
-        name: "query_analytics",
-        arguments: {
-          orgId: "o",
-          kind: "query",
-          from: "2026-12-01",
-          to: "2026-12-02",
-          query: { groupBy: ["utm_source"] },
-        },
-      },
-      f,
-    );
-    const init = f.mock.calls[1]?.[1] as RequestInit;
-    expect(String(f.mock.calls[1]?.[0])).toContain("/analytics/query?");
-    expect(init.method).toBe("POST");
-    expect(JSON.parse(init.body as string)).toEqual({
-      from: "2026-12-01",
-      to: "2026-12-02",
-      groupBy: ["utm_source"],
-    });
-  });
   it("sends a valid edge envelope with the key header and returns the event id", async () => {
     const f = vi.fn<typeof fetch>(async () => new Response('{"accepted":1}'));
     const r = await rpc("tools/call", { name: "send_test_event", arguments: { event: "e" } }, f);
@@ -680,39 +620,6 @@ describe("calls", () => {
     await call("update_property", { orgId: "o", propertyId: "p", timezone: "UTC" }, f);
     expect(JSON.parse((f.mock.calls[1]?.[1] as RequestInit)?.body as string)).toEqual({
       timezone: "UTC",
-    });
-  });
-  it("query_analytics passes the property filter for every kind and any kind of query", async () => {
-    const f = ok();
-    const P = "11111111-1111-4111-8111-111111111111";
-    const base = { orgId: "o", propertyId: `${P},${P}`, audienceId: P };
-    for (const args of [
-      { kind: "series", event: "buy", by: "country" },
-      { kind: "funnel", steps: ["a", "b"] },
-      { kind: "breakdown", by: "country" },
-    ])
-      await rpc("tools/call", { name: "query_analytics", arguments: { ...base, ...args } }, f);
-    for (const call of f.mock.calls) {
-      const q = new URL(String(call[0])).searchParams;
-      expect([q.get("propertyId"), q.get("audienceId"), q.get("envelope")]).toEqual([
-        `${P},${P}`,
-        P,
-        "1",
-      ]);
-    }
-    const query = { kind: "funnel", steps: ["a", { event: "b", where: [] }], by: "utm_source" };
-    await rpc(
-      "tools/call",
-      { name: "query_analytics", arguments: { ...base, kind: "query", query } },
-      f,
-    );
-    const last = f.mock.calls.at(-1);
-    expect(String(last?.[0])).toMatch(/\/analytics\/query\?.*envelope=1/);
-    const sent = last?.[1] as RequestInit;
-    expect(JSON.parse(sent.body as string)).toEqual({
-      propertyId: [P, P],
-      audienceId: P,
-      ...query,
     });
   });
   it("drafts audiences through the draft endpoint only (no approve tool)", async () => {

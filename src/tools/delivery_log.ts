@@ -2,7 +2,7 @@ import { mgmt, obj, opt, orgOf, orgQuery, S } from "./_lib.ts";
 import { num } from "./_profile_read.ts";
 import type { Tool } from "./_types.ts";
 
-const SOURCES = ["event_webhook", "destination", "management_webhook", "alert"];
+const SOURCES = ["event_webhook", "destination", "management_webhook"];
 
 /** Group: observability (OP-87). */
 export const tool: Tool = {
@@ -11,7 +11,7 @@ export const tool: Tool = {
   toolset: "config",
   op: "GET /observability/deliveries",
   description:
-    "The delivery log of one source, newest first: event_webhook (default, with the outbox lag), destination, management_webhook or alert (sends of alerts to channels). Every row has the same shape (attempt, httpStatus, error, durationMs, outcome sent|retry|failed, at) plus kind, targetId and targetName. Page with before = the last row's id. delivery_log_stats bins it over time.",
+    "The delivery log of one source, newest first: event_webhook (default, with the outbox lag), destination or management_webhook. Every row has the same shape (attempt, httpStatus, error, durationMs, outcome sent|retry|failed, at) plus kind, targetId and targetName. Page with before = the last row's id. delivery_log_stats bins it over time.",
   inputSchema: obj({
     orgId: S.org,
     source: { type: "string", enum: SOURCES },

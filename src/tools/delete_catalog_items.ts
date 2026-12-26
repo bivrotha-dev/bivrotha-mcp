@@ -39,7 +39,7 @@ export const tool: Tool = {
         type: "string",
         enum: ["removed", "sold"],
         description:
-          "With ids: why they go. `sold` records each as a sale, which starts the journeys whose entry is a sold change; default removed. Prefer marking a sold item available:false and keeping it.",
+          "With ids: why they go. `sold` records each as a sale; default removed. Prefer marking a sold item available:false and keeping it.",
       },
       confirm: S.confirm,
     },

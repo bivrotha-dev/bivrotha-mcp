@@ -12,7 +12,7 @@ export const tool: Tool = {
   description:
     "Add up to 1,000 contacts to a channel's suppression list. A subject is email:<address>, a bare address, " +
     "hashed_email:<sha256>, phone:<E.164>, hashed_phone:<sha256> or a subject key; an address or number is " +
-    "hashed on arrival and never stored. Deliveries and journey sends to them are skipped (reason suppressed / " +
+    "hashed on arrival and never stored. Deliveries to them are skipped (reason suppressed / " +
     "suppressed_list) and audience exports leave them out. Answers added and unchanged.",
   inputSchema: obj(
     {

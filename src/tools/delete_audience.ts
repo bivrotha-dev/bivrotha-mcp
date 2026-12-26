@@ -9,9 +9,9 @@ export const tool: Tool = {
   destructive: true,
   op: "DELETE /audiences/{id}",
   preview: (a) =>
-    `Delete audience ${String(a.id)}: its members and bindings go with it${a.force === true ? ", although journeys, exports or audiences may still read it" : ""}.`,
+    `Delete audience ${String(a.id)}: its members and bindings go with it${a.force === true ? ", although exports or audiences may still read it" : ""}.`,
   description:
-    "Delete an audience. Call with dryRun: true first: the answer carries usedBy (the live journeys, exports, audiences and destinations that read it) and blocked (true when they would stop the delete, 409 audience_in_use). force: true deletes anyway and the audit entry keeps the list. emit: all announces every member as exited (default none). Needs confirm: true.",
+    "Delete an audience. Call with dryRun: true first: the answer carries usedBy (the exports, audiences and destinations that read it) and blocked (true when they would stop the delete, 409 audience_in_use). force: true deletes anyway and the audit entry keeps the list. emit: all announces every member as exited (default none). Needs confirm: true.",
   inputSchema: obj(
     {
       orgId: S.org,

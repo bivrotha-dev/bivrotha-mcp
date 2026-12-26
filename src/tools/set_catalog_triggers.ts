@@ -64,7 +64,7 @@ export const tool: Tool = {
     "replaced (a setting left out is back at its default); the others are unchanged. subjectCap " +
     "is the cap across all triggers (default 5 a day). A trigger switched on starts at the newest " +
     "catalog change, so nothing earlier is sent. A person is told only with consent for the " +
-    "trigger's purpose. A journey that enters on a trigger that is off cannot be published. " +
+    "trigger's purpose. " +
     "Answers the state as get_catalog_triggers does.",
   inputSchema: obj({
     orgId: S.org,

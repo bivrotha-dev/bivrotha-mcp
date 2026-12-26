@@ -56,13 +56,13 @@ export const tool: Tool = {
   sensitiveWhen: (a) => a.dryRun !== true && a.effects === "all",
   preview: (a) =>
     `Import ${Array.isArray(a.events) ? a.events.length : 0} historical events with effects all: ` +
-    "they start journeys, send audience webhooks and reach destinations like live events. " +
+    "they send audience webhooks and reach destinations like live events. " +
     "Without effects they only update profiles, audiences and analytics. Run with dryRun: true first.",
   description:
     "POST /v1/import: import up to 1000 historical events (each {event, occurredAt, accountId or " +
     "anonymousId, props?, eventId?, purposes?, effects?}, up to 395 days old) with their real " +
     "timestamps; needs the server key. By default an import updates profiles, traits, audiences and " +
-    "analytics and sends nothing: no journey step, audience or profile webhook, destination " +
+    "analytics and sends nothing: no audience or profile webhook, destination " +
     "delivery. effects: all makes the run behave like live traffic (confirmation needed), none " +
     "stores and counts it only; a row's own effects wins. dryRun: true checks every row and stores " +
     "nothing. importId labels the run (stamped on each event as provenance.importId, at most 256 " +

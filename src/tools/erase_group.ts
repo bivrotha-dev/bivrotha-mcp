@@ -12,7 +12,7 @@ export const tool: Tool = {
   preview: (a) =>
     a.subject
       ? `Erase ${String(a.subject)} from group "${String(a.group)}": their events, traits and audience history at that group go; their profile and other groups stay.`
-      : `Erase group "${String(a.group)}": its events, traits, audience memberships, preferences, journeys, scores and the group itself. Org-wide history changes. It cannot be undone.`,
+      : `Erase group "${String(a.group)}": its events, traits, audience memberships, preferences, scores and the group itself. Org-wide history changes. It cannot be undone.`,
   description:
     "Erase the data attributed to one group (a store, a seller) by filing a delete data subject request with a group " +
     "(POST /dsr {kind: delete, group}). With `subject` only that person's data in that group goes; their " +

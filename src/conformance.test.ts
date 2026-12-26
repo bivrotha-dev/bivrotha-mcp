@@ -176,10 +176,6 @@ function tool(c: Case["call"]): [string, Record<string, unknown>, boolean?] {
       return ["get_profile_change_settings", a];
     case "profileChangeSettings.set":
       return ["set_profile_change_settings", a];
-    case "support.report":
-      return ["report_problem", a];
-    case "support.get":
-      return ["get_support_ticket", a];
     case "billing.sla":
       return ["get_sla", a];
     case "billing.claimSla":

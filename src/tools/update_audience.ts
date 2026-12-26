@@ -73,7 +73,7 @@ export const tool: Tool = {
         type: "string",
         enum: ["all", "none"],
         description:
-          "Whether the people a new or changed definition moves are announced (audience_entered / audience_exited, destinations, journeys). Default all; none applies the change to everyone silently.",
+          "Whether the people a new or changed definition moves are announced (audience_entered / audience_exited, destinations). Default all; none applies the change to everyone silently.",
       },
     },
     ["id"],

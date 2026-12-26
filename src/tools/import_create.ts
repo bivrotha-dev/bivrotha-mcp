@@ -10,7 +10,7 @@ export const tool: Tool = {
   sensitiveWhen: (a) => a.dryRun !== true,
   preview: (a) =>
     `Import a ${a.format} file ${a.url || a.sourceUrl ? "from a URL" : "sent in chunks"} into property ${a.propertyId} as events` +
-    ` (${a.effects ?? "profile_only"}: ${a.effects === "all" ? "audiences, journeys and destinations will react" : "nothing is sent downstream"}). Run with dryRun: true first to check the mapping.`,
+    ` (${a.effects ?? "profile_only"}: ${a.effects === "all" ? "audiences and destinations will react" : "nothing is sent downstream"}). Run with dryRun: true first to check the mapping.`,
   description:
     "Start an import run: a CSV or NDJSON file of history turned into events. With a url (https, a signed link works, .gz inflated; sourceUrl is an alias) the service fetches the file; without one, or with upload: true, a run is opened and the answer's uploadUrl takes the chunks from a server credential (the CLI does it: `bivrotha imports upload <id> --file f`). A CSV needs a mapping: eventName or eventNameColumn, subjectColumn (the person's id), timeColumn, purposes, attributes {name: column}. Every row is checked like a live event; effects defaults to profile_only (nothing is sent downstream). dryRun: true checks every row and stores nothing: do it first. A real run needs the user's confirmation (confirmationToken). Then follow it with import_get.",
   inputSchema: obj(

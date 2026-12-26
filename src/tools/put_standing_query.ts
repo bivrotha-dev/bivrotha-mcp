@@ -9,7 +9,7 @@ export const tool: Tool = {
   op: "PUT /catalogs/standing-queries",
   idempotent: true,
   description:
-    "Save a search as a standing query of a person (create or replace; their other queries are not touched). New and back-in-stock catalog items that fit every filter start a journey with an entry event item_matched (alerts instant: at most 10 per query per 24 hours) or items_matched_digest (alerts daily), only while the person consents to recommendations or personalization. It needs a query text or at least one filter. A person holds at most 200.",
+    "Save a search as a standing query of a person (create or replace; their other queries are not touched). New and back-in-stock catalog items that fit every filter are recorded as an item_matched event (alerts instant: at most 10 per query per 24 hours) or items_matched_digest (alerts daily), only while the person consents to recommendations or personalization. It needs a query text or at least one filter. A person holds at most 200.",
   inputSchema: obj(
     {
       orgId: S.org,

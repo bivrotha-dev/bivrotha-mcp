@@ -100,7 +100,7 @@ A test event that returns 202 is only processed if your organization's member po
 
 ## Toolsets
 
-Every tool is in one toolset: `core`, `people`, `events`, `debug`, `config`, `analytics`, `audiences`, `catalog`, `keys` or `billing`. A connection serves all of them by default; narrow it with `BIVROTHA_MCP_TOOLSETS=debug,config` (hosted: `?toolsets=debug,config` on the URL). `core` (`whoami`, `doctor`, `list_orgs`, `list_all`, `search_docs`) is always served, an unknown name is an error that lists the valid ones, and `initialize` says which toolsets are served. `BIVROTHA_MCP_TOOLSETS=debug` serves fewer than 15 tools: `get_request`, `list_requests`, `data_health`, `debug_traces`, `event_fate`, `explain_event`, `recent_events`, `explain_code`, `known_issues` and the core ones. The other new tools: `config_state`, `config_plan` (what a change would need approved), `list_connectors`, `connector_catalog`, `list_webhooks`, `webhook_deliveries`, `test_webhook`, `journey_dry_run`, `journey_stats`, `test_transformation`, `list_dsr`, `get_dsr`, `create_dsr` and `search_docs`.
+Every tool is in one toolset: `core`, `people`, `events`, `debug`, `config`, `analytics`, `audiences`, `catalog`, `keys` or `billing`. A connection serves all of them by default; narrow it with `BIVROTHA_MCP_TOOLSETS=debug,config` (hosted: `?toolsets=debug,config` on the URL). `core` (`whoami`, `doctor`, `list_orgs`, `list_all`, `search_docs`) is always served, an unknown name is an error that lists the valid ones, and `initialize` says which toolsets are served. `BIVROTHA_MCP_TOOLSETS=debug` serves fewer than 15 tools: `get_request`, `list_requests`, `data_health`, `debug_traces`, `event_fate`, `explain_event`, `recent_events`, `explain_code`, `known_issues` and the core ones. The other new tools: `config_state`, `config_plan` (what a change would need approved), `list_connectors`, `connector_catalog`, `list_webhooks`, `webhook_deliveries`, `test_webhook`, `test_transformation`, `list_dsr`, `get_dsr`, `create_dsr` and `search_docs`.
 
 ## Group mode: one store
 
@@ -241,12 +241,10 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `create_account_import` | 0.5.0 |
 | `create_audience` | 0.5.0 |
 | `create_audience_from_report` | 0.5.0 |
-| `create_campaign_link` | 0.5.0 |
 | `create_catalog_entry` | 0.5.0 |
 | `create_destination` | 0.5.0 |
 | `create_dsr` | 0.5.0 |
 | `create_function_destination` | 0.5.0 |
-| `create_journey` | 0.5.0 |
 | `create_key` | 0.5.0 |
 | `create_prediction` | 0.5.0 |
 | `create_pull_source` | 0.5.0 |
@@ -292,7 +290,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `dsr_export_link` | 0.5.0 |
 | `dsr_jurisdictions` | 0.5.0 |
 | `edge_limits` | 0.5.0 |
-| `enrol_in_journey` | 0.5.0 |
 | `erase_catalog_owner` | 0.5.0 |
 | `erase_group` | 0.5.0 |
 | `erase_subject` | 0.5.0 |
@@ -345,7 +342,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_interest_alias_apply` | 0.5.0 |
 | `get_interest_settings` | 0.5.0 |
 | `get_job` | 0.5.0 |
-| `get_journey_settings` | 0.5.0 |
 | `get_labels` | 0.5.0 |
 | `get_limits` | 0.5.0 |
 | `get_org_limits` | 0.5.0 |
@@ -374,8 +370,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `get_sla` | 0.5.0 |
 | `get_slo_history` | 0.5.0 |
 | `get_store` | 0.5.0 |
-| `get_support_info` | 0.5.0 |
-| `get_support_ticket` | 0.5.0 |
 | `get_tombstone` | 0.5.0 |
 | `get_unknown_items` | 0.5.0 |
 | `get_unmapped_categories` | 0.5.0 |
@@ -397,14 +391,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `install_computed_trait_set` | 0.5.0 |
 | `install_vocabulary` | 0.5.0 |
 | `integrations_status` | 0.5.0 |
-| `journey_activate` | 0.5.0 |
-| `journey_dry_run` | 0.5.0 |
-| `journey_holdout_stats` | 0.5.0 |
-| `journey_stats` | 0.5.0 |
-| `journey_test_send` | 0.5.0 |
-| `journey_test_send_state` | 0.5.0 |
-| `journey_version` | 0.5.0 |
-| `journey_versions` | 0.5.0 |
 | `known_issues` | 0.5.0 |
 | `legal_processing_record` | 0.5.0 |
 | `license_activate` | 0.5.0 |
@@ -422,7 +408,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_aspect_mappings` | 0.5.0 |
 | `list_aspect_types` | 0.5.0 |
 | `list_aspects` | 0.5.0 |
-| `list_attribution_codes` | 0.5.0 |
 | `list_audience_drafts` | 0.5.0 |
 | `list_audience_members` | 0.5.0 |
 | `list_audience_templates` | 0.5.0 |
@@ -431,7 +416,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_audit` | 0.5.0 |
 | `list_audit_actions` | 0.5.0 |
 | `list_audit_streams` | 0.5.0 |
-| `list_campaign_links` | 0.5.0 |
 | `list_catalog_actions` | 0.5.0 |
 | `list_catalog_changes` | 0.5.0 |
 | `list_catalog_items` | 0.5.0 |
@@ -462,9 +446,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_interest_aliases` | 0.5.0 |
 | `list_invoices` | 0.5.0 |
 | `list_jobs` | 0.5.0 |
-| `list_journey_enrolments` | 0.5.0 |
-| `list_journey_templates` | 0.5.0 |
-| `list_journeys` | 0.5.0 |
 | `list_keys` | 0.5.0 |
 | `list_learned_schemas` | 0.5.0 |
 | `list_limit_increase_requests` | 0.5.0 |
@@ -474,12 +455,10 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_predictions` | 0.5.0 |
 | `list_preference_definitions` | 0.5.0 |
 | `list_preference_topics` | 0.5.0 |
-| `list_profile_addresses` | 0.5.0 |
 | `list_profile_changes` | 0.5.0 |
 | `list_properties` | 0.5.0 |
 | `list_pull_runs` | 0.5.0 |
 | `list_pull_sources` | 0.5.0 |
-| `list_push_tokens` | 0.5.0 |
 | `list_refunds` | 0.5.0 |
 | `list_requests` | 0.5.0 |
 | `list_risk_flag_keys` | 0.5.0 |
@@ -488,12 +467,10 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `list_schemas` | 0.5.0 |
 | `list_scores` | 0.5.0 |
 | `list_sdk_versions` | 0.5.0 |
-| `list_sender_domains` | 0.5.0 |
 | `list_sensitive_terms` | 0.5.0 |
 | `list_sources` | 0.5.0 |
 | `list_standing_queries` | 0.5.0 |
 | `list_store_audiences` | 0.5.0 |
-| `list_support_tickets` | 0.5.0 |
 | `list_suppressions` | 0.5.0 |
 | `list_taxonomy` | 0.5.0 |
 | `list_taxonomy_proposals` | 0.5.0 |
@@ -570,7 +547,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `preview_warehouse_model` | 0.5.0 |
 | `profile_change_settings` | 0.5.0 |
 | `profile_changes` | 0.5.0 |
-| `profile_journeys` | 0.5.0 |
 | `profile_why_not` | 0.5.0 |
 | `promote_property` | 0.5.0 |
 | `property_app_clients_set` | 0.5.0 |
@@ -582,7 +558,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `propose_taxonomy_nodes` | 0.5.0 |
 | `purge_property` | 0.5.0 |
 | `put_analytics_dimensions` | 0.5.0 |
-| `put_attribution_codes` | 0.5.0 |
 | `put_attribution_settings` | 0.5.0 |
 | `put_catalog` | 0.5.0 |
 | `put_catalog_signals` | 0.5.0 |
@@ -640,11 +615,9 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `release_quarantined_events` | 0.5.0 |
 | `remap_catalog` | 0.5.0 |
 | `remove_audience_members` | 0.5.0 |
-| `remove_from_journey` | 0.5.0 |
 | `remove_identity_contact` | 0.5.0 |
 | `remove_interest_alias` | 0.5.0 |
 | `remove_preference_entries` | 0.5.0 |
-| `remove_profile_address` | 0.5.0 |
 | `remove_suppression` | 0.5.0 |
 | `remove_trait` | 0.5.0 |
 | `replace_catalog_items` | 0.5.0 |
@@ -655,7 +628,6 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `replay_transformation_failures` | 0.5.0 |
 | `replay_webhooks` | 0.5.0 |
 | `report_docs_problem` | 0.5.0 |
-| `report_problem` | 0.5.0 |
 | `request_limit_increase` | 0.5.0 |
 | `requests_search` | 0.5.0 |
 | `requests_stats` | 0.5.0 |
@@ -713,13 +685,11 @@ The release that added each tool; `tools/list` publishes it as `annotations.sinc
 | `set_identity_rules` | 0.5.0 |
 | `set_interest_alias` | 0.5.0 |
 | `set_interest_settings` | 0.5.0 |
-| `set_journey_settings` | 0.5.0 |
 | `set_labels` | 0.5.0 |
 | `set_milestones` | 0.5.0 |
 | `set_preference_topics` | 0.5.0 |
 | `set_preferences` | 0.5.0 |
 | `set_preferences_batch` | 0.5.0 |
-| `set_profile_address` | 0.5.0 |
 | `set_profile_change_settings` | 0.5.0 |
 | `set_profile_panel_layout` | 0.5.0 |
 | `set_property_write_proof` | 0.5.0 |

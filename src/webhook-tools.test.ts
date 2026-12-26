@@ -79,7 +79,7 @@ describe("webhook tools", () => {
       deprecated: false,
     });
     const f = ok({
-      items: [row("audience.pause", true), row("audience.save", false), row("journey.pause", true)],
+      items: [row("audience.pause", true), row("audience.save", false), row("destination.pause", true)],
     });
     const all = JSON.parse((await call("list_webhook_events", {}, f)).text);
     expect(String(f.mock.calls[0]?.[0])).toBe("http://a/api/v1/webhooks/events");
@@ -92,7 +92,7 @@ describe("webhook tools", () => {
     const auto = JSON.parse((await call("list_webhook_events", { automatic: true }, f)).text);
     expect(auto.items.map((t: { type: string }) => t.type)).toEqual([
       "audience.pause",
-      "journey.pause",
+      "destination.pause",
     ]);
   });
 

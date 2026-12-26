@@ -8,7 +8,7 @@ export const tool: Tool = {
   toolset: "catalog",
   op: "GET /catalogs/changes",
   description:
-    "What the catalog log detected, oldest first: created, price_dropped, price_changed, back_in_stock, sold, ended, reserved, restored, removed, each with the item snapshot, price and previousPrice, and quiet (true when the write's effects were profile_only or none, so no journey enrolled anyone). These are the changes a journey with a `catalog` entry starts from. Page with `after` (the last changeId read); nextAfter is null on the last page. Rows are kept 30 days.",
+    "What the catalog log detected, oldest first: created, price_dropped, price_changed, back_in_stock, sold, ended, reserved, restored, removed, each with the item snapshot, price and previousPrice, and quiet (true when the write's effects were profile_only or none). Page with `after` (the last changeId read); nextAfter is null on the last page. Rows are kept 30 days.",
   inputSchema: obj(
     {
       orgId: S.org,

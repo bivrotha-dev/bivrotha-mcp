@@ -14,7 +14,7 @@ export const tool: Tool = {
       ? ": its first signal counts in audiences without corroboration."
       : ": observed entries stay hidden from audiences until corroborated."),
   description:
-    "Declare or change a risk flag key (MK-102). inert (default true) keeps observed entries of the key out of audiences, journeys and predictions until a risk_flag_corroborated event confirms one; send inert false when the first signal is enough. At most 200 keys. Needs the user's confirmation (confirmationToken).",
+    "Declare or change a risk flag key (MK-102). inert (default true) keeps observed entries of the key out of audiences and predictions until a risk_flag_corroborated event confirms one; send inert false when the first signal is enough. At most 200 keys. Needs the user's confirmation (confirmationToken).",
   inputSchema: obj(
     {
       orgId: S.org,

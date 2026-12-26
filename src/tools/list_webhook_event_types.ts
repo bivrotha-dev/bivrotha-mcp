@@ -18,11 +18,11 @@ export const tool: Tool = {
   toolset: "config",
   output: OUT.list_webhook_event_types,
   description:
-    "List every webhook event type the platform sends (data, management, alert, incident, journey). Returns type, family, summary and since; pass `type` for one type's full entry with its JSON Schema and a sample body.",
+    "List every webhook event type the platform sends (data, management, alert, incident). Returns type, family, summary and since; pass `type` for one type's full entry with its JSON Schema and a sample body.",
   inputSchema: obj({
     family: {
       type: "string",
-      enum: ["data", "management", "alert", "incident", "journey"],
+      enum: ["data", "management", "alert", "incident"],
       description: "Only this family",
     },
     type: { type: "string", description: "One type, with schema and sample body" },

@@ -9,8 +9,8 @@ export const tool: Tool = {
   op: "DELETE /properties/{id}/test-data",
   destructive: true,
   description:
-    "Delete the test lane of one property: the profiles, events, audience memberships and journey " +
-    "instances that test-mode events created (events sent with ?test=1, a test key or the sandbox " +
+    "Delete the test lane of one property: the profiles, events, audience memberships " +
+    "that test-mode events created (events sent with ?test=1, a test key or the sandbox " +
     "host run through the real pipeline under the reserved ids bvtest:<propertyId>:<id>). Live " +
     "data is never touched; the lane also empties itself after 7 days. Returns how many profiles, " +
     "events and memberships were removed.",

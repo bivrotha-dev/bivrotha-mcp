@@ -12,8 +12,8 @@ export const tool: Tool = {
     "One subject's score from a predictive model (GET /predictions/scores): `status` is scored, or " +
     "not_scored with a `reason` (model_untrained, opted_out, no_consent, not_in_population, " +
     "too_few_events, pending), plus the percentile `band` and `percentile`. By the model's kind " +
-    "(binary, value, next_event, uplift, time_to_event, category) it also has `value` (the predicted " +
-    "amount, days or uplift), `currency` (a value model of revenue), `pWithin` and `date` (a " +
+    "(binary, value, next_event, time_to_event, category) it also has `value` (the predicted " +
+    "amount or days), `currency` (a value model of revenue), `pWithin` and `date` (a " +
     "time_to_event model: the chance of the event within 7, 14, 30, 60 and 90 days, and the day it " +
     "is expected), `topClass`, `classes` and `top` (the likeliest values of a next_event or category " +
     "model); `score` is 0..1 for every kind. history=true adds the " +

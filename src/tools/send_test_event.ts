@@ -59,7 +59,7 @@ export const tool: Tool = {
         minItems: 1,
         maxItems: 4,
         description:
-          "The other people the event is about (MK-63), each {role, subject}: an order's seller and buyer. The event stays one event; consent is checked per party, and each party's profile, audiences and journeys see it. Money (revenue) is the buyer's copy and gmv the seller's. One party per role. Without accountId the first party is the event's subject. Server credentials only.",
+          "The other people the event is about (MK-63), each {role, subject}: an order's seller and buyer. The event stays one event; consent is checked per party, and each party's profile, audiences see it. Money (revenue) is the buyer's copy and gmv the seller's. One party per role. Without accountId the first party is the event's subject. Server credentials only.",
         items: {
           type: "object",
           required: ["role", "subject"],
